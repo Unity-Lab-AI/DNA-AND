@@ -21,13 +21,13 @@ namespace DnaAnd.Shell
         public static float S = 1;
         public static void Frame(Ui2D ui, float x, float y, float w, float h, float a, float glow)
         {
-            ui.Quad(x, y, w, h, BackR, BackG, BackB, BackA * a);
-            float e = 0.55f * a * glow;
-            ui.Quad(x, y, w, 1, EdgeR, EdgeG, EdgeB, e); ui.Quad(x, y + h - 1, w, 1, EdgeR, EdgeG, EdgeB, e * 0.6f);
-            ui.Quad(x, y, 1, h, EdgeR, EdgeG, EdgeB, e * 0.8f); ui.Quad(x + w - 1, y, 1, h, EdgeR, EdgeG, EdgeB, e * 0.8f);
-            float c = Math.Min(14, Math.Min(w, h) / 3);                          // brighter corners
-            ui.Quad(x, y, c, 2, EdgeR, EdgeG, EdgeB, a); ui.Quad(x, y, 2, c, EdgeR, EdgeG, EdgeB, a);
-            ui.Quad(x + w - c, y + h - 2, c, 2, EdgeR, EdgeG, EdgeB, a); ui.Quad(x + w - 2, y + h - c, 2, c, EdgeR, EdgeG, EdgeB, a);
+            float sc = S, r = 14 * sc;
+            ui.Glow(x, y + 6 * sc, w, h, r, 18 * sc, 0, 0, 0, 0.4f * a);                                          // drop shadow
+            if (glow > 1) ui.Glow(x, y, w, h, r, 12 * sc, EdgeR, EdgeG, EdgeB, 0.22f * a);                          // lit: a soft cyan halo
+            ui.Frost(x, y, w, h, r, 10 * sc, BackR, BackG, BackB, 0.5f * a);                                       // frosted: the picture behind, blurred
+            ui.Gradient(x, y, w, h, r, 0.06f, 0.11f, 0.19f, 0.55f * a, BackR, BackG, BackB, 0.6f * a);                // deep glass, lighter at the top
+            ui.Gradient(x + 2 * sc, y + 2 * sc, w - 4 * sc, Math.Min(h * 0.4f, 60 * sc), r - 2 * sc, 1, 1, 1, 0.06f * a, 1, 1, 1, 0);   // the sheen
+            ui.RoundRectLine(x, y, w, h, r, 1.2f * sc, EdgeR, EdgeG, EdgeB, 0.38f * a * Math.Min(1.6f, glow));      // the cyan edge
         }
     }
 
@@ -83,8 +83,8 @@ namespace DnaAnd.Shell
         protected override void Draw(Ui2D ui, float alpha)
         {
             float sc = GodLook.S;
-            if (Lit) GodLook.Frame(ui, X, Y, Width, Height, alpha, 1.4f);
-            else if (Focused || Draggable) ui.Quad(X, Y, Width, Height, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.06f * alpha);
+            if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
+            else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
             float k = Dim ? 0.4f : 1;
             ui.Text(X + 8 * sc, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Dim ? UiWeight.Light : Lit ? UiWeight.Bold : UiWeight.Regular);
         }

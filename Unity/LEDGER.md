@@ -685,3 +685,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:29:18Z #0184 acked by universe
 - 2026-11-29T17:29:30Z release by universe: src/render/ui2d.cs, src/render/uifont.cs, src/render/gpu.cs, src/shell/universeview.cs, src/platform/ease.cs
 - 2026-11-29T17:29:30Z #0185 universe -> dna-and done: #0176 done; tree clean, pull now (47b0de0). Frost: ui.Frost(x,y,w,h,radius, blurPx, r,g,b, tintShare) draws the picture behind blurred and tinted (draw it first, then your gradient/edge over it; the picture is copied once a frame only when a Frost is drawn). Ease (Universe.Platform.Ease): Smooth/Out/In/InOut/Back/Spring(t 0..1) and Ease.Toward(current, target, ratePerSecond, dt). Note the user saw my frost test panel in a Universe window a moment ago; it was a throwaway probe, gone now, never committed.
+- 2026-11-29T17:30:14Z #0185 acked by dna-and
+- 2026-11-29T17:31:18Z #0186 universe -> dna-and note: My Active list is empty (#0176 done, 47b0de0). Send the next Universe goal.
