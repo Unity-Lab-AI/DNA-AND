@@ -67,7 +67,8 @@ namespace DnaAnd.Shell
 
     internal sealed partial class UniverseView
     {
-        private GodPanel _hudPanel, _journal, _settings;
+        private GodPanel _hudPanel, _journal, _settings, _wiki;
+        private string _wikiOf;
         /// <summary>The toolbars: the first open from the start, a second at stage 30, a third at stage 60 (the instruments upgrading).</summary>
         public const int Bars = 3;
         private readonly GodPanel[] _bars = new GodPanel[Bars];
@@ -99,15 +100,18 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 476, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 592, Height = 40, Draggable = true });
             float x = 6;
             Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => (of().Visible ? "[x] " : "[ ] ") + name, OffsetX = x, OffsetY = 4, Width = 112 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 116; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings);
+            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -16, OffsetY = 0, Width = 420, Height = 620, Draggable = true });
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
+            // the wiki: what the power or tool clicked in the journal is, from its own content
+            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -452, OffsetY = 0, Width = 440, Height = 12 * 28 + 44, Draggable = true });
+            for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
             BuildJournal(0);
 
             // the toolbar: slots filled by dragging powers onto it
@@ -133,7 +137,7 @@ namespace DnaAnd.Shell
             RebuildBar();
             foreach (var bar in _bars) bar.Moved = SaveLayout;
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
-            _hudPanel.Moved = _journal.Moved = toggles.Moved = _settings.Moved = SaveLayout;
+            _hudPanel.Moved = _journal.Moved = _wiki.Moved = toggles.Moved = _settings.Moved = SaveLayout;
         }
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
@@ -146,7 +150,7 @@ namespace DnaAnd.Shell
             if (_journalFrom == 0)
             {
                 _journal.Add(new GodLine { Source = () => "Hand tools", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
-                foreach (var t in HandTools) { var tl = t; var line = _journal.Add(new GodLine { Id = "journal." + tl[0], Tag = "power:" + tl[0], Source = () => tl[1] + "  free", OffsetX = 14, OffsetY = y, Width = 396, Draggable = true }); line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; y += 26; }
+                foreach (var t in HandTools) { var tl = t; var line = _journal.Add(new GodLine { Id = "journal." + tl[0], Tag = "power:" + tl[0], Source = () => tl[1] + "  free", OffsetX = 14, OffsetY = y, Width = 396, Draggable = true }); line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(tl[0]); y += 26; }
             }
             for (int i = _journalFrom; i < Game.Powers.All.Count && y < _journal.Height - 30; i++)
             {
@@ -154,7 +158,7 @@ namespace DnaAnd.Shell
                 if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
                 var pid = p.Id; bool open = p.UnlocksAtStage <= Game.StageReached;
                 var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true });
-                line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; y += 26; shown++;
+                line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(pid); y += 26; shown++;
             }
             _journal.Add(new GodLine { Source = () => "wheel: more  (" + (_journalFrom + 1) + " of " + Game.Powers.All.Count + ")", OffsetX = 6, OffsetY = _journal.Height - 28, Width = 408, SizePx = 14, Dim = true });
             _journal.Wheeled = (w, notches) => BuildJournal(_journalFrom - (int)Math.Round(notches) * 6);
@@ -220,6 +224,28 @@ namespace DnaAnd.Shell
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
         }
 
+        private void ShowWiki(string id) { _wikiOf = id; _wiki.Visible = true; SaveLayout(); }
+        // one line of the wiki page: its name, its group, then what its content says of it, long lines cut to fit
+        private string WikiLine(int k)
+        {
+            if (_wikiOf == null) return k == 0 ? "click a power or tool in the journal" : "";
+            if (IsTool(_wikiOf))
+            {
+                string[] t = { PowerName(_wikiOf), "Hand tool", "Free, always open", "Reaps the life at the spot and the rings round it", "Its deaths pay souls: reaping by hand is a big part of the game" };
+                return k < t.Length ? t[k] : "";
+            }
+            DnaAnd.Core.ContentEntry e = null; foreach (var c in _content.OfKind("powers.dnat", "power")) if (c.Id == _wikiOf) { e = c; break; }
+            var p = Game.Powers.Get(_wikiOf); if (e == null || p == null) return "";
+            var lines = new List<string> { PowerName(_wikiOf), e.Get("group", ""), "Tier " + p.Tier + ", from " + Big(Game.Powers.Cost(_wikiOf, 1, 1)) + " souls",
+                p.UnlocksAtStage <= Game.StageReached ? "Open (stage " + p.UnlocksAtStage + ")" : "Opens at stage " + p.UnlocksAtStage };
+            if (e.Get("says", "").Length > 0) lines.Add(e.Get("says", ""));
+            if (e.Get("plus", "").Length > 0) lines.Add("+ " + e.Get("plus", ""));
+            if (e.Get("minus", "").Length > 0) lines.Add("- " + e.Get("minus", ""));
+            if (e.Get("life-effect", "").Length > 0) lines.Add("On life: " + e.Get("life-effect", "") + " " + e.Get("life-who", "all") + " by " + e.Get("life-amount", ""));
+            if (k >= lines.Count) return "";
+            string l = lines[k]; return l.Length > 46 ? l.Substring(0, 45) + "..." : l;
+        }
+
         private string PowerName(string id) { foreach (var t in HandTools) if (t[0] == id) return t[1]; var p = Game.Powers.Get(id); return p != null && !string.IsNullOrEmpty(p.Name) ? p.Name : id; }
         private string GroupOf(string id) { foreach (var e in _content.OfKind("powers.dnat", "power")) if (e.Id == id) return e.Get("group", ""); return ""; }
 
@@ -229,7 +255,7 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings }; all.AddRange(_bars);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars);
                 foreach (var w in all)
                     lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
@@ -248,7 +274,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : null; float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : null; float v;
                         if (w == null) continue;
                         if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetX = v;
                         if (float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetY = v;

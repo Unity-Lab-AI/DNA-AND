@@ -78,7 +78,8 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 
 - **The look:** deep glass panels with a cyan edge and brighter corners, gold titles (GodLook, GodPanel, GodLine).
 - **The HUD** in its own panel: Where, Time, Souls (or power from their stars), Life here, Stage, and the power picked.
-- **Toggles** (top right): HUD, Journal, Toolbar, Settings, each on or off.
+- **Toggles** (top right): HUD, Journal, Toolbars, Settings, Wiki, each on or off.
+- **The wiki:** a power or tool clicked in the journal opens its page beside it: name, group, tier and cost, the stage that opens it, what it says, its good and its bad (plus, minus) and what it does to life, all from its own content.
 - **Upgrades as the god advances** (by stage, never a clock): the instruments' level is 1 + stage / 10; the toolbar opens 3 slots at the start and one more every 10 stages (all 10 by stage 70), locked slots showing the stage that opens them; the HUD says the level and when more open.
 - **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout.
 - **The journal:** hand tools first (Reap by hand: free, always open), then every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
