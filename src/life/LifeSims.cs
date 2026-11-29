@@ -18,6 +18,33 @@ namespace DnaAnd.Sim
         /// <summary>Life riding on <paramref name="worlds"/>: add it to the world after them.</summary>
         public LifeSims(PlanetSims worlds) { _worlds = worlds; }
 
+        private sealed class Effect { public string Kind, Who; public double Amount; }
+        private readonly Dictionary<string, Effect> _effects = new Dictionary<string, Effect>(StringComparer.Ordinal);
+
+        /// <summary>The powers that act on life (life-effect, life-who, life-amount in powers.dnat), heard as power.applied on an open world:
+        /// args power id, frame id, and when the engine gives them the spot (x, y, z), area and strength (else the planet's first region,
+        /// area 1, strength 5). Strength 1 to 10 scales the amount (5 is as written).</summary>
+        public void HearPowers(WorldEvents events, ContentLibrary content)
+        {
+            var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var p in content.OfKind("powers.dnat", "power"))
+            {
+                string kind = p.Get("life-effect", ""); double amt;
+                if (kind.Length == 0 || !double.TryParse(p.Get("life-amount", "0"), fs, ci, out amt)) continue;
+                _effects[p.Id] = new Effect { Kind = kind, Who = p.Get("life-who", "all"), Amount = amt };
+            }
+            events.Hear("power.applied", e =>
+            {
+                Effect fx; Lives l;
+                if (e.Args.Length < 2 || e.Args[0].Kind != WorldValue.Kinds.Text || !_effects.TryGetValue(e.Args[0].S, out fx)) return;
+                if (e.Args[1].Kind != WorldValue.Kinds.Id || !_lives.TryGetValue(e.Args[1].Id, out l)) return;
+                double x = 0, y = 1, z = 0; int area = 1; double strength = 5;
+                if (e.Args.Length >= 7) { x = e.Args[2].D; y = e.Args[3].D; z = e.Args[4].D; area = (int)e.Args[5].L; strength = e.Args[6].L; }
+                l.Life.EventTick = e.Tick + 1;                               // (heard at the tick's end: its deaths are told on the next tick)
+                l.Life.Nudge(x, y, z, Math.Max(1, Math.Min(8, area)), fx.Kind, fx.Who, fx.Amount * Math.Max(1, Math.Min(10, strength)) / 5.0);
+            });
+        }
+
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
         /// <summary>Opens and lets go of life as the worlds open and close: <paramref name="systemOf"/> gives a world's star system
         /// frame, <paramref name="groundOf"/> its ground. Add this to the world after its PlanetSims.</summary>

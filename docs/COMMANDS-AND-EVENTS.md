@@ -59,7 +59,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
 | `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |
 | `command.refused` | the command, why | The UI's feedback |
-| `power.applied` | the command, what changed | The UI, souls accounting |
+| `power.applied` | power id, target frame id, and (asked of the engine) position x, y, z, area, strength | The UI, souls accounting; life (src/life/LifeSims.HearPowers): the life nudges in powers.dnat (life-effect grow or kill, life-who, life-amount) act on the life at that spot and in rings round it, kills told as disaster deaths |
 
 Murder is decided by the sim, not the game: the `death` event carries the cause, and the cause is `murder` when the killer is a thinking species or synthetic life. The souls rule reads only that.
 

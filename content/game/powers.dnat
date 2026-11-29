@@ -409,6 +409,9 @@ group: Life nudges
 says: Burst of growth in an area
 plus: Food for everyone
 minus: Overgrowth, crash after
+life-effect: grow
+life-who: plants
+life-amount: 1
 
 @power blight
 name: Blight
@@ -419,6 +422,9 @@ group: Life nudges
 says: Plant disease
 plus: Clears an overrun species
 minus: Famine for grazers
+life-effect: kill
+life-who: plants
+life-amount: 0.5
 
 @power swarm
 name: Swarm
@@ -429,6 +435,9 @@ group: Life nudges
 says: Burst of insect numbers
 plus: Pollination, food for birds
 minus: Crops eaten
+life-effect: grow
+life-who: grazers
+life-amount: 0.5
 
 @power plague
 name: Plague
@@ -439,6 +448,9 @@ group: Life nudges
 says: Disease outbreak
 plus: Population control
 minus: Mass death
+life-effect: kill
+life-who: all
+life-amount: 0.4
 
 @power cure
 name: Cure
@@ -449,6 +461,9 @@ group: Life nudges
 says: Ends a disease in an area
 plus: Saves lives
 minus: Overpopulation, weaker immunity
+life-effect: grow
+life-who: all
+life-amount: 0.2
 
 @power fertility
 name: Fertility
@@ -459,6 +474,9 @@ group: Life nudges
 says: Raises breeding
 plus: Populations grow
 minus: Overcrowding
+life-effect: grow
+life-who: all
+life-amount: 0.5
 
 @power barren
 name: Barren
@@ -469,6 +487,9 @@ group: Life nudges
 says: Lowers breeding
 plus: Slows a runaway species
 minus: Can tip into extinction
+life-effect: kill
+life-who: all
+life-amount: 0.3
 
 @power migration
 name: Migration
@@ -509,6 +530,9 @@ group: Life nudges
 says: Hunters do better
 plus: Keeps grazers in check
 minus: Grazers can collapse
+life-effect: grow
+life-who: hunters
+life-amount: 0.6
 
 @power prey-boost
 name: Prey boost
@@ -519,6 +543,9 @@ group: Life nudges
 says: Grazers do better
 plus: More food for hunters
 minus: Overgrazing
+life-effect: grow
+life-who: grazers
+life-amount: 0.6
 
 @power decomposers
 name: Decomposers
@@ -529,6 +556,9 @@ group: Life nudges
 says: Boosts rot and recycling
 plus: Rich soil
 minus: Spreads rot
+life-effect: grow
+life-who: plants
+life-amount: 0.3
 
 @power symbiosis
 name: Symbiosis
@@ -549,6 +579,9 @@ group: Life nudges
 says: Encourages parasites
 plus: Controls a host species
 minus: Weakens hosts
+life-effect: kill
+life-who: grazers
+life-amount: 0.3
 
 # ── Gene powers (later unlocks: "different outcomes good and bad") ──
 

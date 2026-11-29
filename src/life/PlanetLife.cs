@@ -361,6 +361,33 @@ namespace DnaAnd.Sim
             }
         }
 
+        /// <summary>A god's nudge to life (the life nudges in powers.dnat): "grow" multiplies, "kill" takes a share of, the chosen kind of
+        /// life (all, plants, grazers, hunters) in the region at the spot and, with area 2 or more, half as much in each ring round it.
+        /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
+        public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
+        {
+            if (amount <= 0 || (effect != "grow" && effect != "kill")) return;
+            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount;
+            for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
+            {
+                foreach (int k in ring)
+                {
+                    var cell = _cells[k];
+                    foreach (int id in Sorted(cell))
+                    {
+                        var g = All[id].G;
+                        bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
+                        if (!fits) continue;
+                        double was = cell[id];
+                        if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
+                        else { double n = was * (1 - Math.Min(1, a)); Died(id, was - (n < 0.05 ? 0 : n)); if (n < 0.05) cell.Remove(id); else cell[id] = n; }
+                    }
+                }
+                var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                next.Sort(); ring = next; a *= 0.5;
+            }
+        }
+
         private string _cause = "disaster";                                     // what the deaths Kill causes are told as
 
         /// <summary>The god reaping by hand (harvest.reap): everything living in the region at that spot dies, and with area 2 or more
