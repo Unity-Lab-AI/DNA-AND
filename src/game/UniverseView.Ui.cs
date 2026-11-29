@@ -73,6 +73,10 @@ namespace DnaAnd.Shell
         public string PickedPower { get; private set; }
         private string LayoutPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "layout.txt"); } }
         public const int BarSlots = 10;
+        /// <summary>The god's instruments upgrade as life advances (by stage, never a clock): 3 toolbar slots at the start, one more every
+        /// 10 stages, all 10 by stage 70.</summary>
+        public int SlotsOpen { get { return Math.Min(BarSlots, 3 + Game.StageReached / 10); } }
+        public int InstrumentLevel { get { return 1 + Game.StageReached / 10; } }
 
         private void AddGameUi()
         {
@@ -80,6 +84,7 @@ namespace DnaAnd.Shell
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Title = "", Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 16, OffsetY = 16, Width = 560, Height = 8, Draggable = true });
             float y = 8;
             Func<string, Func<string>, GodLine> row = (id, src) => { var l = _hudPanel.Add(new GodLine { Id = id, Source = src, OffsetX = 4, OffsetY = y, Width = 552, SizePx = 20 }); y += 30; return l; };
+            row("hud.level", () => "Instruments: level " + InstrumentLevel + (SlotsOpen < BarSlots ? " (more open at stage " + (InstrumentLevel * 10) + ")" : ""));
             row("hud.where", () => "Where: " + Title);
             row("hud.time", () => "Time: " + Big(World.Years) + " years");
             row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
@@ -118,6 +123,7 @@ namespace DnaAnd.Shell
             }
             LoadLayout();
             RebuildBar();
+            int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
             _hudPanel.Moved = _journal.Moved = _bar.Moved = toggles.Moved = _settings.Moved = SaveLayout;
         }
 
@@ -142,7 +148,7 @@ namespace DnaAnd.Shell
 
         private void AddSlot(string power)
         {
-            if (Game.Powers.Get(power) == null || _barSlots.Contains(power) || _barSlots.Count >= BarSlots) return;
+            if (Game.Powers.Get(power) == null || _barSlots.Contains(power) || _barSlots.Count >= SlotsOpen) return;
             _barSlots.Add(power); RebuildBar(); SaveLayout();
         }
         private void RemoveSlot(GodLine slot)
@@ -155,6 +161,7 @@ namespace DnaAnd.Shell
             for (int i = 0; i < BarSlots; i++)
             {
                 float x = 6 + i * 124;
+                if (i >= SlotsOpen) { int at = (i - 2) * 10; _bar.Add(new GodLine { Source = () => "stage " + at, OffsetX = x, OffsetY = 6, Width = 118, SizePx = 14, Dim = true }); continue; }
                 if (i >= _barSlots.Count) { _bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 118, Dim = true }); continue; }
                 string pid = _barSlots[i];
                 var s = _bar.Add(new GodLine { Id = "slot." + pid, Tag = "slot:" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 118, SizePx = 16, Draggable = true });
