@@ -461,3 +461,6 @@
 - 2026-11-29T13:31:18Z claim by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md (#0121 S2 piece 2 system clocks in the galaxy)
 - 2026-11-29T13:31:58Z release by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md
 - 2026-11-29T13:31:58Z #0127 universe -> dna-and sync-request: S2 piece 2: system clocks in their galaxy, nested rates (4790f68)
+- 2026-11-29T13:32:02Z #0125 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
+- 2026-11-29T13:32:02Z #0126 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
+- 2026-11-29T13:32:14Z #0127 acked by dna-and
