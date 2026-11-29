@@ -36,7 +36,7 @@ All icons and art come from the game's own generator: creatures from genomes, pl
 
 ## 🎨 Style samples come first
 
-The art style is locked: **Populous-like (faceted low-poly, tilted 3D god view), for everything** (`docs/DESIGN.md`, items 61, 65, 67). The other two styles were compared and dropped, and their code is gone.
+The art style is locked: **DNA-AND style (faceted low-poly, tilted 3D god view), for everything** (`docs/DESIGN.md`, items 61, 65, 67). The other two styles were compared and dropped, and their code is gone.
 
 | | |
 |---|---|
@@ -91,4 +91,4 @@ Display safety: windowed only, vsync, Alt+Enter blocked, an in-game watchdog, a 
 
 | Subject | Style | Decided |
 |---|---|---|
-| Galaxies (all types) | Populous-like (tilted 3D, faceted) | Round 23 |
+| Galaxies (all types) | DNA-AND style (tilted 3D, faceted) | Round 23 |

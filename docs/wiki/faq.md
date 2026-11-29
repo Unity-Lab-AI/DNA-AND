@@ -15,7 +15,7 @@
 Adults. **DNA-AND is an 18+ game.** Life does everything real life does: mating, hunting, killing, war, conquest and murder.
 
 **3. What kind of game is it?**  
-A god game and life simulation. Think Populous, with real genes inside every living thing.
+A god game and life simulation, with real genes inside every living thing.
 
 **4. Do I control the creatures?**  
 No. You nudge them with [god powers](god-powers.md). They decide what to do.

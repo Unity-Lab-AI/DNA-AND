@@ -55,4 +55,4 @@ Every doc image is rendered from the game's own live generators (`wiki/systems/r
 
 ## 🎨 Style comes first
 
-The art style is locked: Populous-like, for everything (`docs/DESIGN.md`, item 67). The game saves its own picture with `--shot <seconds> <file.bmp>`, and `--tour <name> <km,km,...>` takes one picture per height in a planet fly-down. Approved sample pictures live in `docs/samples/`.
+The art style is locked: DNA-AND style, for everything (`docs/DESIGN.md`, item 67). The game saves its own picture with `--shot <seconds> <file.bmp>`, and `--tour <name> <km,km,...>` takes one picture per height in a planet fly-down. Approved sample pictures live in `docs/samples/`.

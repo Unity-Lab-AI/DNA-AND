@@ -55,7 +55,7 @@ last-verified: 62c3cf6
 
 ## 🧪 First job: the samples
 
-The style samples (R4.5) are the generators' first output, generated live in the sample viewer. The style is locked to Populous-like, so the sets that remain show that style only. Built so far: galaxies (`GalaxyGen`), solar systems (`SpaceGen`), stars (`StarGen`), planets and giants (`PlanetTerrain`, rings from `PlanetGen`).
+The style samples (R4.5) are the generators' first output, generated live in the sample viewer. The style is locked to DNA-AND style, so the sets that remain show that style only. Built so far: galaxies (`GalaxyGen`), solar systems (`SpaceGen`), stars (`StarGen`), planets and giants (`PlanetTerrain`, rings from `PlanetGen`).
 
 **Living and built things** use one body builder, in the smooth look:
 - `src/gen/BodyGen.cs`: puts bodies together from blobs, boxes and cones. It can draw them smooth, chunky or blocky; smooth is the one used.

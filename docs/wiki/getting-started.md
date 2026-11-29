@@ -62,7 +62,7 @@ If the conditions are right, the first simple replicators appear. Everything aft
 
 ## 5️⃣ Watch, nudge, earn
 
-You never control life directly. You **nudge** it.
+Your powers affect life, but you never control it. You **nudge** it.
 
 - 👀 Watch your cells spread and change.
 - 👻 Living things slowly give off [Souls](souls-and-harvesting.md "The energy you spend on god powers").

@@ -176,7 +176,7 @@ Fire, language, tribes, farming, metal, empires. The [Ages of Civilization](ages
 | 🦉 **Wisdom** | A nation is heading for self-destruction |
 | ⚔️ **Discord** | One empire is getting too dangerous |
 
-> 🌋 **The dark trade.** A volcano under a city makes **lots of souls**. Your [score](leaderboard-and-genebank.md "Score = life in your galaxy + life harvested") counts life harvested, but it also counts life alive. Choose carefully.
+> 🌋 **The dark trade.** A volcano under a city makes **lots of souls**: a disaster is natural death. Their wars on each other pay nothing, because murder feeds no god. Your [score](leaderboard-and-genebank.md "Score = life in your galaxy + life harvested") counts life harvested, but it also counts life alive. Choose carefully.
 
 > ⚠️ **What can go wrong:** world wars, plagues spread by trade, poisoned air, weapons that end everything. Every civilization can die.
 

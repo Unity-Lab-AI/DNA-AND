@@ -4,6 +4,11 @@ rem only its own documents: the source, the content, the installer, its readme, 
 rem and its own build and release scripts. DNA-AND's design notes, TODO, wiki and workflow files never go there.
 setlocal
 set U=%~dp0Universe
+rem Unity Universe works in these same files: refuse while Universe holds work DNA-AND has not pulled back
+rem (Unity\tools\universe-sync-guard.cjs pull brings it back; Unity\README.md is the protocol between the two)
+if exist "%~dp0Unity\tools\universe-sync-guard.cjs" (
+  node "%~dp0Unity\tools\universe-sync-guard.cjs" check || exit /b 1
+)
 if not exist "%U%" mkdir "%U%"
 if exist "%U%\src" rmdir /s /q "%U%\src"
 if exist "%U%\content" rmdir /s /q "%U%\content"
@@ -48,4 +53,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0installer\universe-nam
 rem the Universe project keeps its own .gitignore, .claude/, wiki/ and workflow docs: never written over from here
 if not exist "%U%\.gitignore" (> "%U%\.gitignore" echo build/)
 findstr /x /c:"release/" "%U%\.gitignore" > nul || >> "%U%\.gitignore" echo release/
+if exist "%~dp0Unity\tools\universe-sync-guard.cjs" node "%~dp0Unity\tools\universe-sync-guard.cjs" mark-synced
 echo Universe synced into %U%
