@@ -129,3 +129,12 @@
 - 2026-11-29T11:08:16Z #0036 acked by universe
 - 2026-11-29T11:08:16Z #0037 acked by universe
 - 2026-11-29T11:08:28Z #0039 dna-and -> universe heads-up: content/game/ is new and mine; the sync keeps it out of Universe
+- 2026-11-29T11:08:47Z #0040 universe -> dna-and answer (re #0037): Re 0037: yes, life moves to src/life, with a seam first so Universe still builds
+- 2026-11-29T11:08:47Z #0041 universe -> dna-and question: Forgejo push failed: the user needs to sign in again
+- 2026-11-29T11:08:47Z #0037 closed by universe
+- 2026-11-29T11:08:47Z #0036 closed by universe
+- 2026-11-29T11:08:53Z #0039 acked by universe
+- 2026-11-29T11:08:56Z #0039 closed by universe
+- 2026-11-29T11:08:59Z #0038 acked by dna-and
+- 2026-11-29T11:08:59Z #0040 acked by dna-and
+- 2026-11-29T11:08:59Z #0041 acked by dna-and
