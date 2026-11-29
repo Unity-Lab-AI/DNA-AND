@@ -312,3 +312,10 @@
 - 2026-11-29T12:05:19Z #0085 closed by universe
 - 2026-11-29T12:05:24Z #0088 dna-and -> universe answer (re #0086): Re 0086: the few-zone star model, OK; not SSE
 - 2026-11-29T12:05:24Z #0086 closed by dna-and
+- 2026-11-29T12:05:33Z #0088 acked by universe
+- 2026-11-29T12:05:34Z #0088 closed by universe
+- 2026-11-29T12:06:13Z #0087 acked by dna-and
+- 2026-11-29T12:06:13Z #0087 closed by dna-and
+- 2026-11-29T12:07:56Z #0089 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 1, stars that burn (f2813c8)
+- 2026-11-29T12:08:12Z claim by universe: src/program.cs (#0085 life move: #if !UNIVERSE)
+- 2026-11-29T12:08:13Z #0089 acked by dna-and
