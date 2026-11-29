@@ -69,6 +69,9 @@ namespace DnaAnd.Shell
         public readonly DnaAnd.Sim.WebSims Falls = new DnaAnd.Sim.WebSims();
         /// <summary>The stars round the nearest feeding black hole in its N-body on the world's tick (S3).</summary>
         public readonly DnaAnd.Sim.HoleSims Holes = new DnaAnd.Sim.HoleSims();
+        /// <summary>The screen's widgets (src/platform/Widgets.cs): made with the view, before what rides the world adds its own to them.</summary>
+        public readonly DnaAnd.Platform.WidgetRoot Ui = new DnaAnd.Platform.WidgetRoot();
+        private DnaAnd.Render.Ui2D _ui2d;
         private Frame _sysFrame;
         /// <summary>Where whatever rides the world (the game's state and life) hears it, made once with the world (the world is never
         /// made again in a view). Universe has no body for it.</summary>
@@ -165,6 +168,10 @@ namespace DnaAnd.Shell
             _ox = 30; _oy = 14; _oz = 22;
             LookAt(0, 0, 0);
             }
+            // the widgets drawn on the 2D layer each frame, after the world is brought to the screen
+            _ui2d = new DnaAnd.Render.Ui2D(gpu.Device);
+            gpu.Overlay = (list, rtv, sw, sh) => { _ui2d.Begin(sw, sh); Ui.LayoutAndDraw(_ui2d, sw, sh); _ui2d.End(list, rtv); };
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "--ui-test") >= 0) { gpu.OverlayInShots = true; } if (gpu.OverlayInShots) { var px = new uint[64 * 64]; for (int iy = 0; iy < 64; iy++) for (int ix = 0; ix < 64; ix++) { double rr = Math.Sqrt((ix - 31.5) * (ix - 31.5) + (iy - 31.5) * (iy - 31.5)); uint al = rr < 20 ? 255u : rr < 30 ? 120u : 0u; px[iy * 64 + ix] = (al << 24) | ((uint)(ix * 4) << 16) | ((uint)(iy * 4) << 8) | 200u; } Ui.Add(new DnaAnd.Platform.ImageWidget { Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -24, Width = 96, Height = 96, Image = _ui2d.AddImage(64, 64, px), Draggable = true }); } if (gpu.OverlayInShots) Ui.Add(new DnaAnd.Platform.TextWidget { Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 24, OffsetY = 24, SizePx = 32, Source = () => "Where: " + Title, BackA = 0.55f, Pad = 8, Draggable = true, Clicked = w => DnaAnd.Program.WriteLog("ui-test: the text widget was clicked") });   // (a check of the 2D layer)
             GameAttach();   // (last, with everything set: the game rides the world here; its body is the game's own, in Universe nothing)
         }
 
@@ -215,6 +222,7 @@ namespace DnaAnd.Shell
 
         public void Dispose()
         {
+            if (_ui2d != null) { if (_gpu.Overlay != null) _gpu.Overlay = null; _gpu.WaitIdle(); _ui2d.Dispose(); _ui2d = null; }   // (the card done with the 2D layer first: its pipeline goes at once)
             foreach (var g in _galaxies) if (g.Far != null) g.Far.Dispose(); if (_glowBuf != null) _glowBuf.Dispose();
             if (_nearBuf != null) _nearBuf.Dispose(); foreach (var g in _galaxies) if (g.Struct != null) g.Struct.Dispose(); foreach (var kv in _nebBufs) kv.Value.Dispose(); _nebBufs.Clear(); if (_flareBuf != null) _flareBuf.Dispose(); foreach (var kv in _nebStarBufs) if (kv.Value != null) kv.Value.Dispose(); _nebStarBufs.Clear(); _nebNs.Clear(); _nebUsed.Clear();
             CloseSystem();

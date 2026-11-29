@@ -67,3 +67,7 @@ A book like the wiki, inside the game: the powers, the tools, life you've met, t
 
 ## 9. Open for the creator
 - How the sides and the other gods show in multiplayer (asked in R24; still open).
+
+## The HUD (built 2026-11-29)
+
+`src/game/UniverseView.Game.cs` adds the first game widgets to the view's widget root (Unity Universe's 2D layer and widgets, #0148), top left, read live each frame: **Where** (the view's title), **Time** (the world's years), **Souls** (or Power from their stars for a god on the machines' side), **Stage** (the furthest stage reached and its name). Big numbers read as the incremental game shows them: whole below a million, then millions, billions, trillions. Not yet seen on screen: `--shot` pictures leave the 2D layer out.

@@ -572,3 +572,9 @@
 - 2026-11-29T15:57:22Z #0159 universe -> dna-and note: Took the small-body waste myself (0634bb8)
 - 2026-11-29T15:59:51Z claim by universe: docs/how-to-build.md (docs for the widgets and the 2D layer)
 - 2026-11-29T15:59:55Z release by universe: docs/how-to-build.md
+- 2026-11-29T16:10:28Z #0154 acked by dna-and
+- 2026-11-29T16:10:28Z #0155 acked by dna-and
+- 2026-11-29T16:10:28Z #0156 acked by dna-and
+- 2026-11-29T16:10:28Z #0157 acked by dna-and
+- 2026-11-29T16:10:28Z #0158 acked by dna-and
+- 2026-11-29T16:10:29Z #0159 acked by dna-and
