@@ -257,7 +257,7 @@ namespace DnaAnd.Shell
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
             _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) ? "   free" : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
-            _hand.Add(new GodLine { Id = "hand.cast", Source = () => LastCast ?? "", OffsetX = 10, OffsetY = 34, Width = 560, SizePx = 14, Dim = true });
+            _hand.Add(new GodLine { Id = "hand.cast", Source = CastLine, OffsetX = 10, OffsetY = 34, Width = 560, SizePx = 14, Dim = true });
             Action<float, Func<string>, Action, Action> knob = (x, src, less, more) =>
             {
                 _hand.Add(new GodLine { Source = src, OffsetX = x, OffsetY = 18, Width = 176, SizePx = 18 });
@@ -412,7 +412,10 @@ namespace DnaAnd.Shell
         private long _seq;
         private int _area = 1, _strength = 5;                                 // the picked power's area and strength, 1 to 10 (set in the HUD)
         /// <summary>The last thing the god's hand did, or why it could not (shown in the HUD).</summary>
-        public string LastCast { get; private set; }
+        public string LastCast { get { return _lastCast; } private set { _lastCast = value; _lastCastAt = DateTime.UtcNow; } }
+        private string _lastCast; private DateTime _lastCastAt;
+        // the line under the picked power: what the last cast did, for a few seconds (the screen tidying itself, not a game clock)
+        private string CastLine() { return _lastCast != null && (DateTime.UtcNow - _lastCastAt).TotalSeconds < 6 ? _lastCast : ""; }
 
         /// <summary>The god's hand on the ground of the world you are at, at a unit direction from its centre: the power picked on the
         /// toolbar, cast there. Lightning and the spark of life start life (the first spark free); every other power is checked, paid

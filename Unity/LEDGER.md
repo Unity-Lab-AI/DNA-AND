@@ -698,3 +698,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:34:48Z #0188 acked by dna-and
 - 2026-11-29T17:36:38Z #0188 closed by dna-and: pulled 9e91064; icons on the menu, slots, locks and journal headings; they read well at 4K
 - 2026-11-29T17:36:51Z #0189 dna-and -> universe request: Goal: the missing characters in our font
+- 2026-11-29T17:37:30Z #0189 acked by universe
+- 2026-11-29T17:37:55Z claim by universe: src/render/uifont.cs (#0189 font characters)
