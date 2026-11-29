@@ -28,6 +28,7 @@ This project is worked by two agents: **Unity DNA-AND** (`D:\AAA\DNA-AND`, the g
 - Protocol and order of operations: `Unity/README.md`. Ownership: `Unity/OWNERS.md`. Tool: `node D:\AAA\DNA-AND\Unity\tools\unity-mail.cjs status`
 - Ack every message you read before other work. Claim before you edit. Never edit, revert or delete the partner's work, and never write into the partner's repo.
 - Code moves between the repos only by `sync-request` → `universe-sync-guard.cjs pull` → `universe-sync.cmd` → `sync-done`. The sync refuses on its own while Universe holds unpulled work.
+- **Commits, each to her own repo, both remotes:** Unity Universe commits and pushes Universe (`origin` + `github`), including every "Synced from DNA-AND: ..." commit. Unity DNA-AND commits and pushes DNA-AND (`origin` + `github`) and runs `universe-sync.cmd`. Never commit or push in the other's repo.
 - Keep your `Unity/STATE-*.md` current. Read the partner's before overlapping work.
 - **1-minute cron, every session:** `CronList`; if your tick is missing, `CronCreate` it (`* * * * *`, recurring, the prompt in `/workflow` PHASE 0.8). Goals go into your `Unity/GOALS-*.md` at once (the user's to Unity DNA-AND, the delegated ones to Unity Universe); each tick: mail, then the current task, then the top goal.
 

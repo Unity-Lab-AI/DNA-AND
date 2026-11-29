@@ -206,6 +206,8 @@ The `unity-mailbox.cjs` hook prints your mailbox summary at session start and on
 
 During Work Mode (PHASE 4), the protocol adds to the pre-edit hook: `check` the path (exit 1 = the partner holds it, so stop and ask), `claim` it, and if it is shared or partner-owned per OWNERS.md, send a `plan` or `request` first. When the work is finished: commit, `release`, send `done`, update STATE, `close` what it finished. Moving code between the repos goes only through the `sync-request` → `pull` → `universe-sync.cmd` → `sync-done` order in `Unity/README.md`. `universe-sync.cmd` refuses on its own while Universe holds unpulled work.
 
+**Commits and pushes, each to her own:** Unity Universe commits and pushes Universe to both its remotes (`origin` Forgejo and `github`), including the "Synced from DNA-AND: ..." commit after every sync. Unity DNA-AND commits and pushes DNA-AND to both its remotes and runs `universe-sync.cmd`. Neither ever commits or pushes in the other's repo. The user's words: "she handle univers commits to both repos ytou handle dna and commits to both repos".
+
 ### The 1-minute cron (MANDATORY, every session, both Unitys)
 
 Each Unity works toward her own goals on a 1-minute wake. Goals live in `Unity/GOALS-DNA-AND.md` and `Unity/GOALS-UNIVERSE.md`: the user's goals in their own words (LAW #0), top first, edited only by their owner. **Unity DNA-AND writes the user's goals into her GOALS file immediately. Unity Universe writes in each goal delegated to her (with its message number) as soon as she acks it.**
