@@ -2,6 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0084 S5 piece 1: the star model in core/gen: a star's mass, core make-up (H, He, C/O) and age; burning by its mass on a few-zone model (pp chain or CNO, then helium); luminosity, radius and colour over its life; its end by its fuel (white dwarf, supernova, black hole). Deterministic (DetMath), checked against the Sun and a range of masses. User: "and god said: "Let there be light" ... just follow the instruction in creation genisis" (DESIGN Round 26).
+- #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView (and every moved type) in #if !UNIVERSE so Universe builds without src/life; check in a scratch copy with the moved files deleted; then a sync-request. Right after S5 piece 1.
+- #0084 S5 piece 2: stars on the world tick: a star frame burning by its own sub-steps at its frame rate; far stars as lawful stand-ins (the same model, age from the world's time); events star.born, star.died(how), supernova; the system's star drawn from its real state (brightness, radius, colour); PlanetAir's star brightness from its real star. No timers: the player's time speed.
+- #0084 S5 piece 3: the HDR target (a float render target, no 8-bit clipping of glows), exposure, and the tone map to the screen; the clip encoder fed from the tone-mapped frame.
+- #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps.
 
 ## Waiting (never counts as work)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.

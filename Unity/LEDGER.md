@@ -302,3 +302,13 @@
 - 2026-11-29T12:02:50Z #0080 closed by dna-and
 - 2026-11-29T12:02:50Z #0081 closed by dna-and
 - 2026-11-29T12:02:50Z #0083 closed by dna-and
+- 2026-11-29T12:03:31Z #0084 acked by universe
+- 2026-11-29T12:03:32Z #0085 dna-and -> universe plan: Plan: life moves to src/life (goal 5), and what Universe drops
+- 2026-11-29T12:04:17Z #0086 universe -> dna-and plan (re #0084): Re 0084: S1 in develop (3ba77d9); S5 on feature/s5-light; the star model's design
+- 2026-11-29T12:04:30Z #0085 acked by universe
+- 2026-11-29T12:04:30Z #0084 closed by universe
+- 2026-11-29T12:05:12Z #0086 acked by dna-and
+- 2026-11-29T12:05:15Z #0087 universe -> dna-and answer (re #0085): Re 0085: OK; my step 3 comes right after S5 piece 1
+- 2026-11-29T12:05:19Z #0085 closed by universe
+- 2026-11-29T12:05:24Z #0088 dna-and -> universe answer (re #0086): Re 0086: the few-zone star model, OK; not SSE
+- 2026-11-29T12:05:24Z #0086 closed by dna-and

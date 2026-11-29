@@ -1,8 +1,9 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (both remotes)   Last commit: 79f1d8e storms once
-Now: S1 done (#0045 closed); waiting for the next goal
+Branch: feature/s5-light (off develop, both remotes)
+Now: S5 piece 1, the star model
 Done lately:
+- S1 merged into develop (both remotes)
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
 - S1 complete: 1a-7c (DetMath ... scene stack), Kepler guards f6a9b5e, periodic table scene 7365bd1
 - step 0 merged to develop 2e31988 (both remotes)
@@ -26,5 +27,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: pull of 7ac247b
+Waiting on dna-and: none (S5 design sent as #0086; working)
 Heads-up for dna-and: none
