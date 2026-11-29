@@ -57,6 +57,16 @@ namespace DnaAnd.Shell
             float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc;
             foreach (var c in Children) { var blk = c as GodBlock; if (blk != null) { float bw, bh; blk.SizeFor(ui, out bw, out bh); BaseW = bw / sc + 24; BaseH = bh / sc + 40; Empty = blk.IsEmpty; } }   // (a readout panel fits its text before it is placed)
             Width = BaseW * sc; Height = BaseH * sc;
+            // never past the screen's edges: wherever its anchor, size or a drag puts it, it is pulled back inside (16 px margin)
+            if (Parent != null && Parent.Parent == null && Parent.Width > 0 && Parent.Height > 0)
+            {
+                float pw = Parent.Width, ph = Parent.Height, m = 16 * sc, ax = 0, ay = 0;
+                switch (Anchor) { case DnaAnd.Platform.Anchor.Top: ax = (pw - Width) / 2; break; case DnaAnd.Platform.Anchor.TopRight: ax = pw - Width; break; case DnaAnd.Platform.Anchor.Left: ay = (ph - Height) / 2; break; case DnaAnd.Platform.Anchor.Centre: ax = (pw - Width) / 2; ay = (ph - Height) / 2; break; case DnaAnd.Platform.Anchor.Right: ax = pw - Width; ay = (ph - Height) / 2; break; case DnaAnd.Platform.Anchor.BottomLeft: ay = ph - Height; break; case DnaAnd.Platform.Anchor.Bottom: ax = (pw - Width) / 2; ay = ph - Height; break; case DnaAnd.Platform.Anchor.BottomRight: ax = pw - Width; ay = ph - Height; break; }
+                if (Width > pw - 2 * m) Width = pw - 2 * m; if (Height > ph - 2 * m) Height = ph - 2 * m;
+                float x = ax + OffsetX, y = ay + OffsetY;
+                if (x < m) OffsetX += m - x; if (x + Width > pw - m) OffsetX -= x + Width - (pw - m);
+                if (y < m) OffsetY += m - y; if (y + Height > ph - m) OffsetY -= y + Height - (ph - m);
+            }
             // opening eases it in (DESIGN 779: nothing jumps)
             double now = Clock.Elapsed.TotalSeconds, dt = Math.Min(0.1, now - _last); _last = now;
             if (Visible && !_wasVisible) _shown = 0; _wasVisible = Visible;
@@ -184,6 +194,13 @@ namespace DnaAnd.Shell
         public void MakeSegments() { for (int i = 0; i < Most; i++) { int n = i + 1; var g = Add(new GodSeg { Index = i }); g.Clicked = w => { if (Set != null) Set(n); }; g.Wheeled = (w, d) => { if (Set != null && Value != null) Set(Math.Max(1, Math.Min(Most, Value() + (int)Math.Round(d)))); }; } }
     }
 
+    /// <summary>Ticks each frame and draws nothing: the show run's director.</summary>
+    internal sealed class GodTicker : Widget
+    {
+        public Action Tick;
+        protected override void Measure(Ui2D ui) { Width = 0; Height = 0; if (Tick != null) Tick(); }
+    }
+
     /// <summary>A ring meter: how far round it is lit (0 to 1), a number in its middle.</summary>
     internal sealed class GodRing : Widget
     {
@@ -235,6 +252,40 @@ namespace DnaAnd.Shell
         private readonly GodPanel[] _bars = new GodPanel[Bars];
         private readonly List<string>[] _barSlots = { new List<string>(), new List<string>(), new List<string>() };
         private List<string> BarSlotsFor(int b) { return _barSlots[b]; }
+
+        // the show's director (--godmode): every panel opened when it is used and closed after, a power dragged from the journal onto
+        // the toolbar and picked, its wiki page read, the codex and settings looked at, a panel moved and put back, the toolbars
+        // switched off and on; between the steps the scene is left clear. A 64-second loop over the whole tour.
+        private static readonly System.Diagnostics.Stopwatch ShowClock = System.Diagnostics.Stopwatch.StartNew();
+        private int _showStep = -1, _showPower;
+        private static readonly string[] ShowPowers = { "storm", "rain", "wind", "snow", "earthquake", "volcano", "meteor", "comet" };
+        private void DirectShow()
+        {
+            double t = ShowClock.Elapsed.TotalSeconds % 64; int step = (int)(t / 4);
+            float move = (float)Math.Sin(Math.Min(1, Math.Max(0, (t - 44) / 4)) * Math.PI) * 220;   // (the strip slid down and back, 44 to 48 s)
+            _hudPanel.SetBase(0, 12 + move);
+            if (step == _showStep) return; _showStep = step;
+            switch (step)
+            {
+                case 0: _menu.Visible = true; break;                                              // the menu opens
+                case 1: _menu.Visible = false; Drawer(_journal); break;                           // the journal, from the menu
+                case 2:                                                                           // a power dragged onto the toolbar, picked
+                {
+                    string pw = ShowPowers[_showPower++ % ShowPowers.Length];
+                    if (Game.Powers.Get(pw) != null) { if (_barSlots[0].Count >= SlotsOpen) _barSlots[0].RemoveAt(_barSlots[0].Count - 1); if (!_barSlots[0].Contains(pw)) _barSlots[0].Add(pw); PickedPower = pw; RebuildBar(); }
+                    break;
+                }
+                case 3: ShowWiki(PickedPower ?? "lightning"); break;                               // its wiki page
+                case 5: _wiki.Visible = false; _journal.Visible = false; break;                   // both closed: the scene clear
+                case 7: Drawer(_codex); break;                                                    // the codex
+                case 8: foreach (var e in _content.Entries) if (e.File.Replace((char)92, (char)47).EndsWith("game/powers.dnat")) { _codexFile = e.File; break; } _codexFrom = 0; BuildCodex(); break;
+                case 9: _codex.Visible = false; _codexFile = null; BuildCodex(); break;
+                case 10: Drawer(_settings); break;                                                // the settings
+                case 11: _settings.Visible = false; break;
+                case 13: foreach (var b in _bars) b.Visible = false; _hand.Visible = false; break; // the toolbars switched off...
+                case 14: _bars[0].Visible = true; _hand.Visible = true; RebuildBar(); break;      // ...and on
+            }
+        }
         private bool BarOpen(int b) { return Game.StageReached >= b * 30; }
         private int OpenBars() { int n = 0; for (int b = 0; b < Bars; b++) if (BarOpen(b)) n++; return n; }
         /// <summary>The power the god has picked from a toolbar (its id), or null.</summary>
@@ -351,6 +402,7 @@ namespace DnaAnd.Shell
             var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
+            if (ShowGod) Ui.Add(new GodTicker { Tick = DirectShow });
             if (ShowGod) { Game.GodMode(); _barSlots[0].Clear(); foreach (var pw in new[] { "lightning", "reap", "bloom", "plague", "fire", "cure", "fertility", "blight" }) if (Game.Powers.Get(pw) != null || IsTool(pw)) _barSlots[0].Add(pw); }
             BuildJournal(0);                                                   // (again, with the layout's filter)
             RebuildBar();

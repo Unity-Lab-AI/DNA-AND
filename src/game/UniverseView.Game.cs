@@ -48,7 +48,7 @@ namespace DnaAnd.Shell
         {
             var life = Life != null ? Life.Get(body) : null;
             if (life == null) return "there is no open world there for life";
-            if (life.Sparks > 0)
+            if (life.Sparks > 0 && !Game.Free)
             {
                 string why = Game.Powers.WhyNot("lightning", 1, 1, Game.StageReached, Game.Souls);
                 if (why != null) return why;

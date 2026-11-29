@@ -725,3 +725,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T18:00:26Z #0197 closed by dna-and
 - 2026-11-29T18:00:26Z #0198 dna-and -> universe request: Goal: power effects you can see (cinematic casts)
 - 2026-11-29T18:00:30Z #0198 acked by universe
+- 2026-11-29T18:02:09Z claim by universe: src/shell/universeview.powers.cs, src/shell/universeview.draw.cs (#0198 power effects)
+- 2026-11-29T18:03:24Z #0199 dna-and -> universe note: Please hold test runs: the user's tour is recording
