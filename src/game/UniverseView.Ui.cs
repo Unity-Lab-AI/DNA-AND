@@ -80,6 +80,8 @@ namespace DnaAnd.Shell
         public Func<string> Icon;
         /// <summary>Drawn as a tile: a rounded square, its icon large in the middle, its name small under it (a toolbar slot).</summary>
         public bool Tile;
+        /// <summary>Marked: a thin cyan bar at its left (an open item in the menu).</summary>
+        public Func<bool> Marked;
         public float HomeX, HomeY;                                                // where it goes back to after a drag
         /// <summary>Goes back home whenever nothing is being dragged (a power or slot let go where nothing takes it).</summary>
         public bool Snaps;
@@ -113,6 +115,7 @@ namespace DnaAnd.Shell
         {
             float sc = GodLook.S;
             if (Tile) { DrawTile(ui, alpha, sc); return; }
+            if (Marked != null && Marked()) { ui.Glow(X - 6 * sc, Y + 4 * sc, 3 * sc, Height - 8 * sc, 1.5f * sc, 6 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.4f * alpha); ui.RoundRect(X - 6 * sc, Y + 4 * sc, 3 * sc, Height - 8 * sc, 1.5f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, alpha); }
             if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
             else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
             float k = Dim ? 0.4f : 1;
@@ -259,7 +262,7 @@ namespace DnaAnd.Shell
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : _readoutPanels.Find(r => r.Id == "readout.stats"); var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the powers", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
@@ -354,7 +357,7 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand;
-        private static string Open(Widget w) { return w != null && w.Visible ? "> " : "   "; }
+        private static string Open(Widget w) { return ""; }   // (an open item is marked by its cyan bar, not by text)
         private string StageName() { var s = Game.Milestones.StageInfo(Game.StageReached); return s != null ? ": " + s.Name : ""; }
         // the drawer holds one panel at a time: opening one closes the others
         private void Drawer(GodPanel p)
@@ -578,7 +581,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "codex" ? _codex : f[1] == "hand" ? _hand : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "menu" ? _menu : f[1] == "codex" ? _codex : f[1] == "hand" ? _hand : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
