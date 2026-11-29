@@ -409,3 +409,143 @@ real: no
 age: 98
 says: a shell round a star to catch all its light
 
+# ── More buildings ──
+
+@building smokehouse
+name: Smokehouse
+real: yes
+age: 16
+says: smoke that keeps meat and fish
+
+@building well
+name: Well
+real: yes
+age: 16
+says: a shaft dug down to water
+
+@building barn
+name: Barn
+real: yes
+age: 16
+says: a house for animals and hay
+
+@building shrine
+name: Shrine
+real: yes
+age: 11
+says: a small holy place
+
+@building burial-mound
+name: Burial mound
+real: yes
+age: 20
+says: earth heaped over the honoured dead
+
+@building watchtower
+name: Watchtower
+real: yes
+age: 26
+says: a tower to see the enemy coming
+
+@building granary-of-the-state
+name: Granary of the state
+real: yes
+age: 26
+says: the king's great store of grain
+
+@building canal-lock
+name: Canal lock
+real: yes
+age: 45
+says: gates that lift boats from one level to another
+
+@building inn
+name: Inn
+real: yes
+age: 37
+says: a house for travellers
+
+@building mosque-church-or-temple-of-a-faith
+name: Mosque, church or temple of a faith
+real: yes
+age: 43
+says: a house of worship of a great faith (as a kind)
+
+@building monastery
+name: Monastery
+real: yes
+age: 43
+says: a home for monks
+
+@building lighthouse-tower
+name: Lighthouse tower
+real: yes
+age: 54
+says: a tall tower of light on a dangerous coast
+
+@building fortress-star
+name: Fortress star
+real: yes
+age: 58
+says: a low, many-pointed fort against cannon
+
+@building opera-house
+name: Opera house
+real: yes
+age: 57
+says: a hall for opera
+
+@building museum
+name: Museum
+real: yes
+age: 60
+says: a house of treasures for all to see
+
+@building prison
+name: Prison
+real: yes
+age: 61
+says: a building to hold the convicted
+
+@building school
+name: School
+real: yes
+age: 61
+says: a house for teaching children
+
+@building department-store
+name: Department store
+real: yes
+age: 72
+says: every good under one roof
+
+@building stadium
+name: Stadium
+real: yes
+age: 72
+says: a great ring of seats for games
+
+@building cinema
+name: Cinema
+real: yes
+age: 74
+says: a hall for films
+
+@building suspension-bridge
+name: Suspension bridge
+real: yes
+age: 72
+says: a road hung from cables
+
+@building arcology
+name: Arcology
+real: no
+age: 94
+says: a whole city in one great building
+
+@building orbital-ring
+name: Orbital ring
+real: no
+age: 97
+says: a ring round a world, joined to its ground
+
