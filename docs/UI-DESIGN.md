@@ -113,3 +113,9 @@ Every list of the game's content in the god's screen (the creator: "all the old 
 - **Toolbars:** round-cornered slots with an icon area and the power's name under it, a glow ring on the picked slot, locked slots dimmed with a small lock and the stage that opens them.
 - **The hand:** the picked power large on the left; area and strength as two segmented meters (ten segments each) set by clicking a segment or the wheel; the cost in gold; the last cast fades after a few seconds.
 - **Motion:** everything that appears eases in; nothing jumps; nothing blinks.
+
+### Built so far (2026-11-29)
+
+Seen at full size (3818 x 2074) in pictures: frosted rounded glass panels with a drop shadow, a gradient lighter at the top, a sheen and a thin cyan edge; Unity Universe's own font in Light, Regular and Bold, gold tracked titles; our own icons on the menu, its items, the toolbar tiles and the journal's headings; the stage as a ring meter in the strip; the hand's area and strength as ten-segment meters; toolbar slots as tiles (icon large, name under, the picked one glowing gold, locked ones with a lock and their stage); the menu marking open items with a thin glowing cyan bar; a close mark on every drawer panel; panels easing in (the drawer from the right, the menu from above); readout panels fitting their text before they are placed; the whole screen's size 80% to 150% in Settings.
+
+Still to come: rows lighting under the mouse (needs the mouse's place in the widgets), the strip's soul mark, the codex and wiki with icons for every list.
