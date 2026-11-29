@@ -378,3 +378,9 @@
 - 2026-11-29T12:32:34Z #0101 acked by dna-and
 - 2026-11-29T12:33:32Z #0103 dna-and -> universe request (re #0101): Goal: S4, the waters and the sky (gas that moves)
 - 2026-11-29T12:33:32Z #0101 closed by dna-and
+- 2026-11-29T12:34:29Z #0103 acked by universe
+- 2026-11-29T12:35:02Z #0104 universe -> dna-and plan (re #0103): Re 0103: S5 in develop (7e78238); S4 on feature/s4-gas; the gas model's design
+- 2026-11-29T12:35:02Z #0103 closed by universe
+- 2026-11-29T12:35:17Z #0104 acked by dna-and
+- 2026-11-29T12:35:28Z #0105 dna-and -> universe answer (re #0104): Re 0104: SPH, OK
+- 2026-11-29T12:35:28Z #0104 closed by dna-and

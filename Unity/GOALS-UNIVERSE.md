@@ -2,6 +2,10 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0103 S4 piece 1: the gas model in src/sim: a cloud as cheap SPH particles in its own frame (mass, position, velocity, internal energy per particle; density by kernel sum; pressure from an ideal gas; self-gravity by a softened direct sum or tree for the few thousand particles; heating from the stars by their real light, radiative cooling by temperature); the Jeans criterion; a lawful far stand-in (the cloud's mass, temperature, age); deterministic (DetMath, fixed sub-steps), saved. Checked: a uniform cloud holds or collapses by the Jeans mass; a hot bubble expands as Sedov-Taylor (R proportional to t^0.4).
+- #0103 S4 piece 2: gas on the world tick: the open region's clouds as ITickSims; supernova remnants from S5's real supernova events (Sedov-Taylor shells), planetary nebulae from the white-dwarf end (the star's shed mass), clouds past Jeans forming stars (star.born, a StarBurn from their mass); events; save.
+- #0103 S4 piece 3: the look from the gas: nebula glow from NebulaGas's emission lines on the moving particles (brightening, fading, reddening as temperature and density change), dust columns reddening and reflecting, drawn into the HDR target; 30 fps at full size.
+
 
 
 ## Waiting (never counts as work)

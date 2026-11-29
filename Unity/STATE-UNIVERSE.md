@@ -1,8 +1,9 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s5-light (off develop, both remotes)
-Now: Active empty; asked for the next goal (S4?)
+Branch: feature/s4-gas (off develop, both remotes)
+Now: S4 piece 1, the gas model
 Done lately:
+- S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
 - S1 merged into develop (both remotes)
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
@@ -28,5 +29,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: none (S5 design sent as #0086; working)
+Waiting on dna-and: none (S4 design sent; working)
 Heads-up for dna-and: none
