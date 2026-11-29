@@ -30,7 +30,6 @@ Every command has the same envelope:
 |---|---|---|
 | `time.rate` | rate | The time controls (R12); in multiplayer, only the host, or a vote |
 | `time.pause` / `time.resume` | – | The same |
-| `camera.focus` | frame id, offset | Local only; never sent to the sim (cameras aren't world state) |
 | `power.cast` | power id, target frame id, position, area, strength | Gods (R11). The engine applies its physical effect (heat, water, pressure, matter, an element, a gene-odds push); the game has already checked and spent the cost |
 | `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand |
 | `life.spark` | body id, position | The first-life power, Lightning or Spark of Life |
@@ -38,7 +37,7 @@ Every command has the same envelope:
 | `player.join` / `player.leave` / `player.side` | player, name, side | Multiplayer (R14) and the side choices (R22) |
 | `save.request` | – | The host |
 
-Cursors are not commands. Shared cursors (R14) travel on their own unreliable channel, because they never change the world.
+Cursors and the camera (`camera.focus`) are not commands: they're local actions. Shared cursors (R14) travel on their own unreliable channel, because they never change the world.
 
 ## 3. Events (out: what the world tells the game)
 
@@ -73,7 +72,19 @@ Murder is decided by the sim, not the game: the `death` event carries the cause,
 | Sending commands and cursors between players | Unity DNA-AND (R14) |
 | The life, civilization and synthetic sims that emit their events | Unity DNA-AND, on the engine's world state and clock |
 
-## 5. Open points for Unity Universe
-1. The tick length: one fixed world tick, with each frame's local rate (relativity) scaling how much happens in it? Or does each frame step on its own clock, synced at the frame tree's boundaries?
-2. The event volume: `death` per species per tick may be large; batch per tick per body?
-3. Where the queue lives: `src/core` (shared), I'd say, with the game's command kinds registered from outside.
+## 5. Agreed with Unity Universe (mailbox #0043)
+
+**The clock, under relativity.** One fixed world tick for everyone: a fixed slice of coordinate time (the far observer's), with commands applied at its boundaries. Each open frame (system, body, region) has its own proper-time rate, dtau/dt from its gravity and speed (the weak-field metric plus Lorentz; the full Schwarzschild form near holes). Each tick, a frame adds rate × tick to a fixed-point integer accumulator and runs as many of its own fixed sub-steps as that buys, carrying the remainder to the next tick. So frames never need syncing: a frame deep in a well just runs fewer sub-steps. `time.rate` changes how much coordinate time a tick covers. A frame that can't afford its sub-steps switches to its lawful stand-in by a deterministic rule (sub-steps against a fixed cap), never by the wall clock. Wall-clock time only decides how many ticks run each real second, and the render interpolates between ticks.
+
+**Events are batched per tick per body.** `death` is one record per (body, species, cause) per tick, with a count. Only individuals near a player (the life model's near layer) get single death events with their killer's id, which is all `murder` needs. Events are derived, never saved: a replay regenerates them, and the network sends commands, never events. They sit in a per-tick buffer that subscribers drain.
+
+**Where it lives:** `core/Commands.cs` (the envelope, the (tick, player, seq) ordered queue, and a registry: each kind registered by name with its handler and its args' schema) and `core/Events.cs` (the event envelope, the per-tick buffer). Both are shared. Unity Universe writes the first version and Unity DNA-AND reviews it before it lands. The engine registers its physical kinds; the game registers its own from outside.
+
+**Five changes, adopted:**
+1. **Args are typed:** long, double (bit-exact on the wire and in saves, never decimal text), string, and frame or body id (ulong).
+2. **The replay header:** seed, engine version, content hash, then the command list. A mismatched engine or content refuses the replay rather than drifting.
+3. **`camera.focus` leaves the command table.** It goes on a list of local actions, with the cursors, that's never applied to the world.
+4. **Determinism on both sides:** everything inside the tick, the game's life, civilization and synthetic sims included, uses only the world's seeded RNG per frame, sorted iteration, no clock, and our own deterministic maths in `core` (Math.Sin, Cos, Exp and Pow differ across machines; only the render may use Math freely).
+5. **Lockstep for multiplayer (R14):** commands are scheduled a few ticks ahead (input delay), and the world's hash is checked every N ticks, so a desync is caught at once. S1 exposes the world hash.
+
+**S1 delivers against this:** the world state with stable ids and the frame tree; the fixed tick with per-frame proper time; the command queue, registry and event buffer; deterministic maths and RNG per frame; the world hash; typed, versioned saves of the state on the v2 chunks; and the life seam (#0040).

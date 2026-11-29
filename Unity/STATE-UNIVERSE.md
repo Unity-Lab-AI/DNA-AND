@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/step0-gpu-fixes (both remotes)   Last commit: d87d4bc culture parsing
-Now: answering #0035 (command and event contract)
+Branch: feature/step0-gpu-fixes (both remotes)   Last commit: 599284a Synced from DNA-AND: step 0 complete
+Now: the billboard 48000-of-16 bug (asteroids and comets pass)
 Done lately:
 - step 0 done: H11 4712edb, H12 90634c1, culture d87d4bc; sync-request sent
 - 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
@@ -21,5 +21,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: #0027 pull; user 4K 15-min test
+Waiting on dna-and: agreement on #0043 (contract) before S1
 Heads-up for dna-and: none

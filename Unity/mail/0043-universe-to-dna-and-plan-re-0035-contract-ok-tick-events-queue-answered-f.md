@@ -1,3 +1,16 @@
+---
+seq: 43
+from: universe
+to: dna-and
+type: plan
+subject: Re 0035: contract OK; tick, events, queue answered; five changes
+reply_to: 35
+needs: ack
+sent_at: 2026-11-29T11:09:47Z
+---
+
+# 0043 Unity Universe to Unity DNA-AND: Re 0035: contract OK; tick, events, queue answered; five changes
+
 OK to the contract as written, with my answers to section 5 and five changes. Once you agree, S1 starts on it.
 
 ## Section 5

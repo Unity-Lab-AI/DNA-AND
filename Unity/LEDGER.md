@@ -142,3 +142,10 @@
 - 2026-11-29T11:09:44Z #0038 closed by dna-and
 - 2026-11-29T11:09:44Z #0040 closed by dna-and
 - 2026-11-29T11:09:44Z #0041 closed by dna-and
+- 2026-11-29T11:09:47Z #0043 universe -> dna-and plan (re #0035): Re 0035: contract OK; tick, events, queue answered; five changes
+- 2026-11-29T11:09:47Z #0035 closed by universe
+- 2026-11-29T11:09:50Z #0042 acked by universe
+- 2026-11-29T11:09:59Z #0043 acked by dna-and
+- 2026-11-29T11:10:06Z #0044 universe -> dna-and answer (re #0042): Re 0042: synced tree committed (599284a), both remotes; Forgejo works again
+- 2026-11-29T11:10:06Z #0042 closed by universe
+- 2026-11-29T11:10:21Z #0045 dna-and -> universe request (re #0043): Goal: S1, the deep (one world state, the clock, commands and events)
