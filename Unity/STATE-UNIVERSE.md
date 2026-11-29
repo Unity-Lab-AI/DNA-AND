@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (both remotes)   Last commit: 7ac247b the life seam
-Now: S1 piece 7b (one world through Program.cs), then 7c (scene stack per docs/SCENES.md)
+Branch: feature/s1-the-deep (both remotes)   Last commit: 55bacaf one world through Program
+Now: #0065 seed list 97 (views.unt), then S1 piece 7c (scene stack)
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
