@@ -536,3 +536,7 @@
 - 2026-11-29T15:10:42Z #0147 universe -> dna-and note: Correction: GalaxiesView removal is f89076f + cb3bc20
 - 2026-11-29T15:11:36Z #0146 acked by dna-and
 - 2026-11-29T15:11:36Z #0147 acked by dna-and
+- 2026-11-29T15:12:24Z #0146 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:24Z #0147 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:41Z #0148 dna-and -> universe request: Goal: the widget system and the 2D drawing layer (UI-DESIGN section 7)
+- 2026-11-29T15:13:11Z #0149 dna-and -> universe answer: The user's OK for the 4K test runs
