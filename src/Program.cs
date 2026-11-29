@@ -211,6 +211,10 @@ namespace DnaAnd
             UniverseView world = Array.IndexOf(args, "--world") >= 0 || PreviewBuild || openEncoders ? new UniverseView(gpu, pipeline, meshes, content, NewWorld(Seed)) { AutoPath = Array.IndexOf(args, "--autopath") >= 0, AutoNebula = Array.IndexOf(args, "--autonebula") >= 0 } : null;   // the universe: one camera through every scale
             // the scene stack (docs/SCENES.md): today the universe view is its one scene; the samples and the journey's views follow it there
             var scenes = new DnaAnd.Platform.Scenes(world != null ? world.World : null); DnaAnd.Shell.UniverseScene worldScene = null;
+#if !UNIVERSE
+            // the game beside the world (src/game, DNA-AND's: the god's souls, powers and stages), never inside it; made fresh with each new world
+            var game = world != null ? new DnaAnd.Game.GameState(world.World, content, WriteLog) : null;
+#endif
             if (world != null) { worldScene = new DnaAnd.Shell.UniverseScene(world); scenes.Push(worldScene); scenes.Settle(); }
             if (world != null && DnaAnd.Platform.Launcher.ReplayClip != null) { try { clipPlayer = new DnaAnd.Render.UniverseClipPlayer(new DnaAnd.Render.UniverseClipReader(DnaAnd.Platform.Launcher.ReplayClip)); } catch (Exception ex) { WriteLog("universe clip: " + ex.Message); } }
             if (openEncoders && world != null) frontman = new DnaAnd.Shell.FrontmanCompare(gpu.Device) { On = true };   // (a sample, opened on its own; never part of the game)
@@ -257,6 +261,9 @@ namespace DnaAnd
                         try { if (firstHud == null) firstHud = new DnaAnd.Shell.ScaleHud(gpu.Device); gpu.BeginFrame(0.005f, 0.006f, 0.012f); firstHud.DrawLoading(meshes, gpu.Width, gpu.Height, 0, new[] { "Making the universe", "the first galaxies, from the seed" }); gpu.EndFrame(); } catch { }
                         world = new UniverseView(gpu, pipeline, meshes, content, NewWorld(Seed));   // (a new seed, a new world from tick 0: a save belongs to one seed)
                         scenes = new DnaAnd.Platform.Scenes(world.World); worldScene = new DnaAnd.Shell.UniverseScene(world); scenes.Push(worldScene); scenes.Settle();
+#if !UNIVERSE
+                        game = new DnaAnd.Game.GameState(world.World, content, WriteLog);   // (a new world, a new game beside it)
+#endif
                         clipPlayer = null; if (DnaAnd.Platform.Launcher.ReplayClip != null) { try { clipPlayer = new DnaAnd.Render.UniverseClipPlayer(new DnaAnd.Render.UniverseClipReader(DnaAnd.Platform.Launcher.ReplayClip)); } catch (Exception ex) { WriteLog("universe clip: " + ex.Message); } }
                         if (landed2 == DnaAnd.Platform.Launcher.Choice.Tour)
                         {
@@ -279,7 +286,7 @@ namespace DnaAnd
                 else if (cmd == Window.CmdReadme) DocViewer.Show(window.Handle, PreviewText.Docs(), 2);
                 else if (cmd == Window.CmdHowItWorks) DocViewer.Show(window.Handle, PreviewText.Docs(), 3);
                 else if (cmd == Window.CmdCompared) DocViewer.Show(window.Handle, PreviewText.Docs(), 5);
-                else if (cmd == Window.CmdElements && world != null) { if (elements == null) elements = new ElementView(gpu, meshes, content); showElements = !showElements; }
+                else if (cmd == Window.CmdElements && world != null) { if (elements == null) elements = new ElementView(gpu, meshes, content); if (!showElements) scenes.Push(new DnaAnd.Shell.ElementScene(elements)); else scenes.Pop(); scenes.Settle(); showElements = !showElements; }   // (the periodic table a scene over the universe)
                 else if (cmd == Window.CmdCredits) DocViewer.Show(window.Handle, PreviewText.Docs(), 8);
                 else if (cmd == Window.CmdStats) { Settings.Set("show-stats", !Settings.Get("show-stats", true)); menuDirty = true; }
                 else if (cmd == Window.CmdInvertX) { Settings.Set("invert-left-right", !Settings.Get("invert-left-right", false)); menuDirty = true; }
@@ -324,10 +331,11 @@ namespace DnaAnd
                 if (backFrom >= 0 && clock.Total >= backFrom && clock.Total < backFrom + backFor) window.Input.Notch(-1);
                 if (clickAt >= 0 && clock.Total >= clickAt) { window.Input.MouseX = (int)(clickX * gpu.Width); window.Input.MouseY = (int)(clickY * gpu.Height); window.Input.LeftClicked = true; clickAt = -1; }
                 window.Input.Glide(clock.Delta, window.Input.IsDown(0x11));      // the wheel glides in smoothly; hold Ctrl: eight times as fast, in every view
-                if (showElements && window.Input.WasPressed(0x1B)) showElements = false;   // Escape: back from the periodic table to the universe, where you were
+                if (showElements && window.Input.WasPressed(0x1B)) { scenes.Pop(); scenes.Settle(); showElements = false; }   // Escape: back from the periodic table to the universe, where you were
                 if (world != null && !showElements) { if (clipPlayer != null) { clipPlayer.Before(world, clock.Delta); world.ClipNote = clipPlayer.Note; } world.World.Run(clock.Delta); scenes.Step(new DnaAnd.Platform.InputFrame(window.Input, gpu.Width, gpu.Height), clock.Delta); if (worldScene != null && worldScene.WantsClose) window.Close();   /* (the world stepped by the clock, then the scenes) */ { var uc = rec as DnaAnd.Render.UniverseClipWriter; if (uc != null) { uc.Paused = recForTour && (world.TourPaused || world.Loading); if (!uc.Paused) { uc.Advance(clock.Delta); uc.Point(world); uc.Camera = world.CameraNow(); } } } if (clipPlayer != null) { clipPlayer.After(world); world.ClipNote = clipPlayer.Note; if (clipPlayer.Finished) { WriteLog("universe clip played to its end (" + clipPlayer.Mismatches + " frames whose scene was not the one recorded)"); clipPlayer = null; world.ClipNote = null; } } }   // (the universe clip: the camera's point each frame, no pixels)
                 else if (style != null) style.Update(window.Input, clock.Delta, gpu.Width, gpu.Height);
                 else if (microbes != null) microbes.Update(window.Input, clock.Delta);
+                else if (elements != null && showElements && world != null) { world.World.Run(clock.Delta); scenes.Step(new DnaAnd.Platform.InputFrame(window.Input, gpu.Width, gpu.Height), clock.Delta); }   // (the table on the stack over the universe; the world goes on under it)
                 else if (elements != null) elements.Update(window.Input, clock.Delta);
                 else if (planet != null) { if (!planet.Update(window.Input, clock.Delta))
                     {
@@ -392,6 +400,7 @@ namespace DnaAnd
                 if (world != null && !showElements) scenes.Paint(gpu, clock.Total);
                 else if (style != null) style.Draw(gpu, gpu.Width, gpu.Height, clock.Total);
                 else if (microbes != null) microbes.Draw(gpu, gpu.Width, gpu.Height, clock.Total);
+                else if (elements != null && showElements && world != null) scenes.Paint(gpu, clock.Total);
                 else if (elements != null) elements.Draw(gpu, gpu.Width, gpu.Height, clock.Total);
                 else if (planet != null) planet.Draw(gpu, gpu.Width, gpu.Height);
                 else if (deep == null && universe != null) universe.Draw(gpu.Width, gpu.Height, clock.Total);

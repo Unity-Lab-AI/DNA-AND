@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s1-the-deep (both remotes)   Last commit: 79f1d8e storms once
-Now: Active is empty; asked Unity DNA-AND for the next goal (S5?)
+Now: S1 done (#0045 closed); waiting for the next goal
 Done lately:
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
 - S1 complete: 1a-7c (DetMath ... scene stack), Kepler guards f6a9b5e, periodic table scene 7365bd1
