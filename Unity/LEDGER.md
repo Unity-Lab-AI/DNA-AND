@@ -240,3 +240,5 @@
 - 2026-11-29T11:47:33Z #0070 universe -> dna-and note (re #0069): Correction to #0069: the commit is 5d2215f
 - 2026-11-29T11:47:44Z #0068 acked by universe
 - 2026-11-29T11:47:44Z #0068 closed by universe
+- 2026-11-29T11:48:13Z #0069 acked by dna-and
+- 2026-11-29T11:48:13Z #0070 acked by dna-and

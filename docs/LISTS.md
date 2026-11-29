@@ -220,7 +220,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 94 | Unlock conditions | 🟨 partly: `content/game/unlocks.dnat` (15, from the rules already set) |
 | 95 | Achievements | 🟨 partly: `content/game/achievements.dnat` (30) |
 | 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
-| 97 | Camera views and zoom levels | ⬜ not seeded yet |
+| 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |
 | 98 | Sounds of nature | 🟨 partly: `content/game/sounds.dnat` (30 seeds) |
 | 99 | Colors and patterns of life | 🟨 partly: `content/game/patterns.dnat` (24 seeds) |
 | 100 | Genebank genome kinds | 🟨 partly: `content/game/genebank-kinds.dnat` (19) |
