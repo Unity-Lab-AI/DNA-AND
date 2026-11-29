@@ -15,10 +15,10 @@ namespace DnaAnd.Shell
     {
 
         private static readonly string[] SkipFront = { "--tour", "--godmode", "--shot", "--smoke", "--ground", "--record", "--spark", "--ui-test", "--clip-frames", "--play" };
-        private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
+        private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || Showcase || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
-        private static bool _goIn; private GodPanel _landing, _pause, _loadList; private string _frontNote;
+        private static bool _goIn; private string _seedShown; private bool _seedTyping, _showEntered; private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
         private void AddFront()
@@ -29,7 +29,8 @@ namespace DnaAnd.Shell
 
             _landing = Ui.Add(new GodPanel { Id = "landing", Title = "DNA-AND", Anchor = C, Width = 560, Height = 10, Visible = false });
             _landing.Add(new GodLine { Source = () => "A universe of your making", OffsetX = 12, OffsetY = 36, Width = 536, SizePx = 18, Dim = true });
-            float y = 80;
+            _landing.Add(new GodLine { Id = "landing.seed", Icon = () => "sides", Source = () => "Seed   " + (_seedShown ?? World.Seed.ToString()) + (_seedTyping ? "_" : ""), OffsetX = 12, OffsetY = 66, Width = 536, SizePx = 20 });
+            float y = 110;
             Action<GodPanel, string, string, Func<string>, Func<bool>, Action> item = (p, id, icon, label, dim, act) =>
             {
                 var l = p.Add(new GodLine { Id = p.Id + "." + id, Icon = () => icon, Source = label, OffsetX = 12, OffsetY = y, Width = p.Width - 24, SizePx = 24 });
@@ -57,6 +58,7 @@ namespace DnaAnd.Shell
             _loadList = Ui.Add(new GodPanel { Id = "loads", Title = "SAVED GAMES", Anchor = C, OffsetX = 560, Width = 460, Height = 10, Visible = false });
 
             Ui.Add(new GodTicker { Tick = () => { if (_landing.Visible || _pause.Visible) foreach (var w in _inPlay) if (w.Visible && (_landing.Visible || w == _menu)) w.Visible = false; } });   // (nothing of play shows over the landing page, whatever a saved layout says)
+            if (Showcase) Ui.Add(new GodTicker { Tick = DirectShowcase });
             if (_goIn) { _goIn = false; Enter(); } else if (FrontDoor) ShowLanding();
         }
 
@@ -66,6 +68,26 @@ namespace DnaAnd.Shell
             handled = true;
             if (_landing.Visible) { _loadList.Visible = false; return; }
             _pause.Visible = !_pause.Visible; _loadList.Visible = false; _frontNote = null;
+        }
+
+        // the showcase film: the landing page held, the seed typed in, A new universe lit and taken, then the grand tour with the
+        // god at work (DirectShow and GodShow), and at the tour's end the program closes so the clip is whole
+        private readonly System.Diagnostics.Stopwatch _showcase = System.Diagnostics.Stopwatch.StartNew();
+        private void DirectShowcase()
+        {
+            double t = _showcase.Elapsed.TotalSeconds; if (Loading) { _showcase.Restart(); return; }
+            if (!_showEntered)
+            {
+                string seed = World.Seed.ToString();
+                if (t < 3) { _seedShown = ""; _seedTyping = true; }
+                else if (t < 3 + seed.Length * 0.18) _seedShown = seed.Substring(0, (int)((t - 3) / 0.18));
+                else { _seedShown = seed; _seedTyping = false; }
+                var nw = _landing.Children.OfType<GodLine>().FirstOrDefault(l => l.Id == "landing.new"); if (nw != null) nw.Lit = t > 3 + seed.Length * 0.18 + 1.5;
+                if (t > 3 + seed.Length * 0.18 + 3) { _showEntered = true; Enter(); ShowClock.Restart(); StartTour("grand-tour"); }
+                return;
+            }
+            if (!Touring && !TourPaused && !Loading) QuitRequested = true;
+            else if (TourFinished) QuitRequested = true;
         }
 
         private void ShowLanding()

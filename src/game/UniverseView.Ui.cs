@@ -256,12 +256,12 @@ namespace DnaAnd.Shell
         // the show's director (--godmode): every panel opened when it is used and closed after, a power dragged from the journal onto
         // the toolbar and picked, its wiki page read, the codex and settings looked at, a panel moved and put back, the toolbars
         // switched off and on; between the steps the scene is left clear. A 64-second loop over the whole tour.
-        private static readonly System.Diagnostics.Stopwatch ShowClock = System.Diagnostics.Stopwatch.StartNew();
+        internal static readonly System.Diagnostics.Stopwatch ShowClock = System.Diagnostics.Stopwatch.StartNew();
         private int _showStep = -1, _showPower;
         private static readonly string[] ShowPowers = { "storm", "rain", "wind", "snow", "earthquake", "volcano", "meteor", "comet" };
         private void DirectShow()
         {
-            double t = ShowClock.Elapsed.TotalSeconds % 64; int step = (int)(t / 4);
+            if (_landing != null && _landing.Visible) return; double t = ShowClock.Elapsed.TotalSeconds % 64; int step = (int)(t / 4);
             float move = (float)Math.Sin(Math.Min(1, Math.Max(0, (t - 44) / 4)) * Math.PI) * 220;   // (the strip slid down and back, 44 to 48 s)
             _hudPanel.SetBase(0, 12 + move);
             if (step == _showStep) return; _showStep = step;
@@ -307,7 +307,7 @@ namespace DnaAnd.Shell
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 92, Draggable = true });
             _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
             _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + Big(World.Years) + " years", OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
-            _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => Title, OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
 
             // ── the menu: one button, everything else inside it ──
@@ -415,6 +415,8 @@ namespace DnaAnd.Shell
 
         private GodPanel _menu, _hand, _menuButton;
         private static string Open(Widget w) { return ""; }   // (an open item is marked by its cyan bar, not by text)
+        // the strip's where: the window title's place alone (no app name, no clock, no help after it)
+        private string PlaceLine() { string t = Title ?? ""; int a = t.IndexOf(" · "); if (a >= 0 && t.StartsWith("DNA-AND")) t = t.Substring(a + 3); int b = t.IndexOf(" · "); return b >= 0 ? t.Substring(0, b) : t; }
         private string StageName() { var s = Game.Milestones.StageInfo(Game.StageReached); return s != null ? ": " + s.Name : ""; }
         // the drawer holds one panel at a time: opening one closes the others
         private void Drawer(GodPanel p)
