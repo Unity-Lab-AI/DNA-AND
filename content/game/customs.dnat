@@ -230,3 +230,125 @@ real: yes
 age: 60
 says: the day of birth remembered
 
+# ── More customs ──
+
+@custom wake
+name: Wake
+real: yes
+age: 11
+says: the dead watched over through a night
+
+@custom bride-s-procession
+name: Bride's procession
+real: yes
+age: 23
+says: the bride carried or led to her new home
+
+@custom fosterage
+name: Fosterage
+real: yes
+age: 43
+says: children raised in another family to bind the two
+
+@custom adoption-rite
+name: Adoption rite
+real: yes
+age: 26
+says: a child taken into a family before witnesses
+
+@custom initiation-into-a-society
+name: Initiation into a society
+real: yes
+age: 26
+says: a secret rite that makes a member
+
+@custom bathing-customs
+name: Bathing customs
+real: yes
+age: 38
+says: bathing together as a social rite
+
+@custom tea-ceremony
+name: Tea ceremony
+real: yes
+age: 46
+says: a drink served with exact grace
+
+@custom toasting
+name: Toasting
+real: yes
+age: 35
+says: drinking together to someone's health
+
+@custom funeral-feast
+name: Funeral feast
+real: yes
+age: 12
+says: the living eat together for the dead
+
+@custom ancestor-altar
+name: Ancestor altar
+real: yes
+age: 26
+says: a shrine in the home for the family's dead
+
+@custom divination
+name: Divination
+real: yes
+age: 23
+says: reading the future in bones, stars or entrails
+
+@custom taboo-of-names
+name: Taboo of names
+real: yes
+age: 12
+says: the dead's names never spoken
+
+@custom potlatch
+name: Potlatch
+real: yes
+age: 20
+says: a great feast where wealth is given away
+
+@custom head-hunting
+name: Head-hunting
+real: yes
+age: 16
+says: taking enemies' heads as trophies
+
+@custom dance-of-the-seasons
+name: Dance of the seasons
+real: yes
+age: 14
+says: dances that mark the turning year
+
+@custom storytelling-night
+name: Storytelling night
+real: yes
+age: 5
+says: tales told by the fire on long nights
+
+@custom wedding-ring
+name: Wedding ring
+real: yes
+age: 33
+says: a ring worn for a marriage
+
+@custom courtship-gifts
+name: Courtship gifts
+real: yes
+age: 16
+says: gifts that ask for a partner
+
+@custom greeting-by-kiss
+name: Greeting by kiss
+real: yes
+age: 33
+says: a kiss on the cheek in greeting
+
+@custom shoes-off-indoors
+name: Shoes off indoors
+real: yes
+age: 26
+says: the street left at the door
+
