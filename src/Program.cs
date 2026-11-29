@@ -114,6 +114,14 @@ namespace DnaAnd
             ContentLibrary content = ContentLibrary.Load("content");
             bool big = Array.IndexOf(args, "--big") >= 0;                      // a full-size check, for pictures at the size the player sees
             bool small = Array.IndexOf(args, "--small") >= 0;                  // the small timed-check window, only when asked for
+            { int ci = Array.IndexOf(args, "--clip-frames"); if (ci >= 0)
+            {
+                // --clip-frames <clip> <folder> [every seconds]: pictures from a .cdf97w(.webm) clip, no window, then out (checking a recording without taking the screen)
+                double ev = 30; if (ci + 3 < args.Length) double.TryParse(args[ci + 3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out ev);
+                try { int n = ci + 2 < args.Length ? DnaAnd.Platform.ClipPlayer.SaveFrames(args[ci + 1], args[ci + 2], ev, WriteLog) : 0; WriteLog("clip frames: " + n + " saved"); }
+                catch (Exception ex) { WriteLog("clip frames: " + ex.Message); }
+                return 0;
+            } }
             bool native = Array.IndexOf(args, "--native") >= 0 || ((smokeMs >= 0 || shotPath != null || Array.IndexOf(args, "--shots") >= 0) && !small);   // a check at the screen's own full resolution, in a normal window: every timed check and picture opens full size unless --small asks
             var window = native ? new Window(DnaAnd.Shell.PreviewText.AppName, 0, 0, false, true) : new Window(DnaAnd.Shell.PreviewText.AppName, 1600, 900, small && !big);   // (--small: a timed check small and out of the way)
             { int sci = Array.IndexOf(args, "--scale"); int pct; if (sci >= 0 && sci + 1 < args.Length && int.TryParse(args[sci + 1], out pct)) { window.RenderScale = pct / 100.0; window.Resized = false; } }   // --scale <percent>: render scale
@@ -163,7 +171,7 @@ namespace DnaAnd
             double titleTimer = 0; int frames = 0; bool firstFrame = true;
             double nextAsk = tryEvery > 0 ? tryEvery : double.MaxValue;
             int menuSet = -1; bool menuDirty = true; string lastTitle = "";
-            string endReason = "closed normally";
+            string endReason = "closed normally"; bool showcase = Array.IndexOf(args, "--showcase") >= 0;   // (the game's showcase film: landing page, a new universe, the god's tour)
             DeepView deep = null;
             PlanetView planet = null;
             if (openSet > 0) viewer.ShowSet(openSet);
@@ -195,7 +203,12 @@ namespace DnaAnd
             if (handed != null && DnaAnd.Render.UniverseClipReader.Is(handed)) { try { var rc = new DnaAnd.Render.UniverseClipReader(handed); if (rc.Seed.HasValue) Seed = rc.Seed.Value; DnaAnd.Platform.Launcher.ReplayClip = handed; WriteLog("universe clip handed over: " + handed + ", seed " + Seed); } catch (Exception ex) { WriteLog("universe clip: " + ex.Message); handed = null; } }
             bool waveHanded = false;
             if (handed != null && DnaAnd.Platform.Launcher.ReplayClip == null) { DnaAnd.Platform.ClipPlayer.Play(window.Handle, handed, () => watchdog.Beat()); waveHanded = true; }
-            bool landing = args.Length == 0 || waveHanded; landing = landing && PreviewBuild;                            // a plain launch: the landing page first
+            bool landing = args.Length == 0 || waveHanded; landing = landing && PreviewBuild;
+#if !UNIVERSE
+            bool attract = args.Length == 0 || Array.IndexOf(args, "--showcase") >= 0; landing = landing && !attract; Window.Plain = true;   // (every launch of the game as a player sees it: no menu bar, a plain title)   // (and as a player sees it: no menu bar, a plain title)   // (the game's plain launch: its own landing page over the drifting universe, never the start window)
+#else
+            bool attract = false;
+#endif                            // a plain launch: the landing page first
             DnaAnd.Shell.FrontmanCompare frontman = null; bool frontWanted = false; DnaAnd.Render.UniverseClipPlayer clipPlayer = null;   // (a clip of the universe itself, played through the universe made again)
             DnaAnd.Platform.Launcher.Choice landed = DnaAnd.Platform.Launcher.Choice.Begin;
             if (landing)
@@ -219,7 +232,7 @@ namespace DnaAnd
             // the game beside the world (src/game, the game's: the god's souls, powers and stages), never inside it; made fresh with each new world
             var game = world != null ? new DnaAnd.Game.GameState(world.World, content, WriteLog) : null;
 #endif
-            if (world != null) { worldScene = new DnaAnd.Shell.UniverseScene(world); scenes.Push(worldScene); scenes.Settle(); }
+            if (world != null) { worldScene = new DnaAnd.Shell.UniverseScene(world); scenes.Push(worldScene); scenes.Settle(); if (attract) world.Attract = true; }
             if (world != null && DnaAnd.Platform.Launcher.ReplayClip != null) { try { clipPlayer = new DnaAnd.Render.UniverseClipPlayer(new DnaAnd.Render.UniverseClipReader(DnaAnd.Platform.Launcher.ReplayClip)); } catch (Exception ex) { WriteLog("universe clip: " + ex.Message); } }
             if (openEncoders && world != null) frontman = new DnaAnd.Shell.FrontmanCompare(gpu.Device) { On = true };   // (a sample, opened on its own; never part of the game)
             if (landing && landed == DnaAnd.Platform.Launcher.Choice.Tour && world != null)
@@ -248,6 +261,23 @@ namespace DnaAnd
                 // the review menu: rebuilt whenever the set or the keepers change
                 if (world != null) { if (menuDirty || world.MenuChanged) { Window.TimeNames = UniverseView.TimeNames; Window.TimeStep = world.TimeStep; Window.Bookmarks = world.BookmarkNames; Window.Waypoints = world.WaypointsOn; window.SetWorldMenu(world.ScaleOn); menuDirty = false; world.MenuChanged = false; } }
                 else if (viewer.Set != menuSet || menuDirty) { window.SetReviewMenu(viewer.KeeperLabels(), viewer.KeeperTicks()); menuSet = viewer.Set; menuDirty = false; }
+                if (world != null && world.ReplaceRequested)
+                {
+                    // a saved world or a new universe asked for from inside (the game's menu): this one let go and a whole new view made
+                    // between frames, as a new seed has always been made; then what the asker wants done with it (the saved sims put back)
+                    var then = world.AfterReplace; var loaded = world.LoadRequested; ulong? seed = world.NewUniverseRequested;
+                    // (a clip being filmed goes on into the new view: one film)
+                    scenes.Clear(); worldScene = null; world.Dispose(); world = null; clipPlayer = null;
+                    if (loaded == null) { Seed = seed.Value; WriteLog("universe seed " + Seed + " (a new universe, asked for in the game)"); } else { Seed = loaded.Seed; WriteLog("a saved world opened (seed " + Seed + ", tick " + loaded.Tick + ")"); }
+                    try { if (firstHud == null) firstHud = new DnaAnd.Shell.ScaleHud(gpu.Device); gpu.BeginFrame(0.005f, 0.006f, 0.012f); firstHud.DrawLoading(meshes, gpu.Width, gpu.Height, 0, new[] { "Making the universe", loaded != null ? "from the save" : "a new one, from its seed" }); gpu.EndFrame(); } catch { }
+                    world = new UniverseView(gpu, pipeline, meshes, content, loaded ?? NewWorld(Seed));
+                    scenes = new DnaAnd.Platform.Scenes(world.World); worldScene = new DnaAnd.Shell.UniverseScene(world); scenes.Push(worldScene); scenes.Settle();
+#if !UNIVERSE
+                    game = new DnaAnd.Game.GameState(world.World, content, WriteLog);
+#endif
+                    if (then != null) { try { then(world); } catch (Exception ex) { WriteLog("after the new world: " + ex.Message); } }
+                    menuDirty = true;
+                }
                 int cmd = window.MenuCommand; window.MenuCommand = 0;
                 bool askNow = false;
                 if (cmd == Window.CmdExit) { endReason = "closed with the Exit button"; window.Close(); }
@@ -414,6 +444,8 @@ namespace DnaAnd
                     if (inp.WasPressed(0x78)) wantRecord = true;
                     if (inp.WasPressed('T') && world != null && !world.Touring) wantTour = true;
                     if (wantTour && world != null) { if (world.Touring) world.StopTour(); else if (world.TourPaused) world.ResumeTour(); else world.StartTour("grand-tour"); wantTour = false; menuDirty = true; }
+                    // --showcase with --record: the film from the very first frame (the landing page), never paused, saved whole when the window closes
+                    if (showcase && recordTour != null && world != null && rec == null) { try { DnaAnd.Render.ClipWriters.Seed = Seed; DnaAnd.Render.ClipWriters.Tour = "grand-tour"; rec = OpenClip = DnaAnd.Render.ClipWriters.Open(recordTour, gpu.Width, gpu.Height); WriteLog("showcase: filming from the first frame · " + recordTour); } catch (Exception ex) { WriteLog("record error · " + ex.Message); } recordTour = null; }
                     if (recordTour != null && world != null && world.Touring && rec == null && !recForTour) { try { DnaAnd.Render.ClipWriters.Seed = Seed; DnaAnd.Render.ClipWriters.Tour = "grand-tour"; rec = OpenClip = DnaAnd.Render.ClipWriters.Open(recordTour, gpu.Width, gpu.Height); recForTour = true; } catch (Exception ex) { WriteLog("record error · " + ex.Message); recordTour = null; } }
                     if (recForTour && world != null && !world.Touring && !(world.TourPaused && !world.TourFinished)) { if (rec != null) { rec.Dispose(); WriteLog("clip saved · " + rec.Path); rec = null; } recForTour = false; recordTour = null; menuDirty = true; }
                     if (wantRecord)

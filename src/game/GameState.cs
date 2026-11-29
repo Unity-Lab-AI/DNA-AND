@@ -17,6 +17,10 @@ namespace DnaAnd.Game
         public readonly Score Score;
         /// <summary>The furthest stage of life reached (1-100): it unlocks the powers. No timers (LAW 17): only advancing opens things.</summary>
         public int StageReached { get; private set; }
+        /// <summary>God mode, for a show run (--godmode): every stage open and a deep purse. Never in play, never saved over a real game.</summary>
+        public void GodMode() { Free = true; }   // (the stage stays where life really is)
+        /// <summary>God mode only: powers cost nothing (no souls are made up; the purse shows only what life really pays).</summary>
+        public bool Free { get; private set; }
         /// <summary>The side this god plays (docs/SYNTHETIC-MODEL.md 7): 0 life, 1 the machines. Set by player.side when imbalance asks.</summary>
         public int Side { get; private set; }
         /// <summary>A machine god's purse: power from their stars, a share of the energy the machines harvest (whole units, as souls are).</summary>
@@ -51,10 +55,10 @@ namespace DnaAnd.Game
         /// otherwise why not (nothing is charged).</summary>
         public string Cast(string power, ulong frame, double x, double y, double z, int area, int strength, int player, long seq)
         {
-            string why = Powers.WhyNot(power, area, strength, StageReached, Souls);
-            if (why != null) return why;
+            if (!Free) { string why = Powers.WhyNot(power, area, strength, StageReached, Souls); if (why != null) return why; }   // (free: every power, whatever the stage)
+            else if (Powers.Get(power) == null) return "no such power";
             if (!World.Commands.Knows("power.cast")) return "the world can't take powers yet";
-            if (!Powers.Charge(power, area, strength, StageReached, Souls)) return "it could not be charged";
+            if (!Free && !Powers.Charge(power, area, strength, StageReached, Souls)) return "it could not be charged";
             World.Commands.Add(new Command
             {
                 Tick = World.Tick, Player = player, Seq = seq, Kind = "power.cast",

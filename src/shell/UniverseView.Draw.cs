@@ -152,7 +152,7 @@ namespace DnaAnd.Shell
                     });
                     BuildGrid();
                     // its star clusters and nebulae, in place among its stars
-                    EnsureStruct(g); _features = g.Features; _structBuf = g.Struct; _structCount = g.StructCount;
+                    EnsureStruct(g); _features = g.Features ?? new List<double[]>(); _structBuf = g.Struct; _structCount = g.StructCount;
                 }
             }
             // the rest of the near galaxy's stars, when they are ready: added after the ones already shown (nothing changes on screen)
@@ -175,7 +175,7 @@ namespace DnaAnd.Shell
         private void ClusterStars()
         {
             int inF = -1; double ly = Units.Km(9.4607e12);
-            if (_near >= 0)
+            if (_near >= 0 && _features != null)                                         // (a galaxy's clusters are made in the background: none yet, none to be in)
             {
                 var g = _galaxies[_near];
                 for (int q = 0; q < _features.Count; q++)
@@ -234,7 +234,7 @@ namespace DnaAnd.Shell
                 if (st == null || g.Features != null) continue;
                 g.StructCount = st.Length; g.Struct = new UploadBuffer(_gpu.Device, (long)Math.Max(1, st.Length) * Stride); if (st.Length > 0) g.Struct.Write(st, st.Length);
                 g.Features = f;
-                if (_near >= 0 && _near < _galaxies.Count && ReferenceEquals(_galaxies[_near], g)) { _features = g.Features; _structBuf = g.Struct; _structCount = g.StructCount; }
+                if (_near >= 0 && _near < _galaxies.Count && ReferenceEquals(_galaxies[_near], g)) { _features = g.Features ?? new List<double[]>(); _structBuf = g.Struct; _structCount = g.StructCount; }
             }
         }
         private int _tGal = -1;                                                           // the galaxy of a picked cluster or nebula
@@ -814,6 +814,8 @@ namespace DnaAnd.Shell
                         _ground.FinestEdgeKm = gmx != null && gmx.Size > 0 ? Math.Max(1e-7, gmx.Size * 2) : 0;
                     }
                     _ground.Draw(_meshes, x, y, z, view, kproj, time, 3.0 * Math.Max(1, h / 600.0) * Math.Max(0.3, Math.Min(3, Math.Sqrt(Window.Detail))), fogKm, fr, fg, fb, 0, 0, w, h, 400);   // detail scales with the GPU use 
+                    DrawAurora(view, kproj, x, y, z, w, h, time);                             // the auroras round its magnetic poles (UniverseView.Aurora.cs)
+                    DrawPowers(view, kproj, x, y, z, w, h, time);                             // powers you can see where they were cast (UniverseView.Powers.cs)
                     DrawLifeOnGround(view, kproj, x, y, z, w, h, time);                     // the game's life on the ground (UniverseView.Life.cs)
                 }
             }

@@ -18,10 +18,23 @@ namespace DnaAnd.Shell
         private ulong _sparkedFor;
         private ulong _spotsFor; private double[] _spotX, _spotY, _spotZ, _spotKm; private int _spotsDone;
 
+        // the show: in god mode the god casts the toolbar's powers in turn at the spot in view, a few seconds apart (a show run's
+        // pacing for the camera, not a clock in the game), lightning first so there is life to work on
+        private double _showNext; private int _showSlot;
+        private void GodShow(Frame world, PlanetLife life, double time)
+        {
+            if (time < _showNext) return; _showNext = time + 5;
+            if (life.Sparks == 0) { PickedPower = "lightning"; }
+            else { var slots = BarSlotsFor(0); if (slots.Count == 0) return; PickedPower = slots[_showSlot++ % slots.Count]; }
+            double x, y, z; CamFromPlanet(out x, out y, out z); double r = Math.Sqrt(x * x + y * y + z * z); if (r <= 0) return;
+            _area = 4; _strength = 8; CastAt(x / r, y / r, z / r);
+        }
+
         partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time)
         {
             if (world == null || Life == null) return;
             var life = Life.Get(world.Id); if (life == null) return;
+            if (ShowGod) GodShow(world, life, time);   // (first: on a lifeless world its lightning is what starts life)
             if (life.Sparks == 0)
             {
                 if (AutoSpark && _sparkedFor != world.Id)
@@ -66,13 +79,13 @@ namespace DnaAnd.Shell
                     for (int k = 0; k < take; k++, used++)
                     {
                         int j = first + used; double km = _spotKm[j], x = _spotX[j], y = _spotY[j], z = _spotZ[j];
-                        if (g.Synth == 1) { dots.Add(x * (km + 0.01), y * (km + 0.01), z * (km + 0.01), 0.03, 0.55f, 0.75f, 0.95f, 0.9f); continue; }
-                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.6 + r * 0.0002, g.R, g.G, g.B, 0.18f); continue; }   // microbes: a faint haze
+                        if (g.Synth == 1) { dots.Add(x * (km + 0.003), y * (km + 0.003), z * (km + 0.003), 0.004, 0.55f, 0.75f, 0.95f, 0.6f); continue; }
+                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, g.R, g.G, g.B, 0.05f); continue; }   // microbes: a faint tint, never a ball
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
-                        double up = animal ? 0.004 * (1 + g.Size) : 0.001, wobble = animal ? 0.00002 * (1 + g.Speed * 4) : 0;
+                        double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
                         double t = time * (0.3 + g.Speed) + j * 1.7;
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
-                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.004 * (0.5 + g.Size) * (1 + g.Stage * 0.4), g.R, g.G, g.B, animal ? 1f : 0.85f);
+                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), g.R * 0.8f, g.G * 0.8f, g.B * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
                 }
             }

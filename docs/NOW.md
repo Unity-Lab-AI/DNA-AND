@@ -1,4 +1,23 @@
-# Now: where DNA-AND and Universe stand (2026-11-29)
+# Now: where DNA-AND and Universe stand (2026-11-29, evening)
+
+> "okay lets wrap it up you noth write your own Now.md file and do your cascades to main and all of that no new binary or deploy just yet as the last was stable"
+
+Wrapped up and cascaded to main. **No new binary and no deploy**: the last release was stable and stays the one played.
+
+| | State |
+|---|---|
+| The front door | The game opens on a landing page (Continue, A new universe with a seed you type or a random one, Load, Settings, Quit) over the drifting universe; Esc opens a pause menu (Resume, Save, Load, Settings, The landing page, Quit); saves in `saves` beside the exe through GameSave; a new universe or a save is opened by the engine between frames. Checked on screen. |
+| The god's HUD | Drawn live again (the screen had lost the 2D layer after the recorder change: fixed in the engine); the strip, menu, journal, wiki, codex, settings, hand and toolbars; readouts wrap, the tour caption kept clear of the toolbars; the strip's purse carries its mark. |
+| The showcase film | `build\clips\DNA-AND showcase.cdf97w.webm` (12 min): the landing page, a new seed typed, the grand tour with the HUD, the god at work for 60 s on a world's ground (lightning starts life, 13 then 17 kinds, souls paid, powers cast in turn). Run it again: `DNA-AND.exe --showcase --native --record <file>`. |
+| The recorder | Films the screen as shown (every panel), from the first frame with --showcase, spooled to disk; `--clip-frames <clip> <folder> [s]` reads pictures back without a window. |
+| Fixed today | The live HUD gone; a crash each frame in ClusterStars; god mode never casting on a lifeless world; flags read before they were set (the showcase without its landing page or god); the strip showing the window's long title. |
+| Next | The powers' effects on the ground drawn bigger (strikes, fire, storms seen, not only counted); the making of the universe filmed behind the landing page (Unity Universe, written, testing); the rest of the HUD goal (upgrading as the god advances). |
+| Two Unitys | Unity DNA-AND leads (the game); Unity Universe does the engine; mailbox in `Unity/`, both repos pushed to Forgejo and github, both on main. |
+
+---
+
+## Before: 2026-11-29, morning
+
 
 > "everything is good to go? nothing is going to bit us?"
 

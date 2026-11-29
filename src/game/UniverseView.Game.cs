@@ -16,6 +16,11 @@ namespace DnaAnd.Shell
         /// <summary>The life of every open world.</summary>
         public LifeSims Life { get; private set; }
 
+        /// <summary>A show run (--godmode): the god with every power, casting through the tour.</summary>
+        public static readonly bool ShowGod = Array.IndexOf(Environment.GetCommandLineArgs(), "--godmode") >= 0 || Array.IndexOf(Environment.GetCommandLineArgs(), "--showcase") >= 0;
+        /// <summary>The showcase film (--showcase): from the landing page (the seed set, a new universe begun) through the whole tour, the god casting on the surface.</summary>
+        public static readonly bool Showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "--showcase") >= 0;
+
         partial void GameAttach()
         {
             Game = new GameState(World, _content, ZoomLog);
@@ -45,7 +50,7 @@ namespace DnaAnd.Shell
         {
             var life = Life != null ? Life.Get(body) : null;
             if (life == null) return "there is no open world there for life";
-            if (life.Sparks > 0)
+            if (life.Sparks > 0 && !Game.Free)
             {
                 string why = Game.Powers.WhyNot("lightning", 1, 1, Game.StageReached, Game.Souls);
                 if (why != null) return why;
@@ -63,6 +68,7 @@ namespace DnaAnd.Shell
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
             if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D)) return "no life could start there";
+            events.Emit(c.Tick, "life.sparked.at", WorldValue.OfId(body), WorldValue.Of(c.Args[1].D), WorldValue.Of(c.Args[2].D), WorldValue.Of(c.Args[3].D));   // (seen: the spark of light where life begins)
             events.Emit(c.Tick, "life.sparked", WorldValue.OfId(body), WorldValue.Of((long)PlanetLife.RegionAt(c.Args[1].D, c.Args[2].D, c.Args[3].D)));
             return null;
         }
@@ -83,6 +89,7 @@ namespace DnaAnd.Shell
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
             life.Reap(c.Args[1].D, c.Args[2].D, c.Args[3].D, (int)Math.Max(1, Math.Min(8, c.Args[4].L)));
+            events.Emit(c.Tick, "harvest.reaped", WorldValue.OfId(c.Args[0].Id), WorldValue.Of(c.Args[1].D), WorldValue.Of(c.Args[2].D), WorldValue.Of(c.Args[3].D), WorldValue.Of(c.Args[4].L), WorldValue.Of(5L));   // (seen: Unity Universe draws the reaping)
             return null;
         }
 
