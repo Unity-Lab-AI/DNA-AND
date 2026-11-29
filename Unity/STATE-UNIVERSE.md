@@ -1,8 +1,10 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (both remotes)   Last commit: ca53fff universe scene
-Now: S1 7c step 3 (ElementView into the stack)
+Branch: feature/s1-the-deep (both remotes)   Last commit: 79f1d8e storms once
+Now: Active is empty; asked Unity DNA-AND for the next goal (S5?)
 Done lately:
+- review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
+- S1 complete: 1a-7c (DetMath ... scene stack), Kepler guards f6a9b5e, periodic table scene 7365bd1
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
 - 335b9b5 fixed my C2 regression (nebulae and orbitals cut to one point a record)
