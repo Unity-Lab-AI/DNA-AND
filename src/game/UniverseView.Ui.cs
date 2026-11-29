@@ -344,13 +344,13 @@ namespace DnaAnd.Shell
                 for (int i = _codexFrom; i < files.Count && i < _codexFrom + Rows; i++)
                 {
                     string f = files[i]; int count = 0; foreach (var e in _content.Entries) if (e.File == f) count++;
-                    var l = _codex.Add(new GodLine { Source = () => f.Replace(".dnat", "") + "  (" + count + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16 });
+                    var l = _codex.Add(new GodLine { Source = () => Path.GetFileNameWithoutExtension(f) + "  (" + count + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16 });
                     l.Clicked = w => { _codexFile = f; _codexFrom = 0; BuildCodex(); }; y += 26;
                 }
                 _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + files.Count + " lists)", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
                 return;
             }
-            var back = _codex.Add(new GodLine { Source = () => "< every list   (" + _codexFile.Replace(".dnat", "") + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
+            var back = _codex.Add(new GodLine { Source = () => "< every list   (" + Path.GetFileNameWithoutExtension(_codexFile) + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
             back.Clicked = w => { _codexFile = null; _codexFrom = 0; BuildCodex(); }; y += 30;
             var entries = new List<DnaAnd.Core.ContentEntry>(); foreach (var e in _content.Entries) if (e.File == _codexFile) entries.Add(e);
             _codexFrom = Math.Min(_codexFrom, Math.Max(0, entries.Count - 1));
@@ -367,7 +367,7 @@ namespace DnaAnd.Shell
         {
             if (_wikiEntry != null)
             {
-                var we = _wikiEntry; var wl = new List<string> { we.Name, we.Kind + " in " + we.File.Replace(".dnat", "") };
+                var we = _wikiEntry; var wl = new List<string> { we.Name, we.Kind + " in " + Path.GetFileNameWithoutExtension(we.File) };
                 foreach (var kv in we.Props) if (kv.Key != "name") wl.Add(kv.Key + ": " + kv.Value);
                 if (k >= wl.Count) return ""; string ln = wl[k]; return ln.Length > 46 ? ln.Substring(0, 45) + "..." : ln;
             }
