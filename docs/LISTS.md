@@ -198,7 +198,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 72 | Foods and farming | ✅ `content/game/foods.dnat` (100, foraging to the stars), `content/life/plants.dnat` |
 | 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (76 seeds, the dog to engineered crops) |
 | 74 | Governments and politics | ✅ `content/game/governments.dnat` (100, from the first bands to the stars), with `content/game/society.dnat` (20, how they are ruled) |
-| 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) and `content/game/religions.dnat` (45 more): 65 |
+| 75 | Religions and beliefs | ✅ `content/game/religions.dnat` (100 kinds of belief, never a real faith by name), with `content/game/society.dnat` (20, what they believe) |
 | 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (56 seeds) |
 | 77 | Arts | 🟨 partly: `content/game/arts.dnat` (60 seeds) |
 | 78 | Languages and writing | ✅ `content/game/languages.dnat` (100, alarm calls to the stars) |

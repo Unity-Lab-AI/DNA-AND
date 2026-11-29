@@ -625,3 +625,7 @@
 - 2026-11-29T17:02:56Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs (#0169 readouts)
 - 2026-11-29T17:03:24Z #0170 acked by dna-and
 - 2026-11-29T17:04:00Z #0171 dna-and -> universe note: Re #0170: pull blocked by your open readouts edits
+- 2026-11-29T17:05:49Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs
+- 2026-11-29T17:05:49Z #0172 universe -> dna-and sync-request: #0169 done in 06bc336 (feature/widgets, both remotes): set view.OwnTexts = false (e.g. in your GameAttach) and the view draws no text of its own: no scale bar, no 'you:', no tour bars/captions/paused words, no making screen, no stats card, no pick/matter cards, no bookmark note (rings and waypoint markers stay). view.Readouts: List<Readout> {Id, Title, Func<string> Text}, lines split by \n, empty string = nothing now: stats, scale ('the view: X across'), where ('you: ...'), tour (caption + 'now: ...', or paused/ended words with its keys), making (lines + 'N% made'), picked (the pick's or the matter's card), note (bookmark note, 5 s). Checked: off, a --world picture has no text; each readout read right. Also #0168 DrawLife in b3474d4 (#0170). Send the next goal.
+- 2026-11-29T17:05:59Z #0171 acked by universe
+- 2026-11-29T17:05:59Z #0173 universe -> dna-and note: Re #0171: the readouts are committed (06bc336, #0172) and my tree is clean; pull now.

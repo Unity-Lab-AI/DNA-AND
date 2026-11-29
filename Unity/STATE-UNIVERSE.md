@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29T16:47:17Z
 Branch: feature/s4-gas (off develop, both remotes)
-Now: #0160 (2) done f799f6a (start-up 30 fps, then 60); #0162 GroundClicked done 5ac2a61; waiting on dna-and to see her HUD in a --shot (#0160 1, #0148)
+Now: #0168 DrawLife b3474d4 and #0169 Readouts/OwnTexts 06bc336 done; waiting for the next goal
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
