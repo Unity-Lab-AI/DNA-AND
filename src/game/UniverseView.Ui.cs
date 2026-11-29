@@ -54,7 +54,7 @@ namespace DnaAnd.Shell
         {
             if (Empty) return;
             GodLook.Frame(ui, X, Y, Width, Height, alpha, 1);
-            if (Title.Length > 0) ui.Text(X + 10 * GodLook.S, Y + 6 * GodLook.S, Title, 18 * GodLook.S, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha);
+            if (Title.Length > 0) ui.Text(X + 12 * GodLook.S, Y + 8 * GodLook.S, Title, 15 * GodLook.S, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha, UiWeight.Bold, 1.5f * GodLook.S);
         }
         protected override bool HitsSelf { get { return true; } }
     }
@@ -76,8 +76,8 @@ namespace DnaAnd.Shell
             // its place at the real screen's scale; a line being dragged keeps where the mouse put it until it is let go
             if (!(Draggable && MouseHeld()) || !Snaps) { OffsetX = _bx * sc; OffsetY = _by * sc; }
             Width = _bw > 0 ? _bw * sc : ui.Measure(s, _bs * sc) + 16 * sc; Height = (_bs + 8) * sc;
-            if (_bw > 0 && s.Length > 4 && ui.Measure(s, _bs * sc) * 1.15f > Width - 16 * sc)   // (too long for its place: cut, never spilling past its panel)
-            { int n = s.Length; while (n > 4 && ui.Measure(s.Substring(0, n), _bs * sc) * 1.15f > Width - 30 * sc) n--; s = s.Substring(0, n).TrimEnd() + "..."; }
+            if (_bw > 0 && s.Length > 4 && ui.Measure(s, _bs * sc) > Width - 16 * sc)   // (too long for its place: cut, never spilling past its panel)
+            { int n = s.Length; while (n > 4 && ui.Measure(s.Substring(0, n), _bs * sc) > Width - 30 * sc) n--; s = s.Substring(0, n).TrimEnd() + "..."; }
             _now = s;
         }
         protected override void Draw(Ui2D ui, float alpha)
@@ -86,7 +86,7 @@ namespace DnaAnd.Shell
             if (Lit) GodLook.Frame(ui, X, Y, Width, Height, alpha, 1.4f);
             else if (Focused || Draggable) ui.Quad(X, Y, Width, Height, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.06f * alpha);
             float k = Dim ? 0.4f : 1;
-            ui.Text(X + 8 * sc, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha);
+            ui.Text(X + 8 * sc, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Dim ? UiWeight.Light : Lit ? UiWeight.Bold : UiWeight.Regular);
         }
         protected override bool HitsSelf { get { return true; } }
     }
@@ -100,7 +100,7 @@ namespace DnaAnd.Shell
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
             _lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
-            float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) * 1.15f + 20 * sc);   // (the measure runs a little short of the drawn width)
+            float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
             OffsetX = 4 * sc; OffsetY = 30 * sc;                                  // (its place in its panel, scaled with the screen)
             Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
             var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 8; panel.BaseH = Height / sc + 38; }
