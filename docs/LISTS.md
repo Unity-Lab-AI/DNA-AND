@@ -195,7 +195,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 69 | Spacecraft | ✅ `content/space-tech.dnat` |
 | 70 | Energy sources | 🟨 partly: `content/game/energy.dnat` (42, muscle to black hole engines), `content/space-tech.dnat`, `content/resource-fields.dnat` |
 | 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/game/materials.dnat` (50, stone to smart matter), `content/cities.dnat` |
-| 72 | Foods and farming | 🟨 partly: `content/game/foods.dnat` (40, foraging to space farms), `content/life/plants.dnat` |
+| 72 | Foods and farming | 🟨 partly: `content/game/foods.dnat` (52, foraging to space farms), `content/life/plants.dnat` |
 | 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (76 seeds, the dog to engineered crops) |
 | 74 | Governments and politics | 🟨 partly: `content/game/society.dnat` (20, how they are ruled) and `content/game/governments.dnat` (21 more): 41 |
 | 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) and `content/game/religions.dnat` (27 more): 47 |
@@ -209,7 +209,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (73 seeds) |
 | 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (78 seeds) |
 | 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (49 seeds) |
-| 86 | Transport | 🟨 partly: `content/game/transport.dnat` (42 on the world, walking to fusion drives), and `content/space-tech.dnat` |
+| 86 | Transport | 🟨 partly: `content/game/transport.dnat` (56 on the world, walking to fusion drives), and `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
 | 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
