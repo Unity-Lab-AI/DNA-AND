@@ -1,7 +1,7 @@
 # Unity Universe: state
-Updated: 2026-11-29T15:10:30Z
+Updated: 2026-11-29T16:47:17Z
 Branch: feature/s4-gas (off develop, both remotes)
-Now: S4 piece 2, gas on the world tick
+Now: #0160 (2) done f799f6a (start-up 30 fps, then 60); #0162 GroundClicked done 5ac2a61; waiting on dna-and to see her HUD in a --shot (#0160 1, #0148)
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
@@ -77,3 +77,7 @@ Heads-up for dna-and: none
 - 2026-11-29T15:04Z: #0140 (1): hang reproduced at 4K (--native) on the grain face (300 to 1.7 micrometres), with or without recording, intermittent. Ruled out: octave cost (6 octaves still hung) and grain overdraw (early-depth variant still hung; reverted, it broke the look). Logging committed on feature/4k-hang. Next: catch the hung frame draw list (needs full-screen runs; waiting for the user's OK).
 
 - 2026-11-29T15:10Z: #0140 (2) done (f89076f). #0140 (1) Waiting on the user's OK for full-screen runs. Active now empty: told dna-and.
+
+- 2026-11-29T15:47Z: #0140 (1) done (215cda2; full 4K tour filmed, no hang). #0148 piece 1 done d192303. Next: #0148 piece 2 (mouse routing, drag and drop, focus, capture). No claims.
+
+- 2026-11-29T15:53Z: #0148 all parts built on feature/widgets (417c852 mouse, 69aafbd actions, 9ab4886 images); asked dna-and whether to close it now or after her HUD. No claims.

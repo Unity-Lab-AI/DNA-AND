@@ -67,3 +67,24 @@ A book like the wiki, inside the game: the powers, the tools, life you've met, t
 
 ## 9. Open for the creator
 - How the sides and the other gods show in multiplayer (asked in R24; still open).
+
+## The HUD (built 2026-11-29)
+
+`src/game/UniverseView.Game.cs` adds the first game widgets to the view's widget root (Unity Universe's 2D layer and widgets, #0148), top left, read live each frame: **Where** (the view's title), **Time** (the world's years), **Souls** (or Power from their stars for a god on the machines' side), **Life here** (from the world's own life at the spot under you: how many kinds, the most advanced stage, what they are mostly made of, and any machine kinds; "none yet" with the free first spark when nothing lives on that world), **Stage** (the furthest stage reached and its name). Big numbers read as the incremental game shows them: whole below a million, then millions, billions, trillions. Not yet seen on screen: `--shot` pictures leave the 2D layer out.
+
+## The god's screen, first piece (built 2026-11-29)
+
+The creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully". Built in `src/game/UniverseView.Ui.cs` on Unity Universe's widgets:
+
+- **The look:** deep glass panels with a cyan edge and brighter corners, gold titles (GodLook, GodPanel, GodLine).
+- **The HUD** in its own panel: the instruments' level, Where, Time, Souls (or power from their stars), Life here, Stage, the power picked and its cost, its Area and Strength (1 to 10, set with [-] and [+]), and what the last cast did.
+- **Toggles** (top right): HUD, Journal, Toolbars, Settings, Wiki, each on or off.
+- **The wiki:** a power or tool clicked in the journal opens its page beside it: name, group, tier and cost, the stage that opens it, what it says, its good and its bad (plus, minus) and what it does to life, all from its own content.
+- **Upgrades as the god advances** (by stage, never a clock): the instruments' level is 1 + stage / 10; the toolbar opens 3 slots at the start and one more every 10 stages (all 10 by stage 70), locked slots showing the stage that opens them; the HUD says the level and when more open.
+- **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout; and Reset the layout, every panel back where it began.
+- **A god on the machines' side** sees the machine god powers at the top of the journal, with their cost in power from their stars; dragged to a toolbar and cast like any power (machine.cast).
+- **The journal:** a filter at its top (show the powers not yet open, or only the open ones, kept in the layout), hand tools first (Reap by hand: free, always open), then every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
+- **The toolbars:** three, the first open from the start, a second at stage 30, a third at stage 60, each ten slots, built by dragging powers out of the journal onto them (a slot dragged to another bar moves there); a slot clicked picks that power (lit), a slot dragged back to the journal goes.
+- **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
+
+Then CastAt (the god's hand: the picked power cast at a spot on the world you are at; lightning and the spark of life start life, the rest checked, paid and cast; the result shown in the HUD), waiting on Unity Universe's GroundClicked seam (#0162) to be called by a click. Next: more bars; settings per widget (size, transparency); upgrades of the screen as the god advances; templates and layouts as content.

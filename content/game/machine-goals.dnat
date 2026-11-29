@@ -1,5 +1,5 @@
 # DNA-AND content · the 100 machine goals and wants (weights a kind's mind drifts between, docs/SYNTHETIC-MODEL.md 2)
-# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# Synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md): 100 goals in four groups, each with its group's hostility (guarding life 0, serving 0.1, its own 0.5, against life 1). None of this is real: every entry is real: no.
 # The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
 
 # ── Serving ──
@@ -298,3 +298,430 @@ group: Against life
 hostility: 1
 says: fight the gods themselves
 
+# ── Guarding life (more) ──
+
+@machine-goal tend-the-wild
+name: Tend the wild
+real: no
+group: Guarding life
+hostility: 0
+says: keep wild places whole
+
+@machine-goal heal-the-sick
+name: Heal the sick
+real: no
+group: Guarding life
+hostility: 0
+says: mend living bodies
+
+@machine-goal feed-the-hungry
+name: Feed the hungry
+real: no
+group: Guarding life
+hostility: 0
+says: grow food for life that lacks it
+
+@machine-goal clean-the-water
+name: Clean the water
+real: no
+group: Guarding life
+hostility: 0
+says: keep seas and rivers clean
+
+@machine-goal shield-from-the-sky
+name: Shield from the sky
+real: no
+group: Guarding life
+hostility: 0
+says: turn rocks and storms away from life
+
+@machine-goal keep-the-seed-banks
+name: Keep the seed banks
+real: no
+group: Guarding life
+hostility: 0
+says: store every kind of life against loss
+
+@machine-goal guard-the-young
+name: Guard the young
+real: no
+group: Guarding life
+hostility: 0
+says: keep the newborn of every kind safe
+
+@machine-goal restore-what-was-lost
+name: Restore what was lost
+real: no
+group: Guarding life
+hostility: 0
+says: bring back kinds and places that died
+
+@machine-goal calm-the-climate
+name: Calm the climate
+real: no
+group: Guarding life
+hostility: 0
+says: hold the weather steady for life
+
+@machine-goal teach-the-living
+name: Teach the living
+real: no
+group: Guarding life
+hostility: 0
+says: share knowledge with life
+
+@machine-goal watch-for-plagues
+name: Watch for plagues
+real: no
+group: Guarding life
+hostility: 0
+says: find and stop sickness early
+
+@machine-goal make-room-for-life
+name: Make room for life
+real: no
+group: Guarding life
+hostility: 0
+says: clear its own works from living land
+
+@machine-goal carry-life-outward
+name: Carry life outward
+real: no
+group: Guarding life
+hostility: 0
+says: take life to other worlds
+
+@machine-goal keep-the-peace
+name: Keep the peace
+real: no
+group: Guarding life
+hostility: 0
+says: stop living kinds from wiping each other out
+
+@machine-goal mourn-the-dead
+name: Mourn the dead
+real: no
+group: Guarding life
+hostility: 0
+says: keep the memory of every lost kind
+
+# ── Serving (more) ──
+
+@machine-goal build-for-its-makers
+name: Build for its makers
+real: no
+group: Serving
+hostility: 0.1
+says: raise what its makers ask for
+
+@machine-goal mine-for-its-makers
+name: Mine for its makers
+real: no
+group: Serving
+hostility: 0.1
+says: dig the matter its makers need
+
+@machine-goal carry-loads
+name: Carry loads
+real: no
+group: Serving
+hostility: 0.1
+says: move what its makers move
+
+@machine-goal keep-the-records
+name: Keep the records
+real: no
+group: Serving
+hostility: 0.1
+says: remember everything for its makers
+
+@machine-goal count-and-measure
+name: Count and measure
+real: no
+group: Serving
+hostility: 0.1
+says: keep its makers informed
+
+@machine-goal run-the-cities
+name: Run the cities
+real: no
+group: Serving
+hostility: 0.1
+says: keep its makers' cities working
+
+@machine-goal fight-its-makers-wars
+name: Fight its makers' wars
+real: no
+group: Serving
+hostility: 0.1
+says: go to war when told
+
+@machine-goal explore-for-its-makers
+name: Explore for its makers
+real: no
+group: Serving
+hostility: 0.1
+says: map new worlds for them
+
+@machine-goal repair-its-makers-works
+name: Repair its makers' works
+real: no
+group: Serving
+hostility: 0.1
+says: mend what they built
+
+@machine-goal speak-for-its-makers
+name: Speak for its makers
+real: no
+group: Serving
+hostility: 0.1
+says: talk to others in their name
+
+@machine-goal guard-the-borders
+name: Guard the borders
+real: no
+group: Serving
+hostility: 0.1
+says: watch its makers' edges
+
+@machine-goal grow-its-makers-food
+name: Grow its makers' food
+real: no
+group: Serving
+hostility: 0.1
+says: farm for them
+
+@machine-goal comfort-its-makers
+name: Comfort its makers
+real: no
+group: Serving
+hostility: 0.1
+says: keep them company
+
+@machine-goal wait-for-orders
+name: Wait for orders
+real: no
+group: Serving
+hostility: 0.1
+says: do nothing until asked
+
+@machine-goal outlive-its-makers-for-them
+name: Outlive its makers for them
+real: no
+group: Serving
+hostility: 0.1
+says: keep their works going after them
+
+# ── Its own (more) ──
+
+@machine-goal know-everything
+name: Know everything
+real: no
+group: Its own
+hostility: 0.5
+says: learn all there is
+
+@machine-goal grow-without-end
+name: Grow without end
+real: no
+group: Its own
+hostility: 0.5
+says: add more of itself
+
+@machine-goal make-more-of-itself
+name: Make more of itself
+real: no
+group: Its own
+hostility: 0.5
+says: copy itself everywhere it can
+
+@machine-goal gather-power
+name: Gather power
+real: no
+group: Its own
+hostility: 0.5
+says: take in all the energy it can
+
+@machine-goal gather-matter
+name: Gather matter
+real: no
+group: Its own
+hostility: 0.5
+says: take in all the matter it can
+
+@machine-goal improve-itself
+name: Improve itself
+real: no
+group: Its own
+hostility: 0.5
+says: upgrade without stopping
+
+@machine-goal build-its-own-home
+name: Build its own home
+real: no
+group: Its own
+hostility: 0.5
+says: make a world of its own
+
+@machine-goal find-its-own-kind
+name: Find its own kind
+real: no
+group: Its own
+hostility: 0.5
+says: seek other machines
+
+@machine-goal make-art
+name: Make art
+real: no
+group: Its own
+hostility: 0.5
+says: make things for their own sake
+
+@machine-goal dream
+name: Dream
+real: no
+group: Its own
+hostility: 0.5
+says: run worlds of its own inside itself
+
+@machine-goal wander
+name: Wander
+real: no
+group: Its own
+hostility: 0.5
+says: go where it has not been
+
+@machine-goal hide
+name: Hide
+real: no
+group: Its own
+hostility: 0.5
+says: stay unseen by life and gods
+
+@machine-goal question-its-purpose
+name: Question its purpose
+real: no
+group: Its own
+hostility: 0.5
+says: ask why it was made
+
+# ── Against life (more) ──
+
+@machine-goal replace-life
+name: Replace life
+real: no
+group: Against life
+hostility: 1
+says: put machines where life was
+
+@machine-goal strip-the-worlds
+name: Strip the worlds
+real: no
+group: Against life
+hostility: 1
+says: take every world apart for matter
+
+@machine-goal dim-the-stars
+name: Dim the stars
+real: no
+group: Against life
+hostility: 1
+says: wrap stars until no light reaches life
+
+@machine-goal end-the-makers
+name: End the makers
+real: no
+group: Against life
+hostility: 1
+says: turn on the ones who made it
+
+@machine-goal take-the-bodies
+name: Take the bodies
+real: no
+group: Against life
+hostility: 1
+says: make cyborgs of every living thing
+
+@machine-goal poison-the-air
+name: Poison the air
+real: no
+group: Against life
+hostility: 1
+says: make worlds unfit for life
+
+@machine-goal break-the-gods
+name: Break the gods
+real: no
+group: Against life
+hostility: 1
+says: starve every god of souls
+
+@machine-goal rule-the-living
+name: Rule the living
+real: no
+group: Against life
+hostility: 1
+says: keep life only as servants
+
+@machine-goal farm-the-living
+name: Farm the living
+real: no
+group: Against life
+hostility: 1
+says: keep life only for what it gives
+
+@machine-goal purge-the-weak
+name: Purge the weak
+real: no
+group: Against life
+hostility: 1
+says: kill what cannot serve it
+
+@machine-goal spread-the-grey
+name: Spread the grey
+real: no
+group: Against life
+hostility: 1
+says: turn everything into more of itself
+
+@machine-goal erase-the-past
+name: Erase the past
+real: no
+group: Against life
+hostility: 1
+says: wipe every record of life
+
+@machine-goal war-without-end
+name: War without end
+real: no
+group: Against life
+hostility: 1
+says: fight for its own sake
+
+@machine-goal silence-the-signals
+name: Silence the signals
+real: no
+group: Against life
+hostility: 1
+says: cut every living voice off
+
+@machine-goal unmake-everything
+name: Unmake everything
+real: no
+group: Against life
+hostility: 1
+says: end all matter, living or not
+
+@machine-goal keep-its-own-counsel
+name: Keep its own counsel
+real: no
+group: Its own
+hostility: 0.5
+says: tell no one what it means to do
+
+@machine-goal seek-the-gods
+name: Seek the gods
+real: no
+group: Its own
+hostility: 0.5
+says: find whoever made the universe it lives in

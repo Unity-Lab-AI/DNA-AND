@@ -2,7 +2,7 @@
 title: R13 · Game shell
 status: draft
 sources: [docs/DESIGN.md (rounds 1, 2, 4), docs/ROADMAP.md#R13]
-last-verified: none (plan only)
+last-verified: d5ca76a
 ---
 
 # 🎮 R13 · Game Shell
@@ -37,3 +37,12 @@ The game is 18+ ("this is a 18 plus game because it has all type of things form 
 
 ## 📌 Decided specs (build from these)
 - HUD as specified in `docs/wiki/hud.md` (round 18): a slim header bar, a build-your-own action bar, click-to-open and drag-to-move panels, an element tree panel, painter brushes, and brush sizes that unlock with time and life spread.
+
+## 🎛️ The god's screen (2026-11-29)
+Built in `src/game/UniverseView.Ui.cs` on Unity Universe's 2D layer and widgets (src/render/Ui2D.cs, src/platform/Widgets.cs), from the creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully".
+- **Panels** (glass, cyan edges, gold titles), each dragged anywhere and toggled on or off: the HUD, the journal, the wiki, three toolbars, settings.
+- **The HUD:** instruments' level, where, time, souls or power from their stars, life here, stage, the power picked with its cost, area and strength, the last cast.
+- **The journal and wiki:** hand tools, machine powers for a machine god, every power by group (a filter for the ones not yet open); click one for its wiki page.
+- **Toolbars:** built by dragging from the journal; open as life advances (3 to 10 slots, a second bar at stage 30, a third at 60); a slot clicked picks the power.
+- **The god's hand:** CastAt casts the picked power at a spot (waits on Unity Universe's GroundClicked seam to be called by a click).
+- **Layout:** positions, visibility, see-through amounts, the bars and the journal's filter kept in layout.txt; Reset in settings.

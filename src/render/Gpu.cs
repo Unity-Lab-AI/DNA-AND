@@ -283,6 +283,7 @@ namespace DnaAnd.Render
         {
             ToScreen();                                                                   // (the clip and the picture take what the player sees)
             RecordForClip();
+            if (OverlayInShots && Overlay != null) { try { Overlay(_list, Rtv(_frameIndex), Width, Height); } catch (Exception ex) { DnaAnd.Program.WriteLog("the 2D layer: " + ex.Message); } }   // (after the clip took its picture: the widgets in screenshots, never in a clip)
             if (_capturedEarly || (CaptureNext == null && !GrabNext)) return;
             _earlyCapture = CaptureNext; CaptureNext = null; _earlyGrab = GrabNext; GrabNext = false;
             CopyBack(out _earlyRB, out _earlyPitch); _capturedEarly = true;
@@ -304,9 +305,15 @@ namespace DnaAnd.Render
                 StateBefore = D3D12.RESOURCE_STATE_COPY_SOURCE, StateAfter = D3D12.RESOURCE_STATE_RENDER_TARGET };
             _barrier(_list, 1, ref back);
         }
+        /// <summary>Drawn on the screen after the picture is brought to it, each frame (the 2D layer: the widgets): the command list, the
+        /// screen's target, its width and height. Not in a clip filmed from the card (that takes the picture before it).</summary>
+        public Action<IntPtr, IntPtr, int, int> Overlay;
+        /// <summary>The overlay in screenshots too (--shot, --shots, --ui-test: so the widgets can be checked in a picture); never in a clip.</summary>
+        public bool OverlayInShots;
         public void EndFrame()
         {
             ToScreen();                                                                   // (the whole frame, the REC notice too, to the screen)
+            if (Overlay != null) { try { Overlay(_list, Rtv(_frameIndex), Width, Height); } catch (Exception ex) { DnaAnd.Program.WriteLog("the 2D layer: " + ex.Message); } }
             UploadBuffer.Collect();
             string capture = CaptureNext; CaptureNext = null; bool grab = GrabNext; GrabNext = false;
             IntPtr readback = IntPtr.Zero; uint pitch = 0;

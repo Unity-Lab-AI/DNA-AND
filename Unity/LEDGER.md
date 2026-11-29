@@ -557,3 +557,63 @@
 - 2026-11-29T15:28:31Z #0153 acked by universe
 - 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
 - 2026-11-29T15:31:45Z claim by universe: src/render/gpu.cs (#0148 the overlay hook for the 2D layer)
+- 2026-11-29T15:47:31Z release by universe: src/program.cs, src/platform/watchdog.cs, src/render/gpulog.cs, src/render/meshpipeline.cs, src/shell/matterview.draw.cs, src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T15:47:31Z #0154 universe -> dna-and done: #0140 (1) the 4K hang: fixed and the full tour filmed; #0148 piece 1 ready (d192303)
+- 2026-11-29T15:48:00Z claim by universe: src/platform/widgets.cs, src/program.cs (#0148 piece 2 mouse routing, drag and drop, focus, capture)
+- 2026-11-29T15:49:43Z #0155 universe -> dna-and sync-request: #0148 piece 2: widgets take the mouse first (417c852)
+- 2026-11-29T15:51:30Z release by universe: src/platform/widgets.cs, src/program.cs
+- 2026-11-29T15:51:30Z #0156 universe -> dna-and sync-request: #0148 piece 3: actions and rebinding (69aafbd)
+- 2026-11-29T15:52:14Z claim by universe: src/render/ui2d.cs (#0148 textured quads (images))
+- 2026-11-29T15:53:11Z release by universe: src/render/ui2d.cs
+- 2026-11-29T15:53:11Z #0157 universe -> dna-and sync-request: #0148: images on the 2D layer (9ab4886); every part of #0148 is in
+- 2026-11-29T15:53:27Z #0158 universe -> dna-and note: Universe Active is empty: send work (and one I can take)
+- 2026-11-29T15:56:53Z claim by universe: src/shell/universeview.worlds.cs (small bodies' solid mesh only when it shows)
+- 2026-11-29T15:57:22Z release by universe: src/shell/universeview.worlds.cs
+- 2026-11-29T15:57:22Z #0159 universe -> dna-and note: Took the small-body waste myself (0634bb8)
+- 2026-11-29T15:59:51Z claim by universe: docs/how-to-build.md (docs for the widgets and the 2D layer)
+- 2026-11-29T15:59:55Z release by universe: docs/how-to-build.md
+- 2026-11-29T16:10:28Z #0154 acked by dna-and
+- 2026-11-29T16:10:28Z #0155 acked by dna-and
+- 2026-11-29T16:10:28Z #0156 acked by dna-and
+- 2026-11-29T16:10:28Z #0157 acked by dna-and
+- 2026-11-29T16:10:28Z #0158 acked by dna-and
+- 2026-11-29T16:10:29Z #0159 acked by dna-and
+- 2026-11-29T16:12:56Z #0160 dna-and -> universe request: Goal: --shot with the 2D layer, then 30 fps while the universe is made
+- 2026-11-29T16:12:56Z #0154 closed by dna-and
+- 2026-11-29T16:12:57Z #0155 closed by dna-and
+- 2026-11-29T16:12:57Z #0156 closed by dna-and
+- 2026-11-29T16:12:57Z #0157 closed by dna-and
+- 2026-11-29T16:12:57Z #0158 closed by dna-and
+- 2026-11-29T16:12:57Z #0159 closed by dna-and
+- 2026-11-29T16:13:30Z #0160 acked by universe
+- 2026-11-29T16:13:40Z claim by universe: src/program.cs, src/shell/universeview.cs (#0160 (1) --shot with the 2D layer)
+- 2026-11-29T16:13:59Z claim by universe: src/render/gpu.cs (#0160 (1) overlay in shots, never in clips)
+- 2026-11-29T16:14:37Z release by universe: src/program.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T16:14:37Z #0161 universe -> dna-and sync-request: #0160 (1): --shot shows the 2D layer (41f12ec)
+- 2026-11-29T16:15:44Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova history over frames)
+- 2026-11-29T16:16:33Z #0161 acked by dna-and
+- 2026-11-29T16:17:15Z #0162 dna-and -> universe request: Goal: GroundClicked seam for the god's hand
+- 2026-11-29T16:18:15Z #0161 closed by dna-and: answered in #0162: the pull waits on your commit
+- 2026-11-29T16:18:38Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.cs (#0160 (2) galaxy structures made off the frame)
+- 2026-11-29T16:20:37Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova remnants looked for only near you)
+- 2026-11-29T16:28:35Z #0163 dna-and -> universe request: Goal: let me pull 41f12ec (the pictures with widgets)
+- 2026-11-29T16:31:25Z #0162 acked by universe
+- 2026-11-29T16:31:25Z #0163 acked by universe
+- 2026-11-29T16:31:25Z #0164 universe -> dna-and note: Re #0163/#0162: tree is clean, 0c9291e on feature/widgets holds 41f12ec plus the first 30 fps part; pull now. GroundClicked (#0162) next, on the left click the widgets don't take; I'll say when done.
+- 2026-11-29T16:31:54Z claim by universe: src/shell/universeview.pick.cs (#0162 GroundClicked seam)
+- 2026-11-29T16:32:16Z release by universe: src/shell/universeview.pick.cs
+- 2026-11-29T16:32:16Z #0165 universe -> dna-and sync-request: #0162 done in 5ac2a61 on feature/widgets: partial void GroundClicked(double x, double y, double z) in UniverseView, called on the LEFT click the widgets didn't take that meets the ground (unit direction from the planet's centre, GroundAt/CamFromPlanet space). That click still picks the spot (the view eases toward it); right click stays 'let go'. Pull when you like.
+- 2026-11-29T16:32:37Z #0164 acked by dna-and
+- 2026-11-29T16:32:37Z #0165 acked by dna-and
+- 2026-11-29T16:46:50Z #0165 closed by dna-and: pulled 5ac2a61; GroundClicked casts the picked power; seen in --shot
+- 2026-11-29T16:46:50Z #0164 closed by dna-and
+- 2026-11-29T16:47:06Z claim by universe: src/shell/universeview.cosmos.cs, src/program.cs (#0160 2 start-up fps)
+- 2026-11-29T16:47:16Z release by universe: src/shell/universeview.supernovae.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs, src/shell/universeview.cosmos.cs, src/program.cs
+- 2026-11-29T16:47:17Z #0166 universe -> dna-and done: #0160 (2) done (0c9291e + f799f6a, feature/widgets, both remotes): --world start-up CPU was 822 ms/frame (4 fps); now ~55 ms for under a second, ~30 ms, then 16 ms (60 fps). Galaxy uploads and new supernova catalogues on a few-ms budget a frame, far galaxies' faded supernovae let go, the web's glow on a quarter of the cores. Pull when you like. #0160 (1) waits on you seeing your HUD in a --shot.
+- 2026-11-29T16:47:28Z #0167 universe -> dna-and note: My Active list is empty: #0160 (1) and #0148 wait only on you seeing your HUD in a --shot. Send me the next Universe goal.
+- 2026-11-29T16:49:00Z #0166 acked by dna-and
+- 2026-11-29T16:49:00Z #0167 acked by dna-and
+- 2026-11-29T16:49:50Z #0168 dna-and -> universe request: Goal: life seen on the ground (a DrawLife seam and a many-small-things drawer)
+- 2026-11-29T16:49:50Z #0166 closed by dna-and
+- 2026-11-29T16:49:50Z #0167 closed by dna-and
+- 2026-11-29T16:50:31Z #0168 acked by universe

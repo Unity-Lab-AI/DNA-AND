@@ -23,6 +23,7 @@ namespace DnaAnd.Shell
             Life.Hook(f => { var b = World.Get(f); return b != null && b.Parent != null ? b.Parent.Id : 0UL; },
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
+            AddGameUi();
             Life.HearPowers(World.Events, _content);
             PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
             if (!World.Commands.Knows("player.side")) World.Commands.Register("player.side", (c, ev) => { Game.SetSide((int)c.Args[1].L); ev.Emit(c.Tick, "player.sided", WorldValue.Of(c.Args[0].L), WorldValue.Of(c.Args[1].L)); return null; }, WorldValue.Kinds.Long, WorldValue.Kinds.Long);
@@ -30,7 +31,7 @@ namespace DnaAnd.Shell
             {
                 double amt, cost; var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
                 if (double.TryParse(p.Get("machine-amount", ""), fs, ci, out amt) && double.TryParse(p.Get("cost", ""), fs, ci, out cost))
-                { _machinePowers[p.Id] = new KeyValuePair<string, double>(p.Get("machine-effect", "none"), amt); _machineCost[p.Id] = (long)Math.Round(cost * DnaAnd.Game.Souls.PerSoul); }
+                { _machinePowers[p.Id] = new KeyValuePair<string, double>(p.Get("machine-effect", "none"), amt); _machineCost[p.Id] = Powers.TierCost((int)Math.Round(cost)); }   // (a machine power's cost is a tier: the same climb as the god's powers)
             }
             if (!World.Commands.Knows("machine.cast")) World.Commands.Register("machine.cast", ApplyMachine, WorldValue.Kinds.Text, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
@@ -110,6 +111,31 @@ namespace DnaAnd.Shell
             life.MachineNudge(c.Args[2].D, c.Args[3].D, c.Args[4].D, (int)Math.Max(1, Math.Min(8, c.Args[5].L)), fx.Key, fx.Value);
             events.Emit(c.Tick, "machine.applied", WorldValue.Of(c.Args[0].S), WorldValue.OfId(c.Args[1].Id));
             return null;
+        }
+
+        // big numbers as the incremental game shows them: whole below a million, then millions, billions, trillions...
+        private static string Big(double v)
+        {
+            string[] names = { "", " million", " billion", " trillion", " quadrillion", " quintillion" };
+            double a = Math.Abs(v); int k = 0; if (a < 1e6) return Math.Round(v).ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);
+            a /= 1e3; while (a >= 1e3 && k < names.Length - 1) { a /= 1e3; k++; }
+            return (v < 0 ? "-" : "") + a.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + names[k];
+        }
+
+        // what lives where you stand, from the world's own life (LifeSims): how many kinds, the most advanced, what they are made of
+        private string LifeHere()
+        {
+            if (_wBody == null || _planet < 0 || Life == null) return "Life here: not on a world";
+            var life = Life.Get(_wBody.Id); if (life == null) return "Life here: not on a world";
+            if (life.Sparks == 0) return "Life here: none yet (strike with lightning: the first spark is free)";
+            double x, y, z; CamFromPlanet(out x, out y, out z); double r = Math.Sqrt(x * x + y * y + z * z); if (r <= 0) return "Life here: -";
+            var here = life.At(x / r, y / r, z / r); int kinds = 0, machines = 0, top = -1, chem = 0; double most = 0;
+            foreach (var kv in here) { if (kv.Key.G.Synth == 1) { machines++; continue; } kinds++; if (kv.Key.G.Stage > top) top = kv.Key.G.Stage; if (kv.Value > most) { most = kv.Value; chem = kv.Key.G.Chem; } }
+            if (kinds == 0 && machines == 0) return "Life here: none (" + life.Alive + " kinds elsewhere on this world)";
+            string t = "Life here: " + kinds + (kinds == 1 ? " kind" : " kinds");
+            if (kinds > 0) t += ", up to " + PlanetLife.StageNames[top] + ", mostly " + PlanetLife.ChemNames[chem];
+            if (machines > 0) t += "; " + machines + " machine " + (machines == 1 ? "kind" : "kinds");
+            return t;
         }
     }
 }
