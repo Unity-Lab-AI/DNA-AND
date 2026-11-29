@@ -52,7 +52,9 @@ namespace DnaAnd.Shell
         {
             Based();
             if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(3f, Parent.Height / 1080f));
-            float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc; Width = BaseW * sc; Height = BaseH * sc;
+            float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc;
+            foreach (var c in Children) { var blk = c as GodBlock; if (blk != null) { float bw, bh; blk.SizeFor(ui, out bw, out bh); BaseW = bw / sc + 24; BaseH = bh / sc + 40; Empty = blk.IsEmpty; } }   // (a readout panel fits its text before it is placed)
+            Width = BaseW * sc; Height = BaseH * sc;
             // opening eases it in (DESIGN 779: nothing jumps)
             double now = Clock.Elapsed.TotalSeconds, dt = Math.Min(0.1, now - _last); _last = now;
             if (Visible && !_wasVisible) _shown = 0; _wasVisible = Visible;
@@ -107,6 +109,15 @@ namespace DnaAnd.Shell
     /// <summary>A block of lines read live (several lines split on newlines), sized to its text: a readout the view hands the game.</summary>
     internal sealed class GodBlock : Widget
     {
+        public bool IsEmpty { get; private set; }
+        /// <summary>The size its text needs now (read here first, by its panel, so the panel is placed for it).</summary>
+        public void SizeFor(Ui2D ui, out float w, out float h)
+        {
+            string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
+            IsEmpty = s.Trim().Length == 0; var lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
+            float sc = GodLook.S; w = MinW * sc; foreach (var l in lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
+            h = (lines.Length * (SizePx + 6) + 10) * sc;
+        }
         public Func<string> Source; public float SizePx = 16; public float MinW = 160;
         private string[] _lines = new string[0];
         protected override void Measure(Ui2D ui)
@@ -116,7 +127,7 @@ namespace DnaAnd.Shell
             float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
             OffsetX = 4 * sc; OffsetY = 30 * sc;                                  // (its place in its panel, scaled with the screen)
             Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
-            var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 8; panel.BaseH = Height / sc + 38; }
+            var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 24; panel.BaseH = Height / sc + 40; }
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
@@ -295,7 +306,7 @@ namespace DnaAnd.Shell
 
             // ── the view's readouts, each in its own place, none over another ──
             OwnTexts = false;
-            var places = new Dictionary<string, object[]> { { "tour", new object[] { T, 0f, 116f } }, { "making", new object[] { DnaAnd.Platform.Anchor.Centre, 0f, 0f } }, { "note", new object[] { T, 0f, 200f } },
+            var places = new Dictionary<string, object[]> { { "tour", new object[] { T, 0f, 116f } }, { "making", new object[] { T, 0f, 116f } }, { "note", new object[] { T, 0f, 230f } },
                 { "picked", new object[] { DnaAnd.Platform.Anchor.Left, 16f, 0f } }, { "scale", new object[] { DnaAnd.Platform.Anchor.TopRight, -16f, 12f } }, { "stats", new object[] { BL, 16f, -360f } }, { "where", new object[] { TL, 16f, 600f } } };
             foreach (var ro in Readouts)
             {

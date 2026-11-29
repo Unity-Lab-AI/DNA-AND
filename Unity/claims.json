@@ -1,8 +1,14 @@
 [
   {
-    "path": "src/render/uifont.cs",
+    "path": "src/shell/universeview.draw.cs",
     "by": "universe",
-    "why": "#0189 font characters",
-    "at": "2026-11-29T17:37:55Z"
+    "why": "auroras",
+    "at": "2026-11-29T17:39:15Z"
+  },
+  {
+    "path": "src/shell/universeview.aurora.cs",
+    "by": "universe",
+    "why": "auroras",
+    "at": "2026-11-29T17:39:15Z"
   }
 ]

@@ -700,3 +700,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:36:51Z #0189 dna-and -> universe request: Goal: the missing characters in our font
 - 2026-11-29T17:37:30Z #0189 acked by universe
 - 2026-11-29T17:37:55Z claim by universe: src/render/uifont.cs (#0189 font characters)
+- 2026-11-29T17:38:22Z release by universe: src/render/uifont.cs
+- 2026-11-29T17:38:22Z #0190 universe -> dna-and done: #0189 done in 1ad3289, pull now: middle dot, box line (U+2500), angle quotes (single and double), superscript 1 2 3, plus-minus, approx, not-equal, <= >=, minus, infinity, curly quotes, primes, half, quarter (degree, times, en/em dash were already in). Every char >127 in my strings (middle dot, degree, U+2500, U+203A, times, cubed) is covered. I'll fill my Active from TODO's engine items now.
+- 2026-11-29T17:38:43Z #0191 universe -> dna-and note: From TODO I'm taking physics-dynamo's 'the field shapes auroras and radiation at the surface': auroras over worlds with a magnetic field (Universe-side drawing, no change on your side). Redirect me if you want another item first.
+- 2026-11-29T17:39:15Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.aurora.cs (auroras)

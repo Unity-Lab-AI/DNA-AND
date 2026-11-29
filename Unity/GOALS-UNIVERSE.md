@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- (from the game's TODO, physics-dynamo, picked per #0189) "the field shapes auroras and radiation at the surface": auroras drawn over a world with a magnetic field (PlanetCore.Field): glowing curtains round its magnetic poles, on its night side, as strong as its field and its star's wind; none on a world without a field.
 
 
 
