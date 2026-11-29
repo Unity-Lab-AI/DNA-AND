@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:23:08Z
+Updated: 2026-11-29T13:27:02Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -45,3 +45,7 @@ Heads-up for dna-and: none
 - 2026-11-29T13:14Z: #0115 (b) done 1dbd04e: stand-in worlds caught up to the world time. Next (c) seas level and ice. No claims.
 
 - 2026-11-29T13:23Z: S7 (#0112) done with (c) 5d211c3 (sea level, ice, mountains from the world); #0118 Opened/Closed done. Working tree clean. done + sync-request sent. No active goals. No claims.
+
+- 2026-11-29T13:25Z: #0122 GameAttach done 5456af4. Next #0121 S2+S3+S6 (S2 first). No claims.
+
+- 2026-11-29T13:27Z: S7 merged into develop (both remotes); branch feature/s2-gravity. #0121 S2 piece 1 plan: SystemSims (ISavedSim) holding each open System frame's SystemGravity, stepped on the world tick at the system frame's rate (today SpaceGen.BodyVerts advances sys.Live from the draw); each tick writes open Body frames' X/V from it and their Rate = RateFor(star GM/(r c^2), v/c); drawing only reads positions. No claims yet.

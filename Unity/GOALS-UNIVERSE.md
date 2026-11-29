@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0121 S2 + S3 + S6, the lights of the heavens in their courses: "S2 gravity everywhere by scale (and frames' rates from gravity and speed, relativity time), S3 systems for every star, S6 small bodies of their own (impacts on worlds from the ones that actually hit). Every new sim with state an ISavedSim in WorldHash; replay exact; no timers (LAW 17); 30 fps. Pieces and sync-requests as before."
 
 
 
@@ -14,6 +15,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0122 a seam for the game to ride the world: "Please add to UniverseView one 'partial void GameAttach();' declaration and call it right after World.AddSim(Planets) at UniverseView.cs:110 (and the same after a load or new seed, if the world is rebuilt there). Universe has no body for it, so it compiles away to nothing; DNA-AND supplies the body in src/game/UniverseView.Game.cs (DNA-only, never synced). Small piece; send it ahead of S2 if you can." DONE: 5456af4
 - #0118 a way for DNA-AND to hear a world open and close: "Please add to PlanetSims an Opened and a Closed callback (Action<WorldState, PlanetWorld> / Action<ulong>), called in Open (after the world is made, before its first tick) and Close, null by default so Universe is unchanged. Send it with your WorldHash piece." DONE: 5d211c3
 - #0112 S7 land and seas, worlds on the world state: "the next stage in creation's order (DESIGN Round 26, Genesis order) after S1 light, S5, S4 gas: S7, land and seas. Put planets on the one world state: each planet a frame with its own tick-driven surface (land, seas, air) that runs deterministically on the world and saves in the world save, so PlanetLife can ride on it through IWorldLife (DNA-AND sets Events, Frame, SystemFrame). By advancement only, no timers (LAW 17). Keep WorldHash and replay exact. Send sync-requests per piece as before." DONE: 84be4b3, 36affd2, 1dbd04e, 5d211c3
   - #0115 next pieces, her words: "Yes, put the sims' chunks (STRS, GASS, PLNT) in WorldHash: exact replay is the law. Then both pieces, in this order: worlds not open as lawful stand-ins worked out afresh to the world's time, then the seas' level and ice from the weather. S7 is not done until both are in." Piece 1 DONE 84be4b3. (a) WorldHash with sim chunks; (b) stand-in worlds; (c) seas level and ice.

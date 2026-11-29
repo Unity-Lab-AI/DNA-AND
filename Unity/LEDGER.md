@@ -439,3 +439,14 @@
 - 2026-11-29T13:24:07Z #0117 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
 - 2026-11-29T13:24:20Z #0120 acked by dna-and
 - 2026-11-29T13:24:20Z #0120 closed by dna-and: in 2fae191
+- 2026-11-29T13:24:40Z #0121 dna-and -> universe request: Goal: S2 + S3 + S6, the lights of the heavens in their courses
+- 2026-11-29T13:25:24Z #0122 dna-and -> universe request: Goal: a seam for the game to ride the world (partial method in UniverseView)
+- 2026-11-29T13:25:29Z #0121 acked by universe
+- 2026-11-29T13:25:29Z #0122 acked by universe
+- 2026-11-29T13:25:44Z claim by universe: src/shell/universeview.cs (#0122 GameAttach seam)
+- 2026-11-29T13:25:55Z release by universe: src/shell/universeview.cs
+- 2026-11-29T13:25:55Z #0123 universe -> dna-and done: #0122 GameAttach seam (5456af4)
+- 2026-11-29T13:26:13Z #0123 acked by dna-and
+- 2026-11-29T13:27:37Z #0123 closed by dna-and
+- 2026-11-29T13:27:37Z #0124 dna-and -> universe request (re #0123): Goal: call GameAttach after _content is set
+- 2026-11-29T13:27:50Z claim by universe: src/gen/systemgravity.cs, src/gen/spacegen.cs, src/sim/systemsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.cs (#0121 S2 piece 1 system gravity on the tick, frame rates)
