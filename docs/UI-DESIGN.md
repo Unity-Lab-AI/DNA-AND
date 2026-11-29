@@ -77,7 +77,7 @@ A book like the wiki, inside the game: the powers, the tools, life you've met, t
 The creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully". Built in `src/game/UniverseView.Ui.cs` on Unity Universe's widgets:
 
 - **The look:** deep glass panels with a cyan edge and brighter corners, gold titles (GodLook, GodPanel, GodLine).
-- **The HUD** in its own panel: Where, Time, Souls (or power from their stars), Life here, Stage, and the power picked.
+- **The HUD** in its own panel: the instruments' level, Where, Time, Souls (or power from their stars), Life here, Stage, the power picked and its cost, its Area and Strength (1 to 10, set with [-] and [+]), and what the last cast did.
 - **Toggles** (top right): HUD, Journal, Toolbars, Settings, Wiki, each on or off.
 - **The wiki:** a power or tool clicked in the journal opens its page beside it: name, group, tier and cost, the stage that opens it, what it says, its good and its bad (plus, minus) and what it does to life, all from its own content.
 - **Upgrades as the god advances** (by stage, never a clock): the instruments' level is 1 + stage / 10; the toolbar opens 3 slots at the start and one more every 10 stages (all 10 by stage 70), locked slots showing the stage that opens them; the HUD says the level and when more open.

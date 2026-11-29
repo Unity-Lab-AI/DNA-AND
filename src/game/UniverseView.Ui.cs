@@ -100,7 +100,17 @@ namespace DnaAnd.Shell
             row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
             row("hud.life", LifeHere);
             row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
-            row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : ", " + Big(Game.Powers.Cost(PickedPower, 1, 1)) + " souls at the least"));
+            row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : ", " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"));
+            // area and strength, each set a step at a time
+            Action<string, Func<string>, Action, Action> knob = (id, src, less, more) =>
+            {
+                _hudPanel.Add(new GodLine { Id = id, Source = src, OffsetX = 4, OffsetY = y, Width = 420, SizePx = 20 });
+                var a = _hudPanel.Add(new GodLine { Source = () => "[-]", OffsetX = 430, OffsetY = y, Width = 58 }); a.Clicked = w => less();
+                var b = _hudPanel.Add(new GodLine { Source = () => "[+]", OffsetX = 494, OffsetY = y, Width = 58 }); b.Clicked = w => more();
+                y += 30;
+            };
+            knob("hud.area", () => "Area: " + _area + " of " + Powers.MaxStep, () => _area = Math.Max(1, _area - 1), () => _area = Math.Min(Powers.MaxStep, _area + 1));
+            knob("hud.strength", () => "Strength: " + _strength + " of " + Powers.MaxStep, () => _strength = Math.Max(1, _strength - 1), () => _strength = Math.Min(Powers.MaxStep, _strength + 1));
             row("hud.cast", () => LastCast ?? "");
             _hudPanel.Height = y + 6;
 
@@ -212,6 +222,7 @@ namespace DnaAnd.Shell
         private static readonly string[][] HandTools = { new[] { "reap", "Reap by hand" } };
         private static bool IsTool(string id) { foreach (var t in HandTools) if (t[0] == id) return true; return false; }
         private long _seq;
+        private int _area = 1, _strength = 5;                                 // the picked power's area and strength, 1 to 10 (set in the HUD)
         /// <summary>The last thing the god's hand did, or why it could not (shown in the HUD).</summary>
         public string LastCast { get; private set; }
 
@@ -223,9 +234,9 @@ namespace DnaAnd.Shell
             if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
             if (_wBody == null || _planet < 0) { LastCast = "you are not at a world"; return; }
             string why;
-            if (PickedPower == "reap") why = Reap(_wBody.Id, x, y, z, 2, 1, ++_seq);
+            if (PickedPower == "reap") why = Reap(_wBody.Id, x, y, z, Math.Min(8, _area + 1), 1, ++_seq);
             else if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
-            else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, 1, 5, 1, ++_seq);
+            else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, _area, _strength, 1, ++_seq);
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
         }
 
