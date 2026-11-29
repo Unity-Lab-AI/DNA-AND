@@ -120,7 +120,9 @@ namespace DnaAnd.Shell
             p.Add(new GodBlock { Source = text, OffsetX = 4, OffsetY = 30 });
             p.Moved = SaveLayout; _readoutPanels.Add(p); return p;
         }
-        private GodPanel _hudPanel, _journal, _settings, _wiki;
+        private GodPanel _hudPanel, _journal, _settings, _wiki, _codex;
+        private DnaAnd.Core.ContentEntry _wikiEntry;                         // a codex entry shown in the wiki (else a power or tool)
+        private string _codexFile; private int _codexFrom;
         private string _wikiOf;
         /// <summary>The toolbars: the first open from the start, a second at stage 30, a third at stage 60 (the instruments upgrading).</summary>
         public const int Bars = 3;
@@ -164,10 +166,10 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 6 * 186 + 12, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 7 * 186 + 12, Height = 40, Draggable = true });
             float x = 6;
             Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 182 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 186; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki); toggle("Stats", () => _readoutPanels.Find(r => r.Id == "readout.stats") ?? (Widget)_wiki);
+            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki); toggle("Codex", () => _codex); toggle("Stats", () => _readoutPanels.Find(r => r.Id == "readout.stats") ?? (Widget)_wiki);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 72, Width = 420, Height = 620, Draggable = true });
@@ -177,6 +179,10 @@ namespace DnaAnd.Shell
             _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -452, OffsetY = 72, Width = 440, Height = 12 * 28 + 44, Draggable = true });
             for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
             BuildJournal(0);
+            // the codex: every list of the game's content (the old lists, in the god's screen), a list's entries, an entry in the wiki
+            _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 16, OffsetY = 360, Width = 440, Height = 560, Draggable = true, Visible = false });
+            _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
+            BuildCodex();
 
             // the toolbar: slots filled by dragging powers onto it
             for (int b = 0; b < Bars; b++)
@@ -218,7 +224,7 @@ namespace DnaAnd.Shell
             foreach (var bar in _bars) bar.Moved = SaveLayout;
             World.Events.Hear("player.sided", e => BuildJournal(0));
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
-            _hudPanel.Moved = _journal.Moved = _wiki.Moved = toggles.Moved = _settings.Moved = SaveLayout;
+            _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = toggles.Moved = _settings.Moved = SaveLayout;
         }
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
@@ -324,11 +330,48 @@ namespace DnaAnd.Shell
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
         }
 
-        private void ShowWiki(string id) { _wikiOf = id; _wiki.Visible = true; SaveLayout(); }
+        private void ShowWiki(string id) { _wikiOf = id; _wikiEntry = null; _wiki.Visible = true; SaveLayout(); }
+
+        // the codex's page: the lists (content files), or one list's entries; the wheel turns pages
+        private void BuildCodex()
+        {
+            foreach (var c in new List<Widget>(_codex.Children)) _codex.Remove(c);
+            float y = 34; const int Rows = 19;
+            if (_codexFile == null)
+            {
+                var files = new List<string>(); foreach (var e in _content.Entries) if (!files.Contains(e.File)) files.Add(e.File);
+                files.Sort(StringComparer.Ordinal); _codexFrom = Math.Min(_codexFrom, Math.Max(0, files.Count - 1));
+                for (int i = _codexFrom; i < files.Count && i < _codexFrom + Rows; i++)
+                {
+                    string f = files[i]; int count = 0; foreach (var e in _content.Entries) if (e.File == f) count++;
+                    var l = _codex.Add(new GodLine { Source = () => f.Replace(".dnat", "") + "  (" + count + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16 });
+                    l.Clicked = w => { _codexFile = f; _codexFrom = 0; BuildCodex(); }; y += 26;
+                }
+                _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + files.Count + " lists)", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
+                return;
+            }
+            var back = _codex.Add(new GodLine { Source = () => "< every list   (" + _codexFile.Replace(".dnat", "") + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
+            back.Clicked = w => { _codexFile = null; _codexFrom = 0; BuildCodex(); }; y += 30;
+            var entries = new List<DnaAnd.Core.ContentEntry>(); foreach (var e in _content.Entries) if (e.File == _codexFile) entries.Add(e);
+            _codexFrom = Math.Min(_codexFrom, Math.Max(0, entries.Count - 1));
+            for (int i = _codexFrom; i < entries.Count && i < _codexFrom + Rows - 1; i++)
+            {
+                var en = entries[i];
+                var l = _codex.Add(new GodLine { Source = () => en.Name, OffsetX = 16, OffsetY = y, Width = 416, SizePx = 16 });
+                l.Clicked = w => { _wikiEntry = en; _wikiOf = null; _wiki.Visible = true; SaveLayout(); }; y += 26;
+            }
+            _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + entries.Count + ")", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
+        }
         // one line of the wiki page: its name, its group, then what its content says of it, long lines cut to fit
         private string WikiLine(int k)
         {
-            if (_wikiOf == null) return k == 0 ? "click a power or tool in the journal" : "";
+            if (_wikiEntry != null)
+            {
+                var we = _wikiEntry; var wl = new List<string> { we.Name, we.Kind + " in " + we.File.Replace(".dnat", "") };
+                foreach (var kv in we.Props) if (kv.Key != "name") wl.Add(kv.Key + ": " + kv.Value);
+                if (k >= wl.Count) return ""; string ln = wl[k]; return ln.Length > 46 ? ln.Substring(0, 45) + "..." : ln;
+            }
+            if (_wikiOf == null) return k == 0 ? "click a power or tool in the journal, or an entry in the codex" : "";
             if (IsTool(_wikiOf))
             {
                 string[] t = { PowerName(_wikiOf), "Hand tool", "Free, always open", "Reaps the life at the spot and the rings round it", "Its deaths pay souls: reaping by hand is a big part of the game" };
@@ -359,7 +402,7 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars); all.AddRange(_readoutPanels);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex }; all.AddRange(_bars); all.AddRange(_readoutPanels);
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
@@ -379,7 +422,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "codex" ? _codex : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
