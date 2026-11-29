@@ -155,7 +155,7 @@ namespace DnaAnd.Sim
         public static readonly string[] ChemNames = { "carbon life in water", "a cold life of ammonia and methane seas", "a life of rock and heat" };
         // the chemistry a spot allows its first cells: water and carbon where it is wet and mild, a cold chemistry where it is frozen,
         // rock and heat where it is dry
-        private int ChemFor(int i) { return _wet[i] < 0.2 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
+        private int ChemFor(int i) { return _wet[i] < 0.35 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
         // a region's nutrients for a chemistry: carbon life's own (Nutrients), the cold kind's from cold seas, the rock kind's from dry warm ground
         private double ChemNutrients(int i, int chem)
         {
