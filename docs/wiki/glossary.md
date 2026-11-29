@@ -23,7 +23,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="comet"></a>☄️ **Comet** | A ball of ice and dust from the edge of a solar system. It can bring water, or extinction. |
 | <a id="cooldown"></a>⏳ **Cooldown** | Wait time before one of the 20 strongest powers (T81–T100) can be used again. |
 | <a id="cost"></a>💸 **Cost** | What a power takes in souls: tier × area × strength. |
-| <a id="dark-harvest"></a>🩸 **Dark Harvest** | The 100 cruelest ways civilizations harvest life for you. See [The Dark Harvest](dark-harvest.md). |
+| <a id="dark-harvest"></a>🩸 **Dark Harvest** | The 100 cruelest ways life is harvested. It's murder, so it feeds no life-god; it's the machine-loving god's path. See [The Dark Harvest](dark-harvest.md) and [Synthetic Life](synthetic-life.md). |
 | <a id="dinosaur"></a>🦖 **Dinosaur** | The great reptiles of the Mesozoic; birds are the dinosaurs that survived. |
 | <a id="dna"></a>🧬 **DNA** | The four-letter code (A, C, G, T) that builds every living thing. |
 | <a id="domain"></a>🌐 **Domain** | The biggest rank in the Tree of Life, above kingdom. |
@@ -87,7 +87,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="selfish-gene"></a>😈 **Selfish gene** | The drive inside all life: get more, do more and pass your genes on before you die. |
 | <a id="society"></a>🗳️ **Society** | How a thinking species rules, trades, lives, believes and keeps order. There are 100 kinds. |
 | <a id="solar-system"></a>☀️ **Solar system** | A star and the planets around it. |
-| <a id="souls"></a>👻 **Souls** | The energy you spend on god powers. Life gives them off; deaths and harvesting give more. |
+| <a id="souls"></a>👻 **Souls** | The energy you spend on god powers. Life gives them off; natural deaths and harvesting give more. Murder by a thinking killer, living or synthetic, gives none. A machine-loving god is fed by power from their stars instead. See [Synthetic Life](synthetic-life.md). |
 | <a id="species"></a>🐾 **Species** | One kind of living thing. |
 | <a id="stage"></a>🦠 **Stage** | One step in the story of life, like First Cells or Life on Land. There are 100. See [Stages of Life](stages-of-life.md). |
 | <a id="star"></a>⭐ **Star** | A burning ball of gas at the heart of a solar system. Ours is only ever our own star. |

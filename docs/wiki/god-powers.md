@@ -11,9 +11,11 @@ DNA-AND has **100 god powers**. Every one has a use, a plus and a minus. None of
 
 ---
 
-## 📜 The one rule: you never touch life directly
+## 📜 The one rule: you affect life, you never control it
 
-You can't edit a creature. You can't place a species, pick its traits or tell a tribe what to do.
+Your powers hit life for real. A volcano in their town will definitely affect them. But you can't tell anything what to do: you can't edit a creature, place a species, pick its traits or order a tribe around. Life does its own thing.
+
+Every power has **varied** effects. A rain shower waters the crops in summer, and too many showers flood them.
 
 You change the **world**, and life answers. Raise a mountain and the herds split. Flood a valley and the fish move in. Life decides what to do next, through its genes and through [evolution](genes-and-dna.md "Real-style DNA that mutates, mixes and gets passed on").
 
@@ -29,7 +31,8 @@ Every power costs [Souls](glossary.md#souls "The energy you spend on god powers"
 |---|---|
 | 🌱 **Living things** slowly give off souls | The more life in your galaxy, the faster they trickle in |
 | 🫳 **Harvesting** life by hand | Works, but it's **slow**, and it **freaks out intelligent life** if they see it |
-| 🌋 **Disasters** that kill many at once | A volcano going off under a city makes **lots of souls** |
+| 🌋 **Disasters** that kill many at once | A volcano going off under a city makes **lots of souls**: a disaster is natural death |
+| 🔪 **Murder** pays nothing | When thinking life, or [synthetic life](synthetic-life.md "Life's machines"), kills, no god is fed |
 | 🤖 **Intelligent life harvesting for you** (later) | They use their own powers to reap life on your behalf |
 
 > ⚠️ **The trade-off.** Souls come from death, but your score comes from life. Every soul you take costs your galaxy something.
@@ -169,7 +172,7 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 
 ## 🏛️ Civilization Nudges
 
-> *Populous, with a genetic twist.* You nudge everything, and you get the powers people credit God with. You don't give orders.
+> *A god game, with a genetic twist.* You nudge everything, and you get the powers people credit God with. You don't give orders.
 
 | # | Power | What it does | ➕ Plus | ➖ Minus | Tier | Unlocks |
 |---|---|---|---|---|---|---|

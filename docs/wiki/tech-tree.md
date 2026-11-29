@@ -17,6 +17,7 @@
 | 🌿 **100 branches** | Ten families of ten branches, growing side by side. |
 | 🤏 **They pick, you push** | Civilizations research on their own. Powers like **Inspiration** (67) and **Dark Age** (77) speed them up or hold them back. |
 | 🔗 **Branches feed each other** | Metal feeds war, war feeds rockets, rockets feed space. |
+| 🤖 **Machines that live** | **Computers** (97) and **Artificial Minds** (99) are where [synthetic life](synthetic-life.md "Helpful, rogue, or wiping out all life") can come from. It brings its own 100 tech lines, and conquering it gives techs by what was conquered. |
 
 > 🔗 A discovery needs the one before it **on its own branch**, plus any links shown with ➕.
 

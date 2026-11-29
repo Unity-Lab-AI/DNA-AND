@@ -138,7 +138,7 @@ Gee handed these choices over, so Claude picked the best AAA option for each. Ev
 |---|---|---|
 | A1 | Galaxy sizes | Small, Medium, Large, Massive |
 | A2 | Hotkeys | Space = pause, 1–5 = speeds, Esc = menu, a wiki hotkey. **Every key can be rebound** |
-| A3 | Souls | Intelligent deaths give more souls. Harvesting shows as a visible glow that nearby intelligent life can spot |
+| A3 | Souls | Intelligent deaths give more souls. Harvesting shows as a visible glow that nearby intelligent life can spot. **Read right in Round 24:** only natural death feeds a god; murder by a thinking killer pays nothing |
 | A4 | Lab-made elements | Elements 93+ unlock once a civilization first creates them |
 | A5 | Planet templates | Ocean, Desert, Ice, Jungle, Volcanic, Tidally locked and Gas-giant moon come first. The full set is 100 (LISTS #62) |
 | A6 | Multiplayer | The host shares a join code. Up to 8 players |
@@ -198,9 +198,9 @@ The ask: "remembr we arent using other peoples shit unless we absoulutley have t
 ### What these mean for the build
 - **No art style gets locked in until the samples are compared.** For each subject there are 3 examples, each drawn in all 3 styles, so 9 pictures per subject.
 - **The 3 styles,** all drawn originally by us and never copied:
-  1. **RimWorld-like:** clean, flat, top-down, readable shapes with simple shading.
-  2. **Populous-like:** low-poly 3D terrain seen from the god's view, with chunky sculpted land.
-  3. **Stardew-like:** warm pixel art, cozy and colorful.
+  1. **top-down:** clean, flat, top-down, readable shapes with simple shading.
+  2. **DNA-AND style:** low-poly 3D terrain seen from the god's view, with chunky sculpted land.
+  3. **pixel:** warm pixel art, cozy and colorful.
 - **Light on the graphics card.** Thousands of living things move and spread on screen at once, so whichever style wins has to stay cheap to draw. "AAA" means the polish and the feel, not heavy graphics.
 - **Everything is built by us.** The samples come from our own 3D generator ("we cant do em till you build tyhier egine"), right after the basic renderer works.
 - **Subjects:** microbes, viruses, intelligent creatures, plus a handful of other living things, galaxy layouts, solar system layouts, planets, stars, gas giants, Dyson spheres, spaceships, space colonies, space stations, resource fields, and all 118 elements.
@@ -445,11 +445,11 @@ The feedback: "now the first set looked best but they have to be zoomable to the
 
 | Question | Answer (verbatim) |
 |---|---|
-| Which looked best | "Column 1: RimWorld-like" |
+| Which looked best | "Column 1: top-down" |
 | Build the deep zoom next | "Yes, build deep zoom now (Suggested)" |
 
 ### What this means for the build
-- **Set 1 pick:** the RimWorld-like (flat, clean) style for galaxies. **Corrected:** "they jsut timed out i could NOT look at them all and clicking brout it up and no way back but the center column on the first test looked the best". The pick is the **center column, Populous-like** (tilted 3D, faceted).
+- **Set 1 pick:** the top-down (flat, clean) style for galaxies. **Corrected:** "they jsut timed out i could NOT look at them all and clicking brout it up and no way back but the center column on the first test looked the best". The pick is the **center column, DNA-AND style** (tilted 3D, faceted).
 - **Deep zoom:** click a galaxy to open it full-window. One continuous zoom goes from galaxy, to the core's supermassive black hole (accretion disk and jets), to clusters and nebulas, to any star's full system (planets, moons, belts, Kuiper belt, Oort cloud). Each level is generated live from the seed and the content files. 64-bit positions and a moving origin keep it precise.
 
 ---
@@ -474,7 +474,110 @@ The concern: "we cant have real motion with speed uup time and shit" / "people w
 
 "center column is all 100% go for all theri variations of galaxies"
 
-- **Galaxies use the Populous-like style** (tilted 3D, faceted), for every galaxy type, in the sample viewer and the deep zoom.
+- **Galaxies use the DNA-AND style style** (tilted 3D, faceted), for every galaxy type, in the sample viewer and the deep zoom.
+
+---
+
+## Round 24: synthetic life, the fight for control, and the one rule read right (verbatim)
+
+The asks:
+- "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods). so we need to update all the plans layouts styles and write ups and public docs for all the dna and projects design todo and plans and blureprints and archetecture and road maps and designes and readmes in full(a job like this is for you) DESIGN."
+- "goes in with the whole god life and synthetic life fighting for control"
+- "and use ask me questions to fill in all the balcnks like how each will have its ouwn unique advantages and disadvanctages tailer throughout the full sturcture of the game/simulation"
+
+| Question | Answer (verbatim) |
+|---|---|
+| When and how artificial life appears | "From their own tech (Recommended)" |
+| How it fits the souls | "machines are resources that life can use if they concour one but artifical life is like not individualistic and upgrades like assimilations and shit u know keep asking questions there is allot to work out" |
+| Can powers strike it directly | "that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing but a volcano in their town with deffinately effect them and varied as liek a rain shower could water crops in the summers and also flood if too many showers.. those are just a small couple examples and remember the 100 rule but that doesnt go into subcatigories so 100 buildings, doesnt meant 100 windows, that goes for all things" |
+| How far it goes | "building dysoin speres and killing machines that spread and expand control just like intelligent life" |
+| What it assimilates (other machines, living bodies, worlds and stars, its makers' knowledge) | "resources technology, its also god's bane as it kills life and only natural death gives powers to gods and all option 1-4 are good to go, AI machines basicly with tech and intelligent life too get tech like god powers they just have to obey physics they dont have omnipresence and such and like i said all these mini ais for the differnt lifes and synthetics need to work with morphing dynamic procedurally getnerated goals and wants with the most extreme ones wanting to wipe out all life not just theri creators and other are benevolant and help the life fight the bad ones but at first ther is no life of any kind until a god starts it. and we also will be needing to do visual upgrades to the Universe as currently its kinda mine crafty looking when it needs to look more like nation geographic space photos so maybe a engine and effects vidsual upgfrades and all that stuff we would need to do need to be planned out by you*no work starting yet) use ask me question for all of this." |
+| The god's stake if machines win (machines starve you; machines can sense and resist your powers) | "option 1 & 2 and option 2 life need to thrive and die naturall off of old age to feed you vilence doesnt give god power and all variations life fighting with ai on either side, gods that take a michine loving line so maybe we will have a point when you discover or your life develops the most extreme ai for you to love it more than life and it maybe feeds you in another way as a open ended end game when like all life dies out and the ais synthe life starts using organics for batteries and cynterfuges ginders to get all the resources from them like iron from blood and calcuim from bone, continue to use ask me questions for blanks you have" |
+| Synthetic life's strengths and weaknesses | "One mind, one weakness", "Never ages, upgrades fast", Needs power and matter, Space is its home, "with enough tech u can live anyehre(around a black hole star's planets... or on a hot mercurs or a frozen pluto. this goes for each intelligent life and sythetic each having optimal and negative if optimal are ther to the point of death. and i said natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" |
+| What life gets for conquering a machine kind | "each has theri own tech lines and concouring anothers gives techs based on the situations and whats concurcures a syththering home world  or a synthertic space orb or cube or nano bots i mean 100 rull right" |
+| Do disasters pay souls | "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" |
+| What becomes of the Dark Harvest | "option 1, wehn ever one side is left after both being in play u get the option as a god to choose which side u want to stick with" (option 1: it becomes the machine god's path) |
+| What feeds a machine-loving god | "Power from their stars (Recommended)" |
+| Who counts as murdering | "Thinking killers only (Recommended)" |
+| Synthetic life's top-100 lists | "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines" |
+| Choosing a side | "remember this is a multiplayer game and everyone is in the same seed universe based on who set s up the hosted game, so these are moments where everyone playing gets to decide which side they weant to be on when lfie/sythetic life reaches imbalances to where belevolant ai is good and destructive life is bad and everything inbewteen all of those" |
+| Life's strengths and weaknesses | "Many minds, hard to kill", "Heals, breeds, feeds gods", Fragile and slow, Truly invents, "all variations not jsut space is home not jus one mind types, machines break down and age but suere upgrades can make live longer just like medication and healthcare with life" |
+| Players on opposite sides | "Rivals in one galaxy (Recommended)" |
+| Benevolent AI | "belevolant ais  are tied to thire life that maked them buit can be maroroned and oprhaned and take onb their own goals or even propigate their creatores or be assimulated them selves, this goes for ais and their ais too ie a major node or something destoryed in a abttle ais can become disconnected and form off onther own communications and things like techs flts communications and travels all teches everyone needs and evre isiolsation tryiesd to propiogaste as life does as god said be fruitful" |
+| The visual upgrade's scope | "Space: stars, nebulae, galaxies", "Planets from orbit", "The ground", "Camera and effects", "everything but vegitation and life thats god's job to start that off" |
+| Who builds the visual upgrade | "Both, split by area" / "all of the above but apropriate to not step on toes as the universe the steral phyical game engione and universe withing the application is to be all the natural laws physices atoms elements space molecules  that are in existance in a unvierverse devoid of life. where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE" |
+
+### The one rule, read right (this replaces "you never touch life directly")
+- **Your powers affect life. You never control it.** Life does its own thing. A volcano in a town hits that town; a rain shower waters summer crops, and too many showers flood them. Every power has varied effects like that. What you can't do is tell anything what to do. The old wording "you never touch life directly" was a misreading, and it's corrected everywhere.
+- **The 100 rule is for the top level only.** 100 buildings doesn't mean 100 windows. That goes for all things.
+
+### Souls, read right (this replaces "intelligent deaths pay the most")
+- **Only natural death feeds a god.** Life has to thrive and die naturally, of old age, to feed you. Even a bad death is natural: prey killed for dinner, a predator killing dinner, sickness, a disaster. Reaping your life by hand is a big part of the game and pays.
+- **Murder pays nothing.** When a thinking killer kills (intelligent life killing intelligent life, or synthetic life killing life), it's murder, and no god is fed. Violence doesn't give god power. That's why synthetic life is **god's bane**: it kills life, and none of those deaths feed you.
+- Superseded, not deleted: A3 above ("Intelligent deaths give more souls") and the Dark Harvest's "pays souls per death" (Round 10) are read through this rule from now on.
+
+### Synthetic life
+- **It comes from their own tech.** Any intelligent species can make it once its tech reaches the computing, robotics and AI branches. It's never guaranteed, and each kind is built in its makers' image. At first there is no life of any kind until a god starts it.
+- **Its own mini AIs**, with morphing, dynamic, procedurally generated goals and wants. The most extreme want to wipe out *all* life, not just their makers. Others are benevolent and help life fight the bad ones, with every shade in between. It isn't individualistic: it upgrades by **assimilation** of other machines, living bodies (cyborgs), worlds and stars, and its makers' knowledge, resources and technology.
+- **Benevolent AI** is tied to the life that made it. But it can be marooned or orphaned and take on its own goals, propagate its creators, or be assimilated itself. The same goes for AIs and their AIs: a major node destroyed in a battle cuts AIs off, and they form their own communications, techs, flight and travel. Every isolated thing tries to propagate, as life does: "be fruitful".
+- **It spreads and expands control just like intelligent life**: it builds Dyson spheres and killing machines. With tech, both life and machines get things like god powers, but they have to obey physics. They have no omnipresence.
+- **Conquest:** each side has its own tech lines. Conquering the other gives techs based on what was conquered (a synthetic home world, a space orb or cube, nanobots). Machines a living species conquers become resources it can use.
+- **Its four top-100 lists:** 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines.
+
+### Strengths and weaknesses, each side tailored through the whole game
+| | Strengths | Weaknesses |
+|---|---|---|
+| **Life** | Many minds, hard to kill. Heals and breeds back from a few. Its natural deaths feed the gods. Truly invents. | Fragile and slow: it ages, waits on evolution, and needs its world until its tech is high. Medicine and healthcare make it live longer. |
+| **Synthetic life** | Upgrades fast. Copies itself. Space is its home. Assimilates what it beats. | Needs power and matter. One mind, one weakness, for the kinds that are one mind. Breaks down and ages; upgrades make it last longer, as medicine does for life. |
+| **Both** | "all variations": not every machine is space-born or one mind, and not every living thing is slow. With enough tech either can live anywhere: around a black hole's planets, on a hot Mercury, on a frozen Pluto. | Each has its optimal range, and conditions outside it are bad up to the point of death. |
+
+### God, life and synthetic life fighting for control
+- **Machines starve a god.** A machine-held world gives no souls, and advanced machines can sense your powers and resist them.
+- **The machine-loving line:** a god can come to love the most extreme AI more than life, when they discover it or their life develops it. That god is fed in another way, by **power from their stars**: the energy their machines harvest, from Dyson spheres and stripped stars to organics ground down. The Dark Harvest becomes this god's path. It's the open-ended endgame: all life dies out, and the synthetic life uses organics for batteries and centrifuge grinders to get every resource out of them, iron from blood and calcium from bone.
+- **Choosing a side, in multiplayer:** everyone plays in the same seed universe, set by whoever hosts the game. When life and synthetic life reach imbalances, every player gets to choose which side they want to be on. There's a whole range: benevolent AI is good, destructive life is bad, and everything in between. Players on opposite sides are **rivals in one galaxy**. Whenever one side is left after both have been in play, each god chooses which side to stick with.
+
+### The visual upgrade (planned now, no work yet)
+- The universe "is kinda mine crafty looking" and has to look like National Geographic space photos. The plan covers space (stars, nebulae, galaxies), planets from orbit, the ground, and the camera and effects: everything except vegetation and life, which a god starts.
+- **Split so no one steps on toes.** Unity Universe takes the sterile physical engine: the universe devoid of life, with all the natural laws, physics, atoms, elements, space and molecules. Unity DNA-AND takes the DNA and life, and the UI and design of fitting so much information on screen, from coordinates in space and in atoms down to god lists and soul counts. That includes how every list and view is templated, dynamic and procedural.
+- All of it is built on our own, from scratch, using no one else's work, as the rules and laws state.
+- The plan itself is ROADMAP R23 (the visual upgrade) and R24 (the UI and information design); synthetic life and the fight for control are R22. Their open questions are still to be put to the creator.
+
+---
+
+## Round 25: the engine revamp, the living universe, and a UI you build yourself (verbatim)
+
+| Question | Answer (verbatim) |
+|---|---|
+| Which area of the visual upgrade comes first | "all of the above need to be sorted in how the egine is revamped to handle a massive upgarde like this and the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move and stars swirling ouround black holes that have nor solar system to them and commets and asteriods that are jsut all the same and gravity isnt real and the levels and cordinate system from everything down to atoms all needs solves for the laws and gravity and physics to really work to the extent we can do it not being fake but not needing a super5 computer in the styles the universise is all ready buiolts and is so tiny and small" |
+| The visual target | "its not a phto is a space engine we just want it to look realer and more bueatiful in the ways using all the words a vivid space game would discibe the visual effectg like star burst and glare and fog and weeathert and smoek and fire and heat and plasmea of stars being buring hydrogne and fusdsion and fission laws and shit for a real dynamic living universe" |
+| How fast it must run | "30 fps is fine" |
+| How much of the UI stays on screen | "fully customizable and moiveabr hotbars and tool bars to weher u have like a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please all toggleable on off with click like and draggable and setting for all kind of things like transpacny placemet templets saves of layouts ececte ct" |
+
+### What these mean for the build
+- **R23 is an engine revamp first, a look second.** The laws of nature have to actually affect matter. That rules out drawn gas clouds that never move, stars swirling around black holes with no solar systems of their own, comets and asteroids that are all the same, and gravity that isn't real. Every level and the coordinate system, from everything down to atoms, has to solve for the laws, gravity and physics so they really work. It goes as far as we can without faking it and without needing a supercomputer, kept in the style the universe is already built in: tiny and small.
+- **The look comes from the physics.** It isn't a photo; it's a space engine that looks realer and more beautiful. It uses every visual effect a vivid space game would describe, each one coming from a real process: starburst, glare, fog, weather, smoke, fire, heat, the plasma of stars burning hydrogen, and fusion and fission by their laws. That makes a real, dynamic, living universe.
+- **30 fps is the floor.**
+- **R24: a UI you build yourself.** Fully customizable, movable hotbars and toolbars, and a journal like the wiki from which you drag out powers and tools as widgets and buttons, to use as you please. Everything can be toggled on and off with a click, and dragged. Settings for all kinds of things: transparency, placement, templates, and saved layouts.
+- **Who plans what:** the engine revamp is the sterile universe's, so Unity Universe drafts its plan (no code yet), Unity DNA-AND folds it into ROADMAP R23, and the open questions go to the creator. The UI is Unity DNA-AND's (R24).
+
+---
+
+## Round 26: the engine revamp's questions (verbatim)
+
+Unity Universe's revamp plan (docs/ENGINE-REVAMP.md) asked; the creator answered:
+
+| Question | Answer (verbatim) |
+|---|---|
+| Fast time: a lawful stand-in, or every step simulated | "relitivity, hear gravity time slows down away from it it slows down reletivistic pysics for multiplayer paly in a procudurally genreated universe with dynampace play and templeted programing" |
+| Size cap | "Whatever it takes" |
+| The order of the stages | "and god said: "Let there be light" ... just follow the instruction in creation genisis" |
+| Exact replay from the seed | "Yes, exact (Recommended)" |
+
+### What these mean for the build
+- **Time runs by relativity.** Time slows near gravity, as it does by the laws: each place runs at its own rate, set by its gravity (and speed). That is how a shared, procedurally generated multiplayer universe can run at a dynamic pace for each player, through templated programming.
+- **No size cap.** Still nothing stored that a seed can regrow, and still no outside libraries.
+- **The order follows creation in Genesis.** S1 (the one world state, the deep that everything rests on) comes first. Then, in Genesis's order: light (S5, stars that burn); the waters divided, the heavens' gas and sky (S4, gas that moves); the dry land and its seas (S7, worlds that run on it); the lights of the heavens set in their courses: the sun, the moon and the stars, with gravity everywhere, a system for every star, and the small bodies (S2, S3, S6). Then life, which is the god's to start.
+- **Exact replay.** The same seed and the same inputs always give the same universe: fixed time steps and ordered maths. Multiplayer needs it anyway.
 
 ---
 
@@ -590,8 +693,8 @@ Everything the creator has said about this project, in order. Short process repl
     - Esc or right-click goes back from the deep zoom.
     - The watchdog pauses while the window is moved or resized, and the stall limit is now 6 s.
     - New `play.cmd` with no timer.
-    - The set 1 pick is corrected to the center column (Populous-like).
-60. "middle row is 100% trash, center column are best". The barred spiral (middle row) was rebuilt with a thick oval bar, an inner ring and arms from the bar tips. Populous-like (center column) is confirmed.
+    - The set 1 pick is corrected to the center column (DNA-AND style).
+60. "middle row is 100% trash, center column are best". The barred spiral (middle row) was rebuilt with a thick oval bar, an inner ring and arms from the bar tips. DNA-AND style (center column) is confirmed.
 61. **Galaxy style locked:** "center column is all 100% go for all theri variations of galaxies"
 62. "thosae all had motion way way too fast" / "and they are still only appear for split seconds". Changes:
     - Nothing on screen moves faster than 0.05 rad/s, one lap in about 2 minutes.
@@ -603,9 +706,9 @@ Everything the creator has said about this project, in order. Short process repl
     - The menu bar has Exit, Keep going or revert, Keepers and Legend. Keepers has a tick box for each sample, and right-click toggles a green frame.
     - Picks are saved to picks.txt.
 64. "u have to open them up one at a time as u didnt design the tester well enough to not be fucking complicated". Each sample set now opens on its own, with no set switching.
-65. **Solar system style locked:** "middle column only thing is zoom isnt deep enough to planet level". Populous-like (center column). Added: click a planet to follow it, and the wheel zooms down to planet size.
-66. "the center one is the best center row center column". The best solar system sample is the compact red-dwarf system (center row) in Populous-like (center column).
-67. **Art style locked for everything:** "yup same one the center one is the best, dont need to test them twice". Populous-like is the game's art style. The sample sets that remain show only that style; there is no more style comparison.
+65. **Solar system style locked:** "middle column only thing is zoom isnt deep enough to planet level". DNA-AND style (center column). Added: click a planet to follow it, and the wheel zooms down to planet size.
+66. "the center one is the best center row center column". The best solar system sample is the compact red-dwarf system (center row) in DNA-AND style (center column).
+67. **Art style locked for everything:** "yup same one the center one is the best, dont need to test them twice". DNA-AND style is the game's art style. The sample sets that remain show only that style; there is no more style comparison.
 68. "they all look white those need the texture and color of stars tho not just white circles so like star texture of plasma, i like the coronas tho". Changes: only the facing side of each star is drawn, with points that just touch, so the colour no longer burns out to white. The surface is moving plasma (boiling cells, darker redder gaps, a darker edge). The coronas are unchanged.
 69. "bottom right doesnt look good but all the other variations are good". The other 8 stars are approved. The brown dwarf (bottom right) had no colour in content, so it showed white. It now has `color: magenta-red`, cloud bands with round storms, and a faint warm haze.
 70. **Stars approved as templates:** "okay thoise are good to be templetes for all the variatiosn and colors and sizes like real starts". The 9 set-3 stars are the templates. Every star kind in stars.dnat is to be generated from them, with real colours and real sizes.
@@ -631,7 +734,7 @@ Everything the creator has said about this project, in order. Short process repl
 76. **Set 4 approved:** "okay marked em all they look good". All 9 planets and giants are keepers (picks.txt).
 77. "only keep the keeps on all the images and stuff weve taken and push with out all the dead weight of failures". Changes:
     - All test pictures were deleted.
-    - The RimWorld-like and Stardew-like styles were removed from the code, including the shader and the sample grids. Sets 1 and 2 now show one Populous-like view per row.
+    - The top-down and pixel styles were removed from the code, including the shader and the sample grids. Sets 1 and 2 now show one DNA-AND style view per row.
     - The old dotted-planet code was removed.
     - Only the keepers were pictured again, into `docs/samples/`, then pushed.
 78. **Resource fields meaning:** "when i said fields i meant areas like water in an ocean ore in rock chemicals near volcanos, for everything". A resource field is the place where a resource is naturally found on a world: water in oceans, ore in rock, chemicals near volcanoes. This holds for every resource.
@@ -1604,3 +1707,6 @@ tf1 ...} ... in the viewer". Found in the code: each page went to the viewer's r
 767. "okay the glow and neon ness on the gasses is abit much and im still only seeing blue pink and red where are the literal 100s of other chemical and elemental colors. and like i said they are too birght and neony when up close to them i like the birghtness and look of the further way ones currently are when in the galaxy, the last pic i took highlights this where im looking up close at a galaxy and near me nebula are very birhgt and neon but further away they are dim can we keep them a constant more dim  even when up close and also have the full chemical and elemenetal range of colors and whey are they all the same sicze and shape whats up with that": up close a nebula's points added up at full brightness, far off each was dimmed by its size on screen: it is now drawn at a glow kept near and far (content/nebulas.dnat glow; the far look, never brighter close in), each colour a glowing gas's, part of its pure line colour toward its brightness (colour-share), never a neon tube. The gas itself does glow mostly in a few lines (hydrogen's red and pink, oxygen's teal, H-beta's blue); the range comes from what its light goes through and what lights it, which had not been there: each nebula's own dust dims blue more than red (dust-av, 0 to 3 magnitudes: the same gas orange, gold, brown or rust), its dust scatters its own star's light in that star's colour (starlight-share, star-k 3,500 to 40,000 K), its lighting strays past its kind's range (some oxygen's green-teal, some nitrogen's and sulfur's deep red, helium's yellow, neon's violet), and a reflection nebula is its own star's light scattered (blue-white to gold), its dive every element by count. Every cloud its own stretch on three axes, its own tilt and its own number of knots; planetary nebulae round, elliptical, rings or two-lobed hourglasses; sizes as before by kind. In 0.1.5.
 768. "i took some pics, galaxies when standing on a palnet and looking up have just white dots out lineing pecks of light so everything lookes really when but the midrandge galaxies that eappear like the scrren shoots look out of place and real pixilly and not true color as these were taken from the palnets surface": the shots showed other galaxies at middle distance, a face-on one round its black hole's shadow and an edge-on one a line, each drawn as its 2,500 stand-in stars, every one a glow 0.6% of the galaxy's size while they lie about 2% apart: hard specks with black between them, white as most stars are. A galaxy seen from outside now has its stars' glows grown till they meet their neighbours (about two and a half times their spacing on screen, at most twelve times), each dimmed by as much as it grew so its light is the same: one soft shape in its own blended colours, its heart and disc, never white specks; the galaxy you are in keeps its stars as points. In 0.1.5.
 769. "she crashed at attomic scale sis the file save of the clip or was it lost there awas alot of tearing and screen weirdness and shit down there at sub levels before atoms" / "then the trillions of electrons furst apperaring fucked it": the clip was saved (11,993 pictures, its records attached), only its last frames lost. Windows had reset the graphics card (0x887A0005) as the electrons' clouds appeared over 11,882 atoms of a water-ice crystal: they were capped at four million points a frame, but each point is a glow at least 0.28% of the view across (about 130 pixels on a 4K screen), over 500 million pixels a frame. They are now capped by the pixels they paint (sixty million a frame at full GPU use, by the GPU setting), fewer points to each orbital as the atoms crowd. The supernovae, worked out every frame down there (a third of each frame) though no sky shows inside a solid, are skipped while the sky is gone; and your coordinates' height is from the ground (in the matter, your height over the grain), never from sea level. In 0.1.5.
+770. "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods)..." / "goes in with the whole god life and synthetic life fighting for control" / "and use ask me questions to fill in all the balcnks like how each will have its ouwn unique advantages and disadvanctages tailer throughout the full sturcture of the game/simulation": five rounds of questions, every answer in Round 24 above. Synthetic life comes from life's own tech, assimilates, and spreads like intelligent life. Its goals and wants are procedural, from benevolent to wiping out all life. The one rule is read right (powers affect life, never control it), and souls are read right (only natural death feeds a god; murder by a thinking killer pays nothing). The machine-loving god is fed by power from their stars, and the Dark Harvest becomes that god's path. In multiplayer, imbalances are moments when every player chooses a side, rivals in one galaxy. Four new top-100 lists. The visual upgrade and the UI are planned, split between Unity Universe (the sterile physical engine) and Unity DNA-AND (life, DNA, the UI and information design), with no work started yet. Written through the design, the roadmap, the TODO, the players' wiki, the builders' wiki and the readme.
+771. Round 25: the visual upgrade is an engine revamp first, "the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move", the look from the physics ("star burst and glare and fog and weeathert and smoek and fire and heat and plasmea of stars being buring hydrogne and fusdsion and fission laws"), "30 fps is fine", and the UI fully customizable ("movable hotbars and tool bars", a journal like the wiki to drag powers and tools out of as widgets, transparency, placement, templates, saved layouts). Unity Universe drafts the engine plan; written into ROADMAP R23 and R24 and the TODO.
+772. Round 26: the revamp's questions answered. Time by relativity ("relitivity, hear gravity time slows down"), "Whatever it takes" for size, the stages in the order of creation ("and god said: "Let there be light" ... just follow the instruction in creation genisis"), and exact replay ("Yes, exact (Recommended)"). Written into docs/ENGINE-REVAMP.md and ROADMAP R23.

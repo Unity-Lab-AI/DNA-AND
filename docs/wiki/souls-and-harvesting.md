@@ -1,6 +1,6 @@
 # 👻 Souls & Harvesting
 
-> *Every living thing is a little bit of power. Every death, a little more.*
+> *Every living thing is a little bit of power. Every natural death, a little more. Murder, nothing at all.*
 
 [🏠 Wiki home](README.md) · [God Powers](god-powers.md) · [Leaderboard](leaderboard-and-genebank.md)
 
@@ -33,9 +33,20 @@ You can [harvest](glossary.md#harvest "Reaping living things directly for souls"
 
 ## 🌋 Way 3 — Disasters
 
-Big deaths make big souls. A volcano going off under a city gives you **lots** of souls in one go.
+Big deaths make big souls. A volcano going off under a city gives you **lots** of souls in one go. A disaster is natural death, even one you set off.
 
 > 😈 *Yes, really. You're that kind of god — if you want to be.*
+
+---
+
+## <a id="the-rule-of-souls"></a>⚖️ The rule of souls: natural death feeds you, murder doesn't
+
+| | |
+|---|---|
+| 🌿 **Natural death pays** | Old age above all: life has to thrive and die naturally to feed you. Even a bad death is natural: prey killed for dinner, a predator killing dinner, sickness, a disaster. Reaping your life by hand is a big part of the game, and it pays. |
+| 🔪 **Murder pays nothing** | When a thinking killer kills, it's murder, and no god is fed: intelligent life killing intelligent life, or [synthetic life](synthetic-life.md "Life's machines: helpful, rogue, or wiping out all life") killing anything alive. Violence doesn't give god power. |
+| 🤖 **God's bane** | Synthetic life kills life, and none of it feeds you. A machine-held world gives no souls at all. |
+| ⚙️ **The other currency** | A god who takes the machine-loving line is fed by **power from their stars** instead: the energy their machines harvest. See [Synthetic Life](synthetic-life.md#the-machine-loving-god "The god who loves the machines more than life"). |
 
 ---
 
@@ -53,7 +64,7 @@ In the endgame, harvesting becomes intelligent life's own goal. Like a virus, ad
 
 ## 💰 100 ways souls come to you
 
-Souls come from **life itself**, from **death**, from **your own harvesting**, from **disasters**, and in the end from the **civilizations that harvest for you**. Milestones give none.
+Souls come from **life itself**, from **natural death**, from **your own harvesting**, from **disasters**, and in the end from the **civilizations that harvest for you**. Milestones give none, and murder gives none. The ways murder used to pay are kept here, marked, so you know what feeds you and what only costs you life.
 
 ### 🌱 Life gives them off (1–20)
 
@@ -80,7 +91,7 @@ Souls come from **life itself**, from **death**, from **your own harvesting**, f
 | 19 | **Colonies on other worlds** | Souls from new planets |
 | 20 | **Galactic civilizations** | Whole galaxies of minds |
 
-### 🩸 Death pays (21–40)
+### 🩸 Death pays, murder doesn't (21–40)
 
 | # | Source | How it pays |
 |---|---|---|
@@ -92,14 +103,14 @@ Souls come from **life itself**, from **death**, from **your own harvesting**, f
 | 26 | **Extinction** | A whole species, all at once |
 | 27 | **Mass die-offs** | When the oxygen or the food runs out |
 | 28 | **Hunting by thinking species** | Their kills pay you too |
-| 29 | **Murder** | Intelligent deaths pay the most |
-| 30 | **Executions** | Killed by their own rulers |
-| 31 | **Sacrifice** | Given to you on purpose |
-| 32 | **Battles** | Armies of souls |
-| 33 | **Sieges** | Cities starved out |
-| 34 | **World wars** | Souls on a terrible scale |
-| 35 | **Genocide** | One people wiped out by another |
-| 36 | **Civil wars** | They kill their own |
+| 29 | **Murder** | **Murder: pays nothing.** A thinking killer feeds no god |
+| 30 | **Executions** | **Murder: pays nothing.** Killed by their own rulers |
+| 31 | **Sacrifice** | **Murder: pays nothing.** Given to you on purpose, and it still feeds nothing |
+| 32 | **Battles** | **Murder: pays nothing.** Armies of lost life |
+| 33 | **Sieges** | **Murder: pays nothing.** Cities starved out |
+| 34 | **World wars** | **Murder: pays nothing.** Life lost on a terrible scale |
+| 35 | **Genocide** | **Murder: pays nothing.** One people wiped out by another |
+| 36 | **Civil wars** | **Murder: pays nothing.** They kill their own |
 | 37 | **Accidents** | Mines, ships, machines |
 | 38 | **Self-destruction** | A civilization's last gift |
 | 39 | **Colony deaths** | Lost settlers on far worlds |
@@ -161,7 +172,7 @@ Souls come from **life itself**, from **death**, from **your own harvesting**, f
 |---|---|---|
 | 81 | **Hunting parties** | Their hunts feed you |
 | 82 | **Offerings** | Gifts left at the altar |
-| 83 | **Sacrifice rites** | Kingdoms make it law |
+| 83 | **Sacrifice rites** | **Murder: pays nothing.** Kingdoms make it law |
 | 84 | **Farming** | Whole fields of life |
 | 85 | **Herding** | Animals raised to die |
 | 86 | **Fishing fleets** | Emptied seas |
@@ -169,7 +180,7 @@ Souls come from **life itself**, from **death**, from **your own harvesting**, f
 | 88 | **Mining** | Land torn open |
 | 89 | **Factories** | Industrial harvests |
 | 90 | **Slaughterhouses** | Death on a production line |
-| 91 | **War industry** | Wars that never end |
+| 91 | **War industry** | **Murder: pays nothing.** Wars that never end |
 | 92 | **Labs** | Life grown and destroyed in bulk |
 | 93 | **Gene farms** | Designed life, harvested |
 | 94 | **Terraforming** | Whole planets reshaped |
@@ -182,7 +193,7 @@ Souls come from **life itself**, from **death**, from **your own harvesting**, f
 
 ---
 
-> 🩸 **Darker still:** civilizations also harvest for you through madness, plague, war, cruel laws, sacrifice, slavery and world grinders. See [The Dark Harvest](dark-harvest.md "100 cruel methods, matrixed by era").
+> 🩸 **Darker still:** madness, plague, war, cruel laws, sacrifice, slavery and world grinders feed no life-god. They are the path of the god who loves the machines. See [The Dark Harvest](dark-harvest.md "100 cruel methods: the machine-loving god's path").
 
 ---
 
@@ -194,10 +205,10 @@ Your [leaderboard](leaderboard-and-genebank.md) score is:
 
 So a thriving galaxy *and* a ruthless harvest both count.
 
-🧠 **Intelligent deaths give the most souls.** And harvesting shows as a **visible glow**: if intelligent life nearby spots it, they get scared.
+🧠 **Thinking species give off the most souls while they live, and pay at their natural death.** When they murder, nothing. And harvesting shows as a **visible glow**: if intelligent life nearby spots it, they get scared.
 
 ---
 
 ## 🔗 See also
 
-[God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
+[God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Synthetic Life](synthetic-life.md "Life's machines and the fight for control") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)

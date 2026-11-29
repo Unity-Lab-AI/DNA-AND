@@ -2,10 +2,12 @@
 title: R11 · God mode + Souls
 status: partial
 sources: [docs/DESIGN.md (rounds 1-4), docs/POWERS.md, docs/ROADMAP.md#R11]
-last-verified: fdaea69
+last-verified: 99edb4d
 ---
 
 # ⚡ R11 · God Mode + Souls
+
+> **The one rule, read right (DESIGN Round 24):** your powers affect life, they never control it. "you can effect life with your powers i just meant u cant tell them what to do"
 
 > "think populous form back in the day but gneological twists" · "only every nudge evrything but u get the power of god to basicly do everything peopel attribute god doing."
 
@@ -14,7 +16,9 @@ last-verified: fdaea69
 |---|---|
 | 🌱 Living things | Slowly give off Souls. More life means more Souls |
 | 🫳 Harvesting by hand | Fast, but it kills the life there. "its slow and freaks out intelligent life if seen" |
-| 🌋 Disasters | Mass death gives lots of Souls: "a volcano kicking off a city will make lots of souls" |
+| 🌋 Disasters | Mass death gives lots of Souls: "a volcano kicking off a city will make lots of souls" (natural death, even when you set it off) |
+| 🔪 Murder | Pays nothing: a thinking killer, intelligent or synthetic, feeds no god. "only intelligent life murder doesnt pay" (DESIGN Round 24) |
+| ☀️ Power from their stars | The machine-loving god's currency, from what their machines harvest (R22) |
 | 🏛️ Intelligent life | Later on, it harvests for you. In the endgame, it harvests for its own needs |
 
 ## ⚡ The 100 powers

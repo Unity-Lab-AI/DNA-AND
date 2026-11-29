@@ -1,6 +1,6 @@
 # 🤝 Multiplayer
 
-> *Two gods. One galaxy. One goal.*
+> *Many gods. One seed universe. Choose your side.*
 
 [🏠 Wiki home](README.md) · [Controls](controls.md) · [Leaderboard & Genebank](leaderboard-and-genebank.md)
 
@@ -39,9 +39,11 @@ You see every player's cursor in real time, each in its own color.
 
 ---
 
-## 🎯 One goal
+## 🎯 One galaxy, and the sides
 
-Everyone works toward the same galaxy. Life you all grow, and life you all harvest, builds one shared story.
+Everyone plays in the same seed universe, set by the host. Life you all grow, and life you all harvest, builds one shared story.
+
+⚖️ **Then the sides.** When life and [synthetic life](synthetic-life.md "Life's machines and the fight for control") reach imbalances, every player decides which side they want to be on. Benevolent AI is good, destructive life is bad, and there's everything in between. Players on opposite sides are **rivals in one galaxy**. Whenever one side is left after both have been in play, each god chooses which side to stick with.
 
 ---
 

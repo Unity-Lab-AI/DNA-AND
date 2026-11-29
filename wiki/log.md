@@ -20,7 +20,7 @@ Append-only. Newest at the bottom.
 
 ## 2026-11-05 — Art style samples planned
 
-- Added R4.5: 3 samples × 3 styles for every subject before any style is locked in. The styles are RimWorld-like, Populous-like and Stardew-like, all light on the GPU.
+- Added R4.5: 3 samples × 3 styles for every subject before any style is locked in. The styles are top-down, DNA-AND style and pixel, all light on the GPU.
 
 ## 2026-11-05 — Flocking and tree of life
 
@@ -96,7 +96,7 @@ Append-only. Newest at the bottom.
 
 ## 2026-11-05 — Sample sets 1–4 approved, art style locked
 
-- Populous-like is the art style for everything. The RimWorld-like and Stardew-like styles were dropped, and their code removed.
+- DNA-AND style is the art style for everything. The top-down and pixel styles were dropped, and their code removed.
 - Sets 1–4 (galaxies, solar systems, stars, planets with gas giants) are approved. The keeper pictures are in `docs/samples/`.
 - The renderer now has depth, solid faceted ground, glowing air, see-through clouds and water, and planets with detail from orbit down to micrometres.
 - `r04-renderer.md` is verified against the code.
@@ -327,3 +327,4 @@ Append-only. Newest at the bottom.
 - 2026-11-10 (the stack overflow that closed the tour: the basins and the ice line, the grain size and the ground, in 0.1.5): DESIGN 751.
 - 2026-11-10 (the orbitals' unplaced points drawn as rainbow discs, and the tour paused by F8, in 0.1.5): DESIGN 752.
 - 2026-11-10 (the sky gone inside a solid below a micrometre: nothing of space behind an atom, in 0.1.5): DESIGN 753.
+- 2026-11-29 (synthetic life and the fight for control, the one rule and souls read right, R22 planned; R23 visual upgrade and R24 UI planned): DESIGN 770.
