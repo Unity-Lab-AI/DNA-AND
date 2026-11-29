@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0198 power effects you can see (cinematic casts; the user: "load the tool bar with some powers and use them u have god mode god in tour to be cenematic and show off"): on power.applied draw it at its spot by area and strength, a few seconds: lightning bolts with flash; storm; fire; cold/snow; rain; quake/volcano; life nudges as coloured ground waves; reap a dark sweep with souls rising; the rest by group; a spark of light on life.sparked. 30 fps at 4K. Lightning and reap first.
 
 
 
@@ -15,6 +14,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0198 power effects you can see (cinematic casts; the user: "load the tool bar with some powers and use them u have god mode god in tour to be cenematic and show off"): on power.applied draw it at its spot by area and strength, a few seconds: lightning bolts with flash; storm; fire; cold/snow; rain; quake/volcano; life nudges as coloured ground waves; reap a dark sweep with souls rising; the rest by group; a spark of light on life.sparked. 30 fps at 4K. Lightning and reap first. [DONE 08c5384]
 - #0193 the tour draws its own texts with OwnTexts off (the user's "double layered" complaint in tour mode): find why, fix. [CLOSED: not ours, #0196]
 - (from the game's TODO, physics-dynamo, picked per #0189) "the field shapes auroras and radiation at the surface": auroras drawn over a world with a magnetic field (PlanetCore.Field): glowing curtains round its magnetic poles, on its night side, as strong as its field and its star's wind; none on a world without a field. [DONE 8c795de]
 - #0187 our own icons for the god's screen: Ui2D.Icon(name, x, y, size, r,g,b,a), drawn from scratch, crisp at any size, thin lines and a little glow, for the power groups, the hand tools, the machine god groups and the menu's items. [DONE 9e91064]

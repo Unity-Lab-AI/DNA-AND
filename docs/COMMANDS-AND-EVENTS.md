@@ -57,6 +57,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
 | `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
 | `death` cause `held-by-machines` | a death on a world machines outnumber life on | Souls: pays nothing |
+| `harvest.reaped` / `life.sparked.at` | body frame id, x, y, z (and area, strength for the reaping) | Unity Universe draws them (the reaping's dark sweep, the spark's light) |
 | `synthetic.census` | body frame id, machines (crowds), years stepped | A machine god's power from their stars |
 | `player.sided` | player, side (0 life, 1 machines) | The HUD, the journal |
 | `synthetic.cyborg` | body frame id, machine kind | The journal |

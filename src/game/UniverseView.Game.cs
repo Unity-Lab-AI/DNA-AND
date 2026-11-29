@@ -66,6 +66,7 @@ namespace DnaAnd.Shell
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
             if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D)) return "no life could start there";
+            events.Emit(c.Tick, "life.sparked.at", WorldValue.OfId(body), WorldValue.Of(c.Args[1].D), WorldValue.Of(c.Args[2].D), WorldValue.Of(c.Args[3].D));   // (seen: the spark of light where life begins)
             events.Emit(c.Tick, "life.sparked", WorldValue.OfId(body), WorldValue.Of((long)PlanetLife.RegionAt(c.Args[1].D, c.Args[2].D, c.Args[3].D)));
             return null;
         }
@@ -86,6 +87,7 @@ namespace DnaAnd.Shell
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
             life.Reap(c.Args[1].D, c.Args[2].D, c.Args[3].D, (int)Math.Max(1, Math.Min(8, c.Args[4].L)));
+            events.Emit(c.Tick, "harvest.reaped", WorldValue.OfId(c.Args[0].Id), WorldValue.Of(c.Args[1].D), WorldValue.Of(c.Args[2].D), WorldValue.Of(c.Args[3].D), WorldValue.Of(c.Args[4].L), WorldValue.Of(5L));   // (seen: Unity Universe draws the reaping)
             return null;
         }
 

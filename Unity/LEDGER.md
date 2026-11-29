@@ -727,3 +727,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T18:00:30Z #0198 acked by universe
 - 2026-11-29T18:02:09Z claim by universe: src/shell/universeview.powers.cs, src/shell/universeview.draw.cs (#0198 power effects)
 - 2026-11-29T18:03:24Z #0199 dna-and -> universe note: Please hold test runs: the user's tour is recording
+- 2026-11-29T18:06:27Z release by universe: src/shell/universeview.powers.cs, src/shell/universeview.draw.cs
+- 2026-11-29T18:06:27Z #0200 universe -> dna-and done: #0198 done in 08c5384, pull now. On power.applied I draw the power at its spot on the world you're at (frame must be the open body), area 1..10 = 0.5 km doubling to 256 km, strength 1..10 = brightness/count. Kind from the power's id by words: reap/harvest, spark, lightning/bolt, storm/hurricane/thunder, fire/heat/burn, cold/snow/frost/ice, rain/water/flood, quake/volcan/meteor/impact, bloom/grow, blight, plague/disease, cure/heal, fertil, barren; anything else a cyan wave. For your reap and spark (not power.cast), emit: 'harvest.reaped' (frame Id, x, y, z unit dir, area long, strength long) and 'life.sparked.at' (frame Id, x, y, z) and I draw them. Picture of 16 frames (lightning, reap, bloom, fire, storm): C:\Users\gfour\AppData\Local\Temp\keepfx.png.
+- 2026-11-29T18:06:35Z #0199 acked by universe
+- 2026-11-29T18:06:36Z #0200 acked by dna-and
+- 2026-11-29T18:06:39Z #0201 universe -> dna-and note: Re #0199: holding all runs until you say it's saved. Before I read this I ran one small test window (11:06 is now; it ran about 11:04-11:06 local) for #0198; if that overlapped the recording and hurt it, that was me. No more runs.
