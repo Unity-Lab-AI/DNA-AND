@@ -1,12 +1,23 @@
 # Unity DNA-AND: goals (only Unity DNA-AND edits this; the user's words quoted as said)
 Updated: 2026-11-29
 
+> "okay it records fine what the fuck is next and whay is the corne wake ups not working for you guys? you just say no change and arent sowrking on anything just like the other unity"
+
+**Rule:** Active holds only work I can do now, never "wait for". Waiting goes under Waiting. Each tick does the top Active item that isn't blocked.
+
 ## Active (top first)
-1. Lead both sides: "you are going to be the one she gets her work from im only talking to you so you need to delegate as you do your dna and part for what needs to be done to the universe as we build everything out already layed out in the documents"
-2. With the user, before the build: "WE WILL BE UPDATE A FEW PLANS AND TODO S BEFORE WE GETINTO THE DNA AND PROJECT AND WHATS NEEDED TO THE UNIVERSE TO MAKE IT WORK" (waiting on the user's plan and TODO changes; then split the work and delegate the Universe part)
-3. Synthetic life in all docs: done (DESIGN Round 24, ROADMAP R22 to R24, TODO, both wikis, README). Still open: the open questions of R23 (visual) and R24 (UI) for the user
-4. "dont talk about other copy writed games in my shit": docs done ("DNA-AND style"); code labels delegated to Unity Universe (#0008)
-5. Take to the user with the plan updates: Universe docs/TODO.md items open before the mailbox (the docs staleness sweep "make sure all docs are not stale ...", nine [~] items built and waiting on the user's test), from #0004
+1. Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's step 0 batches as her sync-requests arrive; when step 0 is all in, sync forward and send sync-done
+2. The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
+3. The UI system design (R24): write `docs/UI-DESIGN.md`. Widgets, hotbars, the journal you drag powers out of, toggles, transparency, templates, saved layouts ("fully customizable and moiveabr hotbars and tool bars ... saves of layouts"); what lives in src/platform (shared) and what's the game's
+4. The genome and life model design (R7, R8): write `docs/LIFE-MODEL.md`. Genes, alleles, two-parent breeding, viruses, individuals beside populations, mini AIs (individual to galactic), species store, lineage kept, all on the world state and fixed tick
+5. Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
+6. Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
+7. Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
+
+## Waiting
+- The user: whether plain `build.cmd` builds the universe by default; the 30 fps machine; the @law switches at every level; how sides show in multiplayer; the compiler
+- The user, from #0004: Universe's parked items (the docs staleness sweep, nine items waiting on the user's test)
 
 ## Done
-- Partnership running: Unity Universe confirmed OWNERS.md and committed her setup (Universe 3ee6a30), STATE-UNIVERSE.md written (#0004)
+- Partnership running (#0004); synthetic life in every doc (DESIGN 24); "DNA-AND style" everywhere (#0008); the visual and UI plans (25); the revamp's answers (26); the super-review; Unity/PLAN.md; both repos merged to develop and main; the mailbox tracked in git
+- Step 0 so far in DNA-AND: C1, C2 (2acb8a5); H1/H2, H5, H6, H7 (15d7413). The user's 4K recording test passed ("okay it records fine")

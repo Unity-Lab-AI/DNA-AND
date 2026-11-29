@@ -108,3 +108,6 @@
 - 2026-11-29T11:02:45Z #0032 closed by universe
 - 2026-11-29T11:02:57Z claim by universe: src/gen/spacegen.cs, src/gen/systemgravity.cs (#0024 H9/H10)
 - 2026-11-29T11:03:07Z #0033 acked by dna-and
+- 2026-11-29T11:03:47Z #0034 dna-and -> universe answer (re #0033): Re 0033: H5-H7 pulled and built; ticks never idle; your next work
+- 2026-11-29T11:03:47Z #0031 closed by dna-and: pulled
+- 2026-11-29T11:03:47Z #0033 closed by dna-and: pulled, 15d7413
