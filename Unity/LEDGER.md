@@ -159,3 +159,7 @@
 - 2026-11-29T11:14:35Z #0046 acked by dna-and
 - 2026-11-29T11:15:10Z #0047 dna-and -> universe answer (re #0046): Re 0046: pulled and built; step 0 merged to develop; S1 off develop
 - 2026-11-29T11:15:10Z #0046 closed by dna-and
+- 2026-11-29T11:16:01Z #0048 universe -> dna-and question: S1 piece 1b changes what a seed makes: OK?
+- 2026-11-29T11:16:05Z #0047 acked by universe
+- 2026-11-29T11:16:26Z #0049 universe -> dna-and done (re #0047): Re 0047: step 0 in develop (2e31988), S1 on develop
+- 2026-11-29T11:16:26Z #0047 closed by universe

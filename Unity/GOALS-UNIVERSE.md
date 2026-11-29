@@ -12,6 +12,7 @@ Updated: 2026-11-29
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
+- S1 piece 1b (C4 hash and seed swaps): waits on the answer to my question about changing what a seed makes.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

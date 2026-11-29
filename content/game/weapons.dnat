@@ -1,0 +1,288 @@
+# DNA-AND content · weapons (list 66)
+# Real seeds: weapons of human history in the order they came, each tied to the age that brings it
+# (content/game/ages.dnat, by number). Killings by weapons between thinking peoples are murder: they feed no god
+# (DESIGN Round 24). researched: the history of warfare and arms (the Palaeolithic hunt, the Bronze and Iron Ages,
+# the classical and medieval worlds, gunpowder, industrial and modern war).
+# The generators invent the rest of the 100 for each species in its own image (LAW 14). Spec: docs/CONTENT-FORMAT.md
+
+# ── Stone and wood ──
+
+@weapon club
+name: Club
+real: yes
+age: 1
+says: a heavy branch or bone swung by hand
+
+@weapon thrown-stone
+name: Thrown stone
+real: yes
+age: 1
+says: the first weapon that strikes from a distance
+
+@weapon wooden-spear
+name: Wooden spear
+real: yes
+age: 2
+says: a fire-hardened point on a long shaft
+
+@weapon stone-tipped-spear
+name: Stone-tipped spear
+real: yes
+age: 8
+says: a flaked stone point bound to a shaft
+
+@weapon sling
+name: Sling
+real: yes
+age: 8
+says: a cord pouch that hurls stones fast and far
+
+@weapon bow
+name: Bow
+real: yes
+age: 10
+says: a bent stave that stores the pull and looses an arrow
+
+@weapon boomerang
+name: Throwing stick
+real: yes
+age: 10
+says: a curved stick thrown to bring down birds and small game
+
+# ── Metal ──
+
+@weapon copper-dagger
+name: Copper dagger
+real: yes
+age: 21
+says: the first metal blade
+
+@weapon chariot
+name: Chariot
+real: yes
+age: 22
+says: a light wheeled platform for archers and spearmen
+
+@weapon bronze-sword
+name: Bronze sword
+real: yes
+age: 25
+says: a long cast blade for close fighting
+
+@weapon composite-bow
+name: Composite bow
+real: yes
+age: 26
+says: horn, wood and sinew laminated into a short, strong bow
+
+@weapon shield
+name: Shield
+real: yes
+age: 26
+says: a carried wall of hide, wood or bronze
+
+@weapon iron-sword
+name: Iron sword
+real: yes
+age: 32
+says: a cheaper, tougher blade that armed whole armies
+
+@weapon pike
+name: Pike
+real: yes
+age: 36
+says: a very long spear held in packed ranks
+
+@weapon siege-ladder
+name: Siege ladder
+real: yes
+age: 36
+says: ladders and towers to climb city walls
+
+@weapon catapult
+name: Catapult
+real: yes
+age: 38
+says: twisted rope or a counterweight that throws stones at walls
+
+@weapon war-galley
+name: War galley
+real: yes
+age: 39
+says: a rowed ship with a ram
+
+# ── Middle ages ──
+
+@weapon crossbow
+name: Crossbow
+real: yes
+age: 43
+says: a bow on a stock, drawn by machine, easy to learn
+
+@weapon chain-mail
+name: Chain mail
+real: yes
+age: 43
+says: armour of linked iron rings
+
+@weapon longbow
+name: Longbow
+real: yes
+age: 44
+says: a tall bow that pierces armour at range
+
+@weapon trebuchet
+name: Trebuchet
+real: yes
+age: 44
+says: a counterweighted throwing arm that breaks castles
+
+@weapon plate-armour
+name: Plate armour
+real: yes
+age: 50
+says: shaped steel plates over the whole body
+
+# ── Gunpowder ──
+
+@weapon fire-lance
+name: Fire lance
+real: yes
+age: 48
+says: a tube of powder on a spear that spits flame and shot
+
+@weapon cannon
+name: Cannon
+real: yes
+age: 48
+says: a metal tube that throws iron balls by powder
+
+@weapon musket
+name: Musket
+real: yes
+age: 54
+says: a long gun fired from the shoulder
+
+@weapon warship
+name: Ship of the line
+real: yes
+age: 55
+says: a sailing ship with rows of cannon
+
+@weapon rifle
+name: Rifle
+real: yes
+age: 61
+says: a grooved barrel that spins the shot for accuracy
+
+# ── Industry and the world wars ──
+
+@weapon machine-gun
+name: Machine gun
+real: yes
+age: 66
+says: a gun that fires as long as the trigger is held
+
+@weapon ironclad
+name: Ironclad
+real: yes
+age: 66
+says: a steam warship armoured in iron
+
+@weapon dynamite
+name: Dynamite
+real: yes
+age: 66
+says: a stable high explosive
+
+@weapon poison-gas
+name: Poison gas
+real: yes
+age: 76
+says: chemicals that choke and burn from the air
+
+@weapon tank
+name: Tank
+real: yes
+age: 76
+says: an armoured, tracked, gun-carrying machine
+
+@weapon warplane
+name: Warplane
+real: yes
+age: 76
+says: aircraft that fight and bomb
+
+@weapon submarine
+name: Submarine
+real: yes
+age: 76
+says: a warship that hunts beneath the waves
+
+@weapon atomic-bomb
+name: Atomic bomb
+real: yes
+age: 78
+says: a bomb of split atoms that ends a city
+
+# ── The modern world and after ──
+
+@weapon guided-missile
+name: Guided missile
+real: yes
+age: 80
+says: a rocket that steers itself to its target
+
+@weapon hydrogen-bomb
+name: Hydrogen bomb
+real: yes
+age: 80
+says: a fusion bomb a thousand times an atomic one
+
+@weapon spy-satellite
+name: Spy satellite
+real: yes
+age: 81
+says: an eye in orbit over every enemy
+
+@weapon cyber-weapon
+name: Cyber weapon
+real: yes
+age: 83
+says: code that breaks machines and networks
+
+@weapon gene-weapon
+name: Gene weapon
+real: no
+age: 85
+says: a disease built to strike one kind of DNA
+
+@weapon war-robot
+name: War robot
+real: no
+age: 88
+says: a machine that chooses and kills on its own
+
+@weapon grey-goo
+name: Grey goo
+real: no
+age: 90
+says: self-copying machines that eat everything
+
+@weapon kinetic-strike
+name: Kinetic strike
+real: no
+age: 95
+says: rocks or rods dropped from orbit at killing speed
+
+@weapon antimatter-bomb
+name: Antimatter bomb
+real: no
+age: 96
+says: matter and its opposite meeting all at once
+
+@weapon world-grinder
+name: World grinder
+real: no
+age: 98
+says: a Dyson-powered machine that eats whole worlds (the Dark Harvest)

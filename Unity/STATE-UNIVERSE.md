@@ -1,8 +1,10 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/step0-gpu-fixes (both remotes)   Last commit: 335b9b5 grown records held to records
-Now: S1 piece 1, deterministic maths and RNG per frame
+Branch: feature/s1-the-deep (off develop 2e31988, both remotes)   Last commit: 6af24db DetMath
+Now: S1 piece 1b waits on the question about changing what a seed makes; meanwhile the review medium items
 Done lately:
+- step 0 merged to develop 2e31988 (both remotes)
+- 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
 - 335b9b5 fixed my C2 regression (nebulae and orbitals cut to one point a record)
 - step 0 done: H11 4712edb, H12 90634c1, culture d87d4bc; sync-request sent
 - 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
