@@ -55,6 +55,8 @@ namespace DnaAnd.Sim
         public double RegionSea(int i) { return _wet[i]; }
         /// <summary>Plant-like life and early microbes on the whole planet (crowds), for the air.</summary>
         public double Producers, Microbes;
+        /// <summary>How much life (not machines) there is on the planet, in crowds, as of the last step.</summary>
+        public double LifeCrowds { get; private set; }
         public const double LightningCost = 4;                     // Lightning is tier 4: tier x area (one strike) x strength (1)
         /// <summary>Living things give off Souls slowly: this many a year for every crowd of life (a starting value, to be balanced).</summary>
         public const double SoulsPerCrowdYear = 5e-11;
@@ -277,6 +279,7 @@ namespace DnaAnd.Sim
             var order = new List<int>(All.Keys); order.Sort();
             foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; if (sp.G.Synth == 1) { Machines += sp.Total; continue; } crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
             foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); if (Events != null) Events.Emit(EventTick, "species.extinct", WorldValue.OfId(Frame), WorldValue.Of((long)id)); }
+            LifeCrowds = crowds;
             MakeMachines();
             Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
@@ -602,7 +605,8 @@ namespace DnaAnd.Sim
         {
             if (Events == null || crowds <= 0) return;
             long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
-            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of(_cause));
+            string cause = _cause != "murder" && Machines > LifeCrowds ? "held-by-machines" : _cause;   // (a world the machines hold gives off no souls)
+            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of(cause));
         }
 
         /// <summary>The system this planet's star is: when it dies the planet's life dies with it.</summary>

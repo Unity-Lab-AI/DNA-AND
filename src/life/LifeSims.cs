@@ -85,6 +85,28 @@ namespace DnaAnd.Sim
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
                 l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }
+            Balance(w, tick);
+        }
+
+        // the share of synthetic life against life in each galaxy (its open worlds summed): crossing a quarter, a half or three
+        // quarters, up or down, is said as imbalance(galaxy, share), and the players answer with their sides (docs/SYNTHETIC-MODEL.md 7)
+        private readonly SortedDictionary<ulong, int> _band = new SortedDictionary<ulong, int>();
+        private void Balance(WorldState w, long tick)
+        {
+            var life = new SortedDictionary<ulong, double>(); var machines = new SortedDictionary<ulong, double>();
+            foreach (var kv in _lives)
+            {
+                var sys = w.Get(kv.Value.System); ulong gal = sys != null && sys.Parent != null ? sys.Parent.Id : kv.Value.System;
+                double a; life.TryGetValue(gal, out a); life[gal] = a + kv.Value.Life.LifeCrowds;
+                machines.TryGetValue(gal, out a); machines[gal] = a + kv.Value.Life.Machines;
+            }
+            foreach (var kv in life)
+            {
+                double m = machines[kv.Key], t = m + kv.Value; if (t <= 0) continue;
+                double share = m / t; int band = share >= 0.75 ? 3 : share >= 0.5 ? 2 : share >= 0.25 ? 1 : 0, was;
+                _band.TryGetValue(kv.Key, out was);
+                if (band != was) { _band[kv.Key] = band; w.Events.Emit(tick, "imbalance", WorldValue.OfId(kv.Key), WorldValue.Of(share)); }
+            }
         }
 
         /// <summary>Every world's life, in frame order ("LIFS" v1): frame, star system, years stepped, its LIFE chunk.</summary>
@@ -94,17 +116,19 @@ namespace DnaAnd.Sim
             o.Write(_lives.Count + _waiting.Count);
             foreach (var kv in _lives) Write(o, kv.Key, kv.Value.System, kv.Value.Stepped, kv.Value.Life.Save());
             foreach (var kv in new SortedDictionary<ulong, Chunk>(_waiting)) { o.Write(kv.Key); Raw(o, kv.Value); }
+            o.Write(_band.Count); foreach (var kv in _band) { o.Write(kv.Key); o.Write(kv.Value); }
             o.Flush();
-            return new Chunk { Name = "LIFS", Version = 1, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFS", Version = 2, Data = ms.ToArray() };
         }
 
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFS" || c.Version > 1) throw new System.IO.InvalidDataException("not a worlds' life chunk this game can read");
+            if (c.Name != "LIFS" || c.Version > 2) throw new System.IO.InvalidDataException("not a worlds' life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             _lives.Clear(); _waiting.Clear();
             int n = r.ReadInt32();
             for (int i = 0; i < n; i++) { ulong f = r.ReadUInt64(); _waiting[f] = ReadRaw(r); }   // given back as each world opens
+            _band.Clear(); if (c.Version >= 2) { int b = r.ReadInt32(); for (int i = 0; i < b; i++) { ulong g = r.ReadUInt64(); _band[g] = r.ReadInt32(); } }
         }
 
         // a waiting world's life: system, years stepped, then its LIFE chunk
