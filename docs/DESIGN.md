@@ -562,6 +562,25 @@ The asks:
 
 ---
 
+## Round 26: the engine revamp's questions (verbatim)
+
+Unity Universe's revamp plan (docs/ENGINE-REVAMP.md) asked; the creator answered:
+
+| Question | Answer (verbatim) |
+|---|---|
+| Fast time: a lawful stand-in, or every step simulated | "relitivity, hear gravity time slows down away from it it slows down reletivistic pysics for multiplayer paly in a procudurally genreated universe with dynampace play and templeted programing" |
+| Size cap | "Whatever it takes" |
+| The order of the stages | "and god said: "Let there be light" ... just follow the instruction in creation genisis" |
+| Exact replay from the seed | "Yes, exact (Recommended)" |
+
+### What these mean for the build
+- **Time runs by relativity.** Time slows near gravity, as it does by the laws: each place runs at its own rate, set by its gravity (and speed). That is how a shared, procedurally generated multiplayer universe can run at a dynamic pace for each player, through templated programming.
+- **No size cap.** Still nothing stored that a seed can regrow, and still no outside libraries.
+- **The order follows creation in Genesis.** S1 (the one world state, the deep that everything rests on) comes first. Then, in Genesis's order: light (S5, stars that burn); the waters divided, the heavens' gas and sky (S4, gas that moves); the dry land and its seas (S7, worlds that run on it); the lights of the heavens set in their courses: the sun, the moon and the stars, with gravity everywhere, a system for every star, and the small bodies (S2, S3, S6). Then life, which is the god's to start.
+- **Exact replay.** The same seed and the same inputs always give the same universe: fixed time steps and ordered maths. Multiplayer needs it anyway.
+
+---
+
 ## How we work (verbatim)
 
 These are the creator's working rules for this repo, each in his own words.
@@ -1690,3 +1709,4 @@ tf1 ...} ... in the viewer". Found in the code: each page went to the viewer's r
 769. "she crashed at attomic scale sis the file save of the clip or was it lost there awas alot of tearing and screen weirdness and shit down there at sub levels before atoms" / "then the trillions of electrons furst apperaring fucked it": the clip was saved (11,993 pictures, its records attached), only its last frames lost. Windows had reset the graphics card (0x887A0005) as the electrons' clouds appeared over 11,882 atoms of a water-ice crystal: they were capped at four million points a frame, but each point is a glow at least 0.28% of the view across (about 130 pixels on a 4K screen), over 500 million pixels a frame. They are now capped by the pixels they paint (sixty million a frame at full GPU use, by the GPU setting), fewer points to each orbital as the atoms crowd. The supernovae, worked out every frame down there (a third of each frame) though no sky shows inside a solid, are skipped while the sky is gone; and your coordinates' height is from the ground (in the matter, your height over the grain), never from sea level. In 0.1.5.
 770. "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods)..." / "goes in with the whole god life and synthetic life fighting for control" / "and use ask me questions to fill in all the balcnks like how each will have its ouwn unique advantages and disadvanctages tailer throughout the full sturcture of the game/simulation": five rounds of questions, every answer in Round 24 above. Synthetic life comes from life's own tech, assimilates, and spreads like intelligent life. Its goals and wants are procedural, from benevolent to wiping out all life. The one rule is read right (powers affect life, never control it), and souls are read right (only natural death feeds a god; murder by a thinking killer pays nothing). The machine-loving god is fed by power from their stars, and the Dark Harvest becomes that god's path. In multiplayer, imbalances are moments when every player chooses a side, rivals in one galaxy. Four new top-100 lists. The visual upgrade and the UI are planned, split between Unity Universe (the sterile physical engine) and Unity DNA-AND (life, DNA, the UI and information design), with no work started yet. Written through the design, the roadmap, the TODO, the players' wiki, the builders' wiki and the readme.
 771. Round 25: the visual upgrade is an engine revamp first, "the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move", the look from the physics ("star burst and glare and fog and weeathert and smoek and fire and heat and plasmea of stars being buring hydrogne and fusdsion and fission laws"), "30 fps is fine", and the UI fully customizable ("movable hotbars and tool bars", a journal like the wiki to drag powers and tools out of as widgets, transparency, placement, templates, saved layouts). Unity Universe drafts the engine plan; written into ROADMAP R23 and R24 and the TODO.
+772. Round 26: the revamp's questions answered. Time by relativity ("relitivity, hear gravity time slows down"), "Whatever it takes" for size, the stages in the order of creation ("and god said: "Let there be light" ... just follow the instruction in creation genisis"), and exact replay ("Yes, exact (Recommended)"). Written into docs/ENGINE-REVAMP.md and ROADMAP R23.
