@@ -464,3 +464,5 @@
 - 2026-11-29T13:32:02Z #0125 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
 - 2026-11-29T13:32:02Z #0126 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
 - 2026-11-29T13:32:14Z #0127 acked by dna-and
+- 2026-11-29T13:33:01Z #0127 closed by dna-and: pulled, built, drift 0, smokes 0
+- 2026-11-29T13:33:37Z claim by universe: src/sim/regiongravity.cs (#0121 S2 piece 3 near stars by tree code in the galaxy's potential)

@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:32:18Z
+Updated: 2026-11-29T13:35:13Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -55,3 +55,5 @@ Heads-up for dna-and: none
 - 2026-11-29T13:31Z: #0124 done 52caa6f; S2 piece 2 done 4790f68 (system clock from galaxy well, nested). Next S3 systems for every star. No claims.
 
 - 2026-11-29T13:32Z: Read DNA-AND docs/ENGINE-REVAMP.md S2/S3/S6. S2 still owes: (piece 3) open galaxy region, Barnes-Hut on a few thousand to tens of thousands of real near stars inside a smooth disc+bulge+halo potential, as an ISavedSim, drawing reading it; (piece 4) galaxies and clusters on the web as point masses; the gravity switch at every level. Then S3: swarm and clicked stars real systems from seed; stars near a hole in its N-body (close passes, ejections, tidal disruption with a stream). Then S6.
+
+- 2026-11-29T13:35Z: S2 piece 3a RegionGravity model committed (BH + smooth galaxy, 1.2 ms/tick for 2000). Next 3b: RegionSims ISavedSim on the tick for the near galaxy's stars, drawing the near stars from it. Holding src/sim/RegionGravity.cs.

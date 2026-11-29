@@ -37,6 +37,7 @@ namespace DnaAnd.Sim
             l = new Lives { Life = life, Stepped = world.Lived, System = systemFrame };
             Chunk saved;
             if (_waiting.TryGetValue(world.Frame, out saved)) { ReadInto(l, saved); _waiting.Remove(world.Frame); }
+            life.Weather = world.Weather; life.Surface = world.Surface;   // (the world's own weather and ground feed it: upwelling, soil, river mud)
             life.HearStar(w.Events);
             world.Life = life;
             _lives[world.Frame] = l;
