@@ -389,7 +389,7 @@ namespace DnaAnd.Shell
 
             // ── the view's readouts, each in its own place, none over another ──
             OwnTexts = false;
-            var places = new Dictionary<string, object[]> { { "tour", new object[] { T, 0f, 116f } }, { "making", new object[] { T, 0f, 116f } }, { "note", new object[] { T, 0f, 230f } },
+            var places = new Dictionary<string, object[]> { { "tour", new object[] { BL, 16f, -16f } }, { "making", new object[] { T, 0f, 116f } }, { "note", new object[] { BL, 16f, -150f } },
                 { "picked", new object[] { DnaAnd.Platform.Anchor.Left, 16f, 0f } }, { "scale", new object[] { DnaAnd.Platform.Anchor.TopRight, -16f, 12f } }, { "stats", new object[] { BL, 16f, -360f } }, { "where", new object[] { TL, 16f, 600f } } };
             foreach (var ro in Readouts)
             {
