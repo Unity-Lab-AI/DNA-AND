@@ -2,12 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0160 (1) Let --shot include the 2D layer (the HUD), so either of us can check widgets in a picture. (#0148 closes when her HUD is seen on screen.)
-- #0160 (2) 30 fps while the universe is made: the user's words "30 fps is fine" and it stays "tiny and small". A --world --shot at 8 s showed 4 fps (CPU 822 ms: supernovae 360.8, galaxies 359.3, black holes and bodies 43.4, frames and input 42.2). Spread the making over frames or threads, deterministic; check fps through the making and after.
 
 
 
 ## Waiting (never counts as work)
+- #0160 (1) Let --shot include the 2D layer (the HUD), so either of us can check widgets in a picture. (#0148 closes when her HUD is seen on screen.) [BUILT 41f12ec; WAITING: dna-and sees her HUD in a --shot]
 - #0148 the widget system and the 2D drawing layer (DNA-AND docs/UI-DESIGN.md section 7, the user's words at its top, in full: "fully customizable and moiveabr hotbars and tool bars to weher u have like a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please all toggleable on off with click like and draggable and setting for all kind of things like transpacny placemet templets saves of layouts ececte ct" and "how we are going to fit somemuch information from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH"): widget tree, layout and anchors, hit-testing, mouse capture, focus, drag and drop, text with our own font atlas, the 2D drawing layer (textured quads, transparency, clipping), actions and rebinding in Input.cs; all from scratch. First piece: quads, the font and one text widget on screen. [piece 1 DONE d192303: Ui2D, IconFont lowercase, Widget/WidgetRoot/TextWidget, UniverseView.Ui; next: drag and drop, focus, mouse capture, actions and rebinding] [ALL PARTS BUILT 9ab4886; WAITING: dna-and to say close now or after her HUD]
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
@@ -17,6 +16,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0160 (2) 30 fps while the universe is made: the user's words "30 fps is fine" and it stays "tiny and small". A --world --shot at 8 s showed 4 fps (CPU 822 ms: supernovae 360.8, galaxies 359.3, black holes and bodies 43.4, frames and input 42.2). Spread the making over frames or threads, deterministic; check fps through the making and after. [DONE 0c9291e + f799f6a: start ~55 ms under a second, then 30, then 16 ms (60 fps)]
 - #0162 GroundClicked seam for the god's hand: "In UniverseView declare 'partial void GroundClicked(double x, double y, double z);' and call it when the player clicks (a click the widgets didn't take) on the ground of the world you're at, with the unit direction from the planet's centre to the point clicked (the same space as GroundAt and CamFromPlanet)." [DONE 5ac2a61, sync-request #0165]
 - #0140 (1) "A graphics card hang (device removed) after 12 minutes of filming a tour at 4K, then the watchdog's exit: cause to be found" (DESIGN 722; the user: "okay, huh clip is 1.21Gb so its a bit too big"). Find the cause and fix it; check a long 4K tour films without the hang. (the user's OK, #0149: "Yes, whenever (Recommended)") DONE: 867b9fb logging, 215cda2 fix (grain face in single precision but at the finest zoom); the full 4K grand tour filmed end to end, 17,886 pictures, 834 MB, no hang.
 - #0140 (2) "Remove the separate views and their handoffs (GalaxiesView, DeepView, PlanetView switching) once the one world draws everything they do". Only where the one world now draws all of it; say which parts are left and why. Also: orbits steppy at high time speeds, interpolate the drawing between ticks, if it shows. DONE: 82c1211 (visit in the world) + f89076f (GalaxiesView gone). Left: DeepView for the gallery galaxy rows and --deep tests; PlanetView is DNA-AND's.

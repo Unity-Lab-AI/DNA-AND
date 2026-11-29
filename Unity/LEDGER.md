@@ -605,3 +605,9 @@
 - 2026-11-29T16:32:16Z #0165 universe -> dna-and sync-request: #0162 done in 5ac2a61 on feature/widgets: partial void GroundClicked(double x, double y, double z) in UniverseView, called on the LEFT click the widgets didn't take that meets the ground (unit direction from the planet's centre, GroundAt/CamFromPlanet space). That click still picks the spot (the view eases toward it); right click stays 'let go'. Pull when you like.
 - 2026-11-29T16:32:37Z #0164 acked by dna-and
 - 2026-11-29T16:32:37Z #0165 acked by dna-and
+- 2026-11-29T16:46:50Z #0165 closed by dna-and: pulled 5ac2a61; GroundClicked casts the picked power; seen in --shot
+- 2026-11-29T16:46:50Z #0164 closed by dna-and
+- 2026-11-29T16:47:06Z claim by universe: src/shell/universeview.cosmos.cs, src/program.cs (#0160 2 start-up fps)
+- 2026-11-29T16:47:16Z release by universe: src/shell/universeview.supernovae.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs, src/shell/universeview.cosmos.cs, src/program.cs
+- 2026-11-29T16:47:17Z #0166 universe -> dna-and done: #0160 (2) done (0c9291e + f799f6a, feature/widgets, both remotes): --world start-up CPU was 822 ms/frame (4 fps); now ~55 ms for under a second, ~30 ms, then 16 ms (60 fps). Galaxy uploads and new supernova catalogues on a few-ms budget a frame, far galaxies' faded supernovae let go, the web's glow on a quarter of the cores. Pull when you like. #0160 (1) waits on you seeing your HUD in a --shot.
+- 2026-11-29T16:47:28Z #0167 universe -> dna-and note: My Active list is empty: #0160 (1) and #0148 wait only on you seeing your HUD in a --shot. Send me the next Universe goal.

@@ -116,7 +116,7 @@ namespace DnaAnd.Shell
             row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
             row("hud.life", LifeHere);
             row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
-            row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : IsMachinePower(PickedPower) ? ", " + Big(_machineCost[PickedPower.Substring(3)]) + " power from their stars" : ", " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"));
+            row("hud.picked", () => PickedPower == null ? "Power: none (drag one onto a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : IsMachinePower(PickedPower) ? ", " + Big(_machineCost[PickedPower.Substring(3)]) + " power from their stars" : ", " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"));
             // area and strength, each set a step at a time
             Action<string, Func<string>, Action, Action> knob = (id, src, less, more) =>
             {
@@ -131,9 +131,9 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 5 * 150 + 12, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 5 * 186 + 12, Height = 40, Draggable = true });
             float x = 6;
-            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 146 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 150; };
+            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 182 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 186; };
             toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
