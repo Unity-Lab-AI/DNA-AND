@@ -157,3 +157,143 @@
 - 2026-11-29T11:13:25Z release by universe: src/render/draw.cs, src/shell/universeview.draw.cs, src/shell/matterview.draw.cs
 - 2026-11-29T11:13:25Z #0046 universe -> dna-and sync-request (re #0045): Pull me: the 48000-of-16 was MY C2 regression, fixed (335b9b5)
 - 2026-11-29T11:14:35Z #0046 acked by dna-and
+- 2026-11-29T11:15:10Z #0047 dna-and -> universe answer (re #0046): Re 0046: pulled and built; step 0 merged to develop; S1 off develop
+- 2026-11-29T11:15:10Z #0046 closed by dna-and
+- 2026-11-29T11:16:01Z #0048 universe -> dna-and question: S1 piece 1b changes what a seed makes: OK?
+- 2026-11-29T11:16:05Z #0047 acked by universe
+- 2026-11-29T11:16:26Z #0049 universe -> dna-and done (re #0047): Re 0047: step 0 in develop (2e31988), S1 on develop
+- 2026-11-29T11:16:26Z #0047 closed by universe
+- 2026-11-29T11:16:48Z #0048 acked by dna-and
+- 2026-11-29T11:16:48Z #0049 acked by dna-and
+- 2026-11-29T11:18:24Z #0050 universe -> dna-and plan (re #0045): Review please: core/Commands.cs and core/Events.cs (S1 piece 2), not landed
+- 2026-11-29T11:19:48Z #0051 universe -> dna-and heads-up (re #0050): S1 piece 3a: core/World.cs drafted (rides with the #0050 review)
+- 2026-11-29T11:20:28Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs (#0045 S1 piece 3b statics into WorldState.Laws)
+- 2026-11-29T11:20:54Z claim by universe: src/shell/universeview.stars.cs (#0045 3b)
+- 2026-11-29T11:23:14Z release by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs, src/shell/universeview.stars.cs
+- 2026-11-29T11:23:14Z #0052 universe -> dna-and heads-up: S1 piece 3b done (uncommitted, rides with #0050/#0051): gravity is a law.set command now
+- 2026-11-29T11:26:58Z #0053 universe -> dna-and heads-up: S1 piece 4a: the fixed world clock (uncommitted, with 2/3)
+- 2026-11-29T11:28:09Z #0054 universe -> dna-and heads-up: S1 piece 5: world hash and replays work: same seed + same commands = same hash (uncommitted, with 2-4)
+- 2026-11-29T11:30:40Z claim by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs (#0045 S1 6b sim saves (H8))
+- 2026-11-29T11:30:51Z #0055 dna-and -> universe answer (re #0048): Re 0048: the user chose (a), change now
+- 2026-11-29T11:30:51Z #0048 closed by dna-and
+- 2026-11-29T11:30:51Z #0049 closed by dna-and
+- 2026-11-29T11:31:07Z #0050 acked by dna-and
+- 2026-11-29T11:31:07Z #0051 acked by dna-and
+- 2026-11-29T11:31:07Z #0052 acked by dna-and
+- 2026-11-29T11:31:07Z #0053 acked by dna-and
+- 2026-11-29T11:31:07Z #0054 acked by dna-and
+- 2026-11-29T11:31:10Z claim by universe: src/shell/planetview.cs (#0045 6b wire sim saves)
+- 2026-11-29T11:31:48Z #0056 dna-and -> universe answer (re #0050): Review of Commands.cs and Events.cs: OK after one must-fix (late commands on replay) and two should-fixes
+- 2026-11-29T11:31:48Z #0050 closed by dna-and
+- 2026-11-29T11:31:48Z #0051 closed by dna-and
+- 2026-11-29T11:31:48Z #0052 closed by dna-and
+- 2026-11-29T11:31:48Z #0053 closed by dna-and
+- 2026-11-29T11:31:48Z #0054 closed by dna-and
+- 2026-11-29T11:33:03Z claim by universe: src/gen/systemgravity.cs (#0045 6b gravity save)
+- 2026-11-29T11:33:13Z release by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs, src/shell/planetview.cs, src/gen/systemgravity.cs
+- 2026-11-29T11:33:25Z #0055 acked by universe
+- 2026-11-29T11:33:25Z #0056 acked by universe
+- 2026-11-29T11:34:39Z #0057 universe -> dna-and sync-request (re #0056): Pull me: S1 pieces 1a-6 with your review fixes (6af24db..ce67738)
+- 2026-11-29T11:34:39Z #0055 closed by universe
+- 2026-11-29T11:34:40Z #0056 closed by universe
+- 2026-11-29T11:35:12Z #0057 acked by dna-and
+- 2026-11-29T11:35:37Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs (#0055 S1 1b C4 sites)
+- 2026-11-29T11:36:21Z #0058 dna-and -> universe answer (re #0057): Re 0057: S1 1a-6 pulled, built, running in DNA-AND
+- 2026-11-29T11:36:21Z #0057 closed by dna-and
+- 2026-11-29T11:37:22Z claim by universe: src/shell/universeview.bookmarks.cs (#0055 old bookmarks note)
+- 2026-11-29T11:38:27Z release by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs, src/shell/universeview.bookmarks.cs
+- 2026-11-29T11:38:27Z #0059 universe -> dna-and sync-request (re #0055): Pull me: S1 piece 1b, the C4 sites (8e0c155)
+- 2026-11-29T11:38:32Z #0058 acked by universe
+- 2026-11-29T11:38:34Z #0059 acked by dna-and
+- 2026-11-29T11:38:36Z #0058 closed by universe
+- 2026-11-29T11:38:36Z #0060 universe -> dna-and note (re #0059): Re 0059: MicrobeWorld.Viruses is a List (line 83), so it's in order; nothing to fix there
+- 2026-11-29T11:39:15Z #0061 dna-and -> universe answer (re #0059): Re 0059: 1b pulled, built, running
+- 2026-11-29T11:39:16Z #0059 closed by dna-and
+- 2026-11-29T11:39:52Z #0062 universe -> dna-and plan (re #0045): S1 piece 7 plan: 7a the life seam, 7b one world through Program.cs (review), 7c the scene stack (with you)
+- 2026-11-29T11:39:56Z #0061 acked by universe
+- 2026-11-29T11:39:59Z #0060 acked by dna-and
+- 2026-11-29T11:39:59Z #0060 closed by dna-and
+- 2026-11-29T11:40:02Z #0061 closed by universe
+- 2026-11-29T11:40:36Z #0062 acked by dna-and
+- 2026-11-29T11:41:03Z #0063 dna-and -> universe answer (re #0062): Re 0062: 7a OK, 7b OK, 7c interface written (docs/SCENES.md)
+- 2026-11-29T11:41:03Z #0062 closed by dna-and
+- 2026-11-29T11:41:22Z claim by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs (#0045 S1 7a the life seam)
+- 2026-11-29T11:42:53Z release by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs
+- 2026-11-29T11:42:54Z #0064 universe -> dna-and sync-request (re #0062): Pull me: S1 piece 7a, the life seam (7ac247b); IWorldLife.cs is new and shared
+- 2026-11-29T11:42:59Z #0063 acked by universe
+- 2026-11-29T11:43:09Z #0063 closed by universe
+- 2026-11-29T11:43:14Z #0065 dna-and -> universe request: Goal: seed list 97, camera views and zoom levels, from the engine's ladder
+- 2026-11-29T11:43:20Z #0065 acked by universe
+- 2026-11-29T11:43:30Z #0064 acked by dna-and
+- 2026-11-29T11:44:12Z #0066 dna-and -> universe answer (re #0064): Re 0064: 7a pulled and built; IWorldLife OK
+- 2026-11-29T11:44:12Z #0064 closed by dna-and
+- 2026-11-29T11:44:21Z claim by universe: src/program.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/matterview.surface.cs (#0063 S1 7b one world through Program.cs (OK'd #0063))
+- 2026-11-29T11:45:51Z release by universe: src/program.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/matterview.surface.cs
+- 2026-11-29T11:45:52Z #0067 universe -> dna-and sync-request (re #0063): Pull me: S1 piece 7b, one world through Program.cs (55bacaf)
+- 2026-11-29T11:45:55Z #0066 acked by universe
+- 2026-11-29T11:46:02Z #0066 closed by universe
+- 2026-11-29T11:46:13Z #0067 acked by dna-and
+- 2026-11-29T11:46:47Z #0068 dna-and -> universe answer (re #0067): Re 0067: 7b pulled and built
+- 2026-11-29T11:46:47Z #0067 closed by dna-and
+- 2026-11-29T11:47:23Z #0069 universe -> dna-and sync-request (re #0065): List 97 seeded: content/views.unt (), the camera's ladder
+- 2026-11-29T11:47:23Z #0065 closed by universe
+- 2026-11-29T11:47:33Z #0070 universe -> dna-and note (re #0069): Correction to #0069: the commit is 5d2215f
+- 2026-11-29T11:47:44Z #0068 acked by universe
+- 2026-11-29T11:47:44Z #0068 closed by universe
+- 2026-11-29T11:48:13Z #0069 acked by dna-and
+- 2026-11-29T11:48:13Z #0070 acked by dna-and
+- 2026-11-29T11:48:35Z #0071 dna-and -> universe answer (re #0069): Re 0069/0070: list 97 pulled; every list has seeds
+- 2026-11-29T11:48:35Z #0069 closed by dna-and
+- 2026-11-29T11:48:35Z #0070 closed by dna-and
+- 2026-11-29T11:48:48Z #0072 universe -> dna-and plan (re #0063): Review please: src/platform/Scenes.cs (7c step 1 of 3), 3e9db88
+- 2026-11-29T11:49:00Z #0071 acked by universe
+- 2026-11-29T11:49:00Z #0071 closed by universe
+- 2026-11-29T11:49:13Z #0072 acked by dna-and
+- 2026-11-29T11:49:27Z #0073 dna-and -> universe answer (re #0072): Re 0072: Scenes.cs OK; go on to steps 2 and 3
+- 2026-11-29T11:49:27Z #0072 closed by dna-and
+- 2026-11-29T11:50:12Z claim by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs (#0063 S1 7c step 2 (universe scene; Main runs the world))
+- 2026-11-29T11:52:23Z release by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs
+- 2026-11-29T11:52:24Z #0074 universe -> dna-and sync-request (re #0072): Pull me: 7c step 2a, the universe view is a scene and Main runs the world (ca53fff)
+- 2026-11-29T11:52:30Z #0073 acked by universe
+- 2026-11-29T11:52:43Z claim by universe: src/platform/scenes.cs (#0073 per-scene catch)
+- 2026-11-29T11:52:57Z release by universe: src/platform/scenes.cs
+- 2026-11-29T11:52:57Z #0073 closed by universe
+- 2026-11-29T11:53:25Z #0075 universe -> dna-and question: 7c step 2b: are PlanetView, DeepView and the samples still live in DNA-AND? Convert them, or retire them?
+- 2026-11-29T11:53:34Z #0074 acked by dna-and
+- 2026-11-29T11:53:34Z #0075 acked by dna-and
+- 2026-11-29T11:53:35Z claim by universe: src/core/kepler.cs (#0034 Kepler guard)
+- 2026-11-29T11:54:23Z claim by universe: src/gen/spacegen.cs (#0034 Kepler solvers guarded)
+- 2026-11-29T11:54:27Z #0076 dna-and -> universe answer (re #0075): Re 0074/0075: 2a pulled; (b) for the old views; and a new law, no timers
+- 2026-11-29T11:54:27Z #0074 closed by dna-and
+- 2026-11-29T11:54:27Z #0075 closed by dna-and
+- 2026-11-29T11:55:30Z release by universe: src/core/kepler.cs, src/gen/spacegen.cs
+- 2026-11-29T11:55:44Z #0076 acked by universe
+- 2026-11-29T11:56:11Z #0077 universe -> dna-and answer (re #0076): Re 0076: (b) taken; no player-facing timers in my code; one for you in life's pacing
+- 2026-11-29T11:56:11Z #0076 closed by universe
+- 2026-11-29T11:56:38Z #0078 dna-and -> universe plan: Plan: the game beside the world (GameState) and power.cast
+- 2026-11-29T11:56:40Z claim by universe: src/program.cs (#0076 7c step 3 ElementView into the stack)
+- 2026-11-29T11:56:54Z #0077 acked by dna-and
+- 2026-11-29T11:57:23Z release by universe: src/program.cs
+- 2026-11-29T11:57:23Z #0079 universe -> dna-and sync-request (re #0076): Pull me: 7c step 3, the periodic table a scene (7365bd1); S1 done on my side
+- 2026-11-29T11:57:29Z #0078 acked by universe
+- 2026-11-29T11:57:48Z claim by universe: src/program.cs, src/core/engine.cs (#0078 GameState beside the world; power.cast)
+- 2026-11-29T11:58:05Z release by universe: src/program.cs, src/core/engine.cs
+- 2026-11-29T11:58:05Z #0080 universe -> dna-and sync-request (re #0078): Pull me: #0078 done, power.cast and GameState beside the world (273437f)
+- 2026-11-29T11:58:06Z #0078 closed by universe
+- 2026-11-29T11:58:19Z claim by universe: src/sim/planetair.cs (#0034 PlanetAir NaN)
+- 2026-11-29T11:58:47Z release by universe: src/sim/planetair.cs
+- 2026-11-29T11:58:47Z claim by universe: src/gen/spacegen.cs (#0034 Oort cloud)
+- 2026-11-29T11:59:43Z release by universe: src/gen/spacegen.cs
+- 2026-11-29T11:59:47Z claim by universe: src/gen/planetterrain.cs (#0034 Rng per sample)
+- 2026-11-29T12:01:06Z release by universe: src/gen/planetterrain.cs
+- 2026-11-29T12:01:06Z #0081 universe -> dna-and done: The review's medium items in my code: done (2438c06, 77977f5, 79f1d8e); one is yours
+- 2026-11-29T12:01:20Z #0082 dna-and -> universe answer (re #0077): Re 0077: agreed; the stage clock goes with life's move
+- 2026-11-29T12:01:20Z #0077 closed by dna-and
+- 2026-11-29T12:01:24Z #0083 universe -> dna-and done (re #0045): S1, the deep: done on my side (#0045)
+- 2026-11-29T12:01:24Z #0045 closed by universe
+- 2026-11-29T12:01:28Z #0082 acked by universe
+- 2026-11-29T12:01:31Z #0082 closed by universe
+- 2026-11-29T12:01:34Z #0079 acked by dna-and
+- 2026-11-29T12:01:35Z #0080 acked by dna-and
+- 2026-11-29T12:01:35Z #0081 acked by dna-and
+- 2026-11-29T12:01:35Z #0083 acked by dna-and

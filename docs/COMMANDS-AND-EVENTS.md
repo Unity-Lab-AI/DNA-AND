@@ -67,7 +67,7 @@ Murder is decided by the sim, not the game: the `death` event carries the cause,
 |---|---|
 | The fixed clock, the ordered command queue, applying commands to the world state, emitting events, the seeded RNG per frame | Unity Universe (engine, step 1) |
 | What the physical commands do to matter (`power.cast`'s effects, `law.set`, `impact`) | Unity Universe |
-| Which commands exist, their costs (souls, power from their stars), cooldowns, who may send them; the souls and score accounting from events; milestones | Unity DNA-AND (game) |
+| Which commands exist, their costs (souls, power from their stars), unlocks (never timers: LAW 17), who may send them; the souls and score accounting from events; milestones | Unity DNA-AND (game) |
 | The input → command map (actions, rebinding), the UI that sends commands | Unity DNA-AND (R24) on Unity Universe's input layer |
 | Sending commands and cursors between players | Unity DNA-AND (R14) |
 | The life, civilization and synthetic sims that emit their events | Unity DNA-AND, on the engine's world state and clock |

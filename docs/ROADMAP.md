@@ -195,7 +195,7 @@ Space travel, spreading life to other planets, colonies, Dyson spheres, war acro
 Powers that help or hurt life, unlocked over time with points. Gene powers unlocked later have good or bad outcomes. Life starts from your first action. "THIS IS NOT A MOBILE CLICKER".
 
 - 100 powers (`docs/POWERS.md`, approved: "Use them as is").
-- Paid in **Souls** ("Souls"). Cost = tier × area × strength, with 100 tiers (T1–T100, ranked weakest to strongest). T81–T100 have cooldowns.
+- Paid in **Souls** ("Souls"). Cost = tier × area × strength, with 100 tiers (T1–T100, ranked weakest to strongest). No cooldowns or timers (LAW 17): "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers".
 - 100 unlock points: the 100 stages of life. Every power unlocks at exactly one stage, and the 5 starters at stage 1.
 - Harvesting is slow and scares intelligent life if they see it. Disasters that kill many give lots of souls ("a volcano kicking off a city will make lots of souls"). Only natural death feeds a god (old age, the food chain, sickness, disasters, reaping): "reeping ur life is a big part of the game/simulation". Murder (a thinking killer, intelligent or synthetic) pays nothing (DESIGN Round 24).
 - **The one rule, read right:** your powers affect life, they never control it ("that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing"). Every power has varied effects: a rain shower waters summer crops, and too many flood them.

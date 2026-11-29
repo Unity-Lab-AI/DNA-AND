@@ -509,6 +509,7 @@ Order: galactic scale down, the same order as the sample sets.
   - 100 unlock points = the 100 stages of life: "Stages + ranked tiers (Suggested)".
 - [ ] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you"
   - The currency is **Souls**. Cost = tier × area × strength. 100 tiers, T1–T100. T81–T100 have cooldowns.
+  - Replaced (LAW 17, DESIGN 774): no cooldowns: "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers"
   - Harvesting is slow and shows as a glow that scares intelligent life. Mass deaths give lots of souls.
   - Read right (DESIGN Round 24): only natural death pays, reaping included; murder by a thinking killer pays nothing (see R22 below).
 - [ ] Build the Dark Harvest system: 100 methods, each gated by age, pushed by powers, paying souls per death (`docs/wiki/dark-harvest.md`)
@@ -536,7 +537,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Open-ended play: "open ended till u resarts to get a new world and galaxy"
 - [ ] Non-intrusive HUD, world fills the screen: "and we havent talked about the hud much but it should be intrusive so the game window is as big as possible and everthing is click to open and click hold drag to move and everything is properly wow type of game paly action bar buiold your own with setting and wiki and you main curancy and coutnes and time at the header and all of that and things like the element tree and abilityis to add things liek them and water and head with painter tools and brush sizes unlockable as time goes on making things like harvest and powers effeect bigger areas as time goes on and life stpreads"
   - [ ] Header bar: settings, wiki, souls, life, harvested, score, time controls, date
-  - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps
+  - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps (no cooldowns now: LAW 17)
   - [ ] Click-to-open panels, click-hold-drag to move
   - [ ] Element tree panel (periodic table)
   - [ ] Painter tools: element, water, heat, cold, gene, power, harvest brushes
@@ -684,6 +685,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] Top-100 list: 100 synthetic tech lines
 - [ ] Souls read right in the build: "only natural death gives powers to gods" / "life need to thrive and die naturall off of old age to feed you vilence doesnt give god power" / "natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" / "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" / "Thinking killers only (Recommended)"
 - [ ] The one rule read right in the build: "that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing but a volcano in their town with deffinately effect them and varied as liek a rain shower could water crops in the summers and also flood if too many showers"
+- [ ] Life by advancement only, no stage clock (DESIGN 775, LAW 17): "By advancement only (Recommended)" / "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers" (PlanetLife's StageYears and StageMinutes go; stages open by their headline milestones; time at the player's speed)
 - [ ] The 100 rule at the top level only: "remember the 100 rule but that doesnt go into subcatigories so 100 buildings, doesnt meant 100 windows, that goes for all things"
 - [ ] No life of any kind until a god starts it: "at first ther is no life of any kind until a god starts it"
 

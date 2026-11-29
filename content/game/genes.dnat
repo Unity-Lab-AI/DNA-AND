@@ -1,0 +1,315 @@
+# DNA-AND content · genes and what they do (list 35)
+# Real seeds: well-known genes of real life, each with what it does and the trait it builds: the traits are the
+# Genome fields today (src/sim/MicrobeWorld.cs), which become what genes build (docs/LIFE-MODEL.md 2). A gene's effects,
+# dominance and costs are worked out by the life model; on other worlds the generators invent the rest of the 100.
+# This file moves to content/life/ with life (#0040). researched: molecular biology and evo-devo (the ribosome,
+# photosynthesis, Hox and Pax6, digestion, immunity, pigment, viral genes). Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Life's machinery (every cell) ──
+
+@gene ribosomal-rna
+name: Ribosomal RNA
+symbol: 16S/18S rRNA
+real: yes
+says: builds the ribosome, which reads genes into proteins: in every cell
+builds: Stage
+
+@gene dna-polymerase
+name: DNA polymerase
+symbol: pol
+real: yes
+says: copies DNA when a cell divides; its errors are mutations
+builds: mutation rate
+
+@gene rna-polymerase
+name: RNA polymerase
+symbol: rpo
+real: yes
+says: reads a gene into a message
+builds: Stage
+
+@gene atp-synthase
+name: ATP synthase
+symbol: atp
+real: yes
+says: makes the cell's energy currency
+builds: Speed
+
+@gene heat-shock-protein
+name: Heat shock protein
+symbol: hsp70
+real: yes
+says: refolds proteins damaged by heat
+builds: Warm
+
+@gene cold-shock-protein
+name: Cold shock protein
+symbol: csp
+real: yes
+says: keeps messages readable in the cold
+builds: Warm
+
+@gene dna-repair
+name: DNA repair
+symbol: rec
+real: yes
+says: mends broken DNA, so fewer mutations
+builds: mutation rate
+
+# ── Food and energy ──
+
+@gene rubisco
+name: Rubisco
+symbol: rbcL
+real: yes
+says: fixes carbon from the air in photosynthesis
+builds: Photo
+
+@gene photosystem-ii
+name: Photosystem II
+symbol: psbA
+real: yes
+says: splits water with light, giving off oxygen
+builds: Photo
+
+@gene chlorophyll-synthase
+name: Chlorophyll synthase
+symbol: chlG
+real: yes
+says: makes the green pigment that catches light
+builds: Photo
+
+@gene nitrogenase
+name: Nitrogenase
+symbol: nif
+real: yes
+says: fixes nitrogen from the air
+builds: Graze
+
+@gene cellulase
+name: Cellulase
+symbol: cel
+real: yes
+says: digests plant walls
+builds: Graze
+
+@gene lactase
+name: Lactase
+symbol: LCT
+real: yes
+says: digests milk sugar; kept on in adults where people herd
+builds: Graze
+
+@gene amylase
+name: Amylase
+symbol: AMY
+real: yes
+says: digests starch
+builds: Graze
+
+# ── Bodies and shapes ──
+
+@gene hox-genes
+name: Hox genes
+symbol: HOX
+real: yes
+says: set what grows where along the body, head to tail
+builds: Segs
+
+@gene distal-less
+name: Distal-less
+symbol: Dll
+real: yes
+says: grows limbs and appendages out from the body
+builds: Legs
+
+@gene tbx5
+name: Tbx5
+symbol: TBX5
+real: yes
+says: makes front limbs (arms, wings, fins)
+builds: Wings
+
+@gene pitx1
+name: Pitx1
+symbol: PITX1
+real: yes
+says: makes back limbs; lost in some fish that lose their pelvic fins
+builds: Fins
+
+@gene sonic-hedgehog
+name: Sonic hedgehog
+symbol: SHH
+real: yes
+says: patterns limbs and the brain
+builds: LegLen
+
+@gene myostatin
+name: Myostatin
+symbol: MSTN
+real: yes
+says: limits muscle; switched off, muscle grows huge
+builds: Size
+
+@gene growth-hormone
+name: Growth hormone
+symbol: GH1
+real: yes
+says: sets how big a body grows
+builds: Size
+
+@gene shell-matrix
+name: Shell matrix
+symbol: shell
+real: yes
+says: lays down shell and armour plates
+builds: Armour
+
+@gene flagellin
+name: Flagellin
+symbol: fliC
+real: yes
+says: builds the whip a microbe swims with
+builds: Speed
+
+@gene cell-wall-synthesis
+name: Cell-wall synthesis
+symbol: mur
+real: yes
+says: builds the tough wall round a cell
+builds: Coat
+
+@gene spore-coat
+name: Spore coat
+symbol: cot
+real: yes
+says: builds a coat that survives drought for ages
+builds: Coat
+
+# ── Senses and minds ──
+
+@gene pax6
+name: Pax6
+symbol: PAX6
+real: yes
+says: the master switch for eyes, in every animal with eyes
+builds: Eyes
+
+@gene opsin
+name: Opsin
+symbol: OPN
+real: yes
+says: the light-catching protein of every eye
+builds: Eyes
+
+@gene olfactory-receptors
+name: Olfactory receptors
+symbol: OR
+real: yes
+says: smell: the largest family of genes in many animals
+builds: Head
+
+@gene foxp2
+name: FOXP2
+symbol: FOXP2
+real: yes
+says: fine control of the mouth and throat; needed for speech
+builds: Head
+
+@gene arhgap11b
+name: ARHGAP11B
+symbol: ARHGAP11B
+real: yes
+says: a human gene that grows more brain cells
+builds: Head
+
+# ── Defence and attack ──
+
+@gene toxin-genes
+name: Toxin genes
+symbol: tox
+real: yes
+says: build a poison
+builds: Toxin
+
+@gene antitoxin
+name: Antitoxin
+symbol: ant
+real: yes
+says: a defence against a poison
+builds: Defence
+
+@gene crispr
+name: CRISPR
+symbol: cas
+real: yes
+says: a microbe's memory of viruses: cuts the DNA of ones it has seen
+builds: Defence
+
+@gene antibody-genes
+name: Antibody genes
+symbol: IG
+real: yes
+says: build the antibodies that match any invader
+builds: Defence
+
+@gene mhc
+name: MHC
+symbol: MHC
+real: yes
+says: shows the body's own markers; mates choose by it
+builds: Defence
+
+@gene venom-genes
+name: Venom genes
+symbol: venom
+real: yes
+says: turn a gland into a weapon
+builds: Hunt
+
+# ── Colour and display ──
+
+@gene mc1r
+name: MC1R
+symbol: MC1R
+real: yes
+says: dark or red pigment in skin, fur and feathers
+builds: R, G, B
+
+@gene agouti
+name: Agouti
+symbol: ASIP
+real: yes
+says: banded hairs and pale bellies (countershading)
+builds: R, G, B
+
+@gene luciferase
+name: Luciferase
+symbol: luc
+real: yes
+says: makes light from chemistry
+builds: R, G, B
+
+# ── Viruses ──
+
+@gene capsid
+name: Capsid
+symbol: cap
+real: yes
+says: the coat that carries a virus's genes
+builds: Surface
+
+@gene surface-protein
+name: Surface protein
+symbol: env
+real: yes
+says: the key that fits a host cell's lock
+builds: Surface
+
+@gene reverse-transcriptase
+name: Reverse transcriptase
+symbol: RT
+real: yes
+says: writes a virus's RNA back into the host's DNA
+builds: Surface
+

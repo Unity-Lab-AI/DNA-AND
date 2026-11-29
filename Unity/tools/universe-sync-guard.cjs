@@ -97,7 +97,7 @@ function fwdLine(l, k) {
 // token inverse for lines Unity Universe wrote new: only what forward(inverse(x)) gives back as x
 function invTokens(l, k) {
   if (k === 'code') {
-    l = l.replace(/\bUniverse\.(Render|Shell|Core|Gen|Platform|Sim|Program)\b/g, 'DnaAnd.$1').replace(/\bnamespace Universe\b/g, 'namespace DnaAnd');
+    l = l.replace(/\bUniverse\.(Render|Shell|Core|Gen|Platform|Sim|Program|Game|Life)\b/g, 'DnaAnd.$1').replace(/\bnamespace Universe\b/g, 'namespace DnaAnd');
     return l.split('.unt').join('.dnat');
   }
   if (k === 'doc') return l.split('.unt').join('.dnat');

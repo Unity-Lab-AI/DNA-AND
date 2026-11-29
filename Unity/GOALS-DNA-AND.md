@@ -6,13 +6,19 @@ Updated: 2026-11-29
 **Rule:** Active holds only work I can do now, never "wait for". Waiting goes under Waiting. Each tick does the top Active item that isn't blocked.
 
 ## Active (top first)
-1. [step 0 done: all pulled, 23a8985, synced] Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's step 0 batches as her sync-requests arrive; when step 0 is all in, sync forward and send sync-done
+1. Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's pieces as her sync-requests arrive (S1 now; step 0 is done and in develop); review core/Commands.cs and core/Events.cs before they land
 2. [done: agreed in #0043, written into the doc; S1 delegated as #0044] The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
 3. [done: docs/UI-DESIGN.md] The UI system design (R24): write `docs/UI-DESIGN.md`. Widgets, hotbars, the journal you drag powers out of, toggles, transparency, templates, saved layouts ("fully customizable and moiveabr hotbars and tool bars ... saves of layouts"); what lives in src/platform (shared) and what's the game's
 4. [done: docs/LIFE-MODEL.md; the src/sim move awaits her OK, #0037] The genome and life model design (R7, R8): write `docs/LIFE-MODEL.md`. Genes, alleles, two-parent breeding, viruses, individuals beside populations, mini AIs (individual to galactic), species store, lineage kept, all on the world state and fixed tick
-5. [after S1: she builds the seam first (#0040), then I move the files and change the sync] Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
-6. [in progress: in content/game, 63 ages, 82 endings, 64 tech, 89 powers, nudges, Dark Harvest, soul sources, 62 planet templates, the 100 stages (100 each), 74/75/80 society (20 each); next the remaining game lists] Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
-7. Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
+5. [after S1: she built the seam (7a); I move the files, change the sync, and drop the stage clock (DESIGN 775: life by advancement only)] Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
+6. [in progress: in content/game, 63 ages, 82 endings, 64 tech, 89 powers, nudges, Dark Harvest, soul sources, 62 planet templates, the 100 stages (100 each), 65 tools (46), 66 weapons (45), 67 buildings (65), 73 domesticated (52), 77 arts (40), 78 languages (30), 79 jobs (49), 81 wars (35), 83 discoveries (46), 84 inventions (52), 85 medicines (29), 76 customs (36), 98 sounds (30), 99 patterns (24), 90 milestones (100 for stage 58), 96 wiki topics (35), 91 scores (14), 94 unlocks (15), 95 achievements (30), 100 Genebank kinds (19); 35 genes (42); 97 camera views (hers, done): every list now has seeds, 74/75/80 society (20 each); next the remaining game lists] Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
+7. [done: docs/SYNTHETIC-MODEL.md] Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
+
+8. [done: 31 kinds, 25 goals, 14 powers, 20 tech lines] The four synthetic top-100 lists (DESIGN Round 24): seed content/game/synthetic-kinds.dnat, machine-goals.dnat, machine-powers.dnat, synthetic-tech.dnat
+9. [done: src/game/Souls.cs, probed] Write the game layer's first code where it doesn't wait on S1: the souls accounting from death events, by cause (a listener on WorldEvents)
+
+10. Hook Souls to the one world when 7c lands (a GameState beside WorldState: souls, saved with the world, heard from its events); [power costs done: src/game/Powers.cs, tiers in powers.dnat, probed]
+11. The game's first scene on the stack, after 7c: the HUD (Where, Time, Purse) per docs/UI-DESIGN.md
 
 ## Waiting
 - Unity Universe: S1 in pieces (#0044); I review core/Commands.cs and core/Events.cs before they land, and pull each piece

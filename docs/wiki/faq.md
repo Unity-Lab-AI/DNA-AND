@@ -194,7 +194,7 @@ T1 to T100: every power ranked weakest to strongest. Higher tiers cost more.
 Tier × area × strength, paid in souls.
 
 **56. Do powers have cooldowns?**  
-Only the 20 strongest (T81–T100).
+No. There are no timers anywhere in the game: you never wait for a clock. The strongest powers unlock last and cost the most souls, and that is what holds them back.
 
 **57. What's the strongest power?**  
 Supernova (T100).

@@ -21,7 +21,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="civilization"></a>🏛️ **Civilization** | Intelligent life living together with culture, politics, technology and war. |
 | <a id="colony"></a>🏘️ **Colony** | A group living together, from a microbe colony to a settlement on another world. |
 | <a id="comet"></a>☄️ **Comet** | A ball of ice and dust from the edge of a solar system. It can bring water, or extinction. |
-| <a id="cooldown"></a>⏳ **Cooldown** | Wait time before one of the 20 strongest powers (T81–T100) can be used again. |
+| <a id="cooldown"></a>⏳ **Cooldown** | There are none: no timers anywhere in the game. Everything opens by advancing (stages, milestones, ages), never by waiting. |
 | <a id="cost"></a>💸 **Cost** | What a power takes in souls: tier × area × strength. |
 | <a id="dark-harvest"></a>🩸 **Dark Harvest** | The 100 cruelest ways life is harvested. It's murder, so it feeds no life-god; it's the machine-loving god's path. See [The Dark Harvest](dark-harvest.md) and [Synthetic Life](synthetic-life.md). |
 | <a id="dinosaur"></a>🦖 **Dinosaur** | The great reptiles of the Mesozoic; birds are the dinosaurs that survived. |

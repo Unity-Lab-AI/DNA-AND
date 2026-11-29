@@ -1,8 +1,12 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/step0-gpu-fixes (both remotes)   Last commit: 335b9b5 grown records held to records
-Now: S1 piece 1, deterministic maths and RNG per frame
+Branch: feature/s1-the-deep (both remotes)   Last commit: 79f1d8e storms once
+Now: S1 done (#0045 closed); waiting for the next goal
 Done lately:
+- review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
+- S1 complete: 1a-7c (DetMath ... scene stack), Kepler guards f6a9b5e, periodic table scene 7365bd1
+- step 0 merged to develop 2e31988 (both remotes)
+- 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
 - 335b9b5 fixed my C2 regression (nebulae and orbitals cut to one point a record)
 - step 0 done: H11 4712edb, H12 90634c1, culture d87d4bc; sync-request sent
 - 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
@@ -22,5 +26,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: agreement on #0043 (contract) before S1
+Waiting on dna-and: pull of 7ac247b
 Heads-up for dna-and: none

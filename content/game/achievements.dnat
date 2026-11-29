@@ -1,0 +1,132 @@
+# DNA-AND content · achievements (list 95)
+# Built from rules the creator already set: the 100 stages and their headline milestones (content/game/stages.dnat), the ages, the sides (DESIGN Round 24). Milestones never pay souls (DESIGN B3); achievements are only for the player.
+# Nothing here is a new rule: each entry says where it comes from. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Life ──
+
+@achievement first-spark
+name: First spark
+says: start life on a world
+
+@achievement first-cell
+name: First cell
+says: life reaches the first cells
+
+@achievement many-celled
+name: Many-celled
+says: life makes bodies of many cells
+
+@achievement onto-land
+name: Onto land
+says: life leaves the sea
+
+@achievement taking-flight
+name: Taking flight
+says: life takes to the air
+
+@achievement four-legs
+name: Four legs
+says: Stage 58's headline milestone
+
+@achievement first-mind
+name: First mind
+says: a species becomes intelligent
+
+@achievement all-kingdoms
+name: All kingdoms
+says: hold every kingdom of life at once
+
+@achievement survivor
+name: Survivor
+says: life survives a mass extinction
+
+@achievement second-genesis
+name: Second genesis
+says: start life again in another place on the same world
+
+# ── Civilization ──
+
+@achievement fire
+name: Fire
+says: a people keeps fire
+
+@achievement first-city
+name: First city
+says: a people builds a city
+
+@achievement written-word
+name: Written word
+says: a people learns to write
+
+@achievement iron-and-empire
+name: Iron and empire
+says: a people reaches the Iron age
+
+@achievement printing
+name: Printing
+says: a people prints books
+
+@achievement steam
+name: Steam
+says: a people reaches industry
+
+@achievement the-atom
+name: The atom
+says: a people splits the atom and lives
+
+@achievement the-moon
+name: The Moon
+says: a people reaches its moon
+
+@achievement the-dyson-sphere
+name: The Dyson sphere
+says: a people builds a Dyson sphere
+
+@achievement intergalactic
+name: Intergalactic
+says: a people crosses between galaxies
+
+# ── God ──
+
+@achievement a-light-hand
+name: A light hand
+says: reach a thinking species without a disaster power
+
+@achievement reaper
+name: Reaper
+says: reap a whole biome
+
+@achievement soul-hoard
+name: Soul hoard
+says: hold a great store of souls at once
+
+@achievement every-power
+name: Every power
+says: unlock all 100 powers
+
+@achievement every-world
+name: Every world
+says: unlock all 100 planet templates
+
+# ── Synthetic life and sides ──
+
+@achievement made-minds
+name: Made minds
+says: a people makes synthetic life
+
+@achievement benevolent
+name: Benevolent
+says: a benevolent AI saves its makers from a rogue one
+
+@achievement the-spree-stopped
+name: The spree stopped
+says: a wiping spree is stopped by life or by you
+
+@achievement machine-lover
+name: Machine lover
+says: take the machine-loving line
+
+@achievement rivals
+name: Rivals
+says: win a galaxy against a god on the other side
+

@@ -1,0 +1,624 @@
+# DNA-AND content · the 100 milestones of one stage (Stage 58, Four Legs), the worked example the generator follows for every stage
+# From docs/wiki/milestones.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 90)
+
+# ── New kinds ──
+
+@milestone first-fish-that-props-itself-up-on-its-fins
+name: First fish that props itself up on its fins
+number: 1
+group: New kinds
+stage: 58
+
+@milestone first-fish-that-gulps-air-at-the-surface
+name: First fish that gulps air at the surface
+number: 2
+group: New kinds
+stage: 58
+
+@milestone first-shallow-water-lurker
+name: First shallow-water lurker
+number: 3
+group: New kinds
+stage: 58
+
+@milestone first-mudflat-crawler
+name: First mudflat crawler
+number: 4
+group: New kinds
+stage: 58
+
+@milestone first-swamp-hunter
+name: First swamp hunter
+number: 5
+group: New kinds
+stage: 58
+
+@milestone first-four-limbed-swimmer
+name: First four-limbed swimmer
+number: 6
+group: New kinds
+stage: 58
+
+@milestone first-leg-fin-crawler
+name: First leg-fin crawler
+number: 7
+group: New kinds
+stage: 58
+
+@milestone first-land-visiting-fish
+name: First land-visiting fish
+number: 8
+group: New kinds
+stage: 58
+
+@milestone first-walker-that-lays-eggs-in-water
+name: First walker that lays eggs in water
+number: 9
+group: New kinds
+stage: 58
+
+@milestone first-four-legged-walker-species
+name: First four-legged walker species
+number: 10
+group: New kinds
+stage: 58
+
+# ── Body parts ──
+
+@milestone bony-fin-rays
+name: Bony fin rays
+number: 11
+group: Body parts
+stage: 58
+
+@milestone wrist-bones
+name: Wrist bones
+number: 12
+group: Body parts
+stage: 58
+
+@milestone finger-bones
+name: Finger bones
+number: 13
+group: Body parts
+stage: 58
+
+@milestone shoulder-girdle
+name: Shoulder girdle
+number: 14
+group: Body parts
+stage: 58
+
+@milestone hip-girdle
+name: Hip girdle
+number: 15
+group: Body parts
+stage: 58
+
+@milestone a-neck
+name: A neck
+number: 16
+group: Body parts
+stage: 58
+
+@milestone strong-ribs
+name: Strong ribs
+number: 17
+group: Body parts
+stage: 58
+
+@milestone ankle-bones
+name: Ankle bones
+number: 18
+group: Body parts
+stage: 58
+
+@milestone toes
+name: Toes
+number: 19
+group: Body parts
+stage: 58
+
+@milestone load-bearing-spine
+name: Load-bearing spine
+number: 20
+group: Body parts
+stage: 58
+
+# ── Senses ──
+
+@milestone eyes-on-top-of-the-head
+name: Eyes on top of the head
+number: 21
+group: Senses
+stage: 58
+
+@milestone air-adapted-eyes
+name: Air-adapted eyes
+number: 22
+group: Senses
+stage: 58
+
+@milestone hearing-through-the-jaw
+name: Hearing through the jaw
+number: 23
+group: Senses
+stage: 58
+
+@milestone smell-in-air
+name: Smell in air
+number: 24
+group: Senses
+stage: 58
+
+@milestone feeling-the-ground-shake
+name: Feeling the ground shake
+number: 25
+group: Senses
+stage: 58
+
+@milestone sensing-the-tide
+name: Sensing the tide
+number: 26
+group: Senses
+stage: 58
+
+@milestone sensing-heat-on-land
+name: Sensing heat on land
+number: 27
+group: Senses
+stage: 58
+
+@milestone sensing-dry-air
+name: Sensing dry air
+number: 28
+group: Senses
+stage: 58
+
+@milestone night-vision-in-shallows
+name: Night vision in shallows
+number: 29
+group: Senses
+stage: 58
+
+@milestone balance-on-land
+name: Balance on land
+number: 30
+group: Senses
+stage: 58
+
+# ── Abilities ──
+
+@milestone holding-breath-for-minutes
+name: Holding breath for minutes
+number: 31
+group: Abilities
+stage: 58
+
+@milestone pushing-up-off-the-bottom
+name: Pushing up off the bottom
+number: 32
+group: Abilities
+stage: 58
+
+@milestone lifting-the-head-out-of-water
+name: Lifting the head out of water
+number: 33
+group: Abilities
+stage: 58
+
+@milestone turning-the-head
+name: Turning the head
+number: 34
+group: Abilities
+stage: 58
+
+@milestone surviving-a-dry-pool
+name: Surviving a dry pool
+number: 35
+group: Abilities
+stage: 58
+
+@milestone waiting-out-a-drought-in-mud
+name: Waiting out a drought in mud
+number: 36
+group: Abilities
+stage: 58
+
+@milestone crossing-a-sandbar
+name: Crossing a sandbar
+number: 37
+group: Abilities
+stage: 58
+
+@milestone climbing-a-riverbank
+name: Climbing a riverbank
+number: 38
+group: Abilities
+stage: 58
+
+@milestone crossing-between-pools
+name: Crossing between pools
+number: 39
+group: Abilities
+stage: 58
+
+@milestone walking-on-land
+name: Walking on land
+number: 40
+group: Abilities
+stage: 58
+
+# ── Ways of moving ──
+
+@milestone fin-walking-on-the-bottom
+name: Fin-walking on the bottom
+number: 41
+group: Ways of moving
+stage: 58
+
+@milestone belly-dragging
+name: Belly-dragging
+number: 42
+group: Ways of moving
+stage: 58
+
+@milestone wriggling-across-mud
+name: Wriggling across mud
+number: 43
+group: Ways of moving
+stage: 58
+
+@milestone pushing-with-all-four-limbs
+name: Pushing with all four limbs
+number: 44
+group: Ways of moving
+stage: 58
+
+@milestone lifting-the-belly-off-the-ground
+name: Lifting the belly off the ground
+number: 45
+group: Ways of moving
+stage: 58
+
+@milestone alternating-steps
+name: Alternating steps
+number: 46
+group: Ways of moving
+stage: 58
+
+@milestone swimming-with-legs
+name: Swimming with legs
+number: 47
+group: Ways of moving
+stage: 58
+
+@milestone turning-on-land
+name: Turning on land
+number: 48
+group: Ways of moving
+stage: 58
+
+@milestone short-dashes-on-land
+name: Short dashes on land
+number: 49
+group: Ways of moving
+stage: 58
+
+@milestone steady-walking
+name: Steady walking
+number: 50
+group: Ways of moving
+stage: 58
+
+# ── Ways of eating ──
+
+@milestone snapping-at-insects-above-the-water
+name: Snapping at insects above the water
+number: 51
+group: Ways of eating
+stage: 58
+
+@milestone eating-on-the-shore
+name: Eating on the shore
+number: 52
+group: Ways of eating
+stage: 58
+
+@milestone ambushing-from-the-shallows
+name: Ambushing from the shallows
+number: 53
+group: Ways of eating
+stage: 58
+
+@milestone hunting-land-worms
+name: Hunting land worms
+number: 54
+group: Ways of eating
+stage: 58
+
+@milestone hunting-land-insects
+name: Hunting land insects
+number: 55
+group: Ways of eating
+stage: 58
+
+@milestone eating-eggs-on-the-shore
+name: Eating eggs on the shore
+number: 56
+group: Ways of eating
+stage: 58
+
+@milestone scavenging-washed-up-fish
+name: Scavenging washed-up fish
+number: 57
+group: Ways of eating
+stage: 58
+
+@milestone swallowing-whole-on-land
+name: Swallowing whole on land
+number: 58
+group: Ways of eating
+stage: 58
+
+@milestone stalking-prey-on-mud
+name: Stalking prey on mud
+number: 59
+group: Ways of eating
+stage: 58
+
+@milestone hunting-on-land
+name: Hunting on land
+number: 60
+group: Ways of eating
+stage: 58
+
+# ── Breathing and skin ──
+
+@milestone lungs-alongside-gills
+name: Lungs alongside gills
+number: 61
+group: Breathing and skin
+stage: 58
+
+@milestone breathing-through-the-skin
+name: Breathing through the skin
+number: 62
+group: Breathing and skin
+stage: 58
+
+@milestone gulping-air
+name: Gulping air
+number: 63
+group: Breathing and skin
+stage: 58
+
+@milestone gills-shrinking
+name: Gills shrinking
+number: 64
+group: Breathing and skin
+stage: 58
+
+@milestone air-breathing-only
+name: Air breathing only
+number: 65
+group: Breathing and skin
+stage: 58
+
+@milestone scales-thinning
+name: Scales thinning
+number: 66
+group: Breathing and skin
+stage: 58
+
+@milestone moist-skin
+name: Moist skin
+number: 67
+group: Breathing and skin
+stage: 58
+
+@milestone skin-that-holds-water
+name: Skin that holds water
+number: 68
+group: Breathing and skin
+stage: 58
+
+@milestone tougher-skin
+name: Tougher skin
+number: 69
+group: Breathing and skin
+stage: 58
+
+@milestone skin-that-survives-a-dry-day
+name: Skin that survives a dry day
+number: 70
+group: Breathing and skin
+stage: 58
+
+# ── Defenses ──
+
+@milestone hiding-in-mud
+name: Hiding in mud
+number: 71
+group: Defenses
+stage: 58
+
+@milestone hiding-on-land-from-water-hunters
+name: Hiding on land from water hunters
+number: 72
+group: Defenses
+stage: 58
+
+@milestone camouflage-on-the-shore
+name: Camouflage on the shore
+number: 73
+group: Defenses
+stage: 58
+
+@milestone playing-dead
+name: Playing dead
+number: 74
+group: Defenses
+stage: 58
+
+@milestone biting-back
+name: Biting back
+number: 75
+group: Defenses
+stage: 58
+
+@milestone tail-slap
+name: Tail slap
+number: 76
+group: Defenses
+stage: 58
+
+@milestone warning-hiss
+name: Warning hiss
+number: 77
+group: Defenses
+stage: 58
+
+@milestone toxic-skin
+name: Toxic skin
+number: 78
+group: Defenses
+stage: 58
+
+@milestone armored-head
+name: Armored head
+number: 79
+group: Defenses
+stage: 58
+
+@milestone escaping-onto-land
+name: Escaping onto land
+number: 80
+group: Defenses
+stage: 58
+
+# ── Behaviors and groups ──
+
+@milestone basking-in-starlight
+name: Basking in starlight
+number: 81
+group: Behaviors and groups
+stage: 58
+
+@milestone guarding-a-pool
+name: Guarding a pool
+number: 82
+group: Behaviors and groups
+stage: 58
+
+@milestone calling-to-mates
+name: Calling to mates
+number: 83
+group: Behaviors and groups
+stage: 58
+
+@milestone laying-eggs-in-shallow-pools
+name: Laying eggs in shallow pools
+number: 84
+group: Behaviors and groups
+stage: 58
+
+@milestone guarding-eggs
+name: Guarding eggs
+number: 85
+group: Behaviors and groups
+stage: 58
+
+@milestone moving-between-pools-by-season
+name: Moving between pools by season
+number: 86
+group: Behaviors and groups
+stage: 58
+
+@milestone gathering-at-breeding-pools
+name: Gathering at breeding pools
+number: 87
+group: Behaviors and groups
+stage: 58
+
+@milestone small-groups-hunting-together
+name: Small groups hunting together
+number: 88
+group: Behaviors and groups
+stage: 58
+
+@milestone defending-a-stretch-of-shore
+name: Defending a stretch of shore
+number: 89
+group: Behaviors and groups
+stage: 58
+
+@milestone group-with-a-territory
+name: Group with a territory
+number: 90
+group: Behaviors and groups
+stage: 58
+
+# ── Places reached ──
+
+@milestone shallow-lagoons
+name: Shallow lagoons
+number: 91
+group: Places reached
+stage: 58
+
+@milestone swamps
+name: Swamps
+number: 92
+group: Places reached
+stage: 58
+
+@milestone river-deltas
+name: River deltas
+number: 93
+group: Places reached
+stage: 58
+
+@milestone mudflats
+name: Mudflats
+number: 94
+group: Places reached
+stage: 58
+
+@milestone floodplains
+name: Floodplains
+number: 95
+group: Places reached
+stage: 58
+
+@milestone tidal-pools
+name: Tidal pools
+number: 96
+group: Places reached
+stage: 58
+
+@milestone lake-shores
+name: Lake shores
+number: 97
+group: Places reached
+stage: 58
+
+@milestone riverbanks
+name: Riverbanks
+number: 98
+group: Places reached
+stage: 58
+
+@milestone forest-floor
+name: Forest floor
+number: 99
+group: Places reached
+stage: 58
+
+@milestone dry-land-away-from-water-headline-completes-the-stage-unlocks-continental-drift-30-plays-the-cinematic
+name: Dry land, away from water 🏆 headline: completes the stage, unlocks Continental Drift (30), plays the cinematic
+number: 100
+group: Places reached
+stage: 58
+
