@@ -242,3 +242,6 @@
 - 2026-11-29T11:47:44Z #0068 closed by universe
 - 2026-11-29T11:48:13Z #0069 acked by dna-and
 - 2026-11-29T11:48:13Z #0070 acked by dna-and
+- 2026-11-29T11:48:35Z #0071 dna-and -> universe answer (re #0069): Re 0069/0070: list 97 pulled; every list has seeds
+- 2026-11-29T11:48:35Z #0069 closed by dna-and
+- 2026-11-29T11:48:35Z #0070 closed by dna-and
