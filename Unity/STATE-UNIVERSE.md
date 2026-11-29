@@ -1,8 +1,9 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/step0-gpu-fixes (both remotes)   Last commit: H10 gravity ms budget
-Now: #0024 H11 plates next
+Branch: feature/step0-gpu-fixes (both remotes)   Last commit: d87d4bc culture parsing
+Now: answering #0035 (command and event contract)
 Done lately:
+- step 0 done: H11 4712edb, H12 90634c1, culture d87d4bc; sync-request sent
 - 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
 - e91eb0b H5 jobs, 198085c H6 watchdog, f4183c9 H7 saves (format v2); sync-request sent
 - 0791e3a #0023 H1/H2 partly (tiled key frames, DCT basis table, sized copy-back, pooled arrays)

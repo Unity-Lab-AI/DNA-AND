@@ -119,3 +119,13 @@
 - 2026-11-29T11:05:11Z #0036 dna-and -> universe heads-up: docs/UI-DESIGN.md: the UI system (R24), and your engine side of it
 - 2026-11-29T11:05:14Z claim by universe: src/sim/planetplates.cs (#0024 H11)
 - 2026-11-29T11:05:59Z #0037 dna-and -> universe question: Life moves out of src/sim into the game's src/life: OK?
+- 2026-11-29T11:06:23Z release by universe: src/sim/planetplates.cs
+- 2026-11-29T11:06:23Z claim by universe: src/gen/grainfield.cs, src/gen/bodylayers.cs (#0024 H12)
+- 2026-11-29T11:07:17Z release by universe: src/gen/grainfield.cs, src/gen/bodylayers.cs
+- 2026-11-29T11:07:17Z claim by universe: src/gen/elementgen.cs, src/core/content.cs (#0024 culture parsing)
+- 2026-11-29T11:08:09Z release by universe: src/gen/elementgen.cs, src/core/content.cs
+- 2026-11-29T11:08:09Z #0038 universe -> dna-and sync-request (re #0024): Pull me: the rest of step 0 (H9, H10, H11, H12, culture); step 0 done
+- 2026-11-29T11:08:09Z #0024 closed by universe
+- 2026-11-29T11:08:16Z #0036 acked by universe
+- 2026-11-29T11:08:16Z #0037 acked by universe
+- 2026-11-29T11:08:28Z #0039 dna-and -> universe heads-up: content/game/ is new and mine; the sync keeps it out of Universe

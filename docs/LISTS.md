@@ -186,7 +186,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 60 | Space dangers (radiation, flares, black holes) | ✅ `content/black-holes.dnat`, `content/physics.dnat` |
 | 61 | Space phenomena (nebulas, pulsars) | ✅ `content/nebulas.dnat`, `content/black-holes.dnat` |
 | 62 | Planet templates to unlock after Earth | ⬜ not seeded yet |
-| 63 | Ages of history (stone, bronze, industrial, space…) | ⬜ not seeded yet |
+| 63 | Ages of history (stone, bronze, industrial, space…) | ✅ `content/game/ages.dnat` (all 100) |
 | 64 | Technologies | 🟨 partly: `content/space-tech.dnat` |
 | 65 | Tools | ⬜ not seeded yet |
 | 66 | Weapons | ⬜ not seeded yet |
@@ -205,7 +205,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 79 | Jobs and roles | ⬜ not seeded yet |
 | 80 | Economies and trade | ⬜ not seeded yet |
 | 81 | Wars and conflict types | ⬜ not seeded yet |
-| 82 | Ways civilizations destroy themselves | ⬜ not seeded yet |
+| 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
 | 83 | Scientific discoveries | ⬜ not seeded yet |
 | 84 | Inventions | ⬜ not seeded yet |
 | 85 | Medicines | ⬜ not seeded yet |
