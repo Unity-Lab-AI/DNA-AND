@@ -7,7 +7,7 @@ Updated: 2026-11-29
 
 ## Active (top first)
 1. [step 0 done: all pulled, 23a8985, synced] Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's step 0 batches as her sync-requests arrive; when step 0 is all in, sync forward and send sync-done
-2. [sent #0035, awaiting her answer; fold in her changes when it comes] The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
+2. [done: agreed in #0043, written into the doc; S1 delegated as #0044] The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
 3. [done: docs/UI-DESIGN.md] The UI system design (R24): write `docs/UI-DESIGN.md`. Widgets, hotbars, the journal you drag powers out of, toggles, transparency, templates, saved layouts ("fully customizable and moiveabr hotbars and tool bars ... saves of layouts"); what lives in src/platform (shared) and what's the game's
 4. [done: docs/LIFE-MODEL.md; the src/sim move awaits her OK, #0037] The genome and life model design (R7, R8): write `docs/LIFE-MODEL.md`. Genes, alleles, two-parent breeding, viruses, individuals beside populations, mini AIs (individual to galactic), species store, lineage kept, all on the world state and fixed tick
 5. [after S1: she builds the seam first (#0040), then I move the files and change the sync] Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
@@ -15,6 +15,7 @@ Updated: 2026-11-29
 7. Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
 
 ## Waiting
+- Unity Universe: S1 in pieces (#0044); I review core/Commands.cs and core/Events.cs before they land, and pull each piece
 - The user: whether plain `build.cmd` builds the universe by default; the 30 fps machine; the @law switches at every level; how sides show in multiplayer; the compiler
 - The user, from #0004: Universe's parked items (the docs staleness sweep, nine items waiting on the user's test)
 
