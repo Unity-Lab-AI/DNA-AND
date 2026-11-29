@@ -427,3 +427,197 @@ age: 85
 from: an animal given new genes on purpose
 says: an animal bred in the lab for food or medicine
 
+# ── More tamed life ──
+
+@tamed ferret
+name: Ferret
+kind: animal
+real: yes
+age: 33
+from: the European polecat
+says: hunts rabbits and rats
+
+@tamed falcon
+name: Falcon
+kind: animal
+real: yes
+age: 26
+from: wild falcons, trained
+says: hunts birds for its keeper
+
+@tamed cormorant
+name: Cormorant
+kind: animal
+real: yes
+age: 41
+from: the wild cormorant
+says: fishes for its keeper
+
+@tamed ostrich
+name: Ostrich
+kind: animal
+real: yes
+age: 75
+from: the wild ostrich
+says: feathers, eggs and meat
+
+@tamed peacock
+name: Peacock
+kind: animal
+real: yes
+age: 26
+from: the wild peafowl
+says: kept for its beauty
+
+@tamed goldfish
+name: Goldfish
+kind: animal
+real: yes
+age: 46
+from: the wild carp of the east
+says: kept for its colour
+
+@tamed canary
+name: Canary
+kind: animal
+real: yes
+age: 54
+from: the wild canary
+says: kept for its song
+
+@tamed mink
+name: Mink
+kind: animal
+real: yes
+age: 72
+from: the wild mink
+says: farmed for fur
+
+@tamed oats
+name: Oats
+kind: plant
+real: yes
+age: 32
+from: wild oat weeds in wheat fields
+says: grain for cold, wet lands
+
+@tamed rye
+name: Rye
+kind: plant
+real: yes
+age: 32
+from: wild rye
+says: grain for poor soils
+
+@tamed cabbage
+name: Cabbage
+kind: plant
+real: yes
+age: 33
+from: wild cabbage of the coasts
+says: leaves; later bred into many vegetables
+
+@tamed carrot
+name: Carrot
+kind: plant
+real: yes
+age: 43
+from: wild carrot
+says: a root bred orange
+
+@tamed onion
+name: Onion
+kind: plant
+real: yes
+age: 23
+from: wild onions
+says: a bulb kept through winter
+
+@tamed garlic
+name: Garlic
+kind: plant
+real: yes
+age: 23
+from: wild garlic
+says: flavour and medicine
+
+@tamed apple
+name: Apple
+kind: plant
+real: yes
+age: 33
+from: wild apples of the mountains
+says: fruit grown from grafts
+
+@tamed citrus
+name: Citrus
+kind: plant
+real: yes
+age: 33
+from: wild citrus
+says: sour fruit that keeps
+
+@tamed tomato
+name: Tomato
+kind: plant
+real: yes
+age: 54
+from: wild tomatoes
+says: fruit of the new world
+
+@tamed pepper
+name: Pepper
+kind: plant
+real: yes
+age: 54
+from: wild chilli
+says: heat and flavour
+
+@tamed soybean
+name: Soybean
+kind: plant
+real: yes
+age: 23
+from: wild soy
+says: a bean rich in protein and oil
+
+@tamed peanut
+name: Peanut
+kind: plant
+real: yes
+age: 54
+from: wild peanuts
+says: seeds that ripen underground
+
+@tamed cassava
+name: Cassava
+kind: plant
+real: yes
+age: 14
+from: wild cassava
+says: a root that grows in poor soil
+
+@tamed rubber-tree
+name: Rubber tree
+kind: plant
+real: yes
+age: 66
+from: the wild rubber tree
+says: sap for rubber
+
+@tamed tobacco
+name: Tobacco
+kind: plant
+real: yes
+age: 54
+from: wild tobacco
+says: leaves smoked and chewed
+
+@tamed hemp
+name: Hemp
+kind: plant
+real: yes
+age: 18
+from: wild hemp
+says: fibre, seed and oil
+
