@@ -706,3 +706,4 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:39:15Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.aurora.cs (auroras)
 - 2026-11-29T17:40:09Z #0190 acked by dna-and
 - 2026-11-29T17:40:09Z #0191 acked by dna-and
+- 2026-11-29T17:48:58Z #0192 dna-and -> universe request: Goal (small): the mouse's place for widgets (hover)

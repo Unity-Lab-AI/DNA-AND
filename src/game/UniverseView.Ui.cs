@@ -380,7 +380,7 @@ namespace DnaAnd.Shell
             if (_journalFrom == 0)
             {
                 _journal.Add(new GodLine { Source = () => "Hand tools", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
-                foreach (var t in HandTools) { var tl = t; var line = _journal.Add(new GodLine { Id = "journal." + tl[0], Tag = "power:" + tl[0], Source = () => tl[1] + "  free", OffsetX = 14, OffsetY = y, Width = 396, Draggable = true, Snaps = true }); line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(tl[0]); y += 26; }
+                foreach (var t in HandTools) { var tl = t; var line = _journal.Add(new GodLine { Id = "journal." + tl[0], Tag = "power:" + tl[0], Icon = () => "reap", Source = () => tl[1] + "  free", OffsetX = 14, OffsetY = y, Width = 396, Draggable = true, Snaps = true }); line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(tl[0]); y += 26; }
             }
             if (_journalFrom == 0 && Game.Side == 1)
             {
@@ -388,7 +388,7 @@ namespace DnaAnd.Shell
                 foreach (var e in _content.OfKind("machine-powers.dnat", "machine-power"))
                 {
                     if (!_machineCost.ContainsKey(e.Id) || y > _journal.Height / 2) continue;
-                    string mid = "mp." + e.Id; var ml = _journal.Add(new GodLine { Id = "journal." + mid, Tag = "power:" + mid, Source = () => PowerName(mid) + "  " + Big(_machineCost[mid.Substring(3)]), OffsetX = 14, OffsetY = y, Width = 396, Draggable = true, Snaps = true });
+                    string mid = "mp." + e.Id; var ml = _journal.Add(new GodLine { Id = "journal." + mid, Tag = "power:" + mid, Icon = () => IconOf(mid), Source = () => PowerName(mid) + "  " + Big(_machineCost[mid.Substring(3)]), OffsetX = 14, OffsetY = y, Width = 396, Draggable = true, Snaps = true });
                     ml.HomeX = ml.OffsetX; ml.HomeY = ml.OffsetY; y += 26;
                 }
             }
@@ -398,7 +398,7 @@ namespace DnaAnd.Shell
                 if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Icon = () => GroupIcon(gg), Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
                 var pid = p.Id; bool open = p.UnlocksAtStage <= Game.StageReached;
                 if (!open && !_showLocked) continue;
-                var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
+                var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Icon = () => IconOf(pid), Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
                 line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(pid); y += 26; shown++;
             }
             _journal.Add(new GodLine { Source = () => "wheel: more  (" + (_journalFrom + 1) + " of " + Game.Powers.All.Count + ")", OffsetX = 6, OffsetY = _journal.Height - 28, Width = 408, SizePx = 14, Dim = true });
