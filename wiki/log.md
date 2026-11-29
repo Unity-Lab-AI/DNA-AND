@@ -337,3 +337,6 @@ Append-only. Newest at the bottom.
 
 ## 2026-11-29 · synthetic life end to end (Unity DNA-AND)
 - r22-synthetic-life: goals, modules, assimilation, cyborgs, imbalance, sides, star power, machine god powers.
+
+## 2026-11-29 · the god's screen (Unity DNA-AND)
+- r13-game-shell: the HUD, journal, wiki, toolbars, settings and layout.
