@@ -1,0 +1,714 @@
+# DNA-AND content · the 100 ways souls come to a god (murder pays nothing, DESIGN Round 24)
+# From docs/wiki/souls-and-harvesting.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (soul sources)
+
+# ── Life gives them off ──
+
+@soul-source microbe-mats
+name: Microbe mats
+number: 1
+group: Life gives them off
+says: Billions of tiny lives, a steady trickle
+pays: yes
+
+@soul-source plankton-blooms
+name: Plankton blooms
+number: 2
+group: Life gives them off
+says: The sea's surface glowing with souls
+pays: yes
+
+@soul-source reefs
+name: Reefs
+number: 3
+group: Life gives them off
+says: Crowded, colorful, generous
+pays: yes
+
+@soul-source forests
+name: Forests
+number: 4
+group: Life gives them off
+says: Every tree adds to the flow
+pays: yes
+
+@soul-source grasslands
+name: Grasslands
+number: 5
+group: Life gives them off
+says: Huge herds, steady souls
+pays: yes
+
+@soul-source swamps
+name: Swamps
+number: 6
+group: Life gives them off
+says: Thick with life, thick with souls
+pays: yes
+
+@soul-source hives
+name: Hives
+number: 7
+group: Life gives them off
+says: Thousands of lives in one place
+pays: yes
+
+@soul-source schools-of-fish
+name: Schools of fish
+number: 8
+group: Life gives them off
+says: Moving rivers of souls
+pays: yes
+
+@soul-source flocks
+name: Flocks
+number: 9
+group: Life gives them off
+says: Souls on the wing
+pays: yes
+
+@soul-source herds
+name: Herds
+number: 10
+group: Life gives them off
+says: Grazers by the thousand
+pays: yes
+
+@soul-source packs
+name: Packs
+number: 11
+group: Life gives them off
+says: Few, but strong souls
+pays: yes
+
+@soul-source big-animals
+name: Big animals
+number: 12
+group: Life gives them off
+says: Large bodies, rich souls
+pays: yes
+
+@soul-source long-lived-species
+name: Long-lived species
+number: 13
+group: Life gives them off
+says: Steady souls over long lives
+pays: yes
+
+@soul-source fast-breeders
+name: Fast breeders
+number: 14
+group: Life gives them off
+says: Short lives, huge numbers
+pays: yes
+
+@soul-source thinking-species
+name: Thinking species
+number: 15
+group: Life gives them off
+says: Minds give off the most
+pays: yes
+
+@soul-source villages
+name: Villages
+number: 16
+group: Life gives them off
+says: A crowd of thinking souls
+pays: yes
+
+@soul-source cities
+name: Cities
+number: 17
+group: Life gives them off
+says: Packed with souls
+pays: yes
+
+@soul-source nations
+name: Nations
+number: 18
+group: Life gives them off
+says: Millions of minds
+pays: yes
+
+@soul-source colonies-on-other-worlds
+name: Colonies on other worlds
+number: 19
+group: Life gives them off
+says: Souls from new planets
+pays: yes
+
+@soul-source galactic-civilizations
+name: Galactic civilizations
+number: 20
+group: Life gives them off
+says: Whole galaxies of minds
+pays: yes
+
+# ── Death pays, murder doesn't ──
+
+@soul-source old-age
+name: Old age
+number: 21
+group: Death pays, murder doesn't
+says: A quiet soul at the end
+pays: yes
+
+@soul-source being-eaten
+name: Being eaten
+number: 22
+group: Death pays, murder doesn't
+says: Every kill releases souls
+pays: yes
+
+@soul-source starvation
+name: Starvation
+number: 23
+group: Death pays, murder doesn't
+says: Famine pays
+pays: yes
+
+@soul-source disease
+name: Disease
+number: 24
+group: Death pays, murder doesn't
+says: Plagues pay in bulk
+pays: yes
+
+@soul-source viral-outbreaks
+name: Viral outbreaks
+number: 25
+group: Death pays, murder doesn't
+says: Millions at once
+pays: yes
+
+@soul-source extinction
+name: Extinction
+number: 26
+group: Death pays, murder doesn't
+says: A whole species, all at once
+pays: yes
+
+@soul-source mass-die-offs
+name: Mass die-offs
+number: 27
+group: Death pays, murder doesn't
+says: When the oxygen or the food runs out
+pays: yes
+
+@soul-source hunting-by-thinking-species
+name: Hunting by thinking species
+number: 28
+group: Death pays, murder doesn't
+says: Their kills pay you too
+pays: yes
+
+@soul-source murder
+name: Murder
+number: 29
+group: Death pays, murder doesn't
+says: Murder: pays nothing. A thinking killer feeds no god
+pays: no
+
+@soul-source executions
+name: Executions
+number: 30
+group: Death pays, murder doesn't
+says: Murder: pays nothing. Killed by their own rulers
+pays: no
+
+@soul-source sacrifice
+name: Sacrifice
+number: 31
+group: Death pays, murder doesn't
+says: Murder: pays nothing. Given to you on purpose, and it still feeds nothing
+pays: no
+
+@soul-source battles
+name: Battles
+number: 32
+group: Death pays, murder doesn't
+says: Murder: pays nothing. Armies of lost life
+pays: no
+
+@soul-source sieges
+name: Sieges
+number: 33
+group: Death pays, murder doesn't
+says: Murder: pays nothing. Cities starved out
+pays: no
+
+@soul-source world-wars
+name: World wars
+number: 34
+group: Death pays, murder doesn't
+says: Murder: pays nothing. Life lost on a terrible scale
+pays: no
+
+@soul-source genocide
+name: Genocide
+number: 35
+group: Death pays, murder doesn't
+says: Murder: pays nothing. One people wiped out by another
+pays: no
+
+@soul-source civil-wars
+name: Civil wars
+number: 36
+group: Death pays, murder doesn't
+says: Murder: pays nothing. They kill their own
+pays: no
+
+@soul-source accidents
+name: Accidents
+number: 37
+group: Death pays, murder doesn't
+says: Mines, ships, machines
+pays: yes
+
+@soul-source self-destruction
+name: Self-destruction
+number: 38
+group: Death pays, murder doesn't
+says: A civilization's last gift
+pays: yes
+
+@soul-source colony-deaths
+name: Colony deaths
+number: 39
+group: Death pays, murder doesn't
+says: Lost settlers on far worlds
+pays: yes
+
+@soul-source starship-losses
+name: Starship losses
+number: 40
+group: Death pays, murder doesn't
+says: Whole crews lost in space
+pays: yes
+
+# ── Harvest by hand ──
+
+@soul-source reap-a-field
+name: Reap a field
+number: 41
+group: Harvest by hand
+says: Slow, and it kills the crop
+pays: yes
+
+@soul-source reap-a-forest
+name: Reap a forest
+number: 42
+group: Harvest by hand
+says: A big harvest, a bare hillside
+pays: yes
+
+@soul-source reap-a-reef
+name: Reap a reef
+number: 43
+group: Harvest by hand
+says: The sea turns grey
+pays: yes
+
+@soul-source reap-a-herd
+name: Reap a herd
+number: 44
+group: Harvest by hand
+says: The herd is gone
+pays: yes
+
+@soul-source reap-a-swarm
+name: Reap a swarm
+number: 45
+group: Harvest by hand
+says: Easy souls, few left behind
+pays: yes
+
+@soul-source reap-microbes
+name: Reap microbes
+number: 46
+group: Harvest by hand
+says: Tiny but endless
+pays: yes
+
+@soul-source reap-a-plankton-bloom
+name: Reap a plankton bloom
+number: 47
+group: Harvest by hand
+says: Rich, and the sea goes quiet
+pays: yes
+
+@soul-source reap-a-hive
+name: Reap a hive
+number: 48
+group: Harvest by hand
+says: The colony collapses
+pays: yes
+
+@soul-source reap-a-pack
+name: Reap a pack
+number: 49
+group: Harvest by hand
+says: Few souls, strong ones
+pays: yes
+
+@soul-source reap-a-school-of-fish
+name: Reap a school of fish
+number: 50
+group: Harvest by hand
+says: The water empties
+pays: yes
+
+@soul-source reap-in-the-wild
+name: Reap in the wild
+number: 51
+group: Harvest by hand
+says: Safe, because no one is watching
+pays: yes
+
+@soul-source reap-near-a-village
+name: Reap near a village
+number: 52
+group: Harvest by hand
+says: Risky: they may see the glow
+pays: yes
+
+@soul-source reap-near-a-city
+name: Reap near a city
+number: 53
+group: Harvest by hand
+says: Rich, but they'll panic
+pays: yes
+
+@soul-source reap-at-night
+name: Reap at night
+number: 54
+group: Harvest by hand
+says: Harder for them to see
+pays: yes
+
+@soul-source reap-a-dying-species
+name: Reap a dying species
+number: 55
+group: Harvest by hand
+says: Take what's left
+pays: yes
+
+@soul-source reap-after-a-disaster
+name: Reap after a disaster
+number: 56
+group: Harvest by hand
+says: Gather what was already falling
+pays: yes
+
+@soul-source reap-a-whole-biome
+name: Reap a whole biome
+number: 57
+group: Harvest by hand
+says: Huge souls, huge loss
+pays: yes
+
+@soul-source reap-a-planet
+name: Reap a planet
+number: 58
+group: Harvest by hand
+says: Everything at once
+pays: yes
+
+@soul-source reap-a-moon
+name: Reap a moon
+number: 59
+group: Harvest by hand
+says: Small, and far from watching eyes
+pays: yes
+
+@soul-source reap-a-colony-world
+name: Reap a colony world
+number: 60
+group: Harvest by hand
+says: Souls from a far planet
+pays: yes
+
+# ── Disasters ──
+
+@soul-source volcano
+name: Volcano
+number: 61
+group: Disasters
+says: A volcano on a city pays a fortune
+pays: yes
+
+@soul-source earthquake
+name: Earthquake
+number: 62
+group: Disasters
+says: Cities shaken down
+pays: yes
+
+@soul-source tidal-wave
+name: Tidal wave
+number: 63
+group: Disasters
+says: Whole coasts swept away
+pays: yes
+
+@soul-source hurricane
+name: Hurricane
+number: 64
+group: Disasters
+says: Storm deaths
+pays: yes
+
+@soul-source tornado
+name: Tornado
+number: 65
+group: Disasters
+says: A narrow, deadly path
+pays: yes
+
+@soul-source flood
+name: Flood
+number: 66
+group: Disasters
+says: River plains drowned
+pays: yes
+
+@soul-source drought
+name: Drought
+number: 67
+group: Disasters
+says: Slow, wide death
+pays: yes
+
+@soul-source wildfire
+name: Wildfire
+number: 68
+group: Disasters
+says: Forests and herds lost
+pays: yes
+
+@soul-source lightning-storm
+name: Lightning storm
+number: 69
+group: Disasters
+says: Sudden strikes
+pays: yes
+
+@soul-source blizzard
+name: Blizzard
+number: 70
+group: Disasters
+says: Frozen herds and villages
+pays: yes
+
+@soul-source ice-age
+name: Ice age
+number: 71
+group: Disasters
+says: A slow, planet-wide harvest
+pays: yes
+
+@soul-source sinkhole
+name: Sinkhole
+number: 72
+group: Disasters
+says: Swallowed whole
+pays: yes
+
+@soul-source meteor
+name: Meteor
+number: 73
+group: Disasters
+says: Impact and fire
+pays: yes
+
+@soul-source comet-strike
+name: Comet strike
+number: 74
+group: Disasters
+says: A sky-falling extinction
+pays: yes
+
+@soul-source stellar-flare
+name: Stellar flare
+number: 75
+group: Disasters
+says: Machines and lives lost
+pays: yes
+
+@soul-source cosmic-rays
+name: Cosmic rays
+number: 76
+group: Disasters
+says: Sickness from the sky
+pays: yes
+
+@soul-source supernova
+name: Supernova
+number: 77
+group: Disasters
+says: A star takes its neighbors
+pays: yes
+
+@soul-source black-hole
+name: Black hole
+number: 78
+group: Disasters
+says: Whole systems swallowed
+pays: yes
+
+@soul-source poisoned-air
+name: Poisoned air
+number: 79
+group: Disasters
+says: Choking deaths
+pays: yes
+
+@soul-source plague
+name: Plague
+number: 80
+group: Disasters
+says: The disaster that spreads itself
+pays: yes
+
+# ── Civilization harvests for you ──
+
+@soul-source hunting-parties
+name: Hunting parties
+number: 81
+group: Civilization harvests for you
+says: Their hunts feed you
+pays: yes
+
+@soul-source offerings
+name: Offerings
+number: 82
+group: Civilization harvests for you
+says: Gifts left at the altar
+pays: yes
+
+@soul-source sacrifice-rites
+name: Sacrifice rites
+number: 83
+group: Civilization harvests for you
+says: Murder: pays nothing. Kingdoms make it law
+pays: no
+
+@soul-source farming
+name: Farming
+number: 84
+group: Civilization harvests for you
+says: Whole fields of life
+pays: yes
+
+@soul-source herding
+name: Herding
+number: 85
+group: Civilization harvests for you
+says: Animals raised to die
+pays: yes
+
+@soul-source fishing-fleets
+name: Fishing fleets
+number: 86
+group: Civilization harvests for you
+says: Emptied seas
+pays: yes
+
+@soul-source logging
+name: Logging
+number: 87
+group: Civilization harvests for you
+says: Forests cut down
+pays: yes
+
+@soul-source mining
+name: Mining
+number: 88
+group: Civilization harvests for you
+says: Land torn open
+pays: yes
+
+@soul-source factories
+name: Factories
+number: 89
+group: Civilization harvests for you
+says: Industrial harvests
+pays: yes
+
+@soul-source slaughterhouses
+name: Slaughterhouses
+number: 90
+group: Civilization harvests for you
+says: Death on a production line
+pays: yes
+
+@soul-source war-industry
+name: War industry
+number: 91
+group: Civilization harvests for you
+says: Murder: pays nothing. Wars that never end
+pays: no
+
+@soul-source labs
+name: Labs
+number: 92
+group: Civilization harvests for you
+says: Life grown and destroyed in bulk
+pays: yes
+
+@soul-source gene-farms
+name: Gene farms
+number: 93
+group: Civilization harvests for you
+says: Designed life, harvested
+pays: yes
+
+@soul-source terraforming
+name: Terraforming
+number: 94
+group: Civilization harvests for you
+says: Whole planets reshaped
+pays: yes
+
+@soul-source asteroid-mining
+name: Asteroid mining
+number: 95
+group: Civilization harvests for you
+says: Rocks stripped bare
+pays: yes
+
+@soul-source planet-stripping
+name: Planet stripping
+number: 96
+group: Civilization harvests for you
+says: Worlds used up
+pays: yes
+
+@soul-source star-harvesting
+name: Star harvesting
+number: 97
+group: Civilization harvests for you
+says: Dyson swarms and spheres
+pays: yes
+
+@soul-source galactic-harvest
+name: Galactic harvest
+number: 98
+group: Civilization harvests for you
+says: A galaxy used up
+pays: yes
+
+@soul-source intergalactic-harvest
+name: Intergalactic harvest
+number: 99
+group: Civilization harvests for you
+says: Spreading and using everything
+pays: yes
+
+@soul-source galactic-mind
+name: Galactic mind
+number: 100
+group: Civilization harvests for you
+says: One will harvesting everything for you
+pays: yes
+

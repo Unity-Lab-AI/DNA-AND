@@ -212,7 +212,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 86 | Transport | 🟨 partly: `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
-| 89 | God powers (see `docs/POWERS.md`) | ⬜ not seeded yet |
+| 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
 | 90 | Milestones for every stage of life | ⬜ not seeded yet |
 | 91 | Leaderboard score types | ⬜ not seeded yet |
 | 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
@@ -243,10 +243,10 @@ On top of the 100 categories, these also get a top 100 each: "every thing blows 
 | 100 ages, 100 ways civilizations end | `docs/wiki/ages-of-civilization.md` |
 | 100 tech branches, 100 harvest steps | `docs/wiki/tech-tree.md` |
 | 100 kinds of society | `docs/wiki/society.md` |
-| 100 nudges | `docs/wiki/nudges.md` |
-| 100 Dark Harvest methods | `docs/wiki/dark-harvest.md` |
+| 100 nudges | `docs/wiki/nudges.md`, content `content/game/nudges.dnat` |
+| 100 Dark Harvest methods | `docs/wiki/dark-harvest.md`, content `content/game/dark-harvest.dnat` |
 | 100 powers, 100 tiers, 100 unlock points | `docs/wiki/god-powers.md` |
-| 100 soul sources | `docs/wiki/souls-and-harvesting.md` |
+| 100 soul sources | `docs/wiki/souls-and-harvesting.md`, content `content/game/soul-sources.dnat` |
 | 100 grouping steps, 100 ways species mix | `docs/wiki/groups-and-flocking.md` |
 | 100 planet templates | `docs/wiki/planets-and-templates.md` |
 | 100 space objects, 100-cell world matrix, 100-step travel ladder, 100 space resources, 100 kinds of colony | `docs/wiki/space-and-dyson-spheres.md` |

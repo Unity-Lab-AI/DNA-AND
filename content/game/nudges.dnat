@@ -1,0 +1,624 @@
+# DNA-AND content · the 100 nudges
+# From docs/wiki/nudges.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (nudges)
+
+# ── Belief ──
+
+@nudge start-a-religion
+name: Start a religion
+number: 1
+group: Belief
+powers: Omen (68), Miracle (69)
+
+@nudge split-a-religion
+name: Split a religion
+number: 2
+group: Belief
+powers: Discord (74), Prophet (70)
+
+@nudge unite-two-faiths
+name: Unite two faiths
+number: 3
+group: Belief
+powers: Peace (73), Prophet (70)
+
+@nudge make-them-fear-you
+name: Make them fear you
+number: 4
+group: Belief
+powers: Omen (68), Scare (49)
+
+@nudge make-them-love-you
+name: Make them love you
+number: 5
+group: Belief
+powers: Miracle (69), Harvest (71)
+
+@nudge raise-a-prophet
+name: Raise a prophet
+number: 6
+group: Belief
+powers: Prophet (70)
+
+@nudge turn-a-prophet-into-a-tyrant
+name: Turn a prophet into a tyrant
+number: 7
+group: Belief
+powers: Ambition (80), Prophet (70)
+
+@nudge start-a-holy-war
+name: Start a holy war
+number: 8
+group: Belief
+powers: Discord (74), Omen (68)
+
+@nudge end-a-holy-war
+name: End a holy war
+number: 9
+group: Belief
+powers: Peace (73), Miracle (69)
+
+@nudge make-them-offer-sacrifices
+name: Make them offer sacrifices
+number: 10
+group: Belief
+powers: Omen (68), Famine (72)
+
+# ── Power ──
+
+@nudge crown-a-ruler
+name: Crown a ruler
+number: 11
+group: Power
+powers: Prophet (70), Ambition (80)
+
+@nudge topple-a-ruler
+name: Topple a ruler
+number: 12
+group: Power
+powers: Rebellion (78)
+
+@nudge spark-a-revolution
+name: Spark a revolution
+number: 13
+group: Power
+powers: Rebellion (78), Famine (72)
+
+@nudge calm-a-revolution
+name: Calm a revolution
+number: 14
+group: Power
+powers: Peace (73), Harvest (71)
+
+@nudge grow-an-empire
+name: Grow an empire
+number: 15
+group: Power
+powers: Ambition (80), Trade Wind (75)
+
+@nudge break-an-empire
+name: Break an empire
+number: 16
+group: Power
+powers: Discord (74), Dark Age (77)
+
+@nudge unite-tribes
+name: Unite tribes
+number: 17
+group: Power
+powers: Prophet (70), Peace (73)
+
+@nudge split-a-nation
+name: Split a nation
+number: 18
+group: Power
+powers: Discord (74), Rebellion (78)
+
+@nudge back-the-underdog
+name: Back the underdog
+number: 19
+group: Power
+powers: Wisdom (79), Rebellion (78)
+
+@nudge make-a-tyrant-fall
+name: Make a tyrant fall
+number: 20
+group: Power
+powers: Rebellion (78), Plague (43)
+
+# ── War ──
+
+@nudge start-a-war
+name: Start a war
+number: 21
+group: War
+powers: Discord (74), Ambition (80)
+
+@nudge stop-a-war
+name: Stop a war
+number: 22
+group: War
+powers: Peace (73)
+
+@nudge win-a-war-for-one-side
+name: Win a war for one side
+number: 23
+group: War
+powers: Storm (8), Miracle (69)
+
+@nudge make-a-war-drag-on
+name: Make a war drag on
+number: 24
+group: War
+powers: Discord (74), Famine (72)
+
+@nudge break-an-army
+name: Break an army
+number: 25
+group: War
+powers: Plague (43), Snow (12)
+
+@nudge sink-a-fleet
+name: Sink a fleet
+number: 26
+group: War
+powers: Hurricane (10), Tidal Wave (24)
+
+@nudge hold-back-an-invasion
+name: Hold back an invasion
+number: 27
+group: War
+powers: Raise Land (16), Glacier (23)
+
+@nudge drown-an-invasion
+name: Drown an invasion
+number: 28
+group: War
+powers: Water (3), Tidal Wave (24)
+
+@nudge stop-an-arms-race
+name: Stop an arms race
+number: 29
+group: War
+powers: Wisdom (79), Peace (73)
+
+@nudge wreck-their-weapons-tech
+name: Wreck their weapons tech
+number: 30
+group: War
+powers: Stellar Flare (81)
+
+# ── Knowledge ──
+
+@nudge speed-a-discovery
+name: Speed a discovery
+number: 31
+group: Knowledge
+powers: Inspiration (67)
+
+@nudge slow-a-discovery
+name: Slow a discovery
+number: 32
+group: Knowledge
+powers: Dark Age (77)
+
+@nudge start-a-golden-age
+name: Start a golden age
+number: 33
+group: Knowledge
+powers: Golden Age (76)
+
+@nudge start-a-dark-age
+name: Start a dark age
+number: 34
+group: Knowledge
+powers: Dark Age (77)
+
+@nudge make-them-cautious
+name: Make them cautious
+number: 35
+group: Knowledge
+powers: Wisdom (79)
+
+@nudge make-them-reckless
+name: Make them reckless
+number: 36
+group: Knowledge
+powers: Ambition (80)
+
+@nudge lead-them-to-fire
+name: Lead them to fire
+number: 37
+group: Knowledge
+powers: Fire (1), Lightning (9)
+
+@nudge lead-them-to-farming
+name: Lead them to farming
+number: 38
+group: Knowledge
+powers: Harvest (71), Fertile Soil (28)
+
+@nudge lead-them-to-metal
+name: Lead them to metal
+number: 39
+group: Knowledge
+powers: Minerals (27), Volcano (19)
+
+@nudge lead-them-to-the-stars
+name: Lead them to the stars
+number: 40
+group: Knowledge
+powers: Inspiration (67), Meteor (82)
+
+# ── Food ──
+
+@nudge bless-a-harvest
+name: Bless a harvest
+number: 41
+group: Food
+powers: Harvest (71), Rain (5)
+
+@nudge curse-a-harvest
+name: Curse a harvest
+number: 42
+group: Food
+powers: Famine (72), Blight (41)
+
+@nudge end-a-famine
+name: End a famine
+number: 43
+group: Food
+powers: Harvest (71), Rain (5)
+
+@nudge cause-a-famine
+name: Cause a famine
+number: 44
+group: Food
+powers: Famine (72), Drought (6)
+
+@nudge bring-rain-to-a-desert
+name: Bring rain to a desert
+number: 45
+group: Food
+powers: Rain (5), Water (3)
+
+@nudge flood-the-river-plains
+name: Flood the river plains
+number: 46
+group: Food
+powers: Water (3), River (21)
+
+@nudge enrich-their-soil
+name: Enrich their soil
+number: 47
+group: Food
+powers: Fertile Soil (28), Minerals (27)
+
+@nudge bring-them-herds
+name: Bring them herds
+number: 48
+group: Food
+powers: Migration (47), Lure (48)
+
+@nudge drive-away-their-herds
+name: Drive away their herds
+number: 49
+group: Food
+powers: Scare (49), Migration (47)
+
+@nudge fill-their-seas-with-fish
+name: Fill their seas with fish
+number: 50
+group: Food
+powers: Bloom (40), Ocean Current (26)
+
+# ── Health ──
+
+@nudge send-a-plague
+name: Send a plague
+number: 51
+group: Health
+powers: Plague (43)
+
+@nudge cure-a-plague
+name: Cure a plague
+number: 52
+group: Health
+powers: Cure (44)
+
+@nudge make-them-hardier
+name: Make them hardier
+number: 53
+group: Health
+powers: Immunity (63)
+
+@nudge make-them-live-longer
+name: Make them live longer
+number: 54
+group: Health
+powers: Lifespan (64)
+
+@nudge make-them-breed-faster
+name: Make them breed faster
+number: 55
+group: Health
+powers: Fertility (45)
+
+@nudge make-them-breed-slower
+name: Make them breed slower
+number: 56
+group: Health
+powers: Barren (46)
+
+@nudge spread-a-disease-by-trade
+name: Spread a disease by trade
+number: 57
+group: Health
+powers: Trade Wind (75), Plague (43)
+
+@nudge shield-a-city-from-disease
+name: Shield a city from disease
+number: 58
+group: Health
+powers: Sanctuary (100), Cure (44)
+
+@nudge weaken-them-with-radiation
+name: Weaken them with radiation
+number: 59
+group: Health
+powers: Radiation Burst (55), Cosmic Rays (90)
+
+@nudge nudge-their-genes
+name: Nudge their genes
+number: 60
+group: Health
+powers: Viral Gene Carry (57), Pressure (58)
+
+# ── Trade ──
+
+@nudge open-a-trade-route
+name: Open a trade route
+number: 61
+group: Trade
+powers: Trade Wind (75)
+
+@nudge close-a-trade-route
+name: Close a trade route
+number: 62
+group: Trade
+powers: Discord (74), Hurricane (10)
+
+@nudge make-a-city-rich
+name: Make a city rich
+number: 63
+group: Trade
+powers: Trade Wind (75), Golden Age (76)
+
+@nudge make-a-city-poor
+name: Make a city poor
+number: 64
+group: Trade
+powers: Famine (72), Dark Age (77)
+
+@nudge lead-them-to-new-lands
+name: Lead them to new lands
+number: 65
+group: Trade
+powers: Migration (47), Trade Wind (75)
+
+@nudge strand-a-colony
+name: Strand a colony
+number: 66
+group: Trade
+powers: Hurricane (10), Sea Level (25)
+
+@nudge reveal-minerals
+name: Reveal minerals
+number: 67
+group: Trade
+powers: Minerals (27), Earthquake (18)
+
+@nudge bury-minerals
+name: Bury minerals
+number: 68
+group: Trade
+powers: Sinkhole (29), Lower Land (17)
+
+@nudge raise-a-new-island-to-settle
+name: Raise a new island to settle
+number: 69
+group: Trade
+powers: Island (20), Raise Land (16)
+
+@nudge join-two-continents
+name: Join two continents
+number: 70
+group: Trade
+powers: Sea Level (25), Continental Drift (30)
+
+# ── Fear ──
+
+@nudge send-an-omen
+name: Send an omen
+number: 71
+group: Fear
+powers: Omen (68)
+
+@nudge strike-with-lightning
+name: Strike with lightning
+number: 72
+group: Fear
+powers: Lightning (9)
+
+@nudge burn-a-city
+name: Burn a city
+number: 73
+group: Fear
+powers: Fire (1), Volcano (19)
+
+@nudge bury-a-city-in-ash
+name: Bury a city in ash
+number: 74
+group: Fear
+powers: Volcano (19)
+
+@nudge shake-a-city-down
+name: Shake a city down
+number: 75
+group: Fear
+powers: Earthquake (18)
+
+@nudge swallow-a-city
+name: Swallow a city
+number: 76
+group: Fear
+powers: Sinkhole (29)
+
+@nudge send-a-tidal-wave
+name: Send a tidal wave
+number: 77
+group: Fear
+powers: Tidal Wave (24)
+
+@nudge send-a-storm
+name: Send a storm
+number: 78
+group: Fear
+powers: Storm (8), Hurricane (10)
+
+@nudge freeze-their-land
+name: Freeze their land
+number: 79
+group: Fear
+powers: Cold (2), Snow (12)
+
+@nudge darken-their-sky
+name: Darken their sky
+number: 80
+group: Fear
+powers: Star Dim (89), Meteor (82)
+
+# ── Space ──
+
+@nudge launch-their-space-age
+name: Launch their space age
+number: 81
+group: Space
+powers: Inspiration (67), Meteor (82)
+
+@nudge wreck-their-satellites
+name: Wreck their satellites
+number: 82
+group: Space
+powers: Stellar Flare (81)
+
+@nudge send-them-a-comet-to-study
+name: Send them a comet to study
+number: 83
+group: Space
+powers: Comet (83)
+
+@nudge seed-a-world-for-them-to-find
+name: Seed a world for them to find
+number: 84
+group: Space
+powers: Life Seed (85)
+
+@nudge open-a-wormhole-for-them
+name: Open a wormhole for them
+number: 85
+group: Space
+powers: Wormhole (91)
+
+@nudge brighten-their-star
+name: Brighten their star
+number: 86
+group: Space
+powers: Star Brighten (88)
+
+@nudge dim-their-star
+name: Dim their star
+number: 87
+group: Space
+powers: Star Dim (89)
+
+@nudge move-their-moon
+name: Move their moon
+number: 88
+group: Space
+powers: Moon Shift (86)
+
+@nudge give-them-an-asteroid-belt-to-mine
+name: Give them an asteroid belt to mine
+number: 89
+group: Space
+powers: Asteroid Belt (95)
+
+@nudge destroy-a-star-near-them
+name: Destroy a star near them
+number: 90
+group: Space
+powers: Supernova (93)
+
+# ── Watch ──
+
+@nudge track-one-people
+name: Track one people
+number: 91
+group: Watch
+powers: Watcher (96)
+
+@nudge count-them
+name: Count them
+number: 92
+group: Watch
+powers: Census (97)
+
+@nudge read-their-genes
+name: Read their genes
+number: 93
+group: Watch
+powers: Gene Scan (98)
+
+@nudge see-what-s-coming-for-them
+name: See what's coming for them
+number: 94
+group: Watch
+powers: Forecast (99)
+
+@nudge protect-a-refuge
+name: Protect a refuge
+number: 95
+group: Watch
+powers: Sanctuary (100)
+
+@nudge stir-their-ambition
+name: Stir their ambition
+number: 96
+group: Watch
+powers: Ambition (80)
+
+@nudge stir-their-wisdom
+name: Stir their wisdom
+number: 97
+group: Watch
+powers: Wisdom (79)
+
+@nudge make-peace-last
+name: Make peace last
+number: 98
+group: Watch
+powers: Peace (73), Wisdom (79)
+
+@nudge let-them-destroy-themselves
+name: Let them destroy themselves
+number: 99
+group: Watch
+powers: *No power. Sometimes the strongest move is to wait*
+
+@nudge do-nothing-at-all
+name: Do nothing at all
+number: 100
+group: Watch
+powers: *No power. Sometimes the strongest move is to wait*
+
