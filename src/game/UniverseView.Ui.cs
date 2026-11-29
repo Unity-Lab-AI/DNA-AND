@@ -282,6 +282,9 @@ namespace DnaAnd.Shell
             BuildCodex();
             _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 5 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
+            // each drawer panel has a close mark in its corner
+            foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
+
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
             _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) ? "   free" : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
@@ -366,7 +369,7 @@ namespace DnaAnd.Shell
         private bool _showLocked = true;                                       // the journal's filter: powers not yet open shown (dim) or hidden
         private void BuildJournal(int from)
         {
-            foreach (var c in new List<Widget>(_journal.Children)) _journal.Remove(c);
+            foreach (var c in new List<Widget>(_journal.Children)) if (!(c is GodLine && ((GodLine)c).Tag == "close")) _journal.Remove(c);
             _journalFrom = Math.Max(0, Math.Min(from, Math.Max(0, Game.Powers.All.Count - 1)));
             float y = 34; string group = null; int shown = 0;
             var filter = _journal.Add(new GodLine { Source = () => "Powers not yet open: " + (_showLocked ? "shown" : "hidden"), OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
@@ -473,7 +476,7 @@ namespace DnaAnd.Shell
         // the codex's page: the lists (content files), or one list's entries; the wheel turns pages
         private void BuildCodex()
         {
-            foreach (var c in new List<Widget>(_codex.Children)) _codex.Remove(c);
+            foreach (var c in new List<Widget>(_codex.Children)) if (!(c is GodLine && ((GodLine)c).Tag == "close")) _codex.Remove(c);
             float y = 34; const int Rows = 19;
             if (_codexFile == null)
             {
