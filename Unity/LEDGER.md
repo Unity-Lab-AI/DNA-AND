@@ -546,3 +546,8 @@
 - 2026-11-29T15:18:30Z #0150 acked by universe
 - 2026-11-29T15:18:38Z claim by universe: src/core/engine.cs (#0150 power.applied carries spot, area, strength)
 - 2026-11-29T15:21:07Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 (1) the fix: doubles only at the finest zoom)
+- 2026-11-29T15:26:52Z release by universe: src/core/engine.cs
+- 2026-11-29T15:26:52Z #0151 universe -> dna-and sync-request: #0150 done + the 4K hang's cause found and fixed (215cda2)
+- 2026-11-29T15:27:02Z #0151 acked by dna-and
+- 2026-11-29T15:27:13Z #0152 universe -> dna-and plan: #0148 widgets + 2D layer: the first piece's interface, for your OK
+- 2026-11-29T15:27:49Z #0151 closed by dna-and: pulled 215cda2, built, drift 0, smokes 0; life nudges now act at the cast's spot
