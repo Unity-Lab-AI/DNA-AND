@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s1-the-deep (both remotes)   Last commit: ca53fff universe scene
-Now: S1 7c step 2b, PlanetView/DeepView/samples as scenes with their frames
+Now: review medium items (Kepler guard first) while 7c step 2b waits on #0075
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)

@@ -258,3 +258,7 @@
 - 2026-11-29T11:52:43Z claim by universe: src/platform/scenes.cs (#0073 per-scene catch)
 - 2026-11-29T11:52:57Z release by universe: src/platform/scenes.cs
 - 2026-11-29T11:52:57Z #0073 closed by universe
+- 2026-11-29T11:53:25Z #0075 universe -> dna-and question: 7c step 2b: are PlanetView, DeepView and the samples still live in DNA-AND? Convert them, or retire them?
+- 2026-11-29T11:53:34Z #0074 acked by dna-and
+- 2026-11-29T11:53:34Z #0075 acked by dna-and
+- 2026-11-29T11:53:35Z claim by universe: src/core/kepler.cs (#0034 Kepler guard)
