@@ -1,0 +1,68 @@
+// DNA-AND · game · life seen on the ground: the body of Unity Universe's DrawLife seam. Each region of the world you are at gets a
+// fixed set of spots near its middle, their ground heights looked up a few hundred a frame and kept (a height costs the terrain's
+// noise); then every frame the species living in each region are drawn on its spots: microbes as faint haze in their family's
+// colour, plants as small dots at the ground, animals a little above it and wandering, machine kinds in steel blue. The more there
+// are, the more spots a species takes. Nothing here changes the world: it is only seen.
+using System;
+using System.Collections.Generic;
+using DnaAnd.Core;
+using DnaAnd.Sim;
+
+namespace DnaAnd.Shell
+{
+    internal sealed partial class UniverseView
+    {
+        private const int SpotsPerRegion = 24;
+        private ulong _spotsFor; private double[] _spotX, _spotY, _spotZ, _spotKm; private int _spotsDone;
+
+        partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time)
+        {
+            if (world == null || Life == null) return;
+            var life = Life.Get(world.Id); if (life == null || life.Sparks == 0) return;
+            int n = PlanetLife.Regions * SpotsPerRegion;
+            if (_spotsFor != world.Id || _spotX == null)
+            {
+                // a new world: its spots, a little round each region's middle, fixed by its frame so they stay put
+                _spotsFor = world.Id; _spotX = new double[n]; _spotY = new double[n]; _spotZ = new double[n]; _spotKm = new double[n]; _spotsDone = 0;
+                var rng = new Rng(world.Id ^ 0x5B07UL);
+                for (int i = 0; i < PlanetLife.Regions; i++)
+                {
+                    double cx, cy, cz; life.RegionCentre(i, out cx, out cy, out cz);
+                    for (int k = 0; k < SpotsPerRegion; k++)
+                    {
+                        double x = cx + (rng.NextDouble() - 0.5) * 0.22, y = cy + (rng.NextDouble() - 0.5) * 0.22, z = cz + (rng.NextDouble() - 0.5) * 0.22, l = Math.Sqrt(x * x + y * y + z * z);
+                        int j = i * SpotsPerRegion + k; _spotX[j] = x / l; _spotY[j] = y / l; _spotZ[j] = z / l;
+                    }
+                }
+            }
+            // the ground's height under the spots, a few hundred a frame (each costs the terrain's noise), kept for this world
+            for (int b = 0; b < 300 && _spotsDone < n; b++, _spotsDone++) _spotKm[_spotsDone] = ground.SurfaceKm(_spotX[_spotsDone], _spotY[_spotsDone], _spotZ[_spotsDone]);
+
+            double r = ground.RadiusKm;
+            for (int i = 0; i < PlanetLife.Regions; i++)
+            {
+                int first = i * SpotsPerRegion; if (first + SpotsPerRegion > _spotsDone) break;   // (its heights not looked up yet)
+                double cx, cy, cz; life.RegionCentre(i, out cx, out cy, out cz);
+                var here = life.At(cx, cy, cz); if (here.Count == 0) continue;
+                here.Sort((a, c) => c.Value.CompareTo(a.Value));
+                int used = 0;
+                for (int s = 0; s < here.Count && s < 6 && used < SpotsPerRegion; s++)
+                {
+                    var sp = here[s].Key; var g = sp.G; double crowds = here[s].Value;
+                    int take = Math.Min(SpotsPerRegion - used, Math.Max(1, (int)Math.Round(Math.Log(crowds + 1, 2) * 2)));
+                    for (int k = 0; k < take; k++, used++)
+                    {
+                        int j = first + used; double km = _spotKm[j], x = _spotX[j], y = _spotY[j], z = _spotZ[j];
+                        if (g.Synth == 1) { dots.Add(x * (km + 0.01), y * (km + 0.01), z * (km + 0.01), 0.03, 0.55f, 0.75f, 0.95f, 0.9f); continue; }
+                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.6 + r * 0.0002, g.R, g.G, g.B, 0.18f); continue; }   // microbes: a faint haze
+                        bool animal = g.Photo <= 0.5f && g.Stage >= 3;
+                        double up = animal ? 0.004 * (1 + g.Size) : 0.001, wobble = animal ? 0.00002 * (1 + g.Speed * 4) : 0;
+                        double t = time * (0.3 + g.Speed) + j * 1.7;
+                        double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
+                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.004 * (0.5 + g.Size) * (1 + g.Stage * 0.4), g.R, g.G, g.B, animal ? 1f : 0.85f);
+                    }
+                }
+            }
+        }
+    }
+}

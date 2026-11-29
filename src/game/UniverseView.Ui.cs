@@ -35,6 +35,8 @@ namespace DnaAnd.Shell
     internal sealed class GodPanel : Widget
     {
         public string Title = "";
+        /// <summary>Set by its readout: nothing to say now, so neither the panel nor its frame is drawn.</summary>
+        public bool Empty;
         /// <summary>Called as it is dragged (the layout is kept).</summary>
         public Action Moved;
         // its place and size at a 1080-high screen (the layout keeps these), scaled to the real screen each frame
@@ -50,6 +52,7 @@ namespace DnaAnd.Shell
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
+            if (Empty) return;
             GodLook.Frame(ui, X, Y, Width, Height, alpha, 1);
             if (Title.Length > 0) ui.Text(X + 10 * GodLook.S, Y + 6 * GodLook.S, Title, 18 * GodLook.S, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha);
         }
@@ -94,9 +97,10 @@ namespace DnaAnd.Shell
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
             _lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
-            float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
+            float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) * 1.15f + 20 * sc);   // (the measure runs a little short of the drawn width)
+            OffsetX = 4 * sc; OffsetY = 30 * sc;                                  // (its place in its panel, scaled with the screen)
             Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
-            var panel = Parent as GodPanel; if (panel != null) { panel.BaseW = Width / sc + 8; panel.BaseH = Height / sc + 38; }
+            var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 8; panel.BaseH = Height / sc + 38; }
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
@@ -107,14 +111,14 @@ namespace DnaAnd.Shell
 
     internal sealed partial class UniverseView
     {
-        private readonly List<GodPanel> _readouts = new List<GodPanel>();
+        private readonly List<GodPanel> _readoutPanels = new List<GodPanel>();
         /// <summary>A readout the view hands the game, as its own god panel (glass, gold title, scaled, draggable, toggleable, kept in the
         /// layout): the view stops drawing it itself, so nothing lies twice or under the panels.</summary>
         private GodPanel AddReadout(string id, string title, Func<string> text, DnaAnd.Platform.Anchor anchor, float x, float y)
         {
             var p = Ui.Add(new GodPanel { Id = "readout." + id, Title = title, Anchor = anchor, OffsetX = x, OffsetY = y, Width = 200, Height = 60, Draggable = true });
             p.Add(new GodBlock { Source = text, OffsetX = 4, OffsetY = 30 });
-            p.Moved = SaveLayout; _readouts.Add(p); return p;
+            p.Moved = SaveLayout; _readoutPanels.Add(p); return p;
         }
         private GodPanel _hudPanel, _journal, _settings, _wiki;
         private string _wikiOf;
@@ -160,10 +164,10 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 5 * 186 + 12, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 6 * 186 + 12, Height = 40, Draggable = true });
             float x = 6;
             Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 182 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 186; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki);
+            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki); toggle("Stats", () => _readoutPanels.Find(r => r.Id == "readout.stats") ?? (Widget)_wiki);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 72, Width = 420, Height = 620, Draggable = true });
@@ -192,6 +196,18 @@ namespace DnaAnd.Shell
                 var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 296, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); SaveLayout(); };
                 var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 354, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); SaveLayout(); };
                 sy += 32;
+            }
+            // every text the view used to draw itself now lives in its own god panel (the creator's words: "not leave all the tour stuff
+            // platered across the screen unable to see anthing double layered shit")
+            OwnTexts = false;
+            var places = new Dictionary<string, float[]> { { "stats", new float[] { 6, 16, -400 } }, { "scale", new float[] { 8, -16, -16 } }, { "where", new float[] { 0, 16, 330 } },
+                { "tour", new float[] { 1, 0, 16 } }, { "making", new float[] { 4, 0, 0 } }, { "picked", new float[] { 3, 16, 0 } }, { "note", new float[] { 1, 0, 120 } } };
+            DnaAnd.Platform.Anchor[] anchors = { DnaAnd.Platform.Anchor.TopLeft, DnaAnd.Platform.Anchor.Top, DnaAnd.Platform.Anchor.TopRight, DnaAnd.Platform.Anchor.Left, DnaAnd.Platform.Anchor.Centre, DnaAnd.Platform.Anchor.Right, DnaAnd.Platform.Anchor.BottomLeft, DnaAnd.Platform.Anchor.Bottom, DnaAnd.Platform.Anchor.BottomRight };
+            foreach (var ro in Readouts)
+            {
+                float[] at; if (!places.TryGetValue(ro.Id, out at)) at = new float[] { 3, 16, 0 };
+                var rp = AddReadout(ro.Id, (ro.Title ?? ro.Id).ToUpperInvariant(), ro.Text, anchors[(int)at[0]], at[1], at[2]);
+                if (ro.Id == "stats") rp.Visible = false;                         // (the frame and machine readings: shown only when asked for)
             }
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 404 });
             var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, toggles }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
@@ -343,7 +359,7 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars); all.AddRange(_readouts);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars); all.AddRange(_readoutPanels);
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
@@ -363,7 +379,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : (Widget)_readouts.Find(r => r.Id == f[1]); float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";

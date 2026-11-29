@@ -88,3 +88,11 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
 
 Then CastAt (the god's hand: the picked power cast at a spot on the world you are at; lightning and the spark of life start life, the rest checked, paid and cast; the result shown in the HUD), waiting on Unity Universe's GroundClicked seam (#0162) to be called by a click. Next: more bars; settings per widget (size, transparency); upgrades of the screen as the god advances; templates and layouts as content.
+
+## Every text in the god's screen (2026-11-29)
+
+"as yall build the hud ui remmenber all the old lists and text and stuff need to plug into the beterr formated and fonmted and styled for 4k ui hud not leave all the tour stuff platered across the screen unable to see anthing double layered shit". The view no longer writes any text of its own (OwnTexts off, Unity Universe's #0169): every readout it used to draw (stats, scale, where, tour, making, picked, note) is its own god panel, scaled, draggable and kept in the layout; a readout with nothing to say draws nothing; Stats starts hidden behind its own toggle. Seen in a picture: no text left loose on the screen.
+
+## Life seen on the ground
+
+`src/game/UniverseView.LifeDraw.cs` (the body of Unity Universe's DrawLife seam): 24 spots round each region of the world you are at, their heights looked up 300 a frame and kept; microbes as faint haze in their family colour, plants at the ground, animals above it and wandering, machine kinds in steel blue; a species takes more spots the more of it there is. Not yet seen in a picture (needs a living world under the camera).
