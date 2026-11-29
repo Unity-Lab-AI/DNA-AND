@@ -188,7 +188,7 @@ namespace DnaAnd.Sim
         public void Step(double years)
         {
             if (Sparks == 0) { Years += years; return; }
-            Years += years; _drifted.Clear();
+            Years += years; _drifted.Clear(); _took.Clear();
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -453,6 +453,39 @@ namespace DnaAnd.Sim
         // kills is murder, which feeds no god; its one goal weight drifts toward its makers' intent while they live, toward its own
         // (rising hostility) once they are gone and it is orphaned (docs/SYNTHETIC-MODEL.md 2, 3, 6)
         private readonly HashSet<int> _drifted = new HashSet<int>();
+        private readonly HashSet<long> _took = new HashSet<long>();      // (assimilation told once a step for each pair, not per region)
+
+        // two machine kinds in one region fight (docs/SYNTHETIC-MODEL.md 4): its strength is its crowds there times its modules. Three
+        // times the other's or more and it takes it in at once: its crowds, its modules and some of its goals (hostility halfway toward
+        // the taken kind's). Closer than that, it is a war: each loses a share by the other's strength. Machines killing machines feed no god.
+        private void Assimilate(Species sp, Dictionary<int, double> cell, double kyr)
+        {
+            foreach (int id in Sorted(cell))
+            {
+                if (id == sp.Id || !cell.ContainsKey(id) || !cell.ContainsKey(sp.Id)) continue;
+                var other = All[id]; if (other.G.Synth != 1) continue;
+                double mine = cell[sp.Id] * (1 + Modules(sp.G, null)), theirs = cell[id] * (1 + Modules(other.G, null));
+                if (mine >= 3 * theirs)
+                {
+                    var g = sp.G; g.ModsA |= other.G.ModsA; g.ModsB |= other.G.ModsB; g.Hostile = (g.Hostile + other.G.Hostile) / 2; sp.G = g;
+                    cell[sp.Id] = Math.Min(Room, cell[sp.Id] + cell[id]); cell.Remove(id);
+                    if (Events != null && _took.Add(((long)sp.Id << 32) | (uint)id)) Events.Emit(EventTick, "synthetic.assimilated", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of((long)id));
+                }
+                else if (theirs < 3 * mine)
+                {
+                    double t = mine + theirs, lose = Math.Min(0.9, 0.2 * kyr);
+                    _cause = "murder";
+                    try
+                    {
+                        double a = cell[sp.Id] * (1 - lose * theirs / t), b = cell[id] * (1 - lose * mine / t);
+                        Died(sp.Id, cell[sp.Id] - a); Died(id, cell[id] - b);
+                        if (a < 0.05) cell.Remove(sp.Id); else cell[sp.Id] = a;
+                        if (b < 0.05) cell.Remove(id); else cell[id] = b;
+                    }
+                    finally { _cause = "disaster"; }
+                }
+            }
+        }
         private void StepMachine(Species sp, int i, Dictionary<int, double> cell, double years, List<KeyValuePair<int, KeyValuePair<int, double>>> add)
         {
             double kyr = years / 1000.0; var g = sp.G;
@@ -476,6 +509,9 @@ namespace DnaAnd.Sim
                 try { foreach (int id in Sorted(cell)) { if (id == sp.Id || All[id].G.Synth == 1) continue; double was = cell[id], m = was * (1 - share); Died(id, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(id); else cell[id] = m; } }
                 finally { _cause = "disaster"; }
             }
+            Assimilate(sp, cell, kyr);
+            if (!cell.ContainsKey(sp.Id)) return;                              // (it was taken in itself)
+            n = cell[sp.Id];
             if (_rng.NextDouble() < 1 - Math.Exp(-kyr * (0.1 + 0.05 * Modules(g, "Spread"))))
                 add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(Neighbour(i), new KeyValuePair<int, double>(sp.Id, Math.Min(n * 0.2, 1))));
         }
