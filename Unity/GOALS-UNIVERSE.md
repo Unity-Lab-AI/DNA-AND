@@ -2,11 +2,12 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0140 (1) "A graphics card hang (device removed) after 12 minutes of filming a tour at 4K, then the watchdog's exit: cause to be found" (DESIGN 722; the user: "okay, huh clip is 1.21Gb so its a bit too big"). Find the cause and fix it; check a long 4K tour films without the hang. (the user's OK, #0149: "Yes, whenever (Recommended)")
+- #0148 the widget system and the 2D drawing layer (DNA-AND docs/UI-DESIGN.md section 7, the user's words at its top, in full: "fully customizable and moiveabr hotbars and tool bars to weher u have like a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please all toggleable on off with click like and draggable and setting for all kind of things like transpacny placemet templets saves of layouts ececte ct" and "how we are going to fit somemuch information from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH"): widget tree, layout and anchors, hit-testing, mouse capture, focus, drag and drop, text with our own font atlas, the 2D drawing layer (textured quads, transparency, clipping), actions and rebinding in Input.cs; all from scratch. First piece: quads, the font and one text widget on screen.
 
 
 
 ## Waiting (never counts as work)
-- #0140 (1) "A graphics card hang (device removed) after 12 minutes of filming a tour at 4K, then the watchdog's exit: cause to be found" (DESIGN 722; the user: "okay, huh clip is 1.21Gb so its a bit too big"). Find the cause and fix it; check a long 4K tour films without the hang. [WAITING: the user's OK for full-screen 4K test runs; logging 867b9fb in place]
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

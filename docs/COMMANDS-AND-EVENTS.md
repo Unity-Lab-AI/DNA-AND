@@ -31,7 +31,7 @@ Every command has the same envelope:
 | `time.rate` | rate | The time controls (R12); in multiplayer, only the host, or a vote |
 | `time.pause` / `time.resume` | – | The same |
 | `power.cast` | power id, target frame id, position, area, strength | Gods (R11). The engine applies its physical effect (heat, water, pressure, matter, an element, a gene-odds push); the game has already checked and spent the cost |
-| `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand |
+| `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand. Built (src/game/UniverseView.Game.cs, PlanetLife.Reap): all life in the region at the spot dies, and with area 2 to 8 each ring of regions round it loses half as much again; it costs nothing, its deaths go out as death(..., "reaped", n) and pay souls |
 | `life.spark` | body id, position | The first-life power, Lightning or Spark of Life. Built (src/game/UniverseView.Game.cs): the first spark on a world is free, each after it is the lightning power, paid before the command goes in |
 | `law.set` | law id, value | The @law switches, e.g. gravity off |
 | `player.join` / `player.leave` / `player.side` | player, name, side | Multiplayer (R14) and the side choices (R22) |

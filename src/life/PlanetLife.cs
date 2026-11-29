@@ -361,6 +361,26 @@ namespace DnaAnd.Sim
             }
         }
 
+        private string _cause = "disaster";                                     // what the deaths Kill causes are told as
+
+        /// <summary>The god reaping by hand (harvest.reap): everything living in the region at that spot dies, and with area 2 or more
+        /// half of what lives in the regions round it, each ring out halving again. Reaped deaths pay souls (DESIGN Round 24).</summary>
+        public void Reap(double x, double y, double z, int area)
+        {
+            _cause = "reaped";
+            try
+            {
+                int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double share = 1;
+                for (int a = 1; a <= Math.Max(1, area) && ring.Count > 0; a++)
+                {
+                    foreach (int k in ring) Kill(k, share);
+                    var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                    next.Sort(); ring = next; share *= 0.5;
+                }
+            }
+            finally { _cause = "disaster"; }
+        }
+
         private void Kill(int i, double share)
         {
             var cell = _cells[i]; var ids = Sorted(cell);
@@ -378,7 +398,7 @@ namespace DnaAnd.Sim
         {
             if (Events == null || crowds <= 0) return;
             long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
-            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of("disaster"));
+            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of(_cause));
         }
 
         /// <summary>The system this planet's star is: when it dies the planet's life dies with it.</summary>

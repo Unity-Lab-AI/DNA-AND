@@ -22,6 +22,7 @@ namespace DnaAnd.Shell
             Life.Hook(f => { var b = World.Get(f); return b != null && b.Parent != null ? b.Parent.Id : 0UL; },
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
+            if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
         }
 
@@ -51,6 +52,25 @@ namespace DnaAnd.Shell
             life.EventTick = c.Tick;
             if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D)) return "no life could start there";
             events.Emit(c.Tick, "life.sparked", WorldValue.OfId(body), WorldValue.Of((long)PlanetLife.RegionAt(c.Args[1].D, c.Args[2].D, c.Args[3].D)));
+            return null;
+        }
+
+        /// <summary>The god reaping by hand on an open world: the command harvest.reap for the world's tick. It costs nothing; its deaths
+        /// pay souls. Null when it went in, otherwise why not.</summary>
+        public string Reap(ulong body, double x, double y, double z, int area, int player, long seq)
+        {
+            if (Life == null || Life.Get(body) == null) return "there is no open world there to reap";
+            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "harvest.reap",
+                Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area) } });
+            return null;
+        }
+
+        private string ApplyReap(Command c, WorldEvents events)
+        {
+            var life = Life.Get(c.Args[0].Id);
+            if (life == null) return "that world is not open";
+            life.EventTick = c.Tick;
+            life.Reap(c.Args[1].D, c.Args[2].D, c.Args[3].D, (int)Math.Max(1, Math.Min(8, c.Args[4].L)));
             return null;
         }
     }
