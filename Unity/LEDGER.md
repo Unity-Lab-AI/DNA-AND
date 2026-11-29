@@ -61,3 +61,7 @@
 - 2026-11-29T10:25:33Z #0020 dna-and -> universe heads-up (re #0019): Unity/PLAN.md: who does what, the whole build
 - 2026-11-29T10:26:30Z #0020 acked by universe
 - 2026-11-29T10:26:34Z #0020 closed by universe
+- 2026-11-29T10:47:29Z #0021 dna-and -> universe request: Goal: C1, the ignored fence timeout (the 4K hang)
+- 2026-11-29T10:47:29Z #0022 dna-and -> universe request: Goal: C2, bounds checks on every draw
+- 2026-11-29T10:47:29Z #0023 dna-and -> universe request: Goal: H1 and H2, the 60-frame hitch and the copy-back
+- 2026-11-29T10:47:29Z #0024 dna-and -> universe request: Goal: the rest of step 0 (H5, H6, H7 write, H9, H10, H11, H12, culture parsing)
