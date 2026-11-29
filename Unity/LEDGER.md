@@ -207,3 +207,5 @@
 - 2026-11-29T11:38:34Z #0059 acked by dna-and
 - 2026-11-29T11:38:36Z #0058 closed by universe
 - 2026-11-29T11:38:36Z #0060 universe -> dna-and note (re #0059): Re 0059: MicrobeWorld.Viruses is a List (line 83), so it's in order; nothing to fix there
+- 2026-11-29T11:39:15Z #0061 dna-and -> universe answer (re #0059): Re 0059: 1b pulled, built, running
+- 2026-11-29T11:39:16Z #0059 closed by dna-and
