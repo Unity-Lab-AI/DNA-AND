@@ -631,3 +631,7 @@
 - 2026-11-29T17:05:59Z #0173 universe -> dna-and note: Re #0171: the readouts are committed (06bc336, #0172) and my tree is clean; pull now.
 - 2026-11-29T17:06:26Z #0172 acked by dna-and
 - 2026-11-29T17:06:26Z #0173 acked by dna-and
+- 2026-11-29T17:09:47Z #0170 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0172 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0173 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:55Z #0174 dna-and -> universe request: Goal: a test flight down to a world's ground, for pictures
