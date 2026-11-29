@@ -138,3 +138,95 @@ real: no
 age: 87
 says: a thinking machine governs (R22)
 
+# ── More governments ──
+
+@government big-man-rule
+name: Big-man rule
+real: yes
+age: 16
+says: a leader followed for his gifts and feasts, not his birth
+
+@government gerontocracy
+name: Gerontocracy
+real: yes
+age: 12
+says: the oldest rule
+
+@government matriarchy
+name: Matriarchy
+real: yes
+age: 12
+says: women lead the kin
+
+@government warrior-aristocracy
+name: Warrior aristocracy
+real: yes
+age: 26
+says: the best fighters rule
+
+@government priest-kings
+name: Priest-kings
+real: yes
+age: 23
+says: one ruler is both priest and king
+
+@government satrapy
+name: Satrapy
+real: yes
+age: 36
+says: an empire's provinces under governors
+
+@government republic-of-merchants
+name: Republic of merchants
+real: yes
+age: 50
+says: trading families run the city
+
+@government elective-council
+name: Elective council
+real: yes
+age: 50
+says: a council chosen by the guilds
+
+@government enlightened-despotism
+name: Enlightened despotism
+real: yes
+age: 60
+says: a king who rules by reason, alone
+
+@government one-party-state
+name: One-party state
+real: yes
+age: 76
+says: one party holds all power
+
+@government puppet-state
+name: Puppet state
+real: yes
+age: 76
+says: a country ruled from another
+
+@government failed-state
+name: Failed state
+real: yes
+age: 80
+says: no government holds the land
+
+@government protectorate
+name: Protectorate
+real: yes
+age: 58
+says: a land guarded and ruled by a stronger one
+
+@government direct-digital-democracy
+name: Direct digital democracy
+real: no
+age: 87
+says: every citizen votes on every law, on the network
+
+@government ai-advised-council
+name: AI-advised council
+real: no
+age: 87
+says: leaders who govern with a thinking machine's counsel
+
