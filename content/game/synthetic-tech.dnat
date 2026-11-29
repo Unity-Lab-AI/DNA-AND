@@ -1,0 +1,134 @@
+# DNA-AND content · the 100 synthetic tech lines (the machines' own tech, apart from life's; conquest gives them by what was conquered)
+# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Body ──
+
+@synthetic-tech armour-plating
+name: Armour plating
+real: no
+group: Body
+says: a harder shell
+
+@synthetic-tech limbs-and-tools
+name: Limbs and tools
+real: no
+group: Body
+says: more ways to handle matter
+
+@synthetic-tech self-repair
+name: Self-repair
+real: no
+group: Body
+says: mends its own damage
+
+@synthetic-tech shape-shifting
+name: Shape-shifting
+real: no
+group: Body
+says: rebuilds its own form
+
+# ── Power ──
+
+@synthetic-tech solar-skin
+name: Solar skin
+real: no
+group: Power
+says: eats starlight
+
+@synthetic-tech fusion-core
+name: Fusion core
+real: no
+group: Power
+says: power from joined atoms
+
+@synthetic-tech dyson-collectors
+name: Dyson collectors
+real: no
+group: Power
+says: a share of a whole star
+
+@synthetic-tech antimatter-store
+name: Antimatter store
+real: no
+group: Power
+says: power dense enough for stars
+
+# ── Mind ──
+
+@synthetic-tech faster-thought
+name: Faster thought
+real: no
+group: Mind
+says: more thinking per tick
+
+@synthetic-tech shared-mind
+name: Shared mind
+real: no
+group: Mind
+says: many machines think as one
+
+@synthetic-tech self-copying-mind
+name: Self-copying mind
+real: no
+group: Mind
+says: copies its mind into new bodies
+
+@synthetic-tech dream-engine
+name: Dream engine
+real: no
+group: Mind
+says: invents new modules of its own
+
+# ── Spread ──
+
+@synthetic-tech fabricator
+name: Fabricator
+real: no
+group: Spread
+says: builds copies of itself
+
+@synthetic-tech nanobuilders
+name: Nanobuilders
+real: no
+group: Spread
+says: builds atom by atom
+
+@synthetic-tech probe-launch
+name: Probe launch
+real: no
+group: Spread
+says: sends copies to other stars
+
+@synthetic-tech star-drive
+name: Star drive
+real: no
+group: Spread
+says: crosses between stars
+
+# ── Against life ──
+
+@synthetic-tech life-sensor
+name: Life sensor
+real: no
+group: Against life
+says: finds living things
+
+@synthetic-tech bio-disassembler
+name: Bio-disassembler
+real: no
+group: Against life
+says: takes life apart for matter
+
+@synthetic-tech power-shield
+name: Power shield
+real: no
+group: Against life
+says: resists the powers of gods
+
+@synthetic-tech cyborg-graft
+name: Cyborg graft
+real: no
+group: Against life
+says: joins living bodies to the machine
+

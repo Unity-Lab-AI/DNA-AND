@@ -14,7 +14,7 @@ Updated: 2026-11-29
 6. [in progress: in content/game, 63 ages, 82 endings, 64 tech, 89 powers, nudges, Dark Harvest, soul sources, 62 planet templates, the 100 stages (100 each), 65 tools (46), 66 weapons (45), 67 buildings (65), 73 domesticated (52), 77 arts (40), 78 languages (30), 79 jobs (49), 81 wars (35), 83 discoveries (46), 84 inventions (52), 85 medicines (29), 76 customs (36), 98 sounds (30), 99 patterns (24), 90 milestones (100 for stage 58), 96 wiki topics (35), 91 scores (14), 94 unlocks (15), 95 achievements (30), 100 Genebank kinds (19); 35 genes (42); left: 97 camera views (hers: the engine's zoom ladder), 74/75/80 society (20 each); next the remaining game lists] Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
 7. [done: docs/SYNTHETIC-MODEL.md] Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
 
-8. The four synthetic top-100 lists (DESIGN Round 24): seed content/game/synthetic-kinds.dnat, machine-goals.dnat, machine-powers.dnat, synthetic-tech.dnat
+8. [done: 31 kinds, 25 goals, 14 powers, 20 tech lines] The four synthetic top-100 lists (DESIGN Round 24): seed content/game/synthetic-kinds.dnat, machine-goals.dnat, machine-powers.dnat, synthetic-tech.dnat
 9. Write the game layer's first code where it doesn't wait on S1: the souls accounting from death events, by cause (a listener on WorldEvents)
 
 ## Waiting

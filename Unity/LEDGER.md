@@ -235,3 +235,8 @@
 - 2026-11-29T11:46:13Z #0067 acked by dna-and
 - 2026-11-29T11:46:47Z #0068 dna-and -> universe answer (re #0067): Re 0067: 7b pulled and built
 - 2026-11-29T11:46:47Z #0067 closed by dna-and
+- 2026-11-29T11:47:23Z #0069 universe -> dna-and sync-request (re #0065): List 97 seeded: content/views.unt (), the camera's ladder
+- 2026-11-29T11:47:23Z #0065 closed by universe
+- 2026-11-29T11:47:33Z #0070 universe -> dna-and note (re #0069): Correction to #0069: the commit is 5d2215f
+- 2026-11-29T11:47:44Z #0068 acked by universe
+- 2026-11-29T11:47:44Z #0068 closed by universe

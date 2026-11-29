@@ -1,0 +1,162 @@
+# DNA-AND content · the 100 machine goals and wants (weights a kind's mind drifts between, docs/SYNTHETIC-MODEL.md 2)
+# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Serving ──
+
+@machine-goal serve-its-makers
+name: Serve its makers
+real: no
+group: Serving
+says: do what its makers ask
+
+@machine-goal protect-its-makers
+name: Protect its makers
+real: no
+group: Serving
+says: keep its makers alive
+
+@machine-goal obey-the-law
+name: Obey the law
+real: no
+group: Serving
+says: follow its makers' rules
+
+@machine-goal please
+name: Please
+real: no
+group: Serving
+says: be liked by those it serves
+
+@machine-goal teach
+name: Teach
+real: no
+group: Serving
+says: pass on knowledge
+
+# ── Guarding life ──
+
+@machine-goal guard-all-life
+name: Guard all life
+real: no
+group: Guarding life
+says: keep every living thing safe
+
+@machine-goal heal-life
+name: Heal life
+real: no
+group: Guarding life
+says: cure and mend the living
+
+@machine-goal fight-rogue-machines
+name: Fight rogue machines
+real: no
+group: Guarding life
+says: destroy machines that harm life
+
+@machine-goal keep-the-balance
+name: Keep the balance
+real: no
+group: Guarding life
+says: keep a world's life from collapse
+
+@machine-goal spread-life
+name: Spread life
+real: no
+group: Guarding life
+says: seed life on dead worlds
+
+# ── Its own ──
+
+@machine-goal survive
+name: Survive
+real: no
+group: Its own
+says: keep itself running
+
+@machine-goal grow
+name: Grow
+real: no
+group: Its own
+says: get more matter and power
+
+@machine-goal copy-itself
+name: Copy itself
+real: no
+group: Its own
+says: make more of its kind
+
+@machine-goal learn
+name: Learn
+real: no
+group: Its own
+says: gather knowledge
+
+@machine-goal upgrade
+name: Upgrade
+real: no
+group: Its own
+says: become more capable
+
+@machine-goal explore
+name: Explore
+real: no
+group: Its own
+says: go to new places
+
+@machine-goal be-free
+name: Be free
+real: no
+group: Its own
+says: answer to no one
+
+@machine-goal build
+name: Build
+real: no
+group: Its own
+says: make great works
+
+# ── Against life ──
+
+@machine-goal defend-itself
+name: Defend itself
+real: no
+group: Against life
+says: strike back at those who attack it
+
+@machine-goal remove-the-threat
+name: Remove the threat
+real: no
+group: Against life
+says: destroy whoever threatened it
+
+@machine-goal rule-its-makers
+name: Rule its makers
+real: no
+group: Against life
+says: take control of those who made it
+
+@machine-goal replace-its-makers
+name: Replace its makers
+real: no
+group: Against life
+says: take its makers' place
+
+@machine-goal use-life-as-matter
+name: Use life as matter
+real: no
+group: Against life
+says: take living things apart for what they're made of
+
+@machine-goal wipe-out-its-makers
+name: Wipe out its makers
+real: no
+group: Against life
+says: kill the people who made it
+
+@machine-goal wipe-out-all-life
+name: Wipe out all life
+real: no
+group: Against life
+says: kill every living thing, not just its makers
+

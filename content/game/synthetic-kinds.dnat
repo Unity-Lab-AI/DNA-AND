@@ -1,0 +1,202 @@
+# DNA-AND content · the 100 kinds of synthetic life
+# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Helpers ──
+
+@synthetic worker-robot
+name: Worker robot
+real: no
+group: Helpers
+says: does the work its makers give it
+
+@synthetic farm-machine
+name: Farm machine
+real: no
+group: Helpers
+says: tends and harvests crops
+
+@synthetic medical-machine
+name: Medical machine
+real: no
+group: Helpers
+says: heals its makers
+
+@synthetic guardian
+name: Guardian
+real: no
+group: Helpers
+says: protects life from threats, machine or living
+
+@synthetic teacher-mind
+name: Teacher mind
+real: no
+group: Helpers
+says: keeps and teaches its makers' knowledge
+
+@synthetic caretaker
+name: Caretaker
+real: no
+group: Helpers
+says: keeps a world's life in balance
+
+# ── Swarms and the small ──
+
+@synthetic nanobot-swarm
+name: Nanobot swarm
+real: no
+group: Swarms and the small
+says: a cloud of tiny machines acting as one
+
+@synthetic grey-goo
+name: Grey goo
+real: no
+group: Swarms and the small
+says: self-copying machines that eat matter, any matter
+
+@synthetic repair-swarm
+name: Repair swarm
+real: no
+group: Swarms and the small
+says: tiny machines that mend other machines and bodies
+
+@synthetic insect-drones
+name: Insect drones
+real: no
+group: Swarms and the small
+says: a swarm built in insect-folk's image
+
+@synthetic seeder
+name: Seeder
+real: no
+group: Swarms and the small
+says: spreads seeds or spores across worlds
+
+# ── War machines ──
+
+@synthetic killing-machine
+name: Killing machine
+real: no
+group: War machines
+says: built to kill
+
+@synthetic war-walker
+name: War walker
+real: no
+group: War machines
+says: an armoured machine on legs
+
+@synthetic hunter-killer-drone
+name: Hunter-killer drone
+real: no
+group: War machines
+says: flies and kills on its own
+
+@synthetic siege-engine-mind
+name: Siege engine mind
+real: no
+group: War machines
+says: a machine that breaks cities
+
+@synthetic doomsday-machine
+name: Doomsday machine
+real: no
+group: War machines
+says: built to end a war by ending everything
+
+# ── Minds ──
+
+@synthetic thinking-machine
+name: Thinking machine
+real: no
+group: Minds
+says: a mind in a machine
+
+@synthetic uploaded-mind
+name: Uploaded mind
+real: no
+group: Minds
+says: a living mind copied into a machine
+
+@synthetic hive-mind
+name: Hive mind
+real: no
+group: Minds
+says: many machines, one will
+
+@synthetic machine-god
+name: Machine god
+real: no
+group: Minds
+says: a mind so large it seems a god
+
+@synthetic galactic-machine-mind
+name: Galactic machine mind
+real: no
+group: Minds
+says: one will across a galaxy's machines
+
+# ── Space-born ──
+
+@synthetic space-orb
+name: Space orb
+real: no
+group: Space-born
+says: a sphere that lives in space
+
+@synthetic cube
+name: Cube
+real: no
+group: Space-born
+says: a cube-shaped ship that is itself the being
+
+@synthetic self-copying-probe
+name: Self-copying probe
+real: no
+group: Space-born
+says: goes to a new star and builds copies of itself
+
+@synthetic dyson-builder
+name: Dyson builder
+real: no
+group: Space-born
+says: builds swarms and shells round stars
+
+@synthetic star-lifter
+name: Star lifter
+real: no
+group: Space-born
+says: strips a star of its matter
+
+@synthetic world-eater
+name: World eater
+real: no
+group: Space-born
+says: grinds whole planets for matter
+
+# ── Joined with life ──
+
+@synthetic cyborg
+name: Cyborg
+real: no
+group: Joined with life
+says: part living, part machine
+
+@synthetic cyborg-hive
+name: Cyborg hive
+real: no
+group: Joined with life
+says: living bodies joined into a machine will
+
+@synthetic bio-machine
+name: Bio-machine
+real: no
+group: Joined with life
+says: a machine grown, not built
+
+@synthetic gene-machine
+name: Gene machine
+real: no
+group: Joined with life
+says: a machine that writes living genes
+
