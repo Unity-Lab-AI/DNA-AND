@@ -19,6 +19,8 @@ namespace DnaAnd.Shell
         public const float GoldR = 1.0f, GoldG = 0.82f, GoldB = 0.38f;
         /// <summary>The screen's scale: everything is laid out for a screen 1080 pixels high and grows or shrinks with the real one.</summary>
         public static float S = 1;
+        /// <summary>The player's own size for the whole screen, 0.8 to 1.5 (Settings), on top of the screen's scale.</summary>
+        public static float UserScale = 1;
         public static void Frame(Ui2D ui, float x, float y, float w, float h, float a, float glow)
         {
             float sc = S, r = 14 * sc;
@@ -51,7 +53,7 @@ namespace DnaAnd.Shell
         protected override void Measure(Ui2D ui)
         {
             Based();
-            if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(3f, Parent.Height / 1080f));
+            if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(4f, Parent.Height / 1080f * GodLook.UserScale));
             float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc;
             foreach (var c in Children) { var blk = c as GodBlock; if (blk != null) { float bw, bh; blk.SizeFor(ui, out bw, out bh); BaseW = bw / sc + 24; BaseH = bh / sc + 40; Empty = blk.IsEmpty; } }   // (a readout panel fits its text before it is placed)
             Width = BaseW * sc; Height = BaseH * sc;
@@ -263,7 +265,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 4 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 5 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
@@ -303,6 +305,12 @@ namespace DnaAnd.Shell
                 var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); if (t == _journal) _codex.Alpha = _settings.Alpha = t.Alpha; SaveLayout(); };
                 sy += 32;
             }
+
+            // the whole screen's size
+            _settings.Add(new GodLine { Source = () => "Size of the screen: " + (int)Math.Round(GodLook.UserScale * 100) + "%", OffsetX = 8, OffsetY = sy, Width = 300 });
+            { var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }); less.Clicked = w => { GodLook.UserScale = Math.Max(0.8f, GodLook.UserScale - 0.1f); SaveLayout(); };
+              var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }); more.Clicked = w => { GodLook.UserScale = Math.Min(1.5f, GodLook.UserScale + 0.1f); SaveLayout(); }; }
+            sy += 32;
 
             // ── the view's readouts, each in its own place, none over another ──
             OwnTexts = false;
@@ -535,6 +543,7 @@ namespace DnaAnd.Shell
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
+                lines.Add("size " + GodLook.UserScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
             }
@@ -558,6 +567,7 @@ namespace DnaAnd.Shell
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
                     else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
+                    else if (f.Length >= 2 && f[0] == "size") { float us; if (float.TryParse(f[1], System.Globalization.NumberStyles.Float, ci, out us)) GodLook.UserScale = Math.Max(0.8f, Math.Min(1.5f, us)); }
                     else if (f.Length >= 2 && (f[0] == "bar" || f[0] == "bar2" || f[0] == "bar3"))
                     {
                         int b = f[0] == "bar" ? 0 : f[0] == "bar2" ? 1 : 2;
