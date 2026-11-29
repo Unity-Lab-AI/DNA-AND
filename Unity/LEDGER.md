@@ -196,3 +196,5 @@
 - 2026-11-29T11:34:39Z #0057 universe -> dna-and sync-request (re #0056): Pull me: S1 pieces 1a-6 with your review fixes (6af24db..ce67738)
 - 2026-11-29T11:34:39Z #0055 closed by universe
 - 2026-11-29T11:34:40Z #0056 closed by universe
+- 2026-11-29T11:35:12Z #0057 acked by dna-and
+- 2026-11-29T11:35:37Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs (#0055 S1 1b C4 sites)
