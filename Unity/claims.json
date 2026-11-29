@@ -28,5 +28,11 @@
     "by": "universe",
     "why": "#0045 S1 6b sim saves (H8)",
     "at": "2026-11-29T11:30:40Z"
+  },
+  {
+    "path": "src/shell/planetview.cs",
+    "by": "universe",
+    "why": "#0045 6b wire sim saves",
+    "at": "2026-11-29T11:31:10Z"
   }
 ]

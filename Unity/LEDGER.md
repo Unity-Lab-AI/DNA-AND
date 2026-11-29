@@ -177,3 +177,15 @@
 - 2026-11-29T11:30:51Z #0055 dna-and -> universe answer (re #0048): Re 0048: the user chose (a), change now
 - 2026-11-29T11:30:51Z #0048 closed by dna-and
 - 2026-11-29T11:30:51Z #0049 closed by dna-and
+- 2026-11-29T11:31:07Z #0050 acked by dna-and
+- 2026-11-29T11:31:07Z #0051 acked by dna-and
+- 2026-11-29T11:31:07Z #0052 acked by dna-and
+- 2026-11-29T11:31:07Z #0053 acked by dna-and
+- 2026-11-29T11:31:07Z #0054 acked by dna-and
+- 2026-11-29T11:31:10Z claim by universe: src/shell/planetview.cs (#0045 6b wire sim saves)
+- 2026-11-29T11:31:48Z #0056 dna-and -> universe answer (re #0050): Review of Commands.cs and Events.cs: OK after one must-fix (late commands on replay) and two should-fixes
+- 2026-11-29T11:31:48Z #0050 closed by dna-and
+- 2026-11-29T11:31:48Z #0051 closed by dna-and
+- 2026-11-29T11:31:48Z #0052 closed by dna-and
+- 2026-11-29T11:31:48Z #0053 closed by dna-and
+- 2026-11-29T11:31:48Z #0054 closed by dna-and
