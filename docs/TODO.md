@@ -946,3 +946,5 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] **"the clip is trash the ui and hud and all the info was completely invisible along with all the windows"** The recorder must film the 2D layer (every panel, the strip, the toolbar, the readouts) as the screen shows it, like --shot does; then the god tour recorded again.
 
 - [ ] **Landing page:** "whers the hud ui where is the landing page?" (2026-11-29). No title screen exists: the game opens straight into the universe. To build: a landing page (new, continue, load, settings, quit) in the god screen's look.
+
+- [~] **Do it proper (front door):** "its not u are back dooring the whole thing where is the landing page and all of that i want u to do it proper" (2026-11-29). The game must open on a landing page, not straight into the universe through test flags: landing page (New universe, Continue, Load, Settings, Quit), Esc opens a pause menu (Resume, Save, Load, Settings, Main menu, Quit) instead of quitting, saves wired to GameSave. DNA-AND: the landing and pause screens, saving. Unity Universe: the Esc seam, loading a saved world into the view, the launch path.

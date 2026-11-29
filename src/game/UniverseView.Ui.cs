@@ -311,7 +311,7 @@ namespace DnaAnd.Shell
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
 
             // ── the menu: one button, everything else inside it ──
-            var menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
+            var menuButton = _menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
             var menuLabel = menuButton.Add(new GodLine { Icon = () => _menu != null && _menu.Visible ? "close" : "menu", Source = () => _menu != null && _menu.Visible ? "CLOSE" : "MENU", OffsetX = 10, OffsetY = 10, Width = 150, SizePx = 22 });
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
@@ -410,9 +410,10 @@ namespace DnaAnd.Shell
             World.Events.Hear("player.sided", e => BuildJournal(0));
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
             _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
+            AddFront();
         }
 
-        private GodPanel _menu, _hand;
+        private GodPanel _menu, _hand, _menuButton;
         private static string Open(Widget w) { return ""; }   // (an open item is marked by its cyan bar, not by text)
         private string StageName() { var s = Game.Milestones.StageInfo(Game.StageReached); return s != null ? ": " + s.Name : ""; }
         // the drawer holds one panel at a time: opening one closes the others
