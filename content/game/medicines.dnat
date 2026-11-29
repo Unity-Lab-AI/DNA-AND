@@ -306,3 +306,310 @@ real: no
 age: 88
 says: a device that talks with the brain
 
+# ── More medicines, from healing clay to the stars ──
+
+@medicine clay-eating
+name: Healing clay
+real: yes
+age: 8
+says: clay eaten to settle the gut
+
+@medicine wound-binding
+name: Wound binding
+real: yes
+age: 8
+says: cloth and moss pressed on cuts
+
+@medicine sweat-lodge
+name: Sweat lodge
+real: yes
+age: 12
+says: heat to drive out sickness
+
+@medicine bloodletting
+name: Bloodletting
+real: yes
+age: 23
+says: bleeding the sick, more harm than help
+
+@medicine garlic-remedy
+name: Garlic
+real: yes
+age: 14
+says: eaten against sickness
+
+@medicine aloe
+name: Aloe
+real: yes
+age: 14
+says: sap for burns
+
+@medicine wine-for-wounds
+name: Wine on wounds
+real: yes
+age: 23
+says: washing cuts with wine
+
+@medicine mould-poultice
+name: Mould poultice
+real: yes
+age: 23
+says: mouldy bread on wounds
+
+@medicine acupuncture
+name: Acupuncture
+real: yes
+age: 35
+says: needles at chosen points
+
+@medicine massage
+name: Massage
+real: yes
+age: 14
+says: kneading for ache and healing
+
+@medicine herbals-books
+name: Herbal books
+real: yes
+age: 35
+says: remedies written down
+
+@medicine hospitals
+name: Hospitals
+real: yes
+age: 35
+says: houses for the sick
+
+@medicine eyeglasses
+name: Eyeglasses
+real: yes
+age: 36
+says: lenses for weak eyes
+
+@medicine caesarean-section
+name: Caesarean birth
+real: yes
+age: 36
+says: a child born by cutting
+
+@medicine scurvy-citrus
+name: Citrus against scurvy
+real: yes
+age: 50
+says: fruit on long voyages
+
+@medicine digitalis
+name: Foxglove drug
+real: yes
+age: 50
+says: a plant for the failing heart
+
+@medicine stethoscope
+name: Stethoscope
+real: yes
+age: 54
+says: listening to the body
+
+@medicine germ-theory
+name: Germ theory
+real: yes
+age: 54
+says: sickness from things too small to see
+
+@medicine nursing-care
+name: Trained nursing
+real: yes
+age: 54
+says: care as a skill
+
+@medicine handwashing
+name: Handwashing
+real: yes
+age: 54
+says: clean hands save the sick
+
+@medicine cholera-sanitation
+name: Sewers
+real: yes
+age: 54
+says: waste carried away from water
+
+@medicine diphtheria-antitoxin
+name: Antitoxin
+real: yes
+age: 58
+says: blood that fights a poison
+
+@medicine vitamins
+name: Vitamins
+real: yes
+age: 58
+says: what food must hold
+
+@medicine ecg
+name: Heart tracing
+real: yes
+age: 58
+says: the heart's beat drawn on paper
+
+@medicine penicillin
+name: Penicillin
+real: yes
+age: 59
+says: the first great antibiotic
+
+@medicine cortisone
+name: Cortisone
+real: yes
+age: 59
+says: a drug that calms swelling
+
+@medicine ultrasound
+name: Ultrasound
+real: yes
+age: 61
+says: seeing inside by sound
+
+@medicine heart-surgery
+name: Open-heart surgery
+real: yes
+age: 61
+says: mending the heart itself
+
+@medicine cancer-screening
+name: Cancer screening
+real: yes
+age: 61
+says: finding sickness early
+
+@medicine antiretrovirals
+name: Antiretrovirals
+real: yes
+age: 76
+says: drugs that hold a virus back
+
+@medicine laser-eye-surgery
+name: Laser eye surgery
+real: yes
+age: 76
+says: light that reshapes the eye
+
+@medicine robotic-surgery
+name: Robotic surgery
+real: yes
+age: 76
+says: machines guided by surgeons
+
+@medicine mrna-vaccines
+name: Message vaccines
+real: yes
+age: 76
+says: vaccines that teach the body to make its own
+
+@medicine immunotherapy
+name: Immunotherapy
+real: yes
+age: 76
+says: the body's defences turned on cancer
+
+@medicine gene-editing
+name: Gene editing
+real: yes
+age: 76
+says: genes cut and changed
+
+@medicine stem-cell-therapy
+name: Stem cell therapy
+real: yes
+age: 76
+says: cells that become what is needed
+
+@medicine cloned-organs
+name: Cloned organs
+real: no
+age: 80
+says: organs grown from one's own cells
+
+@medicine bionic-eyes
+name: Bionic eyes
+real: no
+age: 80
+says: eyes made by machine
+
+@medicine neural-repair
+name: Nerve repair
+real: no
+age: 83
+says: mending the spine and brain
+
+@medicine plague-shield
+name: Plague shield
+real: no
+age: 83
+says: a vaccine made in days for any sickness
+
+@medicine microbe-gardens
+name: Gut gardens
+real: no
+age: 83
+says: the body's microbes tended like a garden
+
+@medicine suspended-animation
+name: Long sleep
+real: no
+age: 87
+says: the body slowed for long voyages
+
+@medicine radiation-shielding-drugs
+name: Radiation drugs
+real: no
+age: 83
+says: drugs that guard against space's burn
+
+@medicine low-gravity-medicine
+name: Low-gravity medicine
+real: no
+age: 83
+says: keeping bones whole away from home
+
+@medicine memory-medicine
+name: Memory medicine
+real: no
+age: 87
+says: mending a mind that forgets
+
+@medicine mind-backup
+name: Mind backup
+real: no
+age: 93
+says: a mind copied against death
+
+@medicine body-printing
+name: Body printing
+real: no
+age: 93
+says: new bodies printed whole
+
+@medicine species-cures
+name: Cross-species cures
+real: no
+age: 93
+says: medicine for every thinking kind
+
+@medicine xenobiology-medicine
+name: Alien medicine
+real: no
+age: 93
+says: healing for life from other worlds
+
+@medicine death-reversal
+name: Death reversal
+real: no
+age: 99
+says: the newly dead brought back
+
+@medicine god-touch
+name: God's touch
+real: no
+age: 99
+says: a cure from a god's own hand
