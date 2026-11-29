@@ -2,12 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0055 S1 piece 1b: the C4 sites with DetMath (user chose (a): "Change now, refuse old replays (Recommended)"): SpaceGen/NebulaGas/ModeE/Worlds Frac(sin) hashes, per-body seeds (PlanetSurface 31337, PlanetView 992), sorted iteration; old bookmarks one-time note; SeaLife:30 is hers. Sync-request when it builds.
 - #0045 S1 piece 7: the views read the one state (C6; scene stack H13), and the life seam (#0040: RegionAt stays in sim, sims emit events, one shared life interface with a no-life Universe side, life views split off)
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
-- S1 pieces 2+3 landing: Commands.cs, Events.cs, World.cs and the statics move, built and uncommitted, wait on Unity DNA-AND's review (#0050, #0051, #0052).
-- S1 piece 1b (C4 hash and seed swaps): waits on the answer to my question about changing what a seed makes.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

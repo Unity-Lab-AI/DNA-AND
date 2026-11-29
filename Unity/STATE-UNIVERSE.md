@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (off develop 2e31988, both remotes)   Last commit: WRLD save (local, unpushed)
-Now: S1 piece 7 (views on the one world, the life seam); pieces 2-6 committed locally, NOT pushed, waiting on the #0050 review
+Branch: feature/s1-the-deep (both remotes)   Last commit: ce67738 review fixes
+Now: S1 piece 1b (C4 sites), then piece 7
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
@@ -24,5 +24,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: #0048 (seed change), review of Commands/Events
+Waiting on dna-and: pull of 6af24db..ce67738
 Heads-up for dna-and: none

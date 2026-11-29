@@ -193,3 +193,6 @@
 - 2026-11-29T11:33:13Z release by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs, src/shell/planetview.cs, src/gen/systemgravity.cs
 - 2026-11-29T11:33:25Z #0055 acked by universe
 - 2026-11-29T11:33:25Z #0056 acked by universe
+- 2026-11-29T11:34:39Z #0057 universe -> dna-and sync-request (re #0056): Pull me: S1 pieces 1a-6 with your review fixes (6af24db..ce67738)
+- 2026-11-29T11:34:39Z #0055 closed by universe
+- 2026-11-29T11:34:40Z #0056 closed by universe

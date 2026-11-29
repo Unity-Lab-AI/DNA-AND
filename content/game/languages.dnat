@@ -1,0 +1,192 @@
+# DNA-AND content · languages and writing (list 78)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of language and writing systems (gesture and speech to scripts, print and code).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Speech and sign ──
+
+@writing gesture
+name: Gesture
+real: yes
+age: 1
+says: pointing and signs before words
+
+@writing spoken-language
+name: Spoken language
+real: yes
+age: 5
+says: words and grammar: the great step
+
+@writing tally-marks
+name: Tally marks
+real: yes
+age: 9
+says: notches that count
+
+@writing symbols
+name: Symbols
+real: yes
+age: 9
+says: signs painted or carved that mean something
+
+@writing sign-language
+name: Sign language
+real: yes
+age: 5
+says: a full language of the hands
+
+# ── The first writing ──
+
+@writing clay-tokens
+name: Clay tokens
+real: yes
+age: 17
+says: shaped clay counters for goods
+
+@writing pictographs
+name: Pictographs
+real: yes
+age: 24
+says: pictures that stand for things
+
+@writing cuneiform
+name: Cuneiform
+real: yes
+age: 24
+says: wedge marks pressed in clay
+
+@writing hieroglyphs
+name: Hieroglyphs
+real: yes
+age: 24
+says: picture-signs for words and sounds
+
+@writing knotted-cords
+name: Knotted cords
+real: yes
+age: 27
+says: records kept in knots on strings
+
+@writing logographic-script
+name: Logographic script
+real: yes
+age: 24
+says: a sign for every word
+
+@writing syllabary
+name: Syllabary
+real: yes
+age: 33
+says: a sign for every syllable
+
+@writing the-alphabet
+name: The alphabet
+real: yes
+age: 33
+says: a few letters for the sounds of speech
+
+@writing numerals
+name: Numerals
+real: yes
+age: 27
+says: signs for numbers
+
+@writing zero
+name: Zero
+real: yes
+age: 41
+says: a sign for nothing, which makes place value work
+
+# ── Books to the network ──
+
+@writing scroll
+name: Scroll
+real: yes
+age: 33
+says: a long roll of papyrus or parchment
+
+@writing codex
+name: Codex
+real: yes
+age: 42
+says: pages bound into a book
+
+@writing paper
+name: Paper
+real: yes
+age: 42
+says: cheap sheets made from pulp
+
+@writing movable-type
+name: Movable type
+real: yes
+age: 52
+says: letters set and printed
+
+@writing dictionary
+name: Dictionary
+real: yes
+age: 60
+says: a book of every word and its meaning
+
+@writing shorthand
+name: Shorthand
+real: yes
+age: 61
+says: fast writing for speech
+
+@writing telegraph-code
+name: Telegraph code
+real: yes
+age: 67
+says: letters as pulses on a wire
+
+@writing braille
+name: Braille
+real: yes
+age: 61
+says: writing read by touch
+
+@writing typewriter
+name: Typewriter
+real: yes
+age: 68
+says: a machine that prints letters as you type
+
+@writing radio
+name: Radio
+real: yes
+age: 74
+says: speech carried through the air
+
+@writing computer-code
+name: Computer code
+real: yes
+age: 79
+says: a language for machines
+
+@writing hypertext
+name: Hypertext
+real: yes
+age: 83
+says: writing joined by links across the network
+
+@writing machine-translation
+name: Machine translation
+real: yes
+age: 87
+says: machines that turn one language into another
+
+@writing genetic-code-writing
+name: Genetic code writing
+real: yes
+age: 85
+says: messages stored in DNA itself
+
+@writing interstellar-message
+name: Interstellar message
+real: no
+age: 96
+says: signals made to be read by minds of other worlds
+
