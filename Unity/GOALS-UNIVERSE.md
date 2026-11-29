@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms: "and something that needs adjust ment is the galaxies have too defined boundries ie they look to uniform all the way threough giving them sharp edges of gas clouds and stars the thickness of galactic obeject within galaxies needs to disapate as they get further from the source of gravity like tru galaxies and not all galxies only have two arms some have upto 8now what i mean right the galaxies should get true thinker to center and thinner to the edgeds not saimilar thinck thickness at the edges are it looks a bit aunatural" (DESIGN 777: real density falloff, disc thinner toward the rim, 2 to 8 arms by seed; laws first; replay exact; 30 fps)
 
 
 

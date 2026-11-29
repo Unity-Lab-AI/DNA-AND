@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "src/gen/galaxygen.cs",
+    "by": "universe",
+    "why": "#0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms",
+    "at": "2026-11-29T13:58:18Z"
+  },
+  {
+    "path": "docs/in-game/how-it-works.md",
+    "by": "universe",
+    "why": "#0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms",
+    "at": "2026-11-29T13:58:18Z"
+  }
+]
