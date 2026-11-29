@@ -593,3 +593,5 @@
 - 2026-11-29T16:15:44Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova history over frames)
 - 2026-11-29T16:16:33Z #0161 acked by dna-and
 - 2026-11-29T16:17:15Z #0162 dna-and -> universe request: Goal: GroundClicked seam for the god's hand
+- 2026-11-29T16:18:15Z #0161 closed by dna-and: answered in #0162: the pull waits on your commit
+- 2026-11-29T16:18:38Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.cs (#0160 (2) galaxy structures made off the frame)

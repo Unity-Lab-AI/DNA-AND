@@ -67,7 +67,7 @@ namespace DnaAnd.Shell
 
     internal sealed partial class UniverseView
     {
-        private GodPanel _hudPanel, _journal, _bar;
+        private GodPanel _hudPanel, _journal, _bar, _settings;
         private readonly List<string> _barSlots = new List<string>();
         /// <summary>The power the god has picked from a toolbar (its id), or null.</summary>
         public string PickedPower { get; private set; }
@@ -90,10 +90,10 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 360, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 476, Height = 40, Draggable = true });
             float x = 6;
             Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => (of().Visible ? "[x] " : "[ ] ") + name, OffsetX = x, OffsetY = 4, Width = 112 }); b.Clicked = w => { of().Visible = !of().Visible; SaveLayout(); }; x += 116; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbar", () => _bar);
+            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbar", () => _bar); toggle("Settings", () => _settings);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -16, OffsetY = 0, Width = 420, Height = 620, Draggable = true });
@@ -105,9 +105,20 @@ namespace DnaAnd.Shell
             _bar = Ui.Add(new GodPanel { Id = "bar", Title = "", Anchor = DnaAnd.Platform.Anchor.Bottom, OffsetX = 0, OffsetY = -16, Width = BarSlots * 124 + 12, Height = 44, Draggable = true });
             _bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
             _bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) { AddSlot(l.Tag.Substring(6)); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; } else { l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; } };
+            // settings: each panel's see-through amount, a step at a time
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 420, Height = 40 + 3 * 32, Draggable = true, Visible = false });
+            float sy = 34;
+            foreach (var target in new GodPanel[] { _hudPanel, _journal, _bar })
+            {
+                var t = target; string name = t.Id == "hud" ? "HUD" : t.Id == "journal" ? "Journal" : "Toolbar";
+                _settings.Add(new GodLine { Source = () => name + ": " + (int)Math.Round(t.Alpha * 100) + "% seen", OffsetX = 8, OffsetY = sy, Width = 280 });
+                var less = _settings.Add(new GodLine { Source = () => "[-]", OffsetX = 296, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); SaveLayout(); };
+                var more = _settings.Add(new GodLine { Source = () => "[+]", OffsetX = 354, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); SaveLayout(); };
+                sy += 32;
+            }
             LoadLayout();
             RebuildBar();
-            _hudPanel.Moved = _journal.Moved = _bar.Moved = toggles.Moved = SaveLayout;
+            _hudPanel.Moved = _journal.Moved = _bar.Moved = toggles.Moved = _settings.Moved = SaveLayout;
         }
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
@@ -180,8 +191,8 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                foreach (var w in new Widget[] { _hudPanel, _journal, _bar })
-                    lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0));
+                foreach (var w in new Widget[] { _hudPanel, _journal, _bar, _settings })
+                    lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 lines.Add("bar " + string.Join(",", _barSlots.ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
             }
@@ -198,11 +209,12 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bar : null; float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bar : f[1] == "settings" ? _settings : null; float v;
                         if (w == null) continue;
                         if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetX = v;
                         if (float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetY = v;
                         w.Visible = f[4] != "0";
+                        if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
                     else if (f.Length >= 2 && f[0] == "bar")
                         foreach (var id in f[1].Split(',')) if (id.Length > 0 && Game.Powers.Get(id) != null && !_barSlots.Contains(id) && _barSlots.Count < BarSlots) _barSlots.Add(id);

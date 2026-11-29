@@ -78,7 +78,8 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 
 - **The look:** deep glass panels with a cyan edge and brighter corners, gold titles (GodLook, GodPanel, GodLine).
 - **The HUD** in its own panel: Where, Time, Souls (or power from their stars), Life here, Stage, and the power picked.
-- **Toggles** (top right): HUD, Journal, Toolbar, each on or off.
+- **Toggles** (top right): HUD, Journal, Toolbar, Settings, each on or off.
+- **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout.
 - **The journal:** every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
 - **The toolbar:** ten slots, built by dragging powers out of the journal onto it; a slot clicked picks that power (lit), a slot dragged back to the journal goes.
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
