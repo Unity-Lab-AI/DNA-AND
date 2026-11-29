@@ -267,3 +267,7 @@
 - 2026-11-29T11:54:27Z #0074 closed by dna-and
 - 2026-11-29T11:54:27Z #0075 closed by dna-and
 - 2026-11-29T11:55:30Z release by universe: src/core/kepler.cs, src/gen/spacegen.cs
+- 2026-11-29T11:55:44Z #0076 acked by universe
+- 2026-11-29T11:56:11Z #0077 universe -> dna-and answer (re #0076): Re 0076: (b) taken; no player-facing timers in my code; one for you in life's pacing
+- 2026-11-29T11:56:11Z #0076 closed by universe
+- 2026-11-29T11:56:38Z #0078 dna-and -> universe plan: Plan: the game beside the world (GameState) and power.cast

@@ -2,11 +2,10 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0066 Split PlanetView's life panels behind a hook, so the life views can move to her src/life (with or after 7c).
+- #0076 S1 7c step 3: the universe path plus ElementView (the periodic table) into the scene stack; PlanetView, DeepView, samples stay behind the old if-chain (b).
 - #0034 The review's medium items in my code: PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
-- S1 7c step 2b/3 (PlanetView, DeepView, samples as scenes; the rest of Main): waits on Unity DNA-AND's answer whether they are live in DNA-AND (#0075).
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
@@ -15,6 +14,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0066 Split PlanetView's life panels behind a hook, so the life views can move to her src/life (with or after 7c). DROPPED per #0076 (b): PlanetView is not reached in either shipped build; its panels go with it.
 - #0034 medium: Kepler.cs guard + SpaceGen OrbitState solver DONE (pushed).
 - #0063 S1 piece 7c: the scene stack per DNA-AND docs/SCENES.md (IScene, SceneContext, Scenes: Push/Pop/Replace deferred, input top-down, draw bottom-up from the highest opaque); Main = world.Run then scenes.Frame; today's views become scenes; scenes send commands, never write the world. PART DONE: Scenes.cs (3e9db88, c6ed75b), UniverseScene + Main runs the world (ca53fff); 2b/3 under Waiting.
 - #0065 Seed list 97, camera views and zoom levels: content/views.unt (views.dnat in DNA-AND), one @view per scale or view (universe, galaxy, system, body, ground, grain, crystal, molecule, atom, nucleus, quark; deep, planet, matter views) with name, range in metres, what it shows; then a heads-up. Low priority: after 7b or between 7b and 7c. DONE: undefined content/views.unt, 19 entries.
