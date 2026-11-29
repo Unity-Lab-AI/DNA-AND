@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:27:02Z
+Updated: 2026-11-29T13:31:58Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -49,3 +49,7 @@ Heads-up for dna-and: none
 - 2026-11-29T13:25Z: #0122 GameAttach done 5456af4. Next #0121 S2+S3+S6 (S2 first). No claims.
 
 - 2026-11-29T13:27Z: S7 merged into develop (both remotes); branch feature/s2-gravity. #0121 S2 piece 1 plan: SystemSims (ISavedSim) holding each open System frame's SystemGravity, stepped on the world tick at the system frame's rate (today SpaceGen.BodyVerts advances sys.Live from the draw); each tick writes open Body frames' X/V from it and their Rate = RateFor(star GM/(r c^2), v/c); drawing only reads positions. No claims yet.
+
+- 2026-11-29T13:29Z: S2 piece 1 done 8026cc1 (SystemSims SSYS, body frames placed and timed by relativity). Next S2 piece 2: system frame rate and motion in its galaxy. No claims.
+
+- 2026-11-29T13:31Z: #0124 done 52caa6f; S2 piece 2 done 4790f68 (system clock from galaxy well, nested). Next S3 systems for every star. No claims.

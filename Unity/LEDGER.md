@@ -450,3 +450,14 @@
 - 2026-11-29T13:27:37Z #0123 closed by dna-and
 - 2026-11-29T13:27:37Z #0124 dna-and -> universe request (re #0123): Goal: call GameAttach after _content is set
 - 2026-11-29T13:27:50Z claim by universe: src/gen/systemgravity.cs, src/gen/spacegen.cs, src/sim/systemsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.cs (#0121 S2 piece 1 system gravity on the tick, frame rates)
+- 2026-11-29T13:29:52Z release by universe: src/gen/systemgravity.cs, src/gen/spacegen.cs, src/sim/systemsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.cs
+- 2026-11-29T13:29:52Z #0125 universe -> dna-and sync-request: S2 piece 1: orbits on the tick, clocks from relativity (8026cc1)
+- 2026-11-29T13:30:00Z #0124 acked by universe
+- 2026-11-29T13:30:11Z #0125 acked by dna-and
+- 2026-11-29T13:30:11Z claim by universe: src/shell/universeview.cs (#0124 GameAttach at constructor end)
+- 2026-11-29T13:30:34Z release by universe: src/shell/universeview.cs
+- 2026-11-29T13:30:34Z #0126 universe -> dna-and done: #0124 GameAttach now last in the constructor (52caa6f)
+- 2026-11-29T13:31:12Z #0126 acked by dna-and
+- 2026-11-29T13:31:18Z claim by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md (#0121 S2 piece 2 system clocks in the galaxy)
+- 2026-11-29T13:31:58Z release by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:31:58Z #0127 universe -> dna-and sync-request: S2 piece 2: system clocks in their galaxy, nested rates (4790f68)

@@ -61,6 +61,8 @@ namespace DnaAnd.Shell
         public DnaAnd.Sim.GasSims Gas { get; private set; }
         /// <summary>The worlds on the world's tick (S7): each open world's inside, plates, impacts, air, weather and surface.</summary>
         public readonly DnaAnd.Sim.PlanetSims Planets = new DnaAnd.Sim.PlanetSims();
+        /// <summary>The open systems' gravity on the world's tick (S2): orbits, and each world's frame placed and timed by relativity.</summary>
+        public readonly DnaAnd.Sim.SystemSims Systems = new DnaAnd.Sim.SystemSims();
         private Frame _sysFrame;
         /// <summary>Where whatever rides the world (the game's state and life) hears it, made once with the world (the world is never
         /// made again in a view). Universe has no body for it.</summary>
@@ -110,7 +112,7 @@ namespace DnaAnd.Shell
             ulong seed = world.Seed;
             // the one world, made in Main with the engine's commands (core/Engine.cs); this view shows it and sends it commands
             World = world; World.TimeSpeeds = TimeSpeeds; if (World.Tick == 0) World.Laws.TimeStep = 2;   // (a new world's time starts at a minute a second: a day of 10 to 40 hours in 10 to 40 minutes)
-            World.AddSim(Stars); Gas = new DnaAnd.Sim.GasSims(World, Stars); World.AddSim(Gas); World.AddSim(Planets); GameAttach();   // (the game rides the world here: its body is the game's own; in Universe it compiles away to nothing)   // (after the stars: the gas acts on their deaths the tick after it hears them)
+            World.AddSim(Stars); Gas = new DnaAnd.Sim.GasSims(World, Stars); World.AddSim(Gas); World.AddSim(Systems); World.AddSim(Planets);
             World.Events.Hear("law.changed", LawChanged);
             World.Events.Hear("time.changed", e => { int st = (int)e.Args[0].L; if (st > 0) _timeBeforePause = st; MenuChanged = true; });
             using (DnaAnd.Platform.Watchdog.Hold())   // (making the universe can take longer than a stall: the watchdog waits)
@@ -157,6 +159,7 @@ namespace DnaAnd.Shell
             _ox = 30; _oy = 14; _oz = 22;
             LookAt(0, 0, 0);
             }
+            GameAttach();   // (last, with everything set: the game rides the world here; its body is the game's own, in Universe nothing)
         }
 
         // ── the tour's reach: the places it went to against every galaxy, star, world and moon there is ──
