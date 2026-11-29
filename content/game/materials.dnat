@@ -1,0 +1,200 @@
+# DNA-AND content · materials (what a civilization makes; the elements and minerals are content/elements.dnat and minerals.dnat) (list 71)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of materials (stone, bone and wood to alloys, plastics and nanomaterials).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Found ──
+
+@material stone
+name: Stone
+real: yes
+age: 1
+says: flaked and ground
+
+@material bone-and-antler
+name: Bone and antler
+real: yes
+age: 2
+says: carved into tools and needles
+
+@material wood
+name: Wood
+real: yes
+age: 2
+says: cut, bent and joined
+
+@material hide-and-leather
+name: Hide and leather
+real: yes
+age: 6
+says: skins scraped and tanned
+
+@material plant-fibre
+name: Plant fibre
+real: yes
+age: 6
+says: twisted into cord and rope
+
+@material shell
+name: Shell
+real: yes
+age: 6
+says: worked into beads and tools
+
+# ── Made by fire ──
+
+@material fired-clay
+name: Fired clay
+real: yes
+age: 17
+says: pottery and brick
+
+@material lime-plaster
+name: Lime plaster
+real: yes
+age: 16
+says: burnt limestone for walls
+
+@material copper
+name: Copper
+real: yes
+age: 21
+says: the first metal won from ore
+
+@material bronze
+name: Bronze
+real: yes
+age: 25
+says: copper and tin, harder than either
+
+@material glass
+name: Glass
+real: yes
+age: 31
+says: sand melted clear
+
+@material iron
+name: Iron
+real: yes
+age: 32
+says: a cheaper, harder metal
+
+@material steel
+name: Steel
+real: yes
+age: 32
+says: iron with a little carbon
+
+@material concrete
+name: Concrete
+real: yes
+age: 38
+says: stone poured as a liquid
+
+@material paper
+name: Paper
+real: yes
+age: 42
+says: pulp pressed into sheets
+
+@material porcelain
+name: Porcelain
+real: yes
+age: 43
+says: fine white fired clay
+
+# ── Industry ──
+
+@material cast-iron
+name: Cast iron
+real: yes
+age: 63
+says: iron poured into moulds by the ton
+
+@material mass-steel
+name: Mass steel
+real: yes
+age: 66
+says: steel made by the ton
+
+@material rubber
+name: Rubber
+real: yes
+age: 66
+says: a plant's sap made tough and springy
+
+@material aluminium
+name: Aluminium
+real: yes
+age: 68
+says: a light metal won by electricity
+
+@material reinforced-concrete
+name: Reinforced concrete
+real: yes
+age: 72
+says: concrete with steel inside
+
+@material plastic
+name: Plastic
+real: yes
+age: 75
+says: materials made from oil, shaped to anything
+
+@material nylon
+name: Nylon
+real: yes
+age: 75
+says: a made fibre stronger than silk
+
+@material stainless-steel
+name: Stainless steel
+real: yes
+age: 75
+says: steel that won't rust
+
+# ── Modern and after ──
+
+@material silicon
+name: Silicon
+real: yes
+age: 79
+says: the purified crystal of the computer age
+
+@material titanium
+name: Titanium
+real: yes
+age: 80
+says: a light, strong metal for rockets
+
+@material carbon-fibre
+name: Carbon fibre
+real: yes
+age: 83
+says: threads of carbon, stronger than steel by weight
+
+@material graphene
+name: Graphene
+real: yes
+age: 90
+says: a sheet of carbon one atom thick
+
+@material nanomaterials
+name: Nanomaterials
+real: yes
+age: 90
+says: materials built atom by atom
+
+@material self-healing-materials
+name: Self-healing materials
+real: no
+age: 90
+says: materials that mend their own cracks
+
+@material smart-matter
+name: Smart matter
+real: no
+age: 97
+says: matter that changes its shape and use on command
+
