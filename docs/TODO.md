@@ -695,14 +695,22 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] The ground: "everything but vegitation and life thats god's job to start that off" (Unity Universe)
 - [ ] Camera and effects (Unity Universe)
 - [ ] The game's own looks: life and DNA, synthetic life and machines, cities, Dyson builds, every god power (Unity DNA-AND): "Both, split by area"
-- [ ] The open questions for the creator before any work (ROADMAP R23)
+- [x] The open questions for the creator before any work (ROADMAP R23): answered in DESIGN Round 25
+- [ ] The engine revamp, so the laws act on matter: "all of the above need to be sorted in how the egine is revamped to handle a massive upgarde like this and the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move and stars swirling ouround black holes that have nor solar system to them and commets and asteriods that are jsut all the same and gravity isnt real and the levels and cordinate system from everything down to atoms all needs solves for the laws and gravity and physics to really work to the extent we can do it not being fake but not needing a super5 computer in the styles the universise is all ready buiolts and is so tiny and small" (Unity Universe drafts the plan)
+- [ ] The look from the physics: "star burst and glare and fog and weeathert and smoek and fire and heat and plasmea of stars being buring hydrogne and fusdsion and fission laws and shit for a real dynamic living universe"
+- [ ] Frame-rate floor: "30 fps is fine"
 
 ### R24 — The UI and information design (Gee, 2026-11-29; planned, no work yet)
 > "where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE"
 
 - [ ] One template system for every list, panel and view, dynamic and procedural
 - [ ] Fitting everything: coordinates and scale from space to atoms, god lists, both currencies, counters, time, the sides and the other players
-- [ ] The open questions for the creator before any work (ROADMAP R24)
+- [x] What stays on screen (ROADMAP R24): answered in DESIGN Round 25
+- [ ] Movable hotbars and toolbars: "fully customizable and moiveabr hotbars and tool bars"
+- [ ] The journal: "a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please"
+- [ ] Everything toggleable and draggable: "all toggleable on off with click like and draggable"
+- [ ] Layout settings: "setting for all kind of things like transpacny placemet templets saves of layouts"
+- [ ] Still open: how the sides and the other gods show in multiplayer
 
 ## TOMBSTONES
 

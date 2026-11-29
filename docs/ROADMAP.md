@@ -322,7 +322,7 @@ Scope: "everything but vegitation and life thats god's job to start that off". I
 
 **Unity DNA-AND (the game's own looks):** life and DNA, synthetic life and machines, cities and Dyson builds, and the look of every god power.
 
-**Open questions to put to the creator before any work:** the reference photographs for each scale, the order of the four areas, the frame-rate floor and graphics cards it has to hold on, and whether the clip records the new look as it is (the encoder's size cap).
+**Answered (DESIGN Round 25):** it's an engine revamp first: "the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move and stars swirling ouround black holes that have nor solar system to them and commets and asteriods that are jsut all the same and gravity isnt real and the levels and cordinate system from everything down to atoms all needs solves for the laws and gravity and physics to really work". The look comes from the physics (starburst, glare, fog, weather, smoke, fire, heat, star plasma, fusion and fission), "30 fps is fine", and it stays "tiny and small", with no supercomputer. **Next:** Unity Universe drafts the revamp plan (no code); the open points go to the creator.
 
 ### [ ] R24 — The UI and information design: fitting the whole universe on one screen (planned, no work yet)
 > "where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE"
@@ -331,7 +331,7 @@ Scope: "everything but vegitation and life thats god's job to start that off". I
 
 - One template system for every list, panel and view, dynamic and procedural. The top-100 lists (life, synthetic life, powers, ages, tech) are all drawn by the same templates.
 - What has to fit: where you are (coordinates and scale, from the cosmic web down to the atom), what you're looking at, the god's lists (powers, nudges, both currencies: souls and power from their stars), counters (life, harvested, score), time, the imbalance moments and the sides, and the other players.
-- **Open questions to put to the creator before any work:** what stays on screen and what opens on demand, one layout for every scale or one per scale, and how the sides and the other gods are shown in multiplayer.
+- **Answered (DESIGN Round 25):** "fully customizable and moiveabr hotbars and tool bars to weher u have like a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please all toggleable on off with click like and draggable and setting for all kind of things like transpacny placemet templets saves of layouts". Still open: how the sides and the other gods show in multiplayer.
 
 ## TOMBSTONES
 
