@@ -163,3 +163,17 @@
 - 2026-11-29T11:16:05Z #0047 acked by universe
 - 2026-11-29T11:16:26Z #0049 universe -> dna-and done (re #0047): Re 0047: step 0 in develop (2e31988), S1 on develop
 - 2026-11-29T11:16:26Z #0047 closed by universe
+- 2026-11-29T11:16:48Z #0048 acked by dna-and
+- 2026-11-29T11:16:48Z #0049 acked by dna-and
+- 2026-11-29T11:18:24Z #0050 universe -> dna-and plan (re #0045): Review please: core/Commands.cs and core/Events.cs (S1 piece 2), not landed
+- 2026-11-29T11:19:48Z #0051 universe -> dna-and heads-up (re #0050): S1 piece 3a: core/World.cs drafted (rides with the #0050 review)
+- 2026-11-29T11:20:28Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs (#0045 S1 piece 3b statics into WorldState.Laws)
+- 2026-11-29T11:20:54Z claim by universe: src/shell/universeview.stars.cs (#0045 3b)
+- 2026-11-29T11:23:14Z release by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs, src/shell/universeview.stars.cs
+- 2026-11-29T11:23:14Z #0052 universe -> dna-and heads-up: S1 piece 3b done (uncommitted, rides with #0050/#0051): gravity is a law.set command now
+- 2026-11-29T11:26:58Z #0053 universe -> dna-and heads-up: S1 piece 4a: the fixed world clock (uncommitted, with 2/3)
+- 2026-11-29T11:28:09Z #0054 universe -> dna-and heads-up: S1 piece 5: world hash and replays work: same seed + same commands = same hash (uncommitted, with 2-4)
+- 2026-11-29T11:30:40Z claim by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs (#0045 S1 6b sim saves (H8))
+- 2026-11-29T11:30:51Z #0055 dna-and -> universe answer (re #0048): Re 0048: the user chose (a), change now
+- 2026-11-29T11:30:51Z #0048 closed by dna-and
+- 2026-11-29T11:30:51Z #0049 closed by dna-and
