@@ -1,0 +1,429 @@
+# DNA-AND content · domesticated plants and animals (list 73)
+# Real seeds: the species people tamed, in the order they came, each tied to the age that brings it
+# (content/game/ages.dnat, by number) and naming the wild ancestor it came from. researched: the archaeology of
+# domestication (the Fertile Crescent, China, Mesoamerica, the Andes, New Guinea, Africa). On other worlds, a thinking
+# species tames its own world's life: the generators invent the rest of the 100 from what lives there.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Animals ──
+
+@tamed dog
+name: Dog
+kind: animal
+real: yes
+age: 13
+from: the grey wolf
+says: the first tame animal: a hunting partner and a guard
+
+@tamed sheep
+name: Sheep
+kind: animal
+real: yes
+age: 15
+from: the mouflon
+says: wool, milk and meat
+
+@tamed goat
+name: Goat
+kind: animal
+real: yes
+age: 15
+from: the bezoar ibex
+says: milk and meat on poor land
+
+@tamed pig
+name: Pig
+kind: animal
+real: yes
+age: 15
+from: the wild boar
+says: meat from scraps
+
+@tamed cattle
+name: Cattle
+kind: animal
+real: yes
+age: 15
+from: the aurochs
+says: milk, meat, hides and the plough
+
+@tamed zebu
+name: Zebu
+kind: animal
+real: yes
+age: 15
+from: the Indian aurochs
+says: humped cattle that bear the heat
+
+@tamed cat
+name: Cat
+kind: animal
+real: yes
+age: 16
+from: the African wildcat
+says: keeps the grain stores free of mice
+
+@tamed chicken
+name: Chicken
+kind: animal
+real: yes
+age: 16
+from: the red junglefowl
+says: eggs and meat
+
+@tamed donkey
+name: Donkey
+kind: animal
+real: yes
+age: 22
+from: the African wild ass
+says: a carrier for dry country
+
+@tamed horse
+name: Horse
+kind: animal
+real: yes
+age: 22
+from: the wild horse of the steppe
+says: riding, war and the chariot
+
+@tamed dromedary
+name: Dromedary
+kind: animal
+real: yes
+age: 22
+from: the wild one-humped camel
+says: the desert's carrier
+
+@tamed bactrian-camel
+name: Bactrian camel
+kind: animal
+real: yes
+age: 22
+from: the wild two-humped camel
+says: the carrier of the cold steppes
+
+@tamed llama
+name: Llama
+kind: animal
+real: yes
+age: 15
+from: the guanaco
+says: a pack animal of the high mountains
+
+@tamed alpaca
+name: Alpaca
+kind: animal
+real: yes
+age: 18
+from: the vicuna
+says: fine wool
+
+@tamed water-buffalo
+name: Water buffalo
+kind: animal
+real: yes
+age: 16
+from: the wild water buffalo
+says: pulls the plough in wet rice fields
+
+@tamed yak
+name: Yak
+kind: animal
+real: yes
+age: 15
+from: the wild yak
+says: milk, wool and carrying at great heights
+
+@tamed reindeer
+name: Reindeer
+kind: animal
+real: yes
+age: 15
+from: the wild reindeer
+says: herded across the far north
+
+@tamed duck
+name: Duck
+kind: animal
+real: yes
+age: 16
+from: the mallard
+says: eggs and meat on ponds
+
+@tamed goose
+name: Goose
+kind: animal
+real: yes
+age: 16
+from: the greylag goose
+says: meat, down and a loud guard
+
+@tamed turkey
+name: Turkey
+kind: animal
+real: yes
+age: 16
+from: the wild turkey
+says: meat and feathers
+
+@tamed rabbit
+name: Rabbit
+kind: animal
+real: yes
+age: 43
+from: the European rabbit
+says: kept in hutches for meat and fur
+
+@tamed honeybee
+name: Honeybee
+kind: animal
+real: yes
+age: 16
+from: the wild honeybee
+says: honey and wax, and the pollination of crops
+
+@tamed silkworm
+name: Silkworm
+kind: animal
+real: yes
+age: 18
+from: the wild silk moth
+says: silk thread from its cocoon
+
+@tamed carp
+name: Carp
+kind: animal
+real: yes
+age: 19
+from: the wild carp
+says: the first fish raised in ponds
+
+@tamed pigeon
+name: Pigeon
+kind: animal
+real: yes
+age: 23
+from: the rock dove
+says: food and carrying messages
+
+@tamed guinea-pig
+name: Guinea pig
+kind: animal
+real: yes
+age: 16
+from: the wild cavy
+says: food in the high Andes
+
+# ── Plants ──
+
+@tamed wheat
+name: Wheat
+kind: plant
+real: yes
+age: 14
+from: wild einkorn and emmer
+says: the grain of the first farms
+
+@tamed barley
+name: Barley
+kind: plant
+real: yes
+age: 14
+from: wild barley
+says: grain for bread and beer
+
+@tamed lentil
+name: Lentil
+kind: plant
+real: yes
+age: 14
+from: the wild lentil
+says: a protein-rich seed
+
+@tamed pea
+name: Pea
+kind: plant
+real: yes
+age: 14
+from: the wild pea
+says: a seed that feeds the soil too
+
+@tamed flax
+name: Flax
+kind: plant
+real: yes
+age: 14
+from: wild flax
+says: linen thread and oil
+
+@tamed rice
+name: Rice
+kind: plant
+real: yes
+age: 14
+from: wild rice
+says: the grain of the wet fields
+
+@tamed millet
+name: Millet
+kind: plant
+real: yes
+age: 14
+from: wild foxtail millet
+says: a grain for dry, short summers
+
+@tamed maize
+name: Maize
+kind: plant
+real: yes
+age: 14
+from: teosinte
+says: a wild grass bred into great cobs
+
+@tamed squash
+name: Squash
+kind: plant
+real: yes
+age: 14
+from: wild gourds
+says: fruit, seeds and containers
+
+@tamed bean
+name: Bean
+kind: plant
+real: yes
+age: 14
+from: the wild common bean
+says: grown with maize and squash
+
+@tamed potato
+name: Potato
+kind: plant
+real: yes
+age: 14
+from: wild Andean potatoes
+says: tubers for the high, cold lands
+
+@tamed sorghum
+name: Sorghum
+kind: plant
+real: yes
+age: 14
+from: wild sorghum
+says: grain for hot, dry country
+
+@tamed banana
+name: Banana
+kind: plant
+real: yes
+age: 14
+from: the wild banana
+says: a seedless fruit grown from cuttings
+
+@tamed taro
+name: Taro
+kind: plant
+real: yes
+age: 14
+from: wild taro
+says: a starchy root of the wet tropics
+
+@tamed yam
+name: Yam
+kind: plant
+real: yes
+age: 14
+from: wild yams
+says: a root kept through the dry season
+
+@tamed fig
+name: Fig
+kind: plant
+real: yes
+age: 14
+from: the wild fig
+says: among the first fruit trees grown
+
+@tamed olive
+name: Olive
+kind: plant
+real: yes
+age: 16
+from: the wild olive
+says: oil for food, light and trade
+
+@tamed grape
+name: Grape
+kind: plant
+real: yes
+age: 16
+from: the wild grapevine
+says: fruit and wine
+
+@tamed date-palm
+name: Date palm
+kind: plant
+real: yes
+age: 16
+from: the wild date palm
+says: fruit of the desert oases
+
+@tamed cotton
+name: Cotton
+kind: plant
+real: yes
+age: 18
+from: wild cotton
+says: fibre for cloth
+
+@tamed tea
+name: Tea
+kind: plant
+real: yes
+age: 41
+from: the wild tea plant
+says: leaves for a drink
+
+@tamed coffee
+name: Coffee
+kind: plant
+real: yes
+age: 54
+from: the wild coffee shrub
+says: beans for a drink
+
+@tamed cacao
+name: Cacao
+kind: plant
+real: yes
+age: 16
+from: the wild cacao tree
+says: beans for chocolate
+
+@tamed sugar-cane
+name: Sugar cane
+kind: plant
+real: yes
+age: 16
+from: wild sugar cane
+says: sweetness pressed from its stems
+
+# ── Made by the gene ──
+
+@tamed engineered-crop
+name: Engineered crop
+kind: plant
+real: no
+age: 85
+from: a crop given new genes on purpose
+says: a crop that resists pests, drought or salt
+
+@tamed engineered-animal
+name: Engineered animal
+kind: animal
+real: no
+age: 85
+from: an animal given new genes on purpose
+says: an animal bred in the lab for food or medicine
+

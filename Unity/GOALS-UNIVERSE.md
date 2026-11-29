@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0045 S1 piece 6: typed, versioned saves of the state on the v2 chunks (H8: every sim saves)
 - #0045 S1 piece 7: the views read the one state (C6; scene stack H13), and the life seam (#0040: RegionAt stays in sim, sims emit events, one shared life interface with a no-life Universe side, life views split off)
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
@@ -17,6 +16,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0045 S1 piece 6: typed, versioned saves of the state on the v2 chunks (H8: every sim saves) DONE (local commits): WRLD world save; PLAT SURF WTHR IMPC GRAV chunks; AIR v2. The gravity chunk joins a save once the views read the world (piece 7).
 - #0045 S1 piece 5: the world hash; the replay header (seed, engine version, content hash, command list); same seed + same commands = same hash DONE (uncommitted with 2-4): core/Replay.cs; same seed + same commands = same hash, checked.
 - #0045 S1 piece 4: the fixed world tick with per-frame proper time (integer fixed-point accumulators, sub-steps, deterministic stand-in rule replacing H10's ms budget); sims stepped by the tick, not frame dt (C3) PART DONE (4a): fixed clock, view time from ticks, fixed gravity cap, RateFor; uncommitted with 2-3. Frame rates and sims-by-tick ride with pieces 6-7.
 - #0045 S1 piece 3: the world state with stable ids and the frame tree (universe > galaxy > region > system > body > patch), double per frame, no physics in statics (C5: SpaceGen.GravityOffYear, StarSwell, MatterView.Log, Window.GravityOn/TimeStep into a WorldState/Laws object) DRAFTED: 3a World.cs + 3b statics into Laws, built, uncommitted until the #0050 review (MatterView.Log goes with piece 7).

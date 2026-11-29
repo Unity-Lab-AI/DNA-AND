@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s1-the-deep (off develop 2e31988, both remotes)   Last commit: WRLD save (local, unpushed)
-Now: S1 piece 6b, the sims' own saves (H8); pieces 2-6a committed locally, NOT pushed, waiting on the #0050 review
+Now: S1 piece 7 (views on the one world, the life seam); pieces 2-6 committed locally, NOT pushed, waiting on the #0050 review
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
