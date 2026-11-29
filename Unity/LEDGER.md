@@ -252,3 +252,9 @@
 - 2026-11-29T11:49:27Z #0073 dna-and -> universe answer (re #0072): Re 0072: Scenes.cs OK; go on to steps 2 and 3
 - 2026-11-29T11:49:27Z #0072 closed by dna-and
 - 2026-11-29T11:50:12Z claim by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs (#0063 S1 7c step 2 (universe scene; Main runs the world))
+- 2026-11-29T11:52:23Z release by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs
+- 2026-11-29T11:52:24Z #0074 universe -> dna-and sync-request (re #0072): Pull me: 7c step 2a, the universe view is a scene and Main runs the world (ca53fff)
+- 2026-11-29T11:52:30Z #0073 acked by universe
+- 2026-11-29T11:52:43Z claim by universe: src/platform/scenes.cs (#0073 per-scene catch)
+- 2026-11-29T11:52:57Z release by universe: src/platform/scenes.cs
+- 2026-11-29T11:52:57Z #0073 closed by universe

@@ -17,7 +17,7 @@ Updated: 2026-11-29
 8. [done: 31 kinds, 25 goals, 14 powers, 20 tech lines] The four synthetic top-100 lists (DESIGN Round 24): seed content/game/synthetic-kinds.dnat, machine-goals.dnat, machine-powers.dnat, synthetic-tech.dnat
 9. [done: src/game/Souls.cs, probed] Write the game layer's first code where it doesn't wait on S1: the souls accounting from death events, by cause (a listener on WorldEvents)
 
-10. Hook Souls to the one world when 7c lands (a GameState beside WorldState: souls, saved with the world, heard from its events); then the power costs (tier x area x strength) from content/game/powers.dnat
+10. Hook Souls to the one world when 7c lands (a GameState beside WorldState: souls, saved with the world, heard from its events); [power costs done: src/game/Powers.cs, tiers in powers.dnat, probed]
 11. The game's first scene on the stack, after 7c: the HUD (Where, Time, Purse) per docs/UI-DESIGN.md
 
 ## Waiting
