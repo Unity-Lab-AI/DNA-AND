@@ -3,8 +3,13 @@ Updated: 2026-11-29
 
 ## Active (top first)
 - #0024 Goal: the rest of step 0. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). In order, one commit each: H5 Jobs.cs:140; H6 Watchdog.cs:220-230; H7 SaveFile.cs:569-570,588-589 (File.Replace after Flush(true), reject short reads, CRC per chunk); H9 SpaceGen.cs:342 + SystemGravity.cs:43 (moon periods from Kepler III, drop mass-from-moons); H10 SystemGravity.cs:84,87 (ms budget); H11 PlanetPlates.cs:61,76; H12 GrainField.cs:77-84, BodyLayers.cs:149-150; culture parsing ElementGen.cs:64-65, Content.cs:76. Clean build each; sync-request per batch.
+- #0034 After step 0: the billboard 48000-of-16 bug (asteroids and comets pass, src/shell), found by C2.
+- #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; Content.cs a bare "@" line crashes setup; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
+- #0035 Answer the command and event contract plan (DNA-AND docs/COMMANDS-AND-EVENTS.md): changes or OK, its three open points.
 
-- Found by C2: billboard draw of 48000 from a 16-record buffer in the asteroids and comets pass (src/shell), to chase after step 0.
+## Waiting (never counts as work)
+- S1 (step 1, the deep): waits on the agreed contract (#0035).
+- User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
 Held per #0005; she is taking these to the user along with the plan/TODO update. Not to be started until they come back as "Goal: ..." requests.

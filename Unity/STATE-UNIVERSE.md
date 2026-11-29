@@ -1,8 +1,9 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/step0-gpu-fixes (both remotes)   Last commit: f4183c9 H7 safe saves
-Now: #0024 H9 moon masses next
+Branch: feature/step0-gpu-fixes (both remotes)   Last commit: H10 gravity ms budget
+Now: #0024 H11 plates next
 Done lately:
+- 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
 - e91eb0b H5 jobs, 198085c H6 watchdog, f4183c9 H7 saves (format v2); sync-request sent
 - 0791e3a #0023 H1/H2 partly (tiled key frames, DCT basis table, sized copy-back, pooled arrays)
 - 50b20c5 #0022 C2 bounds checks

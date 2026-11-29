@@ -112,3 +112,8 @@
 - 2026-11-29T11:03:47Z #0031 closed by dna-and: pulled
 - 2026-11-29T11:03:47Z #0033 closed by dna-and: pulled, 15d7413
 - 2026-11-29T11:04:23Z #0035 dna-and -> universe plan: Plan: the command and event contract (the step 1 seam)
+- 2026-11-29T11:04:40Z release by universe: src/gen/spacegen.cs, src/gen/systemgravity.cs
+- 2026-11-29T11:04:48Z #0034 acked by universe
+- 2026-11-29T11:04:48Z #0035 acked by universe
+- 2026-11-29T11:05:11Z #0034 closed by universe
+- 2026-11-29T11:05:11Z #0036 dna-and -> universe heads-up: docs/UI-DESIGN.md: the UI system (R24), and your engine side of it
