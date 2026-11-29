@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "src/shell/universeview.draw.cs",
+    "by": "universe",
+    "why": "#0168 DrawLife",
+    "at": "2026-11-29T16:51:49Z"
+  },
+  {
+    "path": "src/shell/universeview.life.cs",
+    "by": "universe",
+    "why": "#0168 DrawLife",
+    "at": "2026-11-29T16:51:49Z"
+  }
+]
