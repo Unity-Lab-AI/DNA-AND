@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "path": "src/core/world.cs",
+    "by": "universe",
+    "why": "#0084 S5 piece 2 stars on the tick",
+    "at": "2026-11-29T12:12:53Z"
+  },
+  {
+    "path": "src/shell/universeview.cs",
+    "by": "universe",
+    "why": "#0084 S5 piece 2 stars on the tick",
+    "at": "2026-11-29T12:12:53Z"
+  },
+  {
+    "path": "src/shell/universeview.stars.cs",
+    "by": "universe",
+    "why": "#0084 S5 piece 2 stars on the tick",
+    "at": "2026-11-29T12:12:53Z"
+  },
+  {
+    "path": "src/shell/universeview.pick.cs",
+    "by": "universe",
+    "why": "#0084 S5 piece 2 stars on the tick",
+    "at": "2026-11-29T12:12:53Z"
+  }
+]

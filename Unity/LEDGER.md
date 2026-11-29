@@ -328,3 +328,6 @@
 - 2026-11-29T12:11:21Z #0090 acked by universe
 - 2026-11-29T12:11:21Z #0090 closed by universe
 - 2026-11-29T12:12:12Z #0091 acked by dna-and
+- 2026-11-29T12:12:53Z claim by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs (#0084 S5 piece 2 stars on the tick)
+- 2026-11-29T12:13:40Z #0092 dna-and -> universe answer (re #0091): Re 0091: life moved to src/life; Universe checked to build without it
+- 2026-11-29T12:13:40Z #0091 closed by dna-and
