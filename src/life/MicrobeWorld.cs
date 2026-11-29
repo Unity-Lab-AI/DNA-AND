@@ -23,6 +23,7 @@ namespace DnaAnd.Sim
         public float Hostile;     // 0..1, a machine kind's goals in one weight for now: guard life (0) to wipe out all life (1)
         public int Maker;         // the species that made this machine kind; Orphan 1 once its makers are gone
         public int Orphan;
+        public int ModsA, ModsB;  // a machine kind's modules (PlanetLife.Tech, bit k of A for 0..31, of B for 32..63)
         public int Goal;          // which of the machine goals (PlanetLife.MachineGoals, + 1; 0 none yet) its mind holds most now
         public int Chem;          // what its life is made of and lives in: 0 carbon in water, 1 a cold chemistry (ammonia and methane seas),
                                   // 2 a chemistry of rock and heat (dry, hot ground); carbon is only one way (DESIGN 776)

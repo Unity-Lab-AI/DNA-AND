@@ -23,7 +23,7 @@ namespace DnaAnd.Shell
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
             Life.HearPowers(World.Events, _content);
-            PlanetLife.LoadMachineGoals(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
+            PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
         }

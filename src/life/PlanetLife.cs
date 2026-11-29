@@ -403,6 +403,39 @@ namespace DnaAnd.Sim
             MachineGoals = ids.ToArray(); MachineGoalHostility = hs.ToArray();
         }
 
+        /// <summary>The synthetic tech lines (content/game/synthetic-tech.dnat), in content order, and each one's group: the modules a
+        /// machine kind can hold. Body: it bears the god's kills better; Power: it grows faster; Spread: it spreads faster; Against life:
+        /// it kills harder; Mind: its mind holds its makers' intent longer.</summary>
+        public static string[] Tech = new string[0];
+        public static string[] TechGroup = new string[0];
+        public static void LoadTech(ContentLibrary content)
+        {
+            var ids = new List<string>(); var gs = new List<string>();
+            foreach (var e in content.OfKind("synthetic-tech.dnat", "synthetic-tech")) { ids.Add(e.Id); gs.Add(e.Get("group", "")); if (ids.Count == 64) break; }
+            Tech = ids.ToArray(); TechGroup = gs.ToArray();
+        }
+        private static bool Has(Genome g, int k) { return k < 32 ? (g.ModsA & (1 << k)) != 0 : (g.ModsB & (1 << (k - 32))) != 0; }
+        private static Genome Give(Genome g, int k) { if (k < 32) g.ModsA |= 1 << k; else g.ModsB |= 1 << (k - 32); return g; }
+        private static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
+
+        // a machine kind upgrades by its own growth: one module each time its numbers double past ten crowds (advancement, not a clock),
+        // a weapon more likely the more hostile it is, the rest by its makers' image and chance
+        private Genome Upgrade(Species sp, Genome g)
+        {
+            if (Tech.Length == 0) return g;
+            int have = Modules(g, null), want = sp.Total < 10 ? 1 : 1 + (int)Math.Floor(Math.Log(sp.Total / 10) / Math.Log(2));
+            while (have < Math.Min(want, Tech.Length))
+            {
+                var free = new List<int>(); for (int k = 0; k < Tech.Length; k++) if (!Has(g, k)) free.Add(k);
+                var weapons = free.FindAll(k => TechGroup[k] == "Against life");
+                var from = weapons.Count > 0 && _rng.NextDouble() < g.Hostile ? weapons : free;
+                int pick = from[_rng.Below(from.Count)];
+                g = Give(g, pick); have++;
+                if (Events != null) Events.Emit(EventTick, "synthetic.module", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(Tech[pick]));
+            }
+            return g;
+        }
+
         // the goal a machine mind holds most: one of those whose hostility is nearest its own, the same one while it stays among them
         private int GoalFor(Genome g)
         {
@@ -427,22 +460,23 @@ namespace DnaAnd.Sim
             {
             bool linked = All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1;
             if (!linked && g.Orphan == 0) { g.Orphan = 1; if (Events != null) Events.Emit(EventTick, "synthetic.orphaned", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
-            double toward = linked ? 0.1 : 1.0, rate = linked ? 0.01 : 0.03;
+            double toward = linked ? 0.1 : 1.0, rate = (linked ? 0.01 : 0.03) / (1 + 0.5 * Modules(g, "Mind"));
             g.Hostile = (float)(toward + (g.Hostile - toward) * Math.Exp(-rate * kyr));
+            g = Upgrade(sp, g);
             int goal = GoalFor(g);
             if (goal != g.Goal) { g.Goal = goal; if (Events != null && goal > 0) Events.Emit(EventTick, "synthetic.goal", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(MachineGoals[goal - 1])); }
             sp.G = g;
             }
-            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, 0.1 * kyr)));
+            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, (0.1 + 0.03 * Modules(g, "Power")) * kyr)));
             cell[sp.Id] = n;
-            double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * kyr * Math.Min(1, n / 10));
+            double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * (1 + 0.25 * Modules(g, "Against life")) * kyr * Math.Min(1, n / 10));
             if (share > 0.001)
             {
                 _cause = "murder";
                 try { foreach (int id in Sorted(cell)) { if (id == sp.Id || All[id].G.Synth == 1) continue; double was = cell[id], m = was * (1 - share); Died(id, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(id); else cell[id] = m; } }
                 finally { _cause = "disaster"; }
             }
-            if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.1))
+            if (_rng.NextDouble() < 1 - Math.Exp(-kyr * (0.1 + 0.05 * Modules(g, "Spread"))))
                 add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(Neighbour(i), new KeyValuePair<int, double>(sp.Id, Math.Min(n * 0.2, 1))));
         }
 
@@ -495,7 +529,8 @@ namespace DnaAnd.Sim
             var cell = _cells[i]; var ids = Sorted(cell);
             foreach (int id in ids)
             {
-                double was = cell[id], n = was * (1 - share);
+                double s = All[id].G.Synth == 1 ? share / (1 + 0.3 * Modules(All[id].G, "Body")) : share;   // (armour, self-repair: machines bear it better)
+                double was = cell[id], n = was * (1 - s);
                 if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));   // microbes deep in the rock and at vents ride it out
                 Died(id, was - (n < 0.05 ? 0 : n));
                 if (n < 0.05) cell.Remove(id); else cell[id] = n;
