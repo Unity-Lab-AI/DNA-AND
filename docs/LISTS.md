@@ -185,7 +185,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 59 | Galaxy types | ✅ `content/galaxies.dnat` |
 | 60 | Space dangers (radiation, flares, black holes) | ✅ `content/black-holes.dnat`, `content/physics.dnat` |
 | 61 | Space phenomena (nebulas, pulsars) | ✅ `content/nebulas.dnat`, `content/black-holes.dnat` |
-| 62 | Planet templates to unlock after Earth | ⬜ not seeded yet |
+| 62 | Planet templates to unlock after Earth | ✅ `content/game/planet-templates.dnat` (all 100) |
 | 63 | Ages of history (stone, bronze, industrial, space…) | ✅ `content/game/ages.dnat` (all 100) |
 | 64 | Technologies | ✅ `content/game/tech.dnat` (the 100 branches), plus `content/space-tech.dnat` |
 | 65 | Tools | ⬜ not seeded yet |

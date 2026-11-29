@@ -1,0 +1,606 @@
+# DNA-AND content · the 100 planet templates (Earth first, the rest unlocked)
+# From docs/wiki/planets-and-templates.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 62)
+
+# ── All 100 planet templates ──
+
+@template earth
+name: Earth
+number: 1
+group: All 100 planet templates
+says: Our home world: oceans, continents, air and seasons. Always first
+
+@template ocean-world
+name: Ocean World
+number: 2
+group: All 100 planet templates
+says: Water from pole to pole, no dry land at all
+
+@template desert-world
+name: Desert World
+number: 3
+group: All 100 planet templates
+says: Dry sand and rock, with water hidden underground
+
+@template ice-world
+name: Ice World
+number: 4
+group: All 100 planet templates
+says: Frozen solid, with oceans under the ice
+
+@template jungle-world
+name: Jungle World
+number: 5
+group: All 100 planet templates
+says: Hot, wet and green from pole to pole
+
+@template volcanic-world
+name: Volcanic World
+number: 6
+group: All 100 planet templates
+says: Constant eruptions, lava seas, rich minerals
+
+@template tidally-locked-world
+name: Tidally Locked World
+number: 7
+group: All 100 planet templates
+says: One side always day, one side always night
+
+@template gas-giant-moon
+name: Gas Giant Moon
+number: 8
+group: All 100 planet templates
+says: A moon circling a giant, lit by its glow and squeezed by its tides
+
+@template mountain-world
+name: Mountain World
+number: 9
+group: All 100 planet templates
+says: Huge peaks, thin air, deep valleys
+
+@template fog-world
+name: Fog World
+number: 10
+group: All 100 planet templates
+says: Thick clouds, dim light, endless mist
+
+@template storm-world
+name: Storm World
+number: 11
+group: All 100 planet templates
+says: Never-ending storms and lightning
+
+@template wind-world
+name: Wind World
+number: 12
+group: All 100 planet templates
+says: Howling winds that never stop
+
+@template tundra-world
+name: Tundra World
+number: 13
+group: All 100 planet templates
+says: Cold plains, short summers, permafrost
+
+@template grassland-world
+name: Grassland World
+number: 14
+group: All 100 planet templates
+says: Endless plains and herds
+
+@template barren-rock
+name: Barren Rock
+number: 15
+group: All 100 planet templates
+says: No air, no water. Everything has to be built
+
+@template salt-world
+name: Salt World
+number: 16
+group: All 100 planet templates
+says: Salt flats and brine seas
+
+@template mud-world
+name: Mud World
+number: 17
+group: All 100 planet templates
+says: Swamps and wetlands everywhere
+
+@template forest-world
+name: Forest World
+number: 18
+group: All 100 planet templates
+says: Endless forests, top to bottom
+
+@template archipelago-world
+name: Archipelago World
+number: 19
+group: All 100 planet templates
+says: Thousands of small islands
+
+@template super-continent-world
+name: Super-Continent World
+number: 20
+group: All 100 planet templates
+says: One giant landmass, one giant ocean
+
+@template hot-world
+name: Hot World
+number: 21
+group: All 100 planet templates
+says: Close to its star, scorching days
+
+@template cold-world
+name: Cold World
+number: 22
+group: All 100 planet templates
+says: Far from its star, long dark winters
+
+@template fast-spinning-world
+name: Fast-Spinning World
+number: 23
+group: All 100 planet templates
+says: Days only a few hours long
+
+@template slow-spinning-world
+name: Slow-Spinning World
+number: 24
+group: All 100 planet templates
+says: Days that last months
+
+@template tilted-world
+name: Tilted World
+number: 25
+group: All 100 planet templates
+says: Knocked on its side, with extreme seasons
+
+@template ringed-world
+name: Ringed World
+number: 26
+group: All 100 planet templates
+says: Rings across the sky, falling ring dust
+
+@template moonless-world
+name: Moonless World
+number: 27
+group: All 100 planet templates
+says: No tides, no moon
+
+@template many-moon-world
+name: Many-Moon World
+number: 28
+group: All 100 planet templates
+says: Several moons and wild tides
+
+@template two-star-world
+name: Two-Star World
+number: 29
+group: All 100 planet templates
+says: Two stars in the sky, two shadows
+
+@template three-star-world
+name: Three-Star World
+number: 30
+group: All 100 planet templates
+says: A sky with three stars and chaotic seasons
+
+@template red-dwarf-world
+name: Red Dwarf World
+number: 31
+group: All 100 planet templates
+says: Dim red light, frequent flares
+
+@template orange-star-world
+name: Orange Star World
+number: 32
+group: All 100 planet templates
+says: Steady warm light, long-lived star
+
+@template blue-star-world
+name: Blue Star World
+number: 33
+group: All 100 planet templates
+says: Fierce blue light, short-lived star
+
+@template white-dwarf-world
+name: White Dwarf World
+number: 34
+group: All 100 planet templates
+says: Orbiting a dead star's glowing core
+
+@template pulsar-world
+name: Pulsar World
+number: 35
+group: All 100 planet templates
+says: Blasted by a spinning dead star's beams
+
+@template galactic-core-world
+name: Galactic Core World
+number: 36
+group: All 100 planet templates
+says: Crowded skies, high radiation
+
+@template black-hole-world
+name: Black Hole World
+number: 37
+group: All 100 planet templates
+says: Circling a black hole, time bends
+
+@template nebula-world
+name: Nebula World
+number: 38
+group: All 100 planet templates
+says: Inside a glowing gas cloud
+
+@template rogue-planet
+name: Rogue Planet
+number: 39
+group: All 100 planet templates
+says: No star at all, warmed only from inside
+
+@template comet-struck-world
+name: Comet-Struck World
+number: 40
+group: All 100 planet templates
+says: Bombarded by comets, water-rich
+
+@template ammonia-world
+name: Ammonia World
+number: 41
+group: All 100 planet templates
+says: Ammonia oceans instead of water
+
+@template methane-world
+name: Methane World
+number: 42
+group: All 100 planet templates
+says: Methane lakes and rain, very cold
+
+@template sulfur-world
+name: Sulfur World
+number: 43
+group: All 100 planet templates
+says: Sulfur volcanoes and yellow skies
+
+@template carbon-world
+name: Carbon World
+number: 44
+group: All 100 planet templates
+says: Diamond rock and tar seas
+
+@template iron-world
+name: Iron World
+number: 45
+group: All 100 planet templates
+says: A huge metal core, heavy and dense
+
+@template silicon-world
+name: Silicon World
+number: 46
+group: All 100 planet templates
+says: Rock-based chemistry, glass deserts
+
+@template radioactive-world
+name: Radioactive World
+number: 47
+group: All 100 planet templates
+says: High radiation, fast mutation
+
+@template magnetic-world
+name: Magnetic World
+number: 48
+group: All 100 planet templates
+says: Huge auroras and a strong magnetic shield
+
+@template no-shield-world
+name: No-Shield World
+number: 49
+group: All 100 planet templates
+says: No magnetic field, star storms strip the air
+
+@template greenhouse-world
+name: Greenhouse World
+number: 50
+group: All 100 planet templates
+says: Thick air that traps heat
+
+@template thin-air-world
+name: Thin-Air World
+number: 51
+group: All 100 planet templates
+says: Barely any air
+
+@template thick-air-world
+name: Thick-Air World
+number: 52
+group: All 100 planet templates
+says: Air so dense that flying is easy
+
+@template heavy-world
+name: Heavy World
+number: 53
+group: All 100 planet templates
+says: Strong gravity, short and strong life
+
+@template light-world
+name: Light World
+number: 54
+group: All 100 planet templates
+says: Weak gravity, tall and fragile life
+
+@template young-world
+name: Young World
+number: 55
+group: All 100 planet templates
+says: Freshly formed, still cooling
+
+@template old-world
+name: Old World
+number: 56
+group: All 100 planet templates
+says: Billions of years old, worn flat
+
+@template dying-world
+name: Dying World
+number: 57
+group: All 100 planet templates
+says: Its star is swelling or fading
+
+@template scarred-world
+name: Scarred World
+number: 58
+group: All 100 planet templates
+says: Covered in ancient impact craters
+
+@template resurfaced-world
+name: Resurfaced World
+number: 59
+group: All 100 planet templates
+says: Fresh lava plains cover the old ground
+
+@template primordial-world
+name: Primordial World
+number: 60
+group: All 100 planet templates
+says: Oceans rich in the chemistry of life
+
+@template plant-world
+name: Plant World
+number: 61
+group: All 100 planet templates
+says: Conditions favor plants over animals
+
+@template fungus-world
+name: Fungus World
+number: 62
+group: All 100 planet templates
+says: Damp and dim, conditions favor fungi
+
+@template insect-world
+name: Insect World
+number: 63
+group: All 100 planet templates
+says: Rich oxygen favors insects
+
+@template reef-world
+name: Reef World
+number: 64
+group: All 100 planet templates
+says: Warm shallow seas where reefs can grow
+
+@template giant-world
+name: Giant World
+number: 65
+group: All 100 planet templates
+says: Rich air and weak gravity let life grow huge
+
+@template hive-world
+name: Hive World
+number: 66
+group: All 100 planet templates
+says: Harsh seasons favor hive life
+
+@template deep-ocean-world
+name: Deep Ocean World
+number: 67
+group: All 100 planet templates
+says: Miles-deep oceans, life around vents
+
+@template ice-shell-moon
+name: Ice-Shell Moon
+number: 68
+group: All 100 planet templates
+says: A frozen crust over a hidden ocean
+
+@template lava-moon
+name: Lava Moon
+number: 69
+group: All 100 planet templates
+says: A moon torn by tides into volcanoes
+
+@template dusty-moon
+name: Dusty Moon
+number: 70
+group: All 100 planet templates
+says: Airless dust plains
+
+@template mini-neptune
+name: Mini-Neptune
+number: 71
+group: All 100 planet templates
+says: A thick-aired world between rock and gas
+
+@template super-earth
+name: Super-Earth
+number: 72
+group: All 100 planet templates
+says: Bigger than Earth, stronger gravity
+
+@template mini-earth
+name: Mini-Earth
+number: 73
+group: All 100 planet templates
+says: Smaller than Earth, weaker gravity
+
+@template hothouse-world
+name: Hothouse World
+number: 74
+group: All 100 planet templates
+says: Tropical everywhere, even at the poles
+
+@template snowball-world
+name: Snowball World
+number: 75
+group: All 100 planet templates
+says: Ice to the equator
+
+@template twilight-ring-world
+name: Twilight Ring World
+number: 76
+group: All 100 planet templates
+says: Life only on the strip between day and night
+
+@template hot-spot-world
+name: Hot-Spot World
+number: 77
+group: All 100 planet templates
+says: Volcanic chains and geysers
+
+@template canyon-world
+name: Canyon World
+number: 78
+group: All 100 planet templates
+says: Huge canyons and river gorges
+
+@template cave-world
+name: Cave World
+number: 79
+group: All 100 planet templates
+says: Life deep in cave systems
+
+@template crystal-world
+name: Crystal World
+number: 80
+group: All 100 planet templates
+says: Crystal plains and mineral forests
+
+@template tidal-world
+name: Tidal World
+number: 81
+group: All 100 planet templates
+says: Monster tides that sweep the coasts
+
+@template mirror-earth
+name: Mirror Earth
+number: 82
+group: All 100 planet templates
+says: An Earth with different continents
+
+@template shallow-sea-world
+name: Shallow Sea World
+number: 83
+group: All 100 planet templates
+says: Ankle-deep seas everywhere
+
+@template dust-storm-world
+name: Dust-Storm World
+number: 84
+group: All 100 planet templates
+says: Planet-wide dust storms
+
+@template highland-world
+name: Highland World
+number: 85
+group: All 100 planet templates
+says: Plateaus and mesas
+
+@template coastline-world
+name: Coastline World
+number: 86
+group: All 100 planet templates
+says: Endless coasts, little interior
+
+@template polar-world
+name: Polar World
+number: 87
+group: All 100 planet templates
+says: Huge ice caps, a narrow living belt
+
+@template backward-spinning-world
+name: Backward-Spinning World
+number: 88
+group: All 100 planet templates
+says: Its star rises in the west
+
+@template eclipse-world
+name: Eclipse World
+number: 89
+group: All 100 planet templates
+says: Constant eclipses from close moons
+
+@template lightning-world
+name: Lightning World
+number: 90
+group: All 100 planet templates
+says: Lightning so common it powers chemistry
+
+@template meteorite-rich-world
+name: Meteorite-Rich World
+number: 91
+group: All 100 planet templates
+says: Constant meteorites bring new minerals
+
+@template vent-world
+name: Vent World
+number: 92
+group: All 100 planet templates
+says: Hot vents everywhere on the sea floor
+
+@template twin-world
+name: Twin World
+number: 93
+group: All 100 planet templates
+says: A double planet, two worlds circling each other
+
+@template geyser-world
+name: Geyser World
+number: 94
+group: All 100 planet templates
+says: Geysers and hot springs everywhere
+
+@template glacier-world
+name: Glacier World
+number: 95
+group: All 100 planet templates
+says: Rivers of ice carving the land
+
+@template rift-world
+name: Rift World
+number: 96
+group: All 100 planet templates
+says: A planet splitting along giant rifts
+
+@template aurora-world
+name: Aurora World
+number: 97
+group: All 100 planet templates
+says: Endless auroras across the sky
+
+@template intergalactic-world
+name: Intergalactic World
+number: 98
+group: All 100 planet templates
+says: Drifting between galaxies
+
+@template floating-island-world
+name: Floating-Island World
+number: 99
+group: All 100 planet templates
+says: Pumice rafts and drifting islands on a global sea
+
+@template hot-spring-world
+name: Hot-Spring World
+number: 100
+group: All 100 planet templates
+says: Warm pools and mineral springs everywhere
+

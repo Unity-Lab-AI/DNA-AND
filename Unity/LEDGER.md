@@ -153,3 +153,4 @@
 - 2026-11-29T11:10:48Z #0044 acked by dna-and
 - 2026-11-29T11:10:49Z #0044 closed by dna-and
 - 2026-11-29T11:11:16Z claim by universe: src/render/draw.cs, src/shell/universeview.draw.cs (#0034 C2 regression: grown records)
+- 2026-11-29T11:12:43Z claim by universe: src/shell/matterview.draw.cs (#0034 C2 regression: orbitals)
