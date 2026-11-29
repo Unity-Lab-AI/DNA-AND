@@ -67,8 +67,12 @@ namespace DnaAnd.Shell
 
     internal sealed partial class UniverseView
     {
-        private GodPanel _hudPanel, _journal, _bar, _settings;
-        private readonly List<string> _barSlots = new List<string>();
+        private GodPanel _hudPanel, _journal, _settings;
+        /// <summary>The toolbars: the first open from the start, a second at stage 30, a third at stage 60 (the instruments upgrading).</summary>
+        public const int Bars = 3;
+        private readonly GodPanel[] _bars = new GodPanel[Bars];
+        private readonly List<string>[] _barSlots = { new List<string>(), new List<string>(), new List<string>() };
+        private bool BarOpen(int b) { return Game.StageReached >= b * 30; }
         /// <summary>The power the god has picked from a toolbar (its id), or null.</summary>
         public string PickedPower { get; private set; }
         private string LayoutPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "layout.txt"); } }
@@ -97,8 +101,8 @@ namespace DnaAnd.Shell
             // the toggles: one button for each panel, top right
             var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 476, Height = 40, Draggable = true });
             float x = 6;
-            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => (of().Visible ? "[x] " : "[ ] ") + name, OffsetX = x, OffsetY = 4, Width = 112 }); b.Clicked = w => { of().Visible = !of().Visible; SaveLayout(); }; x += 116; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbar", () => _bar); toggle("Settings", () => _settings);
+            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => (of().Visible ? "[x] " : "[ ] ") + name, OffsetX = x, OffsetY = 4, Width = 112 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 116; };
+            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -16, OffsetY = 0, Width = 420, Height = 620, Draggable = true });
@@ -107,13 +111,17 @@ namespace DnaAnd.Shell
             BuildJournal(0);
 
             // the toolbar: slots filled by dragging powers onto it
-            _bar = Ui.Add(new GodPanel { Id = "bar", Title = "", Anchor = DnaAnd.Platform.Anchor.Bottom, OffsetX = 0, OffsetY = -16, Width = BarSlots * 124 + 12, Height = 44, Draggable = true });
-            _bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
-            _bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) { AddSlot(l.Tag.Substring(6)); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; } else { l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; } };
+            for (int b = 0; b < Bars; b++)
+            {
+                int bi = b;
+                var bar = _bars[b] = Ui.Add(new GodPanel { Id = b == 0 ? "bar" : "bar" + (b + 1), Title = "", Anchor = DnaAnd.Platform.Anchor.Bottom, OffsetX = 0, OffsetY = -16 - b * 52, Width = BarSlots * 124 + 12, Height = 44, Draggable = true });
+                bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
+                bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) AddSlot(bi, l.Tag.Substring(6)); else if (l.Tag.StartsWith("slot:")) MoveSlot(l, bi); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; };
+            }
             // settings: each panel's see-through amount, a step at a time
             _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 420, Height = 40 + 3 * 32, Draggable = true, Visible = false });
             float sy = 34;
-            foreach (var target in new GodPanel[] { _hudPanel, _journal, _bar })
+            foreach (var target in new GodPanel[] { _hudPanel, _journal, _bars[0] })
             {
                 var t = target; string name = t.Id == "hud" ? "HUD" : t.Id == "journal" ? "Journal" : "Toolbar";
                 _settings.Add(new GodLine { Source = () => name + ": " + (int)Math.Round(t.Alpha * 100) + "% seen", OffsetX = 8, OffsetY = sy, Width = 280 });
@@ -123,8 +131,9 @@ namespace DnaAnd.Shell
             }
             LoadLayout();
             RebuildBar();
+            foreach (var bar in _bars) bar.Moved = SaveLayout;
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
-            _hudPanel.Moved = _journal.Moved = _bar.Moved = toggles.Moved = _settings.Moved = SaveLayout;
+            _hudPanel.Moved = _journal.Moved = toggles.Moved = _settings.Moved = SaveLayout;
         }
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
@@ -151,31 +160,44 @@ namespace DnaAnd.Shell
             _journal.Wheeled = (w, notches) => BuildJournal(_journalFrom - (int)Math.Round(notches) * 6);
         }
 
-        private void AddSlot(string power)
+        private void AddSlot(int b, string power)
         {
-            if ((Game.Powers.Get(power) == null && !IsTool(power)) || _barSlots.Contains(power) || _barSlots.Count >= SlotsOpen) return;
-            _barSlots.Add(power); RebuildBar(); SaveLayout();
+            if ((Game.Powers.Get(power) == null && !IsTool(power)) || !BarOpen(b) || _barSlots[b].Contains(power) || _barSlots[b].Count >= SlotsOpen) return;
+            _barSlots[b].Add(power); RebuildBar(); SaveLayout();
         }
+        // a slot's tag is slot:<bar>:<power>
         private void RemoveSlot(GodLine slot)
         {
-            string power = slot.Tag.Substring(5); _barSlots.Remove(power); if (PickedPower == power) PickedPower = null; RebuildBar(); SaveLayout();
+            var f = slot.Tag.Split(':'); int b = int.Parse(f[1]); string power = f[2];
+            _barSlots[b].Remove(power); if (PickedPower == power) PickedPower = null; RebuildBar(); SaveLayout();
+        }
+        private void MoveSlot(GodLine slot, int to)
+        {
+            var f = slot.Tag.Split(':'); int from = int.Parse(f[1]); string power = f[2];
+            if (from == to || !BarOpen(to) || _barSlots[to].Contains(power) || _barSlots[to].Count >= SlotsOpen) return;
+            _barSlots[from].Remove(power); _barSlots[to].Add(power); RebuildBar(); SaveLayout();
         }
         private void RebuildBar()
         {
-            foreach (var c in new List<Widget>(_bar.Children)) _bar.Remove(c);
-            for (int i = 0; i < BarSlots; i++)
+            for (int b = 0; b < Bars; b++)
             {
-                float x = 6 + i * 124;
-                if (i >= SlotsOpen) { int at = (i - 2) * 10; _bar.Add(new GodLine { Source = () => "stage " + at, OffsetX = x, OffsetY = 6, Width = 118, SizePx = 14, Dim = true }); continue; }
-                if (i >= _barSlots.Count) { _bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 118, Dim = true }); continue; }
-                string pid = _barSlots[i];
-                var s = _bar.Add(new GodLine { Id = "slot." + pid, Tag = "slot:" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 118, SizePx = 16, Draggable = true });
-                s.HomeX = s.OffsetX; s.HomeY = s.OffsetY;
-                s.Clicked = w => { PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); };
+                var bar = _bars[b];
+                foreach (var c in new List<Widget>(bar.Children)) bar.Remove(c);
+                if (b > 0) bar.Visible = _bars[0].Visible && BarOpen(b);
+                for (int i = 0; i < BarSlots; i++)
+                {
+                    float x = 6 + i * 124;
+                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Source = () => "stage " + at, OffsetX = x, OffsetY = 6, Width = 118, SizePx = 14, Dim = true }); continue; }
+                    if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 118, Dim = true }); continue; }
+                    string pid = _barSlots[b][i];
+                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 118, SizePx = 16, Draggable = true });
+                    sl.HomeX = sl.OffsetX; sl.HomeY = sl.OffsetY;
+                    sl.Clicked = w => { PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); };
+                }
             }
             RebuildBarLit();
         }
-        private void RebuildBarLit() { foreach (var c in _bar.Children) { var l = c as GodLine; if (l != null) l.Lit = l.Tag == "slot:" + PickedPower; } }
+        private void RebuildBarLit() { foreach (var bar in _bars) foreach (var c in bar.Children) { var l = c as GodLine; if (l != null) l.Lit = PickedPower != null && l.Tag.StartsWith("slot:") && l.Tag.EndsWith(":" + PickedPower); } }
 
         // the god's hand tools, beside the powers: free, always open
         private static readonly string[][] HandTools = { new[] { "reap", "Reap by hand" } };
@@ -207,9 +229,10 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                foreach (var w in new Widget[] { _hudPanel, _journal, _bar, _settings })
+                var all = new List<Widget> { _hudPanel, _journal, _settings }; all.AddRange(_bars);
+                foreach (var w in all)
                     lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
-                lines.Add("bar " + string.Join(",", _barSlots.ToArray()));
+                for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
             }
             catch (Exception e) { ZoomLog("layout not saved: " + e.Message); }
@@ -225,15 +248,18 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bar : f[1] == "settings" ? _settings : null; float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : null; float v;
                         if (w == null) continue;
                         if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetX = v;
                         if (float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetY = v;
                         w.Visible = f[4] != "0";
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
-                    else if (f.Length >= 2 && f[0] == "bar")
-                        foreach (var id in f[1].Split(',')) if (id.Length > 0 && (Game.Powers.Get(id) != null || IsTool(id)) && !_barSlots.Contains(id) && _barSlots.Count < BarSlots) _barSlots.Add(id);
+                    else if (f.Length >= 2 && (f[0] == "bar" || f[0] == "bar2" || f[0] == "bar3"))
+                    {
+                        int b = f[0] == "bar" ? 0 : f[0] == "bar2" ? 1 : 2;
+                        foreach (var id in f[1].Split(',')) if (id.Length > 0 && (Game.Powers.Get(id) != null || IsTool(id)) && !_barSlots[b].Contains(id) && _barSlots[b].Count < BarSlots) _barSlots[b].Add(id);
+                    }
                 }
             }
             catch (Exception e) { ZoomLog("layout not read: " + e.Message); }
