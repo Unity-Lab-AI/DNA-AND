@@ -190,3 +190,89 @@ real: yes
 stage: by its life
 says: the forest waking
 
+# ── More sounds of living worlds ──
+
+@sound cicada-drone
+name: Cicada drone
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the high whine of a summer day
+
+@sound woodpecker-drumming
+name: Woodpecker drumming
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: beak hammering on wood
+
+@sound hippo-grunts
+name: Hippo grunts
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: deep calls across a river
+
+@sound seal-barks
+name: Seal barks
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: calls on a crowded beach
+
+@sound crane-calls
+name: Crane calls
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the trumpet of a flock overhead
+
+@sound mosquito-whine
+name: Mosquito whine
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: wings beating near the ear
+
+@sound grazing-herd
+name: Grazing herd
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the tearing of grass and low calls
+
+@sound termite-mound
+name: Termite mound
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the faint tick of a city of insects
+
+@sound coral-reef-at-night
+name: Coral reef at night
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: clicks and crackles in the dark water
+
+@sound elephant-trumpet
+name: Elephant trumpet
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: a loud call of alarm or greeting
+
+@sound ape-pant-hoots
+name: Ape pant-hoots
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: rising calls through a forest
+
+@sound bird-alarm-call
+name: Bird alarm call
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: a sharp note: a predator is near
+
