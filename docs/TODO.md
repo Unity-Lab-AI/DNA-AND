@@ -942,3 +942,5 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] **"and when u and unity universe test stop opening in 1/16size screens"** Every test run and --shot of both of us opens at the screen's full size (--native), never the small timed-test window.
 
 - [ ] **"with the use of shit and not having panels over lapeing and training off the edgesd and show that they can be closed and moved and dont blcok the cenen they were toggle able on off right open them when u use them turclose when u dont"** and **"okay you can stop opening it until u fix the issues like i said"**: the recorded tour shows the god's screen in use (panels opened when used and closed after, moved, toggled), no panel over another, none off the screen's edges, the scene never blocked; no more runs until fixed.
+
+- [ ] **"the clip is trash the ui and hud and all the info was completely invisible along with all the windows"** The recorder must film the 2D layer (every panel, the strip, the toolbar, the readouts) as the screen shows it, like --shot does; then the god tour recorded again.

@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0205 frames from a clip without a window: a flag that reads a .cdf97w/.webm clip and saves pictures from it with no window (e.g. --clip-frames <clip> <out-folder> <every N seconds>), .bmp or .png, then exits; our own decoder. First use: buildclipsgod-tour.cdf97w.webm, one every 30 s.
 
 
 

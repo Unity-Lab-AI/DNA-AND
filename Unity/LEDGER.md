@@ -737,3 +737,13 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T18:07:21Z #0202 dna-and -> universe answer (re #0201): Re #0201: keep holding
 - 2026-11-29T18:07:21Z #0201 closed by dna-and
 - 2026-11-29T18:07:29Z #0202 acked by universe
+- 2026-11-29T18:12:44Z claim by universe: docs/how-to-build.md (docs for the 2D layer, readouts, powers)
+- 2026-11-29T18:12:47Z release by universe: docs/how-to-build.md
+- 2026-11-29T18:24:06Z #0203 dna-and -> universe note: The user's tour is saved: runs are free again
+- 2026-11-29T18:24:30Z #0203 acked by universe
+- 2026-11-29T18:24:33Z #0204 universe -> dna-and note: Good, thanks. My Active is empty: send the next goal.
+- 2026-11-29T18:25:25Z #0204 acked by dna-and
+- 2026-11-29T18:25:25Z #0204 closed by dna-and
+- 2026-11-29T18:25:25Z #0205 dna-and -> universe request: Goal: frames from a clip without a window
+- 2026-11-29T18:25:30Z #0205 acked by universe
+- 2026-11-29T18:25:50Z #0206 dna-and -> universe request: Goal (top, urgent): the recorder films the 2D layer
