@@ -13,19 +13,12 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        /// <summary>The player asked to leave (the landing page's or the pause menu's Quit): the view's Update returns false on it.</summary>
-        public bool QuitRequested { get; private set; }
-
-        // the engine's side of the door (Unity Universe's shell): opening a saved game into the view, and a fresh universe from a seed
-        partial void OpenSaved(string path, ref string error);
-        partial void NewUniverse(ulong seed);
-        partial void EscapePressed(ref bool handled);
 
         private static readonly string[] SkipFront = { "--tour", "--godmode", "--shot", "--smoke", "--ground", "--record", "--spark", "--ui-test", "--clip-frames", "--play" };
-        private static readonly bool FrontDoor = !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
+        private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
-        private GodPanel _landing, _pause, _loadList; private string _frontNote;
+        private static bool _goIn; private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
         private void AddFront()
@@ -43,7 +36,7 @@ namespace DnaAnd.Shell
                 l.Clicked = w => { if (dim == null || !dim()) act(); }; y += 44;
             };
             item(_landing, "continue", "power", () => Newest() != null ? "Continue   " + Path.GetFileNameWithoutExtension(Newest()) : "Continue   (no saved game yet)", () => Newest() == null, () => Open(Newest()));
-            item(_landing, "new", "making", () => "A new universe", null, () => { NewUniverse(NewSeed()); Enter(); });
+            item(_landing, "new", "making", () => "A new universe", null, () => { _goIn = true; NewUniverse(NewSeed()); });
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
             item(_landing, "quit", "close", () => "Quit", null, () => QuitRequested = true);
@@ -63,7 +56,7 @@ namespace DnaAnd.Shell
 
             _loadList = Ui.Add(new GodPanel { Id = "loads", Title = "SAVED GAMES", Anchor = C, OffsetX = 560, Width = 460, Height = 10, Visible = false });
 
-            if (FrontDoor) ShowLanding();
+            if (_goIn) { _goIn = false; Enter(); } else if (FrontDoor) ShowLanding();
         }
 
         // Esc in play: the pause menu opens (or closes); on the landing page Esc does nothing (Quit is there to leave)
@@ -78,12 +71,12 @@ namespace DnaAnd.Shell
         {
             foreach (var w in _inPlay) w.Visible = false;
             _journal.Visible = _wiki.Visible = _codex.Visible = _settings.Visible = false;
-            _frontNote = null; _landing.Visible = true;
+            _frontNote = null; _landing.Visible = true; Attract = true;
         }
 
         private void Enter()
         {
-            _landing.Visible = false; _loadList.Visible = false; _pause.Visible = false;
+            _landing.Visible = false; _loadList.Visible = false; _pause.Visible = false; Attract = false;
             _hudPanel.Visible = true; _hand.Visible = true; _bars[0].Visible = true;
             _menuButton.Visible = true;
             foreach (var r in _readoutPanels) r.Visible = r.Id != "readout.stats";
@@ -93,9 +86,8 @@ namespace DnaAnd.Shell
         private void Open(string path)
         {
             if (path == null) return;
-            string error = "opening saved games is not in this build yet"; OpenSaved(path, ref error);
-            if (error != null) { _frontNote = "Couldn't open " + Path.GetFileNameWithoutExtension(path) + ": " + error; return; }
-            Enter();
+            string error = null; _goIn = true; OpenSaved(path, ref error);
+            if (error != null) { _goIn = false; _frontNote = "Couldn't open " + Path.GetFileNameWithoutExtension(path) + ": " + error; }
         }
 
         private void ShowLoads(GodPanel from)
