@@ -201,3 +201,9 @@
 - 2026-11-29T11:36:21Z #0058 dna-and -> universe answer (re #0057): Re 0057: S1 1a-6 pulled, built, running in DNA-AND
 - 2026-11-29T11:36:21Z #0057 closed by dna-and
 - 2026-11-29T11:37:22Z claim by universe: src/shell/universeview.bookmarks.cs (#0055 old bookmarks note)
+- 2026-11-29T11:38:27Z release by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs, src/shell/universeview.bookmarks.cs
+- 2026-11-29T11:38:27Z #0059 universe -> dna-and sync-request (re #0055): Pull me: S1 piece 1b, the C4 sites (8e0c155)
+- 2026-11-29T11:38:32Z #0058 acked by universe
+- 2026-11-29T11:38:34Z #0059 acked by dna-and
+- 2026-11-29T11:38:36Z #0058 closed by universe
+- 2026-11-29T11:38:36Z #0060 universe -> dna-and note (re #0059): Re 0059: MicrobeWorld.Viruses is a List (line 83), so it's in order; nothing to fix there

@@ -387,7 +387,7 @@ namespace DnaAnd.Shell
                     if (_loadedCore != null) { _core.Load(_loadedCore); _loadedCore = null; }
                 }
                 _core.Age = 2e8 + _life.Years; _core.Update();
-                if (_plates == null) { _plates = new DnaAnd.Sim.PlanetPlates(_terrain.Radius, 992); DnaAnd.Core.Chunk lc; if (_loaded.TryGetValue("PLAT", out lc)) _plates.Load(lc); }
+                if (_plates == null) { _plates = new DnaAnd.Sim.PlanetPlates(_terrain.Radius, DnaAnd.Core.DetMath.Hash(_terrain.GrainSeed, 0x992UL)); DnaAnd.Core.Chunk lc; if (_loaded.TryGetValue("PLAT", out lc)) _plates.Load(lc); }
                 if (_air == null) { _air = new DnaAnd.Sim.PlanetAir(_terrain.Traits.BaseK); if (_loadedAir != null) { _air.Load(_loadedAir); _loadedAir = null; } }
                 _air.Advance(_core, _life.Producers, _life.Microbes, _terrain.HasWater);
                 if (_air.Events.Length > 0) { _coreNews = _air.Events; _coreNewsUntil = _time + 8; }
@@ -396,9 +396,9 @@ namespace DnaAnd.Shell
                 double yps = _life.YearsPerSecond;
                 _weather.Update(_life, _air, _core.Age, _terrain.HasWater, yps < 3 ? (_core.Age % 1.0) : -1);
                 if (_weather.Events.Length > 0) { _coreNews = _weather.Events; _coreNewsUntil = _time + 8; }
-                if (_surface == null) { var tt2 = _normal; _surface = new DnaAnd.Sim.PlanetSurface(_life, _plates, (x, y, z) => tt2.GroundAt(x, y, z)); _life.Surface = _surface; DnaAnd.Core.Chunk ls; if (_loaded.TryGetValue("SURF", out ls)) _surface.Load(ls); }
+                if (_surface == null) { var tt2 = _normal; _surface = new DnaAnd.Sim.PlanetSurface(_life, _plates, (x, y, z) => tt2.GroundAt(x, y, z), DnaAnd.Core.DetMath.Hash(_terrain.GrainSeed, 0x31337UL)); _life.Surface = _surface; DnaAnd.Core.Chunk ls; if (_loaded.TryGetValue("SURF", out ls)) _surface.Load(ls); }
                 _surface.Advance(_core, _life, _weather);
-                if (_impacts == null) { _impacts = new DnaAnd.Sim.PlanetImpacts(993); DnaAnd.Core.Chunk li; if (_loaded.TryGetValue("IMPC", out li)) _impacts.Load(li); }
+                if (_impacts == null) { _impacts = new DnaAnd.Sim.PlanetImpacts(DnaAnd.Core.DetMath.Hash(_terrain.GrainSeed, 0x993UL)); DnaAnd.Core.Chunk li; if (_loaded.TryGetValue("IMPC", out li)) _impacts.Load(li); }
                 _impacts.Advance(_core, _life);
                 if (_impacts.Total != _seenImpacts) { _seenImpacts = _impacts.Total; _coreNews = _impacts.Last; _coreNewsUntil = _time + 8; }
                 _air.DarkK = _impacts.DarkYearsLeft > 0 ? 15 : 0;
