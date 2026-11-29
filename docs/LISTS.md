@@ -199,7 +199,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (52 seeds, the dog to engineered crops) |
 | 74 | Governments and politics | 🟨 partly: `content/game/society.dnat` (20, how they are ruled) |
 | 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) |
-| 76 | Cultures and customs | ⬜ not seeded yet |
+| 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (36 seeds) |
 | 77 | Arts | 🟨 partly: `content/game/arts.dnat` (40 seeds) |
 | 78 | Languages and writing | 🟨 partly: `content/game/languages.dnat` (30 seeds) |
 | 79 | Jobs and roles | 🟨 partly: `content/game/jobs.dnat` (49 seeds) |
@@ -221,8 +221,8 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 95 | Achievements | ⬜ not seeded yet |
 | 96 | Wiki topics | ⬜ not seeded yet |
 | 97 | Camera views and zoom levels | ⬜ not seeded yet |
-| 98 | Sounds of nature | ⬜ not seeded yet |
-| 99 | Colors and patterns of life | ⬜ not seeded yet |
+| 98 | Sounds of nature | 🟨 partly: `content/game/sounds.dnat` (30 seeds) |
+| 99 | Colors and patterns of life | 🟨 partly: `content/game/patterns.dnat` (24 seeds) |
 | 100 | Genebank genome kinds | ⬜ not seeded yet |
 
 ## Extra 100-lists (round 7)

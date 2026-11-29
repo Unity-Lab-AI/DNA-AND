@@ -1,0 +1,156 @@
+# DNA-AND content · colours and patterns of life (list 99)
+# Real seeds, each tied to the stage of life that brings it (content/game/stages.dnat, by number; "by its life" when it comes with the life that makes it).
+# researched: animal coloration and patterning (camouflage, warning, display, mimicry).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Hiding ──
+
+@pattern countershading
+name: Countershading
+real: yes
+stage: by its life
+says: dark above, pale below, so the body looks flat
+
+@pattern stripes
+name: Stripes
+real: yes
+stage: by its life
+says: bars that break up the outline
+
+@pattern spots
+name: Spots
+real: yes
+stage: by its life
+says: dapples like light through leaves
+
+@pattern mottling
+name: Mottling
+real: yes
+stage: by its life
+says: blotches like bark, stone or sand
+
+@pattern colour-change
+name: Colour change
+real: yes
+stage: by its life
+says: skin that shifts to match the ground
+
+@pattern transparency
+name: Transparency
+real: yes
+stage: by its life
+says: a body you can see through
+
+@pattern seasonal-coat
+name: Seasonal coat
+real: yes
+stage: by its life
+says: white in winter, brown in summer
+
+@pattern disruptive-bands
+name: Disruptive bands
+real: yes
+stage: by its life
+says: bold shapes that hide the body's shape
+
+@pattern eye-stripe
+name: Eye stripe
+real: yes
+stage: by its life
+says: a band that hides the eye
+
+@pattern leaf-mimic
+name: Leaf mimic
+real: yes
+stage: by its life
+says: a body shaped and coloured like a leaf
+
+# ── Warning ──
+
+@pattern black-and-yellow
+name: Black and yellow
+real: yes
+stage: by its life
+says: the sign of a sting
+
+@pattern red-and-black
+name: Red and black
+real: yes
+stage: by its life
+says: the sign of poison
+
+@pattern white-stripe-on-black
+name: White stripe on black
+real: yes
+stage: by its life
+says: the sign of a foul spray
+
+@pattern false-eyes
+name: False eyes
+real: yes
+stage: by its life
+says: eyespots that startle a predator
+
+@pattern flash-colours
+name: Flash colours
+real: yes
+stage: by its life
+says: bright colour shown only when fleeing
+
+@pattern mimic-warning
+name: Mimic warning
+real: yes
+stage: by its life
+says: a harmless body dressed as a dangerous one
+
+# ── Display ──
+
+@pattern iridescence
+name: Iridescence
+real: yes
+stage: by its life
+says: colour from the structure of the skin or feather, shifting with the angle
+
+@pattern crest
+name: Crest
+real: yes
+stage: by its life
+says: a raised plume or comb
+
+@pattern tail-fan
+name: Tail fan
+real: yes
+stage: by its life
+says: a great display tail
+
+@pattern bright-face
+name: Bright face
+real: yes
+stage: by its life
+says: colour on the face for mates and rivals
+
+@pattern glow
+name: Glow
+real: yes
+stage: by its life
+says: light made by the body itself
+
+@pattern throat-pouch
+name: Throat pouch
+real: yes
+stage: by its life
+says: a coloured sac blown up to show off
+
+@pattern pure-white
+name: Pure white
+real: yes
+stage: by its life
+says: pale against the dark
+
+@pattern metallic-sheen
+name: Metallic sheen
+real: yes
+stage: by its life
+says: a gleam like metal
+

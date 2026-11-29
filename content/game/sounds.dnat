@@ -1,0 +1,192 @@
+# DNA-AND content · sounds of nature (list 98)
+# Real seeds, each tied to the stage of life that brings it (content/game/stages.dnat, by number; "by its life" when it comes with the life that makes it).
+# researched: natural acoustics and bioacoustics (the young planet to living worlds).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The young planet ──
+
+@sound volcano-roar
+name: Volcano roar
+real: yes
+stage: 1
+says: the deep roar and blast of an eruption
+
+@sound lava-hiss
+name: Lava hiss
+real: yes
+stage: 1
+says: molten rock meeting water
+
+@sound thunder
+name: Thunder
+real: yes
+stage: 1
+says: the crack and roll of lightning
+
+@sound rain
+name: Rain
+real: yes
+stage: 2
+says: rain on rock and water
+
+@sound surf
+name: Surf
+real: yes
+stage: 2
+says: waves breaking on a shore
+
+@sound wind
+name: Wind
+real: yes
+stage: 1
+says: air moving over land
+
+@sound earthquake-rumble
+name: Earthquake rumble
+real: yes
+stage: 1
+says: the ground groaning as rock slips
+
+@sound hot-spring
+name: Hot spring
+real: yes
+stage: 2
+says: bubbling water and steam
+
+@sound avalanche
+name: Avalanche
+real: yes
+stage: 1
+says: snow and rock pouring down a slope
+
+@sound ice-crack
+name: Ice crack
+real: yes
+stage: 1
+says: a frozen lake or glacier splitting
+
+@sound meteor-boom
+name: Meteor boom
+real: yes
+stage: 1
+says: a falling rock breaking the sound barrier
+
+# ── Water and weather ──
+
+@sound river
+name: River
+real: yes
+stage: 2
+says: running water over stones
+
+@sound waterfall
+name: Waterfall
+real: yes
+stage: 2
+says: a river falling
+
+@sound hail
+name: Hail
+real: yes
+stage: 2
+says: ice striking the ground
+
+@sound blizzard
+name: Blizzard
+real: yes
+stage: 2
+says: a howling storm of snow
+
+@sound hurricane
+name: Hurricane
+real: yes
+stage: 2
+says: a great storm's roar
+
+@sound dripping-cave
+name: Dripping cave
+real: yes
+stage: 2
+says: water falling in the dark
+
+# ── Living worlds ──
+
+@sound birdsong
+name: Birdsong
+real: yes
+stage: by its life
+says: birds calling for mates and land
+
+@sound frog-chorus
+name: Frog chorus
+real: yes
+stage: by its life
+says: frogs calling at night
+
+@sound insect-drone
+name: Insect drone
+real: yes
+stage: by its life
+says: the hum of wings and the chirp of crickets
+
+@sound whale-song
+name: Whale song
+real: yes
+stage: by its life
+says: long calls carried across the sea
+
+@sound wolf-howl
+name: Wolf howl
+real: yes
+stage: by its life
+says: a pack calling to itself
+
+@sound lion-roar
+name: Lion roar
+real: yes
+stage: by its life
+says: a predator claiming its land
+
+@sound bat-clicks
+name: Bat clicks
+real: yes
+stage: by its life
+says: echoes used to see in the dark
+
+@sound snapping-shrimp
+name: Snapping shrimp
+real: yes
+stage: by its life
+says: the crackle of a reef
+
+@sound bee-swarm
+name: Bee swarm
+real: yes
+stage: by its life
+says: a hive on the move
+
+@sound elephant-rumble
+name: Elephant rumble
+real: yes
+stage: by its life
+says: calls too deep to hear
+
+@sound leaves-rustling
+name: Leaves rustling
+real: yes
+stage: by its life
+says: wind through a forest
+
+@sound herd-hooves
+name: Herd hooves
+real: yes
+stage: by its life
+says: a herd running
+
+@sound dawn-chorus
+name: Dawn chorus
+real: yes
+stage: by its life
+says: the forest waking
+

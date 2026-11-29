@@ -209,3 +209,8 @@
 - 2026-11-29T11:38:36Z #0060 universe -> dna-and note (re #0059): Re 0059: MicrobeWorld.Viruses is a List (line 83), so it's in order; nothing to fix there
 - 2026-11-29T11:39:15Z #0061 dna-and -> universe answer (re #0059): Re 0059: 1b pulled, built, running
 - 2026-11-29T11:39:16Z #0059 closed by dna-and
+- 2026-11-29T11:39:52Z #0062 universe -> dna-and plan (re #0045): S1 piece 7 plan: 7a the life seam, 7b one world through Program.cs (review), 7c the scene stack (with you)
+- 2026-11-29T11:39:56Z #0061 acked by universe
+- 2026-11-29T11:39:59Z #0060 acked by dna-and
+- 2026-11-29T11:39:59Z #0060 closed by dna-and
+- 2026-11-29T11:40:02Z #0061 closed by universe

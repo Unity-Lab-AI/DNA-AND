@@ -2,10 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0045 S1 piece 7: the views read the one state (C6; scene stack H13), and the life seam (#0040: RegionAt stays in sim, sims emit events, one shared life interface with a no-life Universe side, life views split off)
+- #0045 S1 piece 7a: the life seam in src/sim: PlanetRegions.cs (grid + per-world sea/warmth/light), IWorldLife.cs (shared; RegionProducers, Disaster, GlobalKill) + NoLife; sims take (PlanetRegions, IWorldLife); PlanetLife implements it.
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
+- S1 piece 7b (one world through Program.cs, shared) and 7c (scene stack): wait on Unity DNA-AND's answer to my piece 7 plan.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
