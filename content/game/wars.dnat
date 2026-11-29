@@ -1,0 +1,224 @@
+# DNA-AND content · wars and conflict types (killing between thinking peoples is murder: it feeds no god, DESIGN Round 24) (list 81)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of warfare and conflict (raids to world wars, cyber war and beyond).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Small wars ──
+
+@conflict raid
+name: Raid
+real: yes
+age: 8
+says: a quick strike for food, goods or captives
+
+@conflict feud
+name: Feud
+real: yes
+age: 12
+says: killing for killing between families
+
+@conflict ambush
+name: Ambush
+real: yes
+age: 10
+says: an attack from hiding
+
+@conflict ritual-battle
+name: Ritual battle
+real: yes
+age: 11
+says: a fight with rules, for honour
+
+@conflict cattle-raid
+name: Cattle raid
+real: yes
+age: 15
+says: herds stolen from a neighbour
+
+# ── Wars of kingdoms ──
+
+@conflict border-war
+name: Border war
+real: yes
+age: 26
+says: a fight over land between neighbours
+
+@conflict siege
+name: Siege
+real: yes
+age: 23
+says: a city surrounded and starved
+
+@conflict war-of-conquest
+name: War of conquest
+real: yes
+age: 36
+says: an empire taking new lands
+
+@conflict civil-war
+name: Civil war
+real: yes
+age: 26
+says: a people split against itself
+
+@conflict rebellion
+name: Rebellion
+real: yes
+age: 26
+says: the ruled rise against the rulers
+
+@conflict holy-war
+name: Holy war
+real: yes
+age: 43
+says: a war for a faith
+
+@conflict naval-war
+name: Naval war
+real: yes
+age: 39
+says: fleets fighting for the sea
+
+@conflict war-of-succession
+name: War of succession
+real: yes
+age: 43
+says: a fight over who inherits a throne
+
+@conflict piracy
+name: Piracy
+real: yes
+age: 29
+says: robbery at sea
+
+# ── The modern age ──
+
+@conflict colonial-war
+name: Colonial war
+real: yes
+age: 58
+says: a power fighting for lands far from home
+
+@conflict revolution
+name: Revolution
+real: yes
+age: 61
+says: a people overthrowing their government
+
+@conflict guerrilla-war
+name: Guerrilla war
+real: yes
+age: 61
+says: small bands striking and vanishing
+
+@conflict trench-war
+name: Trench war
+real: yes
+age: 76
+says: armies dug in, facing each other
+
+@conflict world-war
+name: World war
+real: yes
+age: 76
+says: the whole world at war at once
+
+@conflict air-war
+name: Air war
+real: yes
+age: 76
+says: cities bombed from the sky
+
+@conflict blockade
+name: Blockade
+real: yes
+age: 66
+says: a country cut off by sea
+
+@conflict genocide
+name: Genocide
+real: yes
+age: 76
+says: one people trying to wipe out another
+
+@conflict cold-war
+name: Cold war
+real: yes
+age: 80
+says: powers armed for war that never quite fight
+
+@conflict proxy-war
+name: Proxy war
+real: yes
+age: 80
+says: powers fighting through others
+
+@conflict terror-campaign
+name: Terror campaign
+real: yes
+age: 80
+says: attacks to spread fear
+
+@conflict arms-race
+name: Arms race
+real: yes
+age: 80
+says: each side building more weapons than the other
+
+@conflict nuclear-war
+name: Nuclear war
+real: yes
+age: 78
+says: a war fought with split atoms
+
+# ── What comes after ──
+
+@conflict cyber-war
+name: Cyber war
+real: yes
+age: 83
+says: networks and machines attacked by code
+
+@conflict gene-war
+name: Gene war
+real: no
+age: 85
+says: diseases built to strike one people
+
+@conflict machine-uprising
+name: Machine uprising
+real: no
+age: 87
+says: the thinking machines turn on their makers
+
+@conflict orbital-war
+name: Orbital war
+real: no
+age: 91
+says: a war for the space around a world
+
+@conflict interplanetary-war
+name: Interplanetary war
+real: no
+age: 93
+says: worlds of one system at war
+
+@conflict interstellar-war
+name: Interstellar war
+real: no
+age: 96
+says: war between stars
+
+@conflict synthetic-wiping-spree
+name: Synthetic wiping spree
+real: no
+age: 97
+says: machines killing every living thing they find (R22)
+
+@conflict galactic-war
+name: Galactic war
+real: no
+age: 99
+says: war across a galaxy
+
