@@ -72,6 +72,8 @@ namespace DnaAnd.Shell
     internal sealed class GodLine : Widget
     {
         public Func<string> Source; public float SizePx = 18; public bool Dim, Lit; public string Tag = "";
+        /// <summary>An icon drawn at its left (a name from UiFont.IconNames), or null; read each frame.</summary>
+        public Func<string> Icon;
         public float HomeX, HomeY;                                                // where it goes back to after a drag
         /// <summary>Goes back home whenever nothing is being dragged (a power or slot let go where nothing takes it).</summary>
         public bool Snaps;
@@ -95,7 +97,9 @@ namespace DnaAnd.Shell
             if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
             else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
             float k = Dim ? 0.4f : 1;
-            ui.Text(X + 8 * sc, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Dim ? UiWeight.Light : Lit ? UiWeight.Bold : UiWeight.Regular);
+            float tx = X + 8 * sc; string icon = Icon != null ? Icon() : null;
+            if (!string.IsNullOrEmpty(icon)) { float isz = Height - 6 * sc; if (ui.Icon(icon, X + 4 * sc, Y + 3 * sc, isz, Lit ? GodLook.GoldR : GodLook.EdgeR, Lit ? GodLook.GoldG : GodLook.EdgeG, Lit ? GodLook.GoldB : GodLook.EdgeB, alpha * (Dim ? 0.5f : 1f))) tx = X + isz + 10 * sc; }
+            ui.Text(tx, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Dim ? UiWeight.Light : Lit ? UiWeight.Bold : UiWeight.Regular);
         }
         protected override bool HitsSelf { get { return true; } }
     }
@@ -223,11 +227,11 @@ namespace DnaAnd.Shell
 
             // ── the menu: one button, everything else inside it ──
             var menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
-            var menuLabel = menuButton.Add(new GodLine { Source = () => _menu != null && _menu.Visible ? "CLOSE" : "MENU", OffsetX = 10, OffsetY = 10, Width = 150, SizePx = 22 });
+            var menuLabel = menuButton.Add(new GodLine { Icon = () => _menu != null && _menu.Visible ? "close" : "menu", Source = () => _menu != null && _menu.Visible ? "CLOSE" : "MENU", OffsetX = 10, OffsetY = 10, Width = 150, SizePx = 22 });
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { var l = _menu.Add(new GodLine { Id = "menu." + id, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the powers", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
@@ -351,7 +355,7 @@ namespace DnaAnd.Shell
             for (int i = _journalFrom; i < Game.Powers.All.Count && y < _journal.Height - 30; i++)
             {
                 var p = Game.Powers.All[i]; string g = GroupOf(p.Id);
-                if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
+                if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Icon = () => GroupIcon(gg), Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
                 var pid = p.Id; bool open = p.UnlocksAtStage <= Game.StageReached;
                 if (!open && !_showLocked) continue;
                 var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
@@ -389,10 +393,10 @@ namespace DnaAnd.Shell
                 for (int i = 0; i < BarSlots; i++)
                 {
                     float x = 6 + i * 104;
-                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Source = () => "at " + at, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 14, Dim = true }); continue; }
+                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Icon = () => "lock", Source = () => "" + at, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 14, Dim = true }); continue; }
                     if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 100, Dim = true }); continue; }
                     string pid = _barSlots[b][i];
-                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 100, SizePx = 15, Draggable = true, Snaps = true });
+                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), Icon = () => IconOf(pid), OffsetX = x, OffsetY = 6, Width = 100, SizePx = 15, Draggable = true, Snaps = true });
                     sl.HomeX = sl.OffsetX; sl.HomeY = sl.OffsetY;
                     sl.Clicked = w => { PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); };
                 }
@@ -490,6 +494,20 @@ namespace DnaAnd.Shell
         {
             if (id != null && id.StartsWith("mp.")) { foreach (var e in _content.OfKind("machine-powers.dnat", "machine-power")) if (e.Id == id.Substring(3)) return e.Name; return id.Substring(3); }
             foreach (var t in HandTools) if (t[0] == id) return t[1]; var p = Game.Powers.Get(id); return p != null && !string.IsNullOrEmpty(p.Name) ? p.Name : id;
+        }
+        private string IconOf(string id)
+        {
+            if (id == null) return null;
+            if (IsTool(id)) return "reap";
+            if (id.StartsWith("mp.")) { foreach (var e in _content.OfKind("machine-powers.dnat", "machine-power")) if (e.Id == id.Substring(3)) return e.Get("group", "").ToLowerInvariant(); return "power"; }
+            return GroupIcon(GroupOf(id));
+        }
+        private static string GroupIcon(string g)
+        {
+            if (g == null) return null;
+            if (g.StartsWith("Heat")) return "heat-cold-weather"; if (g.StartsWith("Land")) return "land-and-sea"; if (g.StartsWith("Air")) return "air-and-chemistry";
+            if (g.StartsWith("Life")) return "life-nudges"; if (g.StartsWith("Gene")) return "gene-powers"; if (g.StartsWith("Civil")) return "civilization-nudges";
+            if (g.StartsWith("Space")) return "space-powers"; if (g.StartsWith("Manage")) return "management"; return null;
         }
         private string GroupOf(string id) { foreach (var e in _content.OfKind("powers.dnat", "power")) if (e.Id == id) return e.Get("group", ""); return ""; }
 
