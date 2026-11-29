@@ -1,0 +1,186 @@
+# DNA-AND content · medicines (list 85)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of medicine (folk remedies to gene therapy).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Folk and ancient ──
+
+@medicine willow-bark
+name: Willow bark
+real: yes
+age: 11
+says: chewed for pain and fever
+
+@medicine honey-on-wounds
+name: Honey on wounds
+real: yes
+age: 16
+says: keeps a wound from rotting
+
+@medicine herbal-remedies
+name: Herbal remedies
+real: yes
+age: 11
+says: plants known to ease sickness
+
+@medicine splints
+name: Splints
+real: yes
+age: 11
+says: a broken bone held straight to heal
+
+@medicine trepanning
+name: Trepanning
+real: yes
+age: 16
+says: a hole cut in the skull to let out pain or spirits
+
+@medicine opium
+name: Opium
+real: yes
+age: 23
+says: the poppy's sap for pain and sleep
+
+@medicine surgery
+name: Surgery
+real: yes
+age: 40
+says: the body opened to mend it
+
+@medicine quarantine
+name: Quarantine
+real: yes
+age: 49
+says: the sick kept apart to stop a plague
+
+# ── Science comes to medicine ──
+
+@medicine inoculation
+name: Inoculation
+real: yes
+age: 60
+says: a little of the disease to guard against it
+
+@medicine vaccination
+name: Vaccination
+real: yes
+age: 62
+says: a mild disease that guards against a deadly one
+
+@medicine anaesthesia
+name: Anaesthesia
+real: yes
+age: 69
+says: sleep through surgery
+
+@medicine antiseptics
+name: Antiseptics
+real: yes
+age: 69
+says: killing germs on wounds and hands
+
+@medicine clean-water
+name: Clean water
+real: yes
+age: 69
+says: sewers and pure water stop disease
+
+@medicine aspirin
+name: Aspirin
+real: yes
+age: 72
+says: willow's medicine, made pure
+
+@medicine x-rays
+name: X-rays
+real: yes
+age: 72
+says: seeing inside the body
+
+@medicine blood-transfusion
+name: Blood transfusion
+real: yes
+age: 73
+says: blood given from one to another
+
+@medicine insulin
+name: Insulin
+real: yes
+age: 74
+says: keeps the diabetic alive
+
+@medicine antibiotics
+name: Antibiotics
+real: yes
+age: 77
+says: drugs that kill bacteria
+
+# ── Modern ──
+
+@medicine polio-vaccine
+name: Polio vaccine
+real: yes
+age: 79
+says: ends a crippling plague
+
+@medicine organ-transplant
+name: Organ transplant
+real: yes
+age: 79
+says: a new heart, kidney or liver
+
+@medicine chemotherapy
+name: Chemotherapy
+real: yes
+age: 79
+says: drugs that kill cancer
+
+@medicine birth-control-pill
+name: Birth control pill
+real: yes
+age: 79
+says: chooses when to have children
+
+@medicine antivirals
+name: Antivirals
+real: yes
+age: 83
+says: drugs that stop viruses
+
+@medicine body-scanners
+name: Body scanners
+real: yes
+age: 83
+says: pictures of the inside in slices
+
+@medicine gene-therapy
+name: Gene therapy
+real: yes
+age: 85
+says: broken genes mended
+
+@medicine engineered-vaccines
+name: Engineered vaccines
+real: yes
+age: 85
+says: vaccines written from a virus's code
+
+@medicine grown-organs
+name: Grown organs
+real: no
+age: 88
+says: new organs grown from the patient's own cells
+
+@medicine nanomedicine
+name: Nanomedicine
+real: no
+age: 90
+says: tiny machines that heal inside the body
+
+@medicine ageing-halted
+name: Ageing halted
+real: no
+age: 90
+says: the body kept young
+

@@ -206,9 +206,9 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 80 | Economies and trade | 🟨 partly: `content/game/society.dnat` (20, how they trade) |
 | 81 | Wars and conflict types | 🟨 partly: `content/game/wars.dnat` (35 seeds) |
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
-| 83 | Scientific discoveries | ⬜ not seeded yet |
-| 84 | Inventions | ⬜ not seeded yet |
-| 85 | Medicines | ⬜ not seeded yet |
+| 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (46 seeds) |
+| 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (52 seeds) |
+| 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (29 seeds) |
 | 86 | Transport | 🟨 partly: `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |

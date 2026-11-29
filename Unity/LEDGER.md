@@ -200,3 +200,4 @@
 - 2026-11-29T11:35:37Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs (#0055 S1 1b C4 sites)
 - 2026-11-29T11:36:21Z #0058 dna-and -> universe answer (re #0057): Re 0057: S1 1a-6 pulled, built, running in DNA-AND
 - 2026-11-29T11:36:21Z #0057 closed by dna-and
+- 2026-11-29T11:37:22Z claim by universe: src/shell/universeview.bookmarks.cs (#0055 old bookmarks note)

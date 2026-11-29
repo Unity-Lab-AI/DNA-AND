@@ -58,5 +58,11 @@
     "by": "universe",
     "why": "#0055 S1 1b C4 sites",
     "at": "2026-11-29T11:35:37Z"
+  },
+  {
+    "path": "src/shell/universeview.bookmarks.cs",
+    "by": "universe",
+    "why": "#0055 old bookmarks note",
+    "at": "2026-11-29T11:37:22Z"
   }
 ]

@@ -1,0 +1,326 @@
+# DNA-AND content · inventions (list 84)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of invention (fire to fusion).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Early ──
+
+@invention controlled-fire
+name: Controlled fire
+real: yes
+age: 3
+says: fire made and kept at will
+
+@invention clothing
+name: Clothing
+real: yes
+age: 6
+says: skins sewn to fit
+
+@invention the-bow
+name: The bow
+real: yes
+age: 10
+says: stored power in a bent stave
+
+@invention pottery
+name: Pottery
+real: yes
+age: 17
+says: clay fired hard to hold food and water
+
+@invention the-wheel
+name: The wheel
+real: yes
+age: 22
+says: a disc turning on an axle
+
+@invention writing
+name: Writing
+real: yes
+age: 24
+says: speech set down in marks
+
+@invention the-sail
+name: The sail
+real: yes
+age: 29
+says: wind put to work on water
+
+@invention bronze
+name: Bronze
+real: yes
+age: 25
+says: copper and tin made hard
+
+@invention iron-smelting
+name: Iron smelting
+real: yes
+age: 32
+says: iron won from its ore
+
+@invention glass
+name: Glass
+real: yes
+age: 31
+says: sand melted clear
+
+@invention coins
+name: Coins
+real: yes
+age: 34
+says: money of fixed weight
+
+@invention the-arch
+name: The arch
+real: yes
+age: 38
+says: stone that holds itself up over a gap
+
+@invention concrete
+name: Concrete
+real: yes
+age: 38
+says: stone poured as a liquid
+
+@invention paper
+name: Paper
+real: yes
+age: 42
+says: cheap sheets of pulp
+
+# ── Medieval to the revolution ──
+
+@invention the-stirrup
+name: The stirrup
+real: yes
+age: 43
+says: a rider stands and fights from the saddle
+
+@invention the-horse-collar
+name: The horse collar
+real: yes
+age: 43
+says: a horse pulls the plough without choking
+
+@invention gunpowder
+name: Gunpowder
+real: yes
+age: 48
+says: a powder that burns all at once
+
+@invention the-compass
+name: The compass
+real: yes
+age: 47
+says: a needle that points north
+
+@invention spectacles
+name: Spectacles
+real: yes
+age: 46
+says: lenses that mend failing eyes
+
+@invention the-mechanical-clock
+name: The mechanical clock
+real: yes
+age: 51
+says: time kept by machine
+
+@invention the-printing-press
+name: The printing press
+real: yes
+age: 52
+says: books made by the hundred
+
+@invention the-telescope
+name: The telescope
+real: yes
+age: 56
+says: the far brought near
+
+@invention the-microscope
+name: The microscope
+real: yes
+age: 57
+says: the small made big
+
+@invention the-thermometer
+name: The thermometer
+real: yes
+age: 57
+says: heat measured
+
+# ── Industry ──
+
+@invention the-steam-engine
+name: The steam engine
+real: yes
+age: 63
+says: heat turned into motion
+
+@invention the-spinning-machine
+name: The spinning machine
+real: yes
+age: 64
+says: thread spun by machine
+
+@invention the-locomotive
+name: The locomotive
+real: yes
+age: 65
+says: a steam engine on rails
+
+@invention the-telegraph
+name: The telegraph
+real: yes
+age: 67
+says: words sent as pulses on a wire
+
+@invention photography
+name: Photography
+real: yes
+age: 67
+says: a picture fixed by light
+
+@invention the-dynamo
+name: The dynamo
+real: yes
+age: 68
+says: motion turned into electricity
+
+@invention the-light-bulb
+name: The light bulb
+real: yes
+age: 68
+says: electric light
+
+@invention the-telephone
+name: The telephone
+real: yes
+age: 71
+says: the voice down a wire
+
+@invention the-combustion-engine
+name: The combustion engine
+real: yes
+age: 72
+says: fuel burned inside a cylinder
+
+@invention refrigeration
+name: Refrigeration
+real: yes
+age: 72
+says: cold made by machine
+
+# ── Modern and after ──
+
+@invention the-aeroplane
+name: The aeroplane
+real: yes
+age: 73
+says: powered flight
+
+@invention radio
+name: Radio
+real: yes
+age: 74
+says: sound sent through the air
+
+@invention plastics
+name: Plastics
+real: yes
+age: 75
+says: materials made from oil
+
+@invention radar
+name: Radar
+real: yes
+age: 76
+says: seeing by echoes of radio
+
+@invention the-jet-engine
+name: The jet engine
+real: yes
+age: 76
+says: air pushed out fast behind
+
+@invention the-nuclear-reactor
+name: The nuclear reactor
+real: yes
+age: 78
+says: power from split atoms
+
+@invention the-transistor
+name: The transistor
+real: yes
+age: 79
+says: a switch with no moving parts
+
+@invention the-computer
+name: The computer
+real: yes
+age: 79
+says: a machine that calculates anything
+
+@invention the-rocket
+name: The rocket
+real: yes
+age: 80
+says: a ship that carries its own air
+
+@invention the-satellite
+name: The satellite
+real: yes
+age: 81
+says: a machine circling the Earth
+
+@invention the-laser
+name: The laser
+real: yes
+age: 79
+says: light in perfect step
+
+@invention the-network
+name: The network
+real: yes
+age: 83
+says: computers joined across the world
+
+@invention solar-cells
+name: Solar cells
+real: yes
+age: 86
+says: electricity straight from light
+
+@invention gene-editing
+name: Gene editing
+real: yes
+age: 85
+says: DNA cut and rewritten
+
+@invention the-thinking-machine
+name: The thinking machine
+real: yes
+age: 87
+says: a machine that learns
+
+@invention the-fusion-reactor
+name: The fusion reactor
+real: no
+age: 89
+says: power from joined atoms
+
+@invention the-space-elevator
+name: The space elevator
+real: no
+age: 93
+says: a cable to orbit
+
+@invention the-starship
+name: The starship
+real: no
+age: 96
+says: a ship that crosses between stars
+
