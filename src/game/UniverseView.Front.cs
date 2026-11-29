@@ -15,7 +15,7 @@ namespace DnaAnd.Shell
     {
 
         private static readonly string[] SkipFront = { "--tour", "--godmode", "--shot", "--smoke", "--ground", "--record", "--spark", "--ui-test", "--clip-frames", "--play" };
-        private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || Showcase || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
+        private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || Environment.GetCommandLineArgs().Contains("--showcase") || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
         private static bool _goIn; private string _seedShown; private bool _seedTyping; private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;

@@ -146,16 +146,29 @@ namespace DnaAnd.Shell
         public void SizeFor(Ui2D ui, out float w, out float h)
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
-            IsEmpty = s.Trim().Length == 0; var lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
+            IsEmpty = s.Trim().Length == 0; var lines = Wrap(ui, s.Split(new[] { (char)10 }, StringSplitOptions.None));
             float sc = GodLook.S; w = MinW * sc; foreach (var l in lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
             h = (lines.Length * (SizePx + 6) + 10) * sc;
         }
         public Func<string> Source; public float SizePx = 16; public float MinW = 160;
+        /// <summary>The widest a line may run (at 1080 high) before it is wrapped at a space: no readout runs across the screen.</summary>
+        public float MaxW = 640;
+        private string[] Wrap(Ui2D ui, string[] lines)
+        {
+            float sc = GodLook.S, max = MaxW * sc - 20 * sc, px = SizePx * sc; var o = new System.Collections.Generic.List<string>();
+            foreach (var l in lines)
+            {
+                if (ui.Measure(l, px) <= max) { o.Add(l); continue; }
+                string cur = ""; foreach (var word in l.Split(' ')) { string t = cur.Length == 0 ? word : cur + " " + word; if (cur.Length > 0 && ui.Measure(t, px) > max) { o.Add(cur); cur = "   " + word; } else cur = t; }
+                if (cur.Length > 0) o.Add(cur);
+            }
+            return o.ToArray();
+        }
         private string[] _lines = new string[0];
         protected override void Measure(Ui2D ui)
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
-            _lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
+            _lines = Wrap(ui, s.Split(new[] { (char)10 }, StringSplitOptions.None));
             float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
             OffsetX = 4 * sc; OffsetY = 30 * sc;                                  // (its place in its panel, scaled with the screen)
             Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
@@ -240,7 +253,7 @@ namespace DnaAnd.Shell
         private GodPanel AddReadout(string id, string title, Func<string> text, DnaAnd.Platform.Anchor anchor, float x, float y)
         {
             var p = Ui.Add(new GodPanel { Id = "readout." + id, Title = title, Anchor = anchor, OffsetX = x, OffsetY = y, Width = 200, Height = 60, Draggable = true });
-            p.Add(new GodBlock { Source = text, OffsetX = 4, OffsetY = 30 });
+            p.Add(new GodBlock { Source = text, OffsetX = 4, OffsetY = 30, MaxW = id == "tour" ? 390 : 640 });   // (the tour's caption, bottom-left, stays clear of the toolbars in the middle)
             p.Moved = SaveLayout; _readoutPanels.Add(p); return p;
         }
         private GodPanel _hudPanel, _journal, _settings, _wiki, _codex;
