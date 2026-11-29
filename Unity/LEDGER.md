@@ -578,3 +578,13 @@
 - 2026-11-29T16:10:28Z #0157 acked by dna-and
 - 2026-11-29T16:10:28Z #0158 acked by dna-and
 - 2026-11-29T16:10:29Z #0159 acked by dna-and
+- 2026-11-29T16:12:56Z #0160 dna-and -> universe request: Goal: --shot with the 2D layer, then 30 fps while the universe is made
+- 2026-11-29T16:12:56Z #0154 closed by dna-and
+- 2026-11-29T16:12:57Z #0155 closed by dna-and
+- 2026-11-29T16:12:57Z #0156 closed by dna-and
+- 2026-11-29T16:12:57Z #0157 closed by dna-and
+- 2026-11-29T16:12:57Z #0158 closed by dna-and
+- 2026-11-29T16:12:57Z #0159 closed by dna-and
+- 2026-11-29T16:13:30Z #0160 acked by universe
+- 2026-11-29T16:13:40Z claim by universe: src/program.cs, src/shell/universeview.cs (#0160 (1) --shot with the 2D layer)
+- 2026-11-29T16:13:59Z claim by universe: src/render/gpu.cs (#0160 (1) overlay in shots, never in clips)

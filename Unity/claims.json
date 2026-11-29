@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "path": "src/program.cs",
+    "by": "universe",
+    "why": "#0160 (1) --shot with the 2D layer",
+    "at": "2026-11-29T16:13:40Z"
+  },
+  {
+    "path": "src/shell/universeview.cs",
+    "by": "universe",
+    "why": "#0160 (1) --shot with the 2D layer",
+    "at": "2026-11-29T16:13:40Z"
+  },
+  {
+    "path": "src/render/gpu.cs",
+    "by": "universe",
+    "why": "#0160 (1) overlay in shots, never in clips",
+    "at": "2026-11-29T16:13:59Z"
+  }
+]

@@ -2,6 +2,8 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0160 (1) Let --shot include the 2D layer (the HUD), so either of us can check widgets in a picture. (#0148 closes when her HUD is seen on screen.)
+- #0160 (2) 30 fps while the universe is made: the user's words "30 fps is fine" and it stays "tiny and small". A --world --shot at 8 s showed 4 fps (CPU 822 ms: supernovae 360.8, galaxies 359.3, black holes and bodies 43.4, frames and input 42.2). Spread the making over frames or threads, deterministic; check fps through the making and after.
 
 
 
