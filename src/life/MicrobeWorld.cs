@@ -19,6 +19,8 @@ namespace DnaAnd.Sim
         public float Defence;     // 0..1: protection from poison
         public float Coat;        // 0..1: a tough coat (survives being eaten and dry times, but grows slowly)
         public float Warm;        // 0..1: the temperature it likes best (cold to hot)
+        public int Chem;          // what its life is made of and lives in: 0 carbon in water, 1 a cold chemistry (ammonia and methane seas),
+                                  // 2 a chemistry of rock and heat (dry, hot ground); carbon is only one way (DESIGN 776)
         public int Surface;       // 0..63: the shape of its outer surface; viruses must match it to get in
         public int Shape;         // 0 ball, 1 rod, 2 spiral
         public int Stage;         // how far up the ladder of life: 0 replicators (virus-like), 1 cells, 2 many-celled, 3 nerves, 4 brains, 5 big-brained hunters, 6 communication

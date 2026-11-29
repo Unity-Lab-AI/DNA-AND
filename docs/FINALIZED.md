@@ -924,3 +924,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 
 - [x] The art style renamed "DNA-AND style" in every doc (chosen: "DNA-AND style"); the old sample styles "top-down" and "pixel"; "Populous" gone from the README, the players' wiki and the FAQ. Kept, by the user's choice: UNIVERSE-COMPARED ("Keep it"), and the user's own quotes only in the private records ("Keep in private records only (Recommended)")
 - [ ] The code labels (src/, Unity Universe's): delegated as Goal #0008
+
+- [x] **"life can survioe in places we dont understand truely carbon based is only one type"** (DESIGN 776). Give PlanetLife more than one chemistry of life: the first cells take the chemistry the spot allows, so a spark in the cold, the dry or the hot starts life that can hold on there, where water-and-carbon life slowly dies. The lightning then accepts every spot. **Done 2026-11-29:** Genome.Chem (carbon in water, the cold kind, rock and heat), ChemFor/ChemNutrients in PlanetLife, the lightning never refuses; the cold kind checked holding and spreading where carbon died (docs/LIFE-MODEL.md).
