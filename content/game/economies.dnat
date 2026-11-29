@@ -1,0 +1,138 @@
+# DNA-AND content · economies and trade (beside the 20 in society.dnat) (list 80)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: economic history (gift and barter to markets, money, banking, industry and global trade).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Before money ──
+
+@economy sharing
+name: Sharing
+real: yes
+age: 4
+says: the band shares what it finds
+
+@economy gift-exchange
+name: Gift exchange
+real: yes
+age: 12
+says: gifts given and returned bind people
+
+@economy redistribution
+name: Redistribution
+real: yes
+age: 20
+says: the chief gathers and hands out
+
+# ── Money and markets ──
+
+@economy commodity-money
+name: Commodity money
+real: yes
+age: 23
+says: grain, shells or cattle as money
+
+@economy weighed-metal
+name: Weighed metal
+real: yes
+age: 25
+says: silver and copper by weight
+
+@economy coinage
+name: Coinage
+real: yes
+age: 34
+says: money stamped by the state
+
+@economy markets
+name: Markets
+real: yes
+age: 34
+says: an open place where prices are set
+
+@economy trade-routes
+name: Trade routes
+real: yes
+age: 37
+says: roads and seas that carry goods between peoples
+
+@economy caravans
+name: Caravans
+real: yes
+age: 37
+says: goods carried across deserts
+
+@economy merchant-guilds
+name: Merchant guilds
+real: yes
+age: 50
+says: traders banded together
+
+@economy credit
+name: Credit
+real: yes
+age: 50
+says: a promise to pay later
+
+@economy paper-money
+name: Paper money
+real: yes
+age: 50
+says: notes that stand for coin
+
+@economy banking
+name: Banking
+real: yes
+age: 59
+says: money kept, lent and moved
+
+@economy joint-stock-company
+name: Joint-stock company
+real: yes
+age: 58
+says: many owners share one venture
+
+@economy stock-exchange
+name: Stock exchange
+real: yes
+age: 59
+says: shares bought and sold
+
+# ── Industry and after ──
+
+@economy free-trade
+name: Free trade
+real: yes
+age: 64
+says: goods cross borders without tolls
+
+@economy central-bank
+name: Central bank
+real: yes
+age: 61
+says: one bank for a nation's money
+
+@economy global-trade
+name: Global trade
+real: yes
+age: 81
+says: goods made and sold across the whole world
+
+@economy digital-money
+name: Digital money
+real: yes
+age: 83
+says: money as numbers on the network
+
+@economy interplanetary-trade
+name: Interplanetary trade
+real: no
+age: 93
+says: goods carried between worlds
+
+@economy star-power-economy
+name: Star-power economy
+real: no
+age: 98
+says: an economy run on a Dyson sphere's energy
+
