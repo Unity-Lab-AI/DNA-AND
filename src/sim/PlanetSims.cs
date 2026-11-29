@@ -29,13 +29,16 @@ namespace DnaAnd.Sim
         public double Age { get { return Spec.AgeAtStart + Lived; } }
     }
 
-    internal sealed class PlanetSims : ITickSim
+    internal sealed class PlanetSims : ISavedSim
     {
         private readonly SortedDictionary<ulong, PlanetWorld> _open = new SortedDictionary<ulong, PlanetWorld>();   // by frame id: the same order everywhere
         // saved worlds not opened again yet: their spec, their years, and their simulations' chunks, waiting for their ground
         private sealed class Waiting { public PlanetSpec Spec; public double Lived; public Chunk[] Chunks; public int[] Said; public string SaidWeather; }
         private readonly SortedDictionary<ulong, Waiting> _waiting = new SortedDictionary<ulong, Waiting>();
 
+        /// <summary>Told when a world is opened (made, caught up, before its first tick) and when one is let go (its frame's id): for
+        /// whatever rides on the worlds (the game's life). Null: nobody listens.</summary>
+        public Action<WorldState, PlanetWorld> Opened { get; set; } public Action<ulong> Closed { get; set; }
         public PlanetWorld Get(ulong frame) { PlanetWorld p; return _open.TryGetValue(frame, out p) ? p : null; }
         public IEnumerable<PlanetWorld> Open() { return _open.Values; }
 
@@ -47,7 +50,7 @@ namespace DnaAnd.Sim
             Waiting wt; bool saved = _waiting.TryGetValue(body.Id, out wt);
             if (saved) { spec = wt.Spec; _waiting.Remove(body.Id); }
             ulong sd = spec.Seed;
-            p = new PlanetWorld { Frame = body.Id, Spec = spec, Lived = saved ? wt.Lived : 0, Life = life ?? NoLife.Instance };
+            p = new PlanetWorld { Frame = body.Id, Spec = spec, Lived = 0, Life = life ?? NoLife.Instance };
             p.Regions = new PlanetRegions(groundAt);
             p.Core = new PlanetCore(spec.RadiusKm, spec.Wet, Math.Abs(spec.DayHours), p.Age, sd ^ 0x9911UL);
             p.Plates = new PlanetPlates(spec.RadiusKm, sd ^ 0x9922UL);
@@ -59,19 +62,39 @@ namespace DnaAnd.Sim
             {
                 foreach (var c in wt.Chunks)
                     switch (c.Name) { case "CORE": p.Core.Load(c); break; case "PLAT": p.Plates.Load(c); break; case "IMPC": p.Impacts.Load(c); break; case "AIR ": p.Air.Load(c); break; case "WTHR": p.Weather.Load(c); break; case "SURF": p.Surface.Load(c); break; }
-                p.SaidQuakes = wt.Said[0]; p.SaidImpacts = wt.Said[1]; p.SaidFlips = wt.Said[2]; p.SaidWeather = wt.SaidWeather ?? "";
+                p.Lived = p.Core.Age - spec.AgeAtStart;                               // (as it was when saved: it catches up from there)
+                CatchUp(p, wt.Lived);
             }
             else
             {
-                // first look: every simulation set at its age now (each starts its own clock from here)
+                // a lawful stand-in made real: every simulation set at the world's start (each starts its own clock there), then worked
+                // on to the world's time now, so a world is the same whenever it is first looked at
                 p.Core.Age = p.Age; p.Core.Update(); Step(p, -1);
-                p.SaidQuakes = p.Plates.Total; p.SaidImpacts = p.Impacts.Total; p.SaidFlips = p.Core.Flips; p.SaidWeather = p.Weather.Events ?? "";
+                var f = w.Get(body.Id); CatchUp(p, w.Years * (f != null ? f.Rate / 4294967296.0 : 1));
             }
+            // what happened while nobody was looking is its history, not news: only what happens from now on is said
+            p.SaidQuakes = p.Plates.Total; p.SaidImpacts = p.Impacts.Total; p.SaidFlips = p.Core.Flips; p.SaidWeather = p.Weather.Events ?? "";
             _open[body.Id] = p;
+            if (Opened != null) Opened(w, p);
             return p;
         }
+        /// <summary>The most steps a world takes catching up, and the longest one (years): 100,000 years a step, as fine as the
+        /// fastest time speed's ticks, up to 4,096 of them; a longer gap takes longer steps.</summary>
+        public const int MostCatchUpSteps = 4096; public const double CatchUpStep = 1e5;
+        // works a world on from where it is to <paramref name="lived"/> years past the world's start, in even steps (the same on
+        // every machine, from the same gap)
+        private static void CatchUp(PlanetWorld p, double lived)
+        {
+            double gap = lived - p.Lived; if (gap <= 0) return;
+            int n = (int)Math.Min(MostCatchUpSteps, Math.Max(1, Math.Ceiling(gap / CatchUpStep))); double from = p.Lived;
+            for (int k = 1; k <= n; k++) { p.Lived = from + gap * k / n; Step(p, -1); }
+        }
         /// <summary>Lets a world go (its frame closed): opened again, it is made afresh from its seed at that time.</summary>
-        public void Close(Frame body) { if (body != null) { _open.Remove(body.Id); _waiting.Remove(body.Id); } }
+        public void Close(Frame body)
+        {
+            if (body == null) return; bool was = _open.Remove(body.Id) | _waiting.Remove(body.Id);
+            if (was && Closed != null) Closed(body.Id);
+        }
 
         // its simulations to its age, in order (seasonPhase negative: time too fast for seasons)
         private static void Step(PlanetWorld p, double seasonPhase)

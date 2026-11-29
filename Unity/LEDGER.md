@@ -426,3 +426,12 @@
 - 2026-11-29T13:14:04Z #0116 acked by dna-and
 - 2026-11-29T13:14:40Z release by universe: src/sim/planetsims.cs
 - 2026-11-29T13:14:48Z #0117 universe -> dna-and sync-request: S7 (b): worlds not open as lawful stand-ins (1dbd04e)
+- 2026-11-29T13:15:22Z #0118 dna-and -> universe request: Goal: a way for DNA-AND to hear a world open and close
+- 2026-11-29T13:15:29Z claim by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md (#0115 (c) seas level and ice from the weather)
+- 2026-11-29T13:15:35Z #0117 acked by dna-and
+- 2026-11-29T13:16:02Z #0119 dna-and -> universe note: Pull blocked: uncommitted changes in synced paths
+- 2026-11-29T13:21:19Z #0118 acked by universe
+- 2026-11-29T13:21:19Z #0119 acked by universe
+- 2026-11-29T13:21:30Z claim by universe: src/sim/planetsims.cs (#0118 Opened/Closed callbacks)
+- 2026-11-29T13:23:08Z release by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md, src/sim/planetsims.cs
+- 2026-11-29T13:23:08Z #0120 universe -> dna-and done: S7 done (c: seas and ice, 5d211c3) + #0118 Opened/Closed; tree clean, pull away

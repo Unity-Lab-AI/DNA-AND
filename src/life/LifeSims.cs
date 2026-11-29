@@ -8,7 +8,7 @@ using DnaAnd.Core;
 
 namespace DnaAnd.Sim
 {
-    internal sealed class LifeSims : ITickSim
+    internal sealed class LifeSims : ISavedSim
     {
         private sealed class Lives { public PlanetLife Life; public double Stepped; public ulong System; }
         private readonly PlanetSims _worlds;
@@ -19,6 +19,14 @@ namespace DnaAnd.Sim
         public LifeSims(PlanetSims worlds) { _worlds = worlds; }
 
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
+        /// <summary>Opens and lets go of life as the worlds open and close: <paramref name="systemOf"/> gives a world's star system
+        /// frame, <paramref name="groundOf"/> its ground. Add this to the world after its PlanetSims.</summary>
+        public void Hook(Func<ulong, ulong> systemOf, Func<PlanetWorld, Func<double, double, double, double>> groundOf)
+        {
+            _worlds.Opened = (w, p) => Open(w, p, systemOf(p.Frame), groundOf(p));
+            _worlds.Closed = f => Close(f);
+        }
+
 
         /// <summary>Gives an open world its life (dead until the first spark), heard by the game, ending with its star.</summary>
         public PlanetLife Open(WorldState w, PlanetWorld world, ulong systemFrame, Func<double, double, double, double> groundAt)

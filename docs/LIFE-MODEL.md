@@ -64,4 +64,4 @@ Each layer only appears when evolution builds it. A mind's wants are procedural 
 
 ## Life on the one world (LifeSims)
 
-`src/life/LifeSims.cs` gives each world PlanetSims keeps open its own PlanetLife, stepped every tick after the ground by the years that world lived, reporting on the world's events under its frame and ending with its star. Saved as LIFS v1 (frame, system, years stepped, its LIFE chunk); a closed world's life waits in the save until it opens again. Not yet in WorldHash (becomes an ISavedSim once that lands).
+`src/life/LifeSims.cs` gives each world PlanetSims keeps open its own PlanetLife, stepped every tick after the ground by the years that world lived, reporting on the world's events under its frame and ending with its star. Saved as LIFS v1 (frame, system, years stepped, its LIFE chunk); a closed world's life waits in the save until it opens again. An ISavedSim, so it is in WorldHash.

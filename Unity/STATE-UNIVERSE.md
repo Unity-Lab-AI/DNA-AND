@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:14:48Z
+Updated: 2026-11-29T13:23:08Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -43,3 +43,5 @@ Heads-up for dna-and: none
 - 2026-11-29T13:13Z: #0115 (a) done 36affd2: ISavedSim, sim chunks in WorldHash; sync-request sent. Next (b) stand-in worlds, then (c) seas level and ice. No claims.
 
 - 2026-11-29T13:14Z: #0115 (b) done 1dbd04e: stand-in worlds caught up to the world time. Next (c) seas level and ice. No claims.
+
+- 2026-11-29T13:23Z: S7 (#0112) done with (c) 5d211c3 (sea level, ice, mountains from the world); #0118 Opened/Closed done. Working tree clean. done + sync-request sent. No active goals. No claims.
