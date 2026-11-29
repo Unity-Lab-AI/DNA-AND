@@ -2,7 +2,7 @@
 title: R13 · Game shell
 status: draft
 sources: [docs/DESIGN.md (rounds 1, 2, 4), docs/ROADMAP.md#R13]
-last-verified: d5ca76a
+last-verified: e96a5e2
 ---
 
 # 🎮 R13 · Game Shell
@@ -38,11 +38,12 @@ The game is 18+ ("this is a 18 plus game because it has all type of things form 
 ## 📌 Decided specs (build from these)
 - HUD as specified in `docs/wiki/hud.md` (round 18): a slim header bar, a build-your-own action bar, click-to-open and drag-to-move panels, an element tree panel, painter brushes, and brush sizes that unlock with time and life spread.
 
-## 🎛️ The god's screen (2026-11-29)
-Built in `src/game/UniverseView.Ui.cs` on Unity Universe's 2D layer and widgets (src/render/Ui2D.cs, src/platform/Widgets.cs), from the creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully".
-- **Panels** (glass, cyan edges, gold titles), each dragged anywhere and toggled on or off: the HUD, the journal, the wiki, three toolbars, settings.
-- **The HUD:** instruments' level, where, time, souls or power from their stars, life here, stage, the power picked with its cost, area and strength, the last cast.
-- **The journal and wiki:** hand tools, machine powers for a machine god, every power by group (a filter for the ones not yet open); click one for its wiki page.
-- **Toolbars:** built by dragging from the journal; open as life advances (3 to 10 slots, a second bar at stage 30, a third at 60); a slot clicked picks the power.
-- **The god's hand:** CastAt casts the picked power at a spot (waits on Unity Universe's GroundClicked seam to be called by a click).
-- **Layout:** positions, visibility, see-through amounts, the bars and the journal's filter kept in layout.txt; Reset in settings.
+## 🎛️ The god's screen (2026-11-29, restructured)
+Built in `src/game/UniverseView.Ui.cs` on Unity Universe's 2D layer (src/render/Ui2D.cs: her own distance-field font in three weights, rounded shapes, gradients, glow; frost and easing coming) and widgets. The creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud..." and "...u have to properly nest things dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game" (DESIGN 779).
+- **Nested:** one MENU button opens everything (the journal, codex, wiki, settings, toolbars, the strip, stats); nothing shown that is not needed.
+- **No overlaps:** the strip top middle (souls, stage, time, where, life here); the drawer on the right holds the journal, codex or settings, one at a time, the wiki beside it; the hand (picked power, area, strength, last cast) above the toolbars bottom middle; every readout of the view (`OwnTexts` off) in its own corner.
+- **The journal and codex:** every power and hand tool by group; every content list, its entries, each entry's every field in the wiki.
+- **Toolbars:** built by dragging from the journal, opening as life advances (3 to 10 slots, a second bar at stage 30, a third at 60).
+- **The god's hand:** a ground click (GroundClicked) casts the picked power there.
+- **Scaled** for a 1080-high screen and up to 4K; **layout** kept in layout.txt; tests run at full size.
+- **The look:** docs/UI-DESIGN.md "The look"; frosted rounded glass, ring meters, eased motion, as her layer lands.

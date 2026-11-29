@@ -242,3 +242,180 @@ says: an orphaned AI builds a civilization of its own
 name: Peace between kinds
 says: life and synthetic life share a world for an age
 
+# ── More achievements, from rules built since (each says where it comes from) ──
+
+@achievement cold-life
+name: Cold life
+says: start life in the cold, a life of ammonia and methane seas (DESIGN 776)
+
+@achievement rock-life
+name: Life of rock and heat
+says: start life on dry ground, a life of rock and heat (DESIGN 776)
+
+@achievement three-chemistries
+name: Every kind of life
+says: have carbon, cold and rock life all alive at once (DESIGN 776)
+
+@achievement first-reaping
+name: First reaping
+says: reap life by hand for the first time (harvest.reap)
+
+@achievement bloom-and-blight
+name: Bloom and blight
+says: grow life with one nudge and cut it back with another (the life nudges)
+
+@achievement plague-bringer
+name: Plague bringer
+says: cast a plague on a living world (the life nudges)
+
+@achievement the-first-machine
+name: The first machine
+says: a people that reaches space makes its first machine kind (synthetic.made)
+
+@achievement the-orphan
+name: The orphan
+says: a machine kind outlives its makers (synthetic.orphaned)
+
+@achievement cyborgs
+name: Cyborgs
+says: a machine kind takes living bodies in (synthetic.cyborg)
+
+@achievement machine-swallows-machine
+name: Machine swallows machine
+says: one machine kind takes in another (synthetic.assimilated)
+
+@achievement a-hundred-modules
+name: Every module
+says: a machine kind holds every synthetic tech line (synthetic-tech.dnat)
+
+@achievement the-turning-mind
+name: The turning mind
+says: a machine kind's goal turns against life (synthetic.goal)
+
+@achievement quarter-machine
+name: A quarter machine
+says: a galaxy's machines pass a quarter of its life (imbalance)
+
+@achievement half-machine
+name: Half machine
+says: a galaxy's machines pass half of its life (imbalance)
+
+@achievement machine-galaxy
+name: A machine galaxy
+says: a galaxy's machines pass three quarters of its life (imbalance)
+
+@achievement held-world
+name: A held world
+says: machines outnumber life on a world, and it gives no souls
+
+@achievement side-of-life
+name: The side of life
+says: choose life's side (player.side)
+
+@achievement side-of-machines
+name: The side of machines
+says: choose the machines' side (player.side)
+
+@achievement star-power
+name: Power from their stars
+says: earn power from the machines' stars as a machine god
+
+@achievement machine-god-power
+name: A machine god's hand
+says: cast a machine god power (machine.cast)
+
+@achievement a-million-souls
+name: A million souls
+says: hold a million souls (DESIGN 778)
+
+@achievement a-billion-souls
+name: A billion souls
+says: hold a billion souls (DESIGN 778)
+
+@achievement a-trillion-souls
+name: A trillion souls
+says: hold a trillion souls (DESIGN 778)
+
+@achievement tier-fifty
+name: Tier fifty
+says: cast a tier 50 power
+
+@achievement tier-hundred
+name: Tier one hundred
+says: cast a tier 100 power
+
+@achievement instruments-two
+name: Instruments, level two
+says: the god's instruments reach level two (stage 10)
+
+@achievement second-toolbar
+name: A second toolbar
+says: the second toolbar opens (stage 30)
+
+@achievement third-toolbar
+name: A third toolbar
+says: the third toolbar opens (stage 60)
+
+@achievement all-slots
+name: Every slot
+says: all ten toolbar slots open (stage 70)
+
+@achievement own-layout
+name: Your own heavens
+says: move every panel of the god's screen
+
+@achievement life-dies-with-its-star
+name: Life dies with its star
+says: a living world's star ends it (supernova)
+
+@achievement struck-from-the-sky
+name: Struck from the sky
+says: a rock from space hits a living world
+
+@achievement survives-the-ice
+name: Survives the ice
+says: life lives through an ice age
+
+@achievement every-region
+name: Every region
+says: life reaches all 100 regions of a world
+
+@achievement a-hundred-species
+name: A hundred kinds
+says: a hundred species alive on one world
+
+@achievement a-thousand-species
+name: A thousand kinds
+says: a thousand species alive on one world
+
+@achievement light
+name: Let there be light
+says: watch the first stars burn (the order of creation, DESIGN 772)
+
+@achievement waters-and-sky
+name: The waters and the sky
+says: see the gas move round a star (the order of creation)
+
+@achievement land-and-seas
+name: The land and the seas
+says: see a world's seas and ice change (the order of creation)
+
+@achievement lights-in-their-courses
+name: The lights in their courses
+says: watch worlds go round their star by gravity (the order of creation)
+
+@achievement slow-time
+name: Slow time
+says: stand where gravity slows time (relativity)
+
+@achievement eight-arms
+name: Eight arms
+says: find a galaxy with eight spiral arms (DESIGN 777)
+
+@achievement replay
+name: The same again
+says: play a world back exactly (replay)
+
+@achievement saved-whole
+name: Saved whole
+says: save a whole game and open it again

@@ -326,3 +326,292 @@ real: yes
 age: 86
 says: insects farmed for food
 
+# ── More foods and farming, from honey hunting to the stars ──
+
+@food honey-hunting
+name: Honey hunting
+real: yes
+age: 3
+says: wild honey taken from the hive
+
+@food egg-gathering
+name: Egg gathering
+real: yes
+age: 3
+says: eggs taken from nests
+
+@food root-digging
+name: Root digging
+real: yes
+age: 3
+says: tubers dug with sticks
+
+@food nut-gathering
+name: Nut gathering
+real: yes
+age: 3
+says: nuts stored for winter
+
+@food net-fishing
+name: Net fishing
+real: yes
+age: 8
+says: nets woven to catch many fish
+
+@food fish-traps
+name: Fish traps
+real: yes
+age: 8
+says: weirs that hold fish
+
+@food trapping
+name: Trapping
+real: yes
+age: 8
+says: snares for small game
+
+@food grain-grinding
+name: Grain grinding
+real: yes
+age: 8
+says: seeds crushed on stones
+
+@food pottery-cooking
+name: Pot cooking
+real: yes
+age: 11
+says: stews in clay pots
+
+@food dog-domestication
+name: Hunting dogs
+real: yes
+age: 8
+says: dogs that hunt beside people
+
+@food goat-herding
+name: Goat herding
+real: yes
+age: 14
+says: goats for milk and meat
+
+@food flax-growing
+name: Flax growing
+real: yes
+age: 14
+says: a crop for oil and cloth
+
+@food olive-oil
+name: Olive oil
+real: yes
+age: 23
+says: oil pressed from fruit
+
+@food wine-making
+name: Wine making
+real: yes
+age: 23
+says: grapes fermented
+
+@food flatbread
+name: Flatbread
+real: yes
+age: 14
+says: bread baked on hot stones
+
+@food noodles
+name: Noodles
+real: yes
+age: 26
+says: dough cut into strands
+
+@food tofu
+name: Bean curd
+real: yes
+age: 35
+says: beans pressed into curd
+
+@food pickling
+name: Pickling
+real: yes
+age: 26
+says: food kept in brine
+
+@food fish-sauce
+name: Fish sauce
+real: yes
+age: 35
+says: fish fermented into sauce
+
+@food chocolate
+name: Chocolate
+real: yes
+age: 35
+says: beans ground into a drink
+
+@food coffee
+name: Coffee
+real: yes
+age: 50
+says: roasted beans brewed
+
+@food tea
+name: Tea
+real: yes
+age: 35
+says: leaves steeped in hot water
+
+@food sugar-cane
+name: Sugar cane
+real: yes
+age: 35
+says: sweetness from a grass
+
+@food potato
+name: Potato
+real: yes
+age: 50
+says: a tuber that fed nations
+
+@food maize
+name: Maize
+real: yes
+age: 23
+says: grain grown from a wild grass
+
+@food chili
+name: Chili
+real: yes
+age: 23
+says: heat from a pod
+
+@food three-sisters
+name: Three sisters
+real: yes
+age: 23
+says: maize, beans and squash grown together
+
+@food chinampas
+name: Floating gardens
+real: yes
+age: 35
+says: fields built on lakes
+
+@food enclosure
+name: Enclosure
+real: yes
+age: 50
+says: common land fenced for one owner
+
+@food guano-fertiliser
+name: Guano
+real: yes
+age: 54
+says: bird dung for the fields
+
+@food steam-thresher
+name: Steam thresher
+real: yes
+age: 54
+says: steam beats the grain
+
+@food combine-harvester
+name: Combine harvester
+real: yes
+age: 59
+says: one machine reaps and threshes
+
+@food pasteurised-milk
+name: Pasteurised milk
+real: yes
+age: 54
+says: milk heated against sickness
+
+@food tinned-food
+name: Tinned food
+real: yes
+age: 54
+says: food sealed in metal
+
+@food frozen-dinners
+name: Frozen meals
+real: yes
+age: 61
+says: whole meals kept frozen
+
+@food supermarket
+name: Supermarket
+real: yes
+age: 61
+says: every food under one roof
+
+@food fast-food
+name: Fast food
+real: yes
+age: 61
+says: meals made in minutes
+
+@food food-additives
+name: Food additives
+real: yes
+age: 61
+says: chemicals that keep and colour food
+
+@food organic-farming
+name: Organic farming
+real: yes
+age: 76
+says: farming without made chemicals
+
+@food drip-irrigation
+name: Drip irrigation
+real: yes
+age: 61
+says: water a drop at a time
+
+@food aquaponics
+name: Aquaponics
+real: yes
+age: 76
+says: fish and plants fed by each other
+
+@food gene-edited-crops
+name: Gene-edited crops
+real: yes
+age: 76
+says: crops changed one gene at a time
+
+@food robot-harvesters
+name: Robot harvesters
+real: no
+age: 80
+says: machines that pick fruit
+
+@food desert-greening
+name: Desert greening
+real: no
+age: 83
+says: deserts made to grow
+
+@food seawater-farming
+name: Seawater farming
+real: no
+age: 83
+says: crops that drink the sea
+
+@food orbital-greenhouses
+name: Orbital greenhouses
+real: no
+age: 83
+says: gardens in orbit
+
+@food lunar-farms
+name: Lunar farms
+real: no
+age: 83
+says: crops under a moon's domes
+
+@food synthetic-sugar
+name: Made sugar
+real: no
+age: 87
+says: sugar made from air

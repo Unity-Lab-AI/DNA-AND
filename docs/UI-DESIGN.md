@@ -88,3 +88,28 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
 
 Then CastAt (the god's hand: the picked power cast at a spot on the world you are at; lightning and the spark of life start life, the rest checked, paid and cast; the result shown in the HUD), waiting on Unity Universe's GroundClicked seam (#0162) to be called by a click. Next: more bars; settings per widget (size, transparency); upgrades of the screen as the god advances; templates and layouts as content.
+
+## Every text in the god's screen (2026-11-29)
+
+"as yall build the hud ui remmenber all the old lists and text and stuff need to plug into the beterr formated and fonmted and styled for 4k ui hud not leave all the tour stuff platered across the screen unable to see anthing double layered shit". The view no longer writes any text of its own (OwnTexts off, Unity Universe's #0169): every readout it used to draw (stats, scale, where, tour, making, picked, note) is its own god panel, scaled, draggable and kept in the layout; a readout with nothing to say draws nothing; Stats starts hidden behind its own toggle. Seen in a picture: no text left loose on the screen.
+
+## The codex
+
+Every list of the game's content in the god's screen (the creator: "all the old lists and text and stuff need to plug into the beterr formated ... ui hud"): the CODEX panel (its own toggle, hidden at first) lists every content file with its count; a list clicked shows its entries, the wheel turns pages; an entry clicked opens its page in the wiki (its kind, its list and every field it has).
+
+## Life seen on the ground
+
+`src/game/UniverseView.LifeDraw.cs` (the body of Unity Universe's DrawLife seam): 24 spots round each region of the world you are at, their heights looked up 300 a frame and kept; microbes as faint haze in their family colour, plants at the ground, animals above it and wandering, machine kinds in steel blue; a species takes more spots the more of it there is. Not yet seen in a picture (needs a living world under the camera).
+
+## The look (DESIGN 779), for when the new 2D layer lands
+
+"and wtf is up with this ui its all 1990s bullshit thats not hightech ... dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game". The god's instruments, built on Unity Universe's new Ui2D (#0179: our own signed-distance font, rounded shapes, gradients, glow, frost, easing):
+
+- **Panels:** frosted glass (Frost, blur 8, tint deep blue-black at 55%), a 14 px corner radius, a vertical gradient from 8% lighter at the top, a 1 px cyan edge at 35% (RoundRectLine), a soft cyan Glow at 20% on the panel that has the mouse, a black drop shadow 6 px down at 40%.
+- **Type:** our font, Regular for values, Light for secondary lines, Bold for titles; titles 15 px tracked out (+1.5) in gold, values 20 px white, secondary 15 px at 60% white. Numbers tabular.
+- **The strip:** no box, one long frosted bar with rounded ends; souls as the biggest number with a small glowing soul mark; stage as a ring meter (Ring, the stage's share of 100) with its name beside it; time and where in Light under it.
+- **The menu:** a round button (Circle and Ring) with a glyph, opening a column of rows that slide and fade in (Ease.Out over 0.18 s); the open item marked by a thin cyan bar at its left.
+- **The drawer:** slides in from the right (Ease.Out 0.22 s), a header with its title and a close mark; rows that light softly under the mouse; group headings small, gold and tracked out.
+- **Toolbars:** round-cornered slots with an icon area and the power's name under it, a glow ring on the picked slot, locked slots dimmed with a small lock and the stage that opens them.
+- **The hand:** the picked power large on the left; area and strength as two segmented meters (ten segments each) set by clicking a segment or the wheel; the cost in gold; the last cast fades after a few seconds.
+- **Motion:** everything that appears eases in; nothing jumps; nothing blinks.

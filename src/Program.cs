@@ -113,8 +113,9 @@ namespace DnaAnd
 
             ContentLibrary content = ContentLibrary.Load("content");
             bool big = Array.IndexOf(args, "--big") >= 0;                      // a full-size check, for pictures at the size the player sees
-            bool native = Array.IndexOf(args, "--native") >= 0;                // a check at the screen's own full resolution, in a normal window
-            var window = native ? new Window(DnaAnd.Shell.PreviewText.AppName, 0, 0, false, true) : new Window(DnaAnd.Shell.PreviewText.AppName, 1600, 900, smokeMs >= 0 && !big);   // timed checks open small and out of the way
+            bool small = Array.IndexOf(args, "--small") >= 0;                  // the small timed-check window, only when asked for
+            bool native = Array.IndexOf(args, "--native") >= 0 || ((smokeMs >= 0 || shotPath != null || Array.IndexOf(args, "--shots") >= 0) && !small);   // a check at the screen's own full resolution, in a normal window: every timed check and picture opens full size unless --small asks
+            var window = native ? new Window(DnaAnd.Shell.PreviewText.AppName, 0, 0, false, true) : new Window(DnaAnd.Shell.PreviewText.AppName, 1600, 900, small && !big);   // (--small: a timed check small and out of the way)
             { int sci = Array.IndexOf(args, "--scale"); int pct; if (sci >= 0 && sci + 1 < args.Length && int.TryParse(args[sci + 1], out pct)) { window.RenderScale = pct / 100.0; window.Resized = false; } }   // --scale <percent>: render scale
             window.Input.IgnoreReal = smokeMs >= 0;          // timed checks never take the person's keyboard or mouse
             Gpu gpu;
@@ -232,6 +233,7 @@ namespace DnaAnd
                 }
             }
             if (testVisit && world != null && Array.IndexOf(args, "--tour") < 0) world.StartTour("visit");   // (the visit test in the one world: a galaxy, then a star system in it, content/tours/visit.dnat)
+            if (world != null && Array.IndexOf(args, "--ground") >= 0 && Array.IndexOf(args, "--tour") < 0) world.StartTour("ground");   // (the test flight down to a world's ground, a few hundred metres over its sea, held there: content/tours/ground.dnat)
             { int ti = Array.IndexOf(args, "--tour"); if (world != null && ti >= 0) world.StartTour(ti + 1 < args.Length && !args[ti + 1].StartsWith("--") ? args[ti + 1] : "grand-tour"); }   // a tour (content/tours/name.dnat)
             if (journey && Array.IndexOf(args, "--test-system") >= 0) { deep = new DeepView(gpu, pipeline, content, viewer.TypeOf(0), viewer.NameOf(0), Seed); deep.TestJourney(gpu.Width, gpu.Height); }
             if (testDeep >= 0) deep = new DeepView(gpu, pipeline, content, viewer.TypeOf(testDeep), viewer.NameOf(testDeep), Seed + (ulong)testDeep * 7919UL) { Meshes = meshes };

@@ -340,3 +340,6 @@ Append-only. Newest at the bottom.
 
 ## 2026-11-29 · the god's screen (Unity DNA-AND)
 - r13-game-shell: the HUD, journal, wiki, toolbars, settings and layout.
+
+## 2026-11-29 · the god's screen restructured (Unity DNA-AND)
+- r13-game-shell: nested menu, drawer, strip, hand, readouts, her font.

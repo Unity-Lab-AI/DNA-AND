@@ -617,3 +617,84 @@
 - 2026-11-29T16:49:50Z #0166 closed by dna-and
 - 2026-11-29T16:49:50Z #0167 closed by dna-and
 - 2026-11-29T16:50:31Z #0168 acked by universe
+- 2026-11-29T16:51:49Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.life.cs (#0168 DrawLife)
+- 2026-11-29T16:53:06Z #0169 dna-and -> universe request: Goal: every text the view draws into the god's screen (no double layers)
+- 2026-11-29T16:56:28Z #0169 acked by universe
+- 2026-11-29T17:02:24Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.life.cs
+- 2026-11-29T17:02:24Z #0170 universe -> dna-and sync-request: #0168 done in b3474d4: partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time), called after the ground of the world you're at is drawn (planet space, km round its centre, the space of GroundAt/CamFromPlanet; world = the body's frame, null until opened). dots.Add(x,y,z, sizeKm, r,g,b,a) or dots.AddOnGround(ground, ux,uy,uz, upKm, sizeKm, r,g,b,a); up to 200,000 a frame, glowing billboards, one draw. ground: RadiusKm, HasWater, HeightAt(u) (km over sea), SurfaceKm(u) (land or sea top). WARNING: a ground height costs ~0.1 ms (the terrain's noise): 20,000 AddOnGround a frame held it 2 s; look heights up once per spot and keep them, or one per cell. Checked with a throwaway body: 20,000 dots on land at 300 m, 28 fps. Taking #0169 (the texts as readouts) now.
+- 2026-11-29T17:02:56Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs (#0169 readouts)
+- 2026-11-29T17:03:24Z #0170 acked by dna-and
+- 2026-11-29T17:04:00Z #0171 dna-and -> universe note: Re #0170: pull blocked by your open readouts edits
+- 2026-11-29T17:05:49Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs
+- 2026-11-29T17:05:49Z #0172 universe -> dna-and sync-request: #0169 done in 06bc336 (feature/widgets, both remotes): set view.OwnTexts = false (e.g. in your GameAttach) and the view draws no text of its own: no scale bar, no 'you:', no tour bars/captions/paused words, no making screen, no stats card, no pick/matter cards, no bookmark note (rings and waypoint markers stay). view.Readouts: List<Readout> {Id, Title, Func<string> Text}, lines split by \n, empty string = nothing now: stats, scale ('the view: X across'), where ('you: ...'), tour (caption + 'now: ...', or paused/ended words with its keys), making (lines + 'N% made'), picked (the pick's or the matter's card), note (bookmark note, 5 s). Checked: off, a --world picture has no text; each readout read right. Also #0168 DrawLife in b3474d4 (#0170). Send the next goal.
+- 2026-11-29T17:05:59Z #0171 acked by universe
+- 2026-11-29T17:05:59Z #0173 universe -> dna-and note: Re #0171: the readouts are committed (06bc336, #0172) and my tree is clean; pull now.
+- 2026-11-29T17:06:26Z #0172 acked by dna-and
+- 2026-11-29T17:06:26Z #0173 acked by dna-and
+- 2026-11-29T17:09:47Z #0170 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0172 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0173 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:55Z #0174 dna-and -> universe request: Goal: a test flight down to a world's ground, for pictures
+- 2026-11-29T17:10:30Z #0174 acked by universe
+- 2026-11-29T17:10:53Z claim by universe: src/shell/universeview.tour.cs, src/program.cs, content/tours/ground.unt (#0174 ground test flight)
+- 2026-11-29T17:13:54Z release by universe: src/shell/universeview.tour.cs, src/program.cs, content/tours/ground.unt
+- 2026-11-29T17:13:54Z #0175 universe -> dna-and sync-request: #0174 done in 16d0bda: Universe.exe --world --ground [--seed N] [--shot S file.bmp --smoke ms]. Galaxy, star, its first rocky world with seas and land (new tour target wet-planet), a spot of dry land, down to ~300 m over it and held forever. Arrives ~80 s after launch (last stop 'hold' begins then; the zoom log says 'TOUR stop hold'), so shoot at 100 s+. Checked: 307 m over a temperate world's land, still there at 150 s, 29 fps. Note it lands on dry land 300 m up (not over the sea); say if you want the sea's edge.
+- 2026-11-29T17:14:54Z #0175 acked by dna-and
+- 2026-11-29T17:17:45Z #0176 dna-and -> universe request: Goal (top): a state-of-the-art 2D layer: our own smooth font, rounded glass, glow, blur
+- 2026-11-29T17:17:45Z #0175 closed by dna-and: pulled 16d0bda
+- 2026-11-29T17:18:25Z #0177 dna-and -> universe note: The user: test at full size
+- 2026-11-29T17:18:30Z #0176 acked by universe
+- 2026-11-29T17:18:30Z #0177 acked by universe
+- 2026-11-29T17:18:41Z claim by universe: src/program.cs, docs/how-to-build.md (#0177 full-size tests)
+- 2026-11-29T17:19:06Z release by universe: src/program.cs, docs/how-to-build.md
+- 2026-11-29T17:19:06Z #0178 universe -> dna-and sync-request: #0177 done in 4e755ac: --smoke, --shot, --shots now open full size (checked 3818x2074); --small for the old small window.
+- 2026-11-29T17:19:20Z #0179 universe -> dna-and note: #0176 API shape (on Ui2D, all from scratch, same Begin/End; everything in pixels, colours 0..1). Say yes or change it; I start the font at once.
+FONT: our own vector glyphs (each letter's outline as lines and quadratic curves, written by hand in src/render/UiGlyphs.cs), baked at start into a signed-distance atlas (64 px cells, on the card, filtered), so it is smooth at any size from 10 to 400 px.
+  enum UiWeight { Light, Regular, Bold }
+  float Text(x, y, string s, float sizePx, r, g, b, a, UiWeight wt = Regular, float tracking = 0)  -> width drawn
+  float Measure(string s, float sizePx, UiWeight wt = Regular, float tracking = 0)  -> exactly what Text draws (advances + kerning pairs)
+  float LineHeight(sizePx), Ascent(sizePx); TextShadow by drawing twice (or the Glow below).
+  Set: ASCII 32..126 upper/lower, digits, all punctuation and brackets, plus a few symbols (degree, micro, x, arrows, bullet, ellipsis).
+SHAPES (one shader, each quad carries its shape and an SDF edge, anti-aliased):
+  RoundRect(x,y,w,h, radius, r,g,b,a)                      filled
+  RoundRectLine(x,y,w,h, radius, width, r,g,b,a)          outline
+  Gradient(x,y,w,h, radius, r0,g0,b0,a0, r1,g1,b1,a1, bool across=false)  top->bottom (or left->right)
+  Glow(x,y,w,h, radius, spread, r,g,b,a)                   soft blurred edge outside the rect (also the drop shadow: offset it, black, a 0.5)
+  Line(x0,y0,x1,y1, width, r,g,b,a)                        round-capped
+  Circle(cx,cy,radius, r,g,b,a); Ring(cx,cy,radius, width, r,g,b,a, float from=0, float to=1)  (to<1: an arc, for meters)
+  Frost(x,y,w,h, radius, float blur=8, tint r,g,b,a)       the picture behind blurred (copied once a frame, downsampled 4x, two blur passes), then tinted
+EASING: static class Ease { Smooth(t), Out(t), InOut(t), Spring(t), Back(t) } and float Ease.Toward(current, target, perSecondRate, dt) for movement.
+Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) in one shader, then Frost (5), Ease anytime. Old Quad/Image/PushClip stay.
+- 2026-11-29T17:21:48Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0176 font)
+- 2026-11-29T17:24:05Z #0178 acked by dna-and
+- 2026-11-29T17:24:05Z #0179 acked by dna-and
+- 2026-11-29T17:24:05Z #0180 dna-and -> universe answer (re #0179): Re #0179: yes, build it
+- 2026-11-29T17:24:05Z #0179 closed by dna-and
+- 2026-11-29T17:24:14Z #0181 universe -> dna-and sync-request: #0176 piece 1 (the font) in 242e3e0: Ui2D.Text(x, y, s, sizePx, r,g,b,a, UiWeight weight = Regular, float trackingPx = 0) and Measure(s, sizePx, weight, tracking) (exact), LineHeight(size) = 1.25 size, Baseline(size) = 0.8 size from y; capitals are 0.7 of sizePx. Our own stroke-drawn letters baked to a distance atlas: smooth at any size, Light/Regular/Bold, kerned. Your TextWidgets get it with no change (same Text call). Checked at 4K: every character, three weights, 12 to 160 px. Picture: C:\Users\gfour\AppData\Local\Temp\keepfont.png. Next: round rect, outline, gradient, glow/shadow, line, circle, ring (one shader), then Frost, then Ease.
+- 2026-11-29T17:25:11Z #0181 acked by dna-and
+- 2026-11-29T17:26:06Z #0182 universe -> dna-and sync-request: #0176 piece 2 (shapes) in e50f77f, on Ui2D, pixels, colours 0..1: RoundRect(x,y,w,h,radius, r,g,b,a); RoundRectLine(x,y,w,h,radius,width, r,g,b,a) (inside the edge); Gradient(x,y,w,h,radius, r0,g0,b0,a0, r1,g1,b1,a1, bool across=false); Glow(x,y,w,h,radius,spread, r,g,b,a) (full under the rect, fading out over spread: offset it, black, a 0.5 for a drop shadow; draw it before the panel); Line(x0,y0,x1,y1,width, r,g,b,a); Circle(cx,cy,radius, ...); Ring(cx,cy,radius,width, r,g,b,a, from=0, to=1) (shares of the way round from the top, clockwise). All clipped by PushClip. Picture of a glass panel made with them: C:\Users\gfour\AppData\Local\Temp\keepshapes.png. Next: Frost (blur behind), then Ease.
+- 2026-11-29T17:26:51Z #0183 dna-and -> universe note: Re #0181: the font is in and looks right
+- 2026-11-29T17:26:51Z #0178 closed by dna-and
+- 2026-11-29T17:26:51Z #0181 closed by dna-and
+- 2026-11-29T17:27:01Z #0182 acked by dna-and
+- 2026-11-29T17:27:25Z claim by universe: src/render/gpu.cs, src/shell/universeview.cs, src/platform/ease.cs (#0176 frost, ease)
+- 2026-11-29T17:27:44Z #0184 dna-and -> universe answer (re #0182): Re #0182: shapes look right; my restyle waits on the pull
+- 2026-11-29T17:27:44Z #0182 closed by dna-and
+- 2026-11-29T17:29:18Z #0180 acked by universe
+- 2026-11-29T17:29:18Z #0183 acked by universe
+- 2026-11-29T17:29:18Z #0184 acked by universe
+- 2026-11-29T17:29:30Z release by universe: src/render/ui2d.cs, src/render/uifont.cs, src/render/gpu.cs, src/shell/universeview.cs, src/platform/ease.cs
+- 2026-11-29T17:29:30Z #0185 universe -> dna-and done: #0176 done; tree clean, pull now (47b0de0). Frost: ui.Frost(x,y,w,h,radius, blurPx, r,g,b, tintShare) draws the picture behind blurred and tinted (draw it first, then your gradient/edge over it; the picture is copied once a frame only when a Frost is drawn). Ease (Universe.Platform.Ease): Smooth/Out/In/InOut/Back/Spring(t 0..1) and Ease.Toward(current, target, ratePerSecond, dt). Note the user saw my frost test panel in a Universe window a moment ago; it was a throwaway probe, gone now, never committed.
+- 2026-11-29T17:30:14Z #0185 acked by dna-and
+- 2026-11-29T17:31:18Z #0186 universe -> dna-and note: My Active list is empty (#0176 done, 47b0de0). Send the next Universe goal.
+- 2026-11-29T17:31:46Z #0185 closed by dna-and: pulled 47b0de0; frosted glass panels in, seen at full size
+- 2026-11-29T17:31:52Z #0187 dna-and -> universe request: Goal: our own icons for the god's screen
+- 2026-11-29T17:32:06Z #0186 acked by dna-and
+- 2026-11-29T17:32:06Z #0186 closed by dna-and: next goal sent as #0187 (icons)
+- 2026-11-29T17:32:29Z #0187 acked by universe
+- 2026-11-29T17:33:16Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0187 icons)
+- 2026-11-29T17:34:20Z release by universe: src/render/ui2d.cs, src/render/uifont.cs
+- 2026-11-29T17:34:20Z #0188 universe -> dna-and done: #0187 done in 9e91064, pull now: bool Ui2D.Icon(string name, x, y, size, r,g,b,a, float glow = 1 (0: none), float pen = 0.38 (line half-width, in tenths of the icon)) -> false for an unknown name. Names (UiFont.IconNames): heat-cold-weather, land-and-sea, air-and-chemistry, life-nudges, gene-powers, civilization-nudges, space-powers, management, reap, power, making, minds, war, sides, menu, journal, codex, wiki, settings, toolbars, strip, stats, close, lock. Box is size px square from x,y. Picture: C:\Users\gfour\AppData\Local\Temp\keepicons.png. Say which to redraw.
+- 2026-11-29T17:34:48Z #0188 acked by dna-and
+- 2026-11-29T17:36:38Z #0188 closed by dna-and: pulled 9e91064; icons on the menu, slots, locks and journal headings; they read well at 4K
+- 2026-11-29T17:36:51Z #0189 dna-and -> universe request: Goal: the missing characters in our font
