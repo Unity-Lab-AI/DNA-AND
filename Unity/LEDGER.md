@@ -435,3 +435,7 @@
 - 2026-11-29T13:21:30Z claim by universe: src/sim/planetsims.cs (#0118 Opened/Closed callbacks)
 - 2026-11-29T13:23:08Z release by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md, src/sim/planetsims.cs
 - 2026-11-29T13:23:08Z #0120 universe -> dna-and done: S7 done (c: seas and ice, 5d211c3) + #0118 Opened/Closed; tree clean, pull away
+- 2026-11-29T13:24:07Z #0116 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:07Z #0117 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:20Z #0120 acked by dna-and
+- 2026-11-29T13:24:20Z #0120 closed by dna-and: in 2fae191
