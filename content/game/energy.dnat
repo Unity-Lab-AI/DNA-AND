@@ -268,3 +268,352 @@ real: no
 age: 99
 says: energy from empty space itself
 
+# ── More energy, from body heat to the stars ──
+
+@energy sunlight-drying
+name: Sunlight drying
+real: yes
+age: 3
+says: the sun dries food and clay
+
+@energy body-heat
+name: Body heat
+real: yes
+age: 1
+says: warmth shared in the cold
+
+@energy fat-lamp
+name: Fat lamp
+real: yes
+age: 4
+says: animal fat burned for light
+
+@energy reed-torch
+name: Reed torch
+real: yes
+age: 4
+says: bundled reeds burned to see
+
+@energy ox-plough
+name: Ox plough
+real: yes
+age: 14
+says: oxen pull the plough
+
+@energy horse-power
+name: Horse power
+real: yes
+age: 23
+says: horses carry and pull
+
+@energy slave-power
+name: Forced labour
+real: yes
+age: 23
+says: the strength of people made to work
+
+@energy treadmill
+name: Treadwheel
+real: yes
+age: 35
+says: people or beasts walk a wheel round
+
+@energy beeswax-candle
+name: Beeswax candle
+real: yes
+age: 35
+says: wax burned for steady light
+
+@energy tallow-candle
+name: Tallow candle
+real: yes
+age: 35
+says: fat candles for the poor
+
+@energy bellows-furnace
+name: Bellows furnace
+real: yes
+age: 26
+says: air blown on fire for metal
+
+@energy blast-furnace
+name: Blast furnace
+real: yes
+age: 50
+says: great fires that melt iron
+
+@energy horizontal-windmill
+name: Horizontal windmill
+real: yes
+age: 35
+says: sails that turn flat to the wind
+
+@energy ship-sail-power
+name: Ocean sailing
+real: yes
+age: 36
+says: wind carries ships across oceans
+
+@energy clockwork
+name: Clockwork
+real: yes
+age: 50
+says: stored power in a wound spring
+
+@energy gas-lighting
+name: Gas lighting
+real: yes
+age: 54
+says: street lamps fed by pipes
+
+@energy steam-turbine
+name: Steam turbine
+real: yes
+age: 59
+says: steam spins blades for power
+
+@energy electric-light
+name: Electric light
+real: yes
+age: 54
+says: light from wire
+
+@energy alternating-current
+name: Alternating current
+real: yes
+age: 58
+says: power sent far over wires
+
+@energy internal-combustion
+name: Internal combustion
+real: yes
+age: 58
+says: fuel burned inside an engine
+
+@energy jet-engine
+name: Jet engine
+real: yes
+age: 59
+says: burning air pushes craft
+
+@energy rocket-fuel
+name: Rocket fuel
+real: yes
+age: 61
+says: fuel that carries itself and its air
+
+@energy nuclear-submarine-reactor
+name: Ship reactor
+real: yes
+age: 61
+says: a small reactor driving a ship
+
+@energy solar-thermal
+name: Solar thermal
+real: yes
+age: 76
+says: mirrors focus sunlight into heat
+
+@energy offshore-wind
+name: Offshore wind
+real: yes
+age: 76
+says: turbines in the sea
+
+@energy pumped-storage
+name: Pumped storage
+real: yes
+age: 61
+says: water pumped uphill to store power
+
+@energy lithium-battery
+name: Lithium battery
+real: yes
+age: 76
+says: light batteries that hold much
+
+@energy grid-storage
+name: Grid storage
+real: yes
+age: 76
+says: great banks of batteries
+
+@energy smart-grid
+name: Smart grid
+real: yes
+age: 76
+says: a grid that thinks
+
+@energy heat-pump
+name: Heat pump
+real: yes
+age: 61
+says: heat moved instead of made
+
+@energy biogas
+name: Biogas
+real: yes
+age: 61
+says: gas from rotting waste
+
+@energy ocean-thermal
+name: Ocean thermal
+real: yes
+age: 76
+says: power from warm and cold sea water
+
+@energy salinity-gradient
+name: Salinity power
+real: no
+age: 80
+says: power where rivers meet the sea
+
+@energy small-modular-reactor
+name: Small reactor
+real: no
+age: 80
+says: reactors built in factories
+
+@energy breeder-reactor
+name: Breeder reactor
+real: yes
+age: 61
+says: a reactor that makes more fuel
+
+@energy molten-salt-reactor
+name: Molten salt reactor
+real: no
+age: 80
+says: fuel melted in salt
+
+@energy fusion-tokamak
+name: Fusion ring
+real: no
+age: 83
+says: fusion held in a magnetic ring
+
+@energy inertial-fusion
+name: Laser fusion
+real: no
+age: 83
+says: fusion lit by lasers
+
+@energy beamed-power
+name: Beamed power
+real: no
+age: 83
+says: power sent by beam from orbit
+
+@energy orbital-mirror
+name: Orbital mirror
+real: no
+age: 83
+says: mirrors that light the night side
+
+@energy lunar-solar
+name: Lunar solar
+real: no
+age: 83
+says: collectors on a moon
+
+@energy solar-sail-power
+name: Solar sail
+real: no
+age: 83
+says: sails pushed by starlight
+
+@energy magnetic-sail
+name: Magnetic sail
+real: no
+age: 87
+says: sails pushed by a star's wind
+
+@energy fission-fragment-drive
+name: Fission fragment drive
+real: no
+age: 87
+says: split atoms push a ship
+
+@energy fusion-drive
+name: Fusion drive
+real: no
+age: 87
+says: fusion pushes a ship
+
+@energy antimatter-drive
+name: Antimatter drive
+real: no
+age: 93
+says: matter meets antimatter to push a ship
+
+@energy star-lifting-power
+name: Star lifting
+real: no
+age: 93
+says: matter and power drawn off a star
+
+@energy neutron-star-tap
+name: Neutron star tap
+real: no
+age: 93
+says: power from a dead star's spin
+
+@energy quasar-harvest
+name: Quasar harvest
+real: no
+age: 99
+says: power from a galaxy's heart
+
+@energy vacuum-decay-engine
+name: Vacuum engine
+real: no
+age: 99
+says: power from space itself
+
+@energy dark-matter-reactor
+name: Dark matter reactor
+real: no
+age: 99
+says: power from the unseen matter
+
+@energy planetary-core-tap
+name: Core tap
+real: no
+age: 87
+says: heat drawn from a world's core
+
+@energy gas-giant-scoop
+name: Gas giant scoop
+real: no
+age: 87
+says: fuel skimmed from a giant
+
+@energy ice-moon-fuel
+name: Ice moon fuel
+real: no
+age: 83
+says: water split into fuel on a moon
+
+@energy bio-luminescence
+name: Living light
+real: no
+age: 87
+says: light grown from living things
+
+@energy photosynthetic-cells
+name: Grown solar
+real: no
+age: 87
+says: power grown like leaves
+
+@energy soul-power
+name: Soul power
+real: no
+age: 99
+says: what a god holds, spent as power
+
+@energy compressed-air
+name: Compressed air
+real: yes
+age: 58
+says: power stored in squeezed air
