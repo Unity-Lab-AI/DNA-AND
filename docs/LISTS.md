@@ -250,7 +250,7 @@ On top of the 100 categories, these also get a top 100 each: "every thing blows 
 | 100 grouping steps, 100 ways species mix | `docs/wiki/groups-and-flocking.md` |
 | 100 planet templates | `docs/wiki/planets-and-templates.md` |
 | 100 space objects, 100-cell world matrix, 100-step travel ladder, 100 space resources, 100 kinds of colony | `docs/wiki/space-and-dyson-spheres.md` |
-| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md`; seeds in `content/game/synthetic-kinds.dnat` (31), `machine-goals.dnat` (25), `machine-powers.dnat` (14), `synthetic-tech.dnat` (20) |
+| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md`; seeds in `content/game/synthetic-kinds.dnat` (31), `machine-goals.dnat` (25), `machine-powers.dnat` (32), `synthetic-tech.dnat` (40) |
 | 100 glossary terms | `docs/wiki/glossary.md` |
 | 100 FAQ questions | `docs/wiki/faq.md` |
 

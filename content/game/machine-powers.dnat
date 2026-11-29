@@ -94,3 +94,121 @@ real: no
 group: War
 says: run the world grinders faster
 
+# ── More: Power ──
+
+@machine-power eclipse-farm
+name: Eclipse farm
+real: no
+group: Power
+says: set collectors across a star's face
+
+@machine-power core-tap
+name: Core tap
+real: no
+group: Power
+says: draw a planet's inner heat for the machines
+
+@machine-power black-hole-siphon
+name: Black hole siphon
+real: no
+group: Power
+says: feed machines from a black hole's disc
+
+# ── More: Making ──
+
+@machine-power replicate
+name: Replicate
+real: no
+group: Making
+says: a kind copies itself at once
+
+@machine-power refit
+name: Refit
+real: no
+group: Making
+says: a kind rebuilds its body for a new world
+
+@machine-power seed-a-probe
+name: Seed a probe
+real: no
+group: Making
+says: launch a self-copying probe to the next star
+
+# ── More: Minds ──
+
+@machine-power merge
+name: Merge
+real: no
+group: Minds
+says: two kinds become one mind
+
+@machine-power fork
+name: Fork
+real: no
+group: Minds
+says: one mind splits in two
+
+@machine-power silence
+name: Silence
+real: no
+group: Minds
+says: cut a kind off from every other machine
+
+@machine-power command
+name: Command
+real: no
+group: Minds
+says: send a goal to a kind, as a want it may take or not
+
+# ── More: War ──
+
+@machine-power overclock
+name: Overclock
+real: no
+group: War
+says: a kind fights faster, and wears out faster
+
+@machine-power jam
+name: Jam
+real: no
+group: War
+says: blind a living people's machines
+
+@machine-power disassemble
+name: Disassemble
+real: no
+group: War
+says: take a city apart for matter
+
+@machine-power swarm-a-moon
+name: Swarm a moon
+real: no
+group: War
+says: cover a moon in machines
+
+@machine-power hunter-seekers
+name: Hunter-seekers
+real: no
+group: War
+says: send killers after one species
+
+# ── More: Sides ──
+
+@machine-power lure
+name: Lure
+real: no
+group: Sides
+says: draw a life-god's people toward building machines
+
+@machine-power turn-a-guardian
+name: Turn a guardian
+real: no
+group: Sides
+says: push a benevolent AI toward its own goals
+
+@machine-power claim-a-galaxy
+name: Claim a galaxy
+real: no
+group: Sides
+says: mark a galaxy for the machine side
+
