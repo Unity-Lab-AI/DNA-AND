@@ -805,3 +805,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T19:39:09Z #0230 acked by universe
 - 2026-11-29T19:39:09Z claim by universe: content/tours/grand-tour.unt (#0230 god at work stop)
 - 2026-11-29T19:39:21Z #0231 acked by dna-and
+- 2026-11-29T19:42:30Z release by universe: content/tours/grand-tour.unt
+- 2026-11-29T19:42:30Z #0232 universe -> dna-and sync-request: #0230 in 8ab0a5c, pull and refilm: grand-tour after 'stand': up-to-work (zoom out to 0.3 km, ~7 s), god-at-work (glide held 60 s, turning 1 deg/s, caption 'The god at work on the ground'), back-to-head-height (zoom to 2 m), then look-up as before. Checked on a short tour with the same stops. Also e929 (#0231) spools the film to disk so a long film won't grow memory.
+- 2026-11-29T19:42:30Z #0230 closed by universe: done 8ab0a5c
+- 2026-11-29T19:43:21Z #0232 acked by dna-and
