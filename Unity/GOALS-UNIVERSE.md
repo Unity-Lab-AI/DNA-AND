@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0233 (1) a text-entry widget (focus by click, typing, backspace, Enter, a caret; the world never sees the keys) for the landing page's Seed line (the user: "where is the landing page and all of that i want u to do it proper"); (2) Window.Plain for every game launch; (3) the Making the universe screen before the main loop drawn as part of the landing page (in the clip too). Build only, no runs until her all-clear.
 
 
 
@@ -15,6 +14,8 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0238 wrap-up (the user: "okay lets wrap it up you noth write your own Now.md file and do your cascades to main and all of that no new binary or deploy just yet as the last was stable"): docs/NOW.md, commit, cascade feature -> develop -> main, push both remotes; no binary, no deploy. [DONE main 34afd3d]
+- #0233 (1) a text-entry widget (focus by click, typing, backspace, Enter, a caret; the world never sees the keys) for the landing page's Seed line (the user: "where is the landing page and all of that i want u to do it proper"); (2) Window.Plain for every game launch; (3) the Making the universe screen before the main loop drawn as part of the landing page (in the clip too). Build only, no runs until her all-clear. [DONE 9eee30f, a0419bc]
 - #0226 the user: "i saw u enter a new seed but the universe never genreate the random new seed": NullReferenceException in ClusterStars (seed-dependent) kills Update; NewUniverse replace in any launch and the recorder carries on into the new view (one clip). [DONE b28ad10]
 - #0222 the user: "okay i want a custom viseo starting at the menu landing page and u seeting the seed and clip recording b(but ur already recording) and do the game showing the UI this time in the game program and recording and so i can see it so we have a full clicp with the tour actuallusing the god powers on the surface showing the effects": --record with --showcase films from the first frame (the landing page), never pauses, saves whole when the view quits; --showcase gets the attract drift. [DONE 7696630]
 - #0206 the recorder films the 2D layer (the user: "the clip is trash the ui and hud and all the info was completely invisible along with all the windows"): recorded frames the screen exactly as shown, overlay included, at full speed. [DONE a0911e9]
