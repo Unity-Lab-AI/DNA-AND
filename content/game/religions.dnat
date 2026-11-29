@@ -1,0 +1,176 @@
+# DNA-AND content · religions and beliefs (beside the 20 in society.dnat; real faiths as kinds, never named, so no people's faith is the game's) (list 75)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history and anthropology of religion (animism to the world faiths and after).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The first beliefs ──
+
+@belief totemism
+name: Totemism
+real: yes
+age: 12
+says: each clan descends from an animal or plant
+
+@belief ancestor-spirits
+name: Ancestor spirits
+real: yes
+age: 12
+says: the dead watch over the living
+
+@belief fertility-cult
+name: Fertility cult
+real: yes
+age: 14
+says: rites for the rain, the soil and children
+
+@belief sky-father-earth-mother
+name: Sky father, earth mother
+real: yes
+age: 14
+says: the sky and the ground as the first gods
+
+@belief sun-worship
+name: Sun worship
+real: yes
+age: 28
+says: the sun as the giver of life
+
+@belief moon-worship
+name: Moon worship
+real: yes
+age: 28
+says: the moon's phases as a god's face
+
+# ── Gods of cities and kingdoms ──
+
+@belief city-gods
+name: City gods
+real: yes
+age: 23
+says: each city with its own god and temple
+
+@belief a-pantheon
+name: A pantheon
+real: yes
+age: 26
+says: many gods, each with a realm
+
+@belief god-kings
+name: God-kings
+real: yes
+age: 26
+says: the ruler as a living god
+
+@belief the-afterlife-judged
+name: The afterlife judged
+real: yes
+age: 31
+says: the dead weighed for their deeds
+
+@belief oracles
+name: Oracles
+real: yes
+age: 35
+says: gods who answer through a seer
+
+# ── The great faiths (as kinds, never named) ──
+
+@belief one-god
+name: One god
+real: yes
+age: 33
+says: a single god over everything
+
+@belief two-powers
+name: Two powers
+real: yes
+age: 33
+says: a good and an evil god in struggle
+
+@belief rebirth-and-release
+name: Rebirth and release
+real: yes
+age: 35
+says: lives repeated until the soul is freed
+
+@belief the-way-of-balance
+name: The way of balance
+real: yes
+age: 35
+says: harmony with the order of the world
+
+@belief a-holy-book
+name: A holy book
+real: yes
+age: 33
+says: a faith fixed in writing
+
+@belief prophets
+name: Prophets
+real: yes
+age: 33
+says: messengers who carry a god's word
+
+@belief monks-and-nuns
+name: Monks and nuns
+real: yes
+age: 43
+says: lives given wholly to a faith
+
+@belief saints
+name: Saints
+real: yes
+age: 43
+says: the holy dead who still help
+
+@belief mysticism
+name: Mysticism
+real: yes
+age: 46
+says: the god known directly, inwardly
+
+# ── Later beliefs ──
+
+@belief reform
+name: Reform
+real: yes
+age: 53
+says: a faith split to purify itself
+
+@belief deism
+name: Deism
+real: yes
+age: 60
+says: a maker who set the world going and left it
+
+@belief humanism
+name: Humanism
+real: yes
+age: 60
+says: meaning found in people, not gods
+
+@belief cults-of-the-leader
+name: Cults of the leader
+real: yes
+age: 76
+says: a ruler worshipped as more than human
+
+@belief new-faiths
+name: New faiths
+real: yes
+age: 79
+says: religions born in the modern age
+
+@belief faith-in-machines
+name: Faith in machines
+real: no
+age: 87
+says: the thinking machines worshipped or feared as gods
+
+@belief worship-of-the-god
+name: Worship of the god
+real: no
+when: once a thinking species notices the god (omens, miracles)
+says: the player, seen and named: a faith in you, by the omens and miracles you send
+
