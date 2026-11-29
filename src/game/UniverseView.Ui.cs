@@ -75,7 +75,10 @@ namespace DnaAnd.Shell
             float sc = GodLook.S;
             // its place at the real screen's scale; a line being dragged keeps where the mouse put it until it is let go
             if (!(Draggable && MouseHeld()) || !Snaps) { OffsetX = _bx * sc; OffsetY = _by * sc; }
-            _now = s; Width = _bw > 0 ? _bw * sc : ui.Measure(s, _bs * sc) + 16 * sc; Height = (_bs + 8) * sc;
+            Width = _bw > 0 ? _bw * sc : ui.Measure(s, _bs * sc) + 16 * sc; Height = (_bs + 8) * sc;
+            if (_bw > 0 && s.Length > 4 && ui.Measure(s, _bs * sc) * 1.15f > Width - 16 * sc)   // (too long for its place: cut, never spilling past its panel)
+            { int n = s.Length; while (n > 4 && ui.Measure(s.Substring(0, n), _bs * sc) * 1.15f > Width - 30 * sc) n--; s = s.Substring(0, n).TrimEnd() + "..."; }
+            _now = s;
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
@@ -129,6 +132,7 @@ namespace DnaAnd.Shell
         private readonly GodPanel[] _bars = new GodPanel[Bars];
         private readonly List<string>[] _barSlots = { new List<string>(), new List<string>(), new List<string>() };
         private bool BarOpen(int b) { return Game.StageReached >= b * 30; }
+        private int OpenBars() { int n = 0; for (int b = 0; b < Bars; b++) if (BarOpen(b)) n++; return n; }
         /// <summary>The power the god has picked from a toolbar (its id), or null.</summary>
         public string PickedPower { get; private set; }
         private string LayoutPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "layout.txt"); } }
@@ -141,82 +145,90 @@ namespace DnaAnd.Shell
         private void AddGameUi()
         {
             GodLine.MouseHeld = () => Ui.Holding;
-            // the HUD in its own panel
-            _hudPanel = Ui.Add(new GodPanel { Id = "hud", Title = "", Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 16, OffsetY = 16, Width = 560, Height = 8, Draggable = true });
-            float y = 8;
-            Func<string, Func<string>, GodLine> row = (id, src) => { var l = _hudPanel.Add(new GodLine { Id = id, Source = src, OffsetX = 4, OffsetY = y, Width = 552, SizePx = 20 }); y += 30; return l; };
-            row("hud.level", () => "Instruments: level " + InstrumentLevel + (SlotsOpen < BarSlots ? " (more open at stage " + (InstrumentLevel * 10) + ")" : ""));
-            row("hud.where", () => "Where: " + Title);
-            row("hud.time", () => "Time: " + Big(World.Years) + " years");
-            row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
-            row("hud.life", LifeHere);
-            row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
-            row("hud.picked", () => PickedPower == null ? "Power: none (drag one onto a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : IsMachinePower(PickedPower) ? ", " + Big(_machineCost[PickedPower.Substring(3)]) + " power from their stars" : ", " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"));
-            // area and strength, each set a step at a time
-            Action<string, Func<string>, Action, Action> knob = (id, src, less, more) =>
-            {
-                _hudPanel.Add(new GodLine { Id = id, Source = src, OffsetX = 4, OffsetY = y, Width = 420, SizePx = 20 });
-                var a = _hudPanel.Add(new GodLine { Source = () => " -", OffsetX = 430, OffsetY = y, Width = 58 }); a.Clicked = w => less();
-                var b = _hudPanel.Add(new GodLine { Source = () => " +", OffsetX = 494, OffsetY = y, Width = 58 }); b.Clicked = w => more();
-                y += 30;
-            };
-            knob("hud.area", () => "Area: " + _area + " of " + Powers.MaxStep, () => _area = Math.Max(1, _area - 1), () => _area = Math.Min(Powers.MaxStep, _area + 1));
-            knob("hud.strength", () => "Strength: " + _strength + " of " + Powers.MaxStep, () => _strength = Math.Max(1, _strength - 1), () => _strength = Math.Min(Powers.MaxStep, _strength + 1));
-            row("hud.cast", () => LastCast ?? "");
-            _hudPanel.Height = y + 6;
+            var TL = DnaAnd.Platform.Anchor.TopLeft; var T = DnaAnd.Platform.Anchor.Top; var TR = DnaAnd.Platform.Anchor.TopRight;
+            var BL = DnaAnd.Platform.Anchor.BottomLeft; var B = DnaAnd.Platform.Anchor.Bottom;
 
-            // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 7 * 186 + 12, Height = 40, Draggable = true });
-            float x = 6;
-            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 182 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 186; };
-            toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki); toggle("Codex", () => _codex); toggle("Stats", () => _readoutPanels.Find(r => r.Id == "readout.stats") ?? (Widget)_wiki);
+            // ── the strip (top middle): only what a god needs at a glance ──
+            _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 92, Draggable = true });
+            _hudPanel.Add(new GodLine { Id = "hud.main", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     Stage " + Game.StageReached + StageName() + "     " + Big(World.Years) + " years", OffsetX = 12, OffsetY = 8, Width = 936, SizePx = 22 });
+            _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => Title, OffsetX = 12, OffsetY = 38, Width = 936, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 12, OffsetY = 62, Width = 936, SizePx = 16, Dim = true });
 
-            // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
-            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 72, Width = 420, Height = 620, Draggable = true });
+            // ── the menu: one button, everything else inside it ──
+            var menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
+            var menuLabel = menuButton.Add(new GodLine { Source = () => _menu != null && _menu.Visible ? "CLOSE" : "MENU", OffsetX = 10, OffsetY = 10, Width = 150, SizePx = 22 });
+            _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false });
+            menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
+            float my = 34;
+            Action<string, Func<string>, Action> item = (id, label, act) => { var l = _menu.Add(new GodLine { Id = "menu." + id, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            item("journal", () => Open(_journal) + "Journal: the powers", () => Drawer(_journal));
+            item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
+            item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
+            item("settings", () => Open(_settings) + "Settings", () => Drawer(_settings));
+            item("bars", () => Open(_bars[0]) + "Toolbars and the hand", () => { _bars[0].Visible = !_bars[0].Visible; _hand.Visible = _bars[0].Visible; RebuildBar(); });
+            item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
+            item("stats", () => Open(_readoutPanels.Find(r => r.Id == "readout.stats")) + "Frame and machine stats", () => { var s = _readoutPanels.Find(r => r.Id == "readout.stats"); if (s != null) s.Visible = !s.Visible; });
+            _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
+            _menu.Height = my + 40;
+
+            // ── the drawer (right): the journal, the codex or the settings, one at a time; the wiki beside it ──
+            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false });
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
-            // the wiki: what the power or tool clicked in the journal is, from its own content
-            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -452, OffsetY = 72, Width = 440, Height = 12 * 28 + 44, Draggable = true });
+            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false });
             for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
             BuildJournal(0);
-            // the codex: every list of the game's content (the old lists, in the god's screen), a list's entries, an entry in the wiki
-            _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 16, OffsetY = 360, Width = 440, Height = 560, Draggable = true, Visible = false });
+            _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 4 * 32, Draggable = true, Visible = false });
 
-            // the toolbar: slots filled by dragging powers onto it
+            // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
+            _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
+            _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) ? "   free" : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
+            _hand.Add(new GodLine { Id = "hand.cast", Source = () => LastCast ?? "", OffsetX = 10, OffsetY = 34, Width = 560, SizePx = 14, Dim = true });
+            Action<float, Func<string>, Action, Action> knob = (x, src, less, more) =>
+            {
+                _hand.Add(new GodLine { Source = src, OffsetX = x, OffsetY = 18, Width = 176, SizePx = 18 });
+                var a = _hand.Add(new GodLine { Source = () => " -", OffsetX = x + 178, OffsetY = 18, Width = 40, SizePx = 18 }); a.Clicked = w => less();
+                var b = _hand.Add(new GodLine { Source = () => " +", OffsetX = x + 222, OffsetY = 18, Width = 40, SizePx = 18 }); b.Clicked = w => more();
+            };
+            knob(520, () => "Area " + _area, () => _area = Math.Max(1, _area - 1), () => _area = Math.Min(Powers.MaxStep, _area + 1));
+            knob(780, () => "Strength " + _strength, () => _strength = Math.Max(1, _strength - 1), () => _strength = Math.Min(Powers.MaxStep, _strength + 1));
+
+            // ── the toolbars (bottom middle), stacked ──
             for (int b = 0; b < Bars; b++)
             {
                 int bi = b;
-                var bar = _bars[b] = Ui.Add(new GodPanel { Id = b == 0 ? "bar" : "bar" + (b + 1), Title = "", Anchor = DnaAnd.Platform.Anchor.Bottom, OffsetX = 0, OffsetY = -16 - b * 52, Width = BarSlots * 124 + 12, Height = 44, Draggable = true });
+                var bar = _bars[b] = Ui.Add(new GodPanel { Id = b == 0 ? "bar" : "bar" + (b + 1), Title = "", Anchor = B, OffsetX = 0, OffsetY = -16 - b * 52, Width = BarSlots * 104 + 12, Height = 44, Draggable = true });
                 bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
                 bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) AddSlot(bi, l.Tag.Substring(6)); else if (l.Tag.StartsWith("slot:")) MoveSlot(l, bi); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; };
             }
-            // settings: each panel's see-through amount, a step at a time
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 420, Height = 40 + 4 * 32, Draggable = true, Visible = false });
+
+            // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;
             foreach (var target in new GodPanel[] { _hudPanel, _journal, _bars[0] })
             {
-                var t = target; string name = t.Id == "hud" ? "HUD" : t.Id == "journal" ? "Journal" : "Toolbar";
-                _settings.Add(new GodLine { Source = () => name + ": " + (int)Math.Round(t.Alpha * 100) + "% seen", OffsetX = 8, OffsetY = sy, Width = 280 });
-                var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 296, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); SaveLayout(); };
-                var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 354, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); SaveLayout(); };
+                var t = target; string name = t.Id == "hud" ? "The strip" : t.Id == "journal" ? "The drawer" : "The toolbars";
+                _settings.Add(new GodLine { Source = () => name + ": " + (int)Math.Round(t.Alpha * 100) + "% seen", OffsetX = 8, OffsetY = sy, Width = 300 });
+                var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); if (t == _journal) _codex.Alpha = _settings.Alpha = t.Alpha; SaveLayout(); };
+                var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); if (t == _journal) _codex.Alpha = _settings.Alpha = t.Alpha; SaveLayout(); };
                 sy += 32;
             }
-            // every text the view used to draw itself now lives in its own god panel (the creator's words: "not leave all the tour stuff
-            // platered across the screen unable to see anthing double layered shit")
+
+            // ── the view's readouts, each in its own place, none over another ──
             OwnTexts = false;
-            var places = new Dictionary<string, float[]> { { "stats", new float[] { 6, 16, -400 } }, { "scale", new float[] { 8, -16, -16 } }, { "where", new float[] { 0, 16, 330 } },
-                { "tour", new float[] { 1, 0, 16 } }, { "making", new float[] { 4, 0, 0 } }, { "picked", new float[] { 3, 16, 0 } }, { "note", new float[] { 1, 0, 120 } } };
-            DnaAnd.Platform.Anchor[] anchors = { DnaAnd.Platform.Anchor.TopLeft, DnaAnd.Platform.Anchor.Top, DnaAnd.Platform.Anchor.TopRight, DnaAnd.Platform.Anchor.Left, DnaAnd.Platform.Anchor.Centre, DnaAnd.Platform.Anchor.Right, DnaAnd.Platform.Anchor.BottomLeft, DnaAnd.Platform.Anchor.Bottom, DnaAnd.Platform.Anchor.BottomRight };
+            var places = new Dictionary<string, object[]> { { "tour", new object[] { T, 0f, 116f } }, { "making", new object[] { DnaAnd.Platform.Anchor.Centre, 0f, 0f } }, { "note", new object[] { T, 0f, 200f } },
+                { "picked", new object[] { DnaAnd.Platform.Anchor.Left, 16f, 0f } }, { "scale", new object[] { DnaAnd.Platform.Anchor.TopRight, -16f, 12f } }, { "stats", new object[] { BL, 16f, -360f } }, { "where", new object[] { TL, 16f, 600f } } };
             foreach (var ro in Readouts)
             {
-                float[] at; if (!places.TryGetValue(ro.Id, out at)) at = new float[] { 3, 16, 0 };
-                var rp = AddReadout(ro.Id, (ro.Title ?? ro.Id).ToUpperInvariant(), ro.Text, anchors[(int)at[0]], at[1], at[2]);
-                if (ro.Id == "stats") rp.Visible = false;                         // (the frame and machine readings: shown only when asked for)
+                object[] at; if (!places.TryGetValue(ro.Id, out at)) at = new object[] { BL, 16f, -200f };
+                var rp = AddReadout(ro.Id, (ro.Title ?? ro.Id).ToUpperInvariant(), ro.Text, (DnaAnd.Platform.Anchor)at[0], (float)at[1], (float)at[2]);
+                if (ro.Id == "stats" || ro.Id == "where") rp.Visible = false;   // (stats behind the menu; where is in the strip)
             }
-            var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 404 });
-            var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, toggles }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
+
+            var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
+            var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
             BuildJournal(0);                                                   // (again, with the layout's filter)
@@ -224,7 +236,18 @@ namespace DnaAnd.Shell
             foreach (var bar in _bars) bar.Moved = SaveLayout;
             World.Events.Hear("player.sided", e => BuildJournal(0));
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
-            _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = toggles.Moved = _settings.Moved = SaveLayout;
+            _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
+        }
+
+        private GodPanel _menu, _hand;
+        private static string Open(Widget w) { return w != null && w.Visible ? "> " : "   "; }
+        private string StageName() { var s = Game.Milestones.StageInfo(Game.StageReached); return s != null ? ": " + s.Name : ""; }
+        // the drawer holds one panel at a time: opening one closes the others
+        private void Drawer(GodPanel p)
+        {
+            bool open = !p.Visible;
+            foreach (var d in new[] { _journal, _codex, _settings }) d.Visible = false;
+            p.Visible = open;
         }
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
@@ -289,13 +312,14 @@ namespace DnaAnd.Shell
                 var bar = _bars[b];
                 foreach (var c in new List<Widget>(bar.Children)) bar.Remove(c);
                 if (b > 0) bar.Visible = _bars[0].Visible && BarOpen(b);
+                if (_hand != null) _hand.SetBase(0, -16 - OpenBars() * 52);   // (the hand sits just above the open toolbars)
                 for (int i = 0; i < BarSlots; i++)
                 {
-                    float x = 6 + i * 124;
-                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Source = () => "stage " + at, OffsetX = x, OffsetY = 6, Width = 118, SizePx = 14, Dim = true }); continue; }
-                    if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 118, Dim = true }); continue; }
+                    float x = 6 + i * 104;
+                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Source = () => "at " + at, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 14, Dim = true }); continue; }
+                    if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 100, Dim = true }); continue; }
                     string pid = _barSlots[b][i];
-                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 118, SizePx = 16, Draggable = true, Snaps = true });
+                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), OffsetX = x, OffsetY = 6, Width = 100, SizePx = 15, Draggable = true, Snaps = true });
                     sl.HomeX = sl.OffsetX; sl.HomeY = sl.OffsetY;
                     sl.Clicked = w => { PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); };
                 }
@@ -402,7 +426,7 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex }; all.AddRange(_bars); all.AddRange(_readoutPanels);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex, _hand }; all.AddRange(_bars); all.AddRange(_readoutPanels);
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
@@ -422,7 +446,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "codex" ? _codex : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "codex" ? _codex : f[1] == "hand" ? _hand : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
