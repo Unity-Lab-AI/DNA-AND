@@ -17,7 +17,7 @@ namespace DnaAnd.Shell
         public LifeSims Life { get; private set; }
 
         /// <summary>A show run (--godmode): the god with every power, casting through the tour.</summary>
-        public static readonly bool ShowGod = Array.IndexOf(Environment.GetCommandLineArgs(), "--godmode") >= 0 || Showcase;
+        public static readonly bool ShowGod = Array.IndexOf(Environment.GetCommandLineArgs(), "--godmode") >= 0 || Array.IndexOf(Environment.GetCommandLineArgs(), "--showcase") >= 0;
         /// <summary>The showcase film (--showcase): from the landing page (the seed set, a new universe begun) through the whole tour, the god casting on the surface.</summary>
         public static readonly bool Showcase = Array.IndexOf(Environment.GetCommandLineArgs(), "--showcase") >= 0;
 
