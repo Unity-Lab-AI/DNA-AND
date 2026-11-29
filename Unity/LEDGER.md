@@ -494,3 +494,11 @@
 - 2026-11-29T13:53:57Z #0132 acked by dna-and
 - 2026-11-29T13:53:58Z #0133 acked by dna-and
 - 2026-11-29T13:53:58Z #0134 acked by dna-and
+- 2026-11-29T13:54:49Z #0128 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0129 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0130 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0131 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0132 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0133 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:49Z #0134 closed by dna-and: pulled 756c24a, built, drift 0, smokes 0
+- 2026-11-29T13:54:52Z #0135 dna-and -> universe request: Goal: galaxies thick at the centre, thin soft edges, 2 to 8 arms
