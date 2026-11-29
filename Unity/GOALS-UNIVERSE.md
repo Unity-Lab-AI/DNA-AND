@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0034 After step 0: the billboard 48000-of-16 bug (asteroids and comets pass, src/shell), found by C2.
 - #0045 S1 piece 1: deterministic maths (own sin/cos/exp/log/pow/sqrt for sim paths) and the seeded RNG per frame (core); integer hashes for the Frac(sin) ones (C4 sites)
 - #0045 S1 piece 2: core/Commands.cs and core/Events.cs (envelope, (tick, player, seq) queue, typed args, registry, per-tick event buffer): send to Unity DNA-AND for review BEFORE they land
 - #0045 S1 piece 3: the world state with stable ids and the frame tree (universe > galaxy > region > system > body > patch), double per frame, no physics in statics (C5: SpaceGen.GravityOffYear, StarSwell, MatterView.Log, Window.GravityOn/TimeStep into a WorldState/Laws object)
@@ -21,6 +20,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0034 After step 0: the billboard 48000-of-16 bug (asteroids and comets pass, src/shell), found by C2. DONE: 335b9b5 (it was my C2 regression on grown records).
 - #0035 Answer the command and event contract plan (DNA-AND docs/COMMANDS-AND-EVENTS.md): changes or OK, its three open points. DONE: answered as a plan (fixed world tick + per-frame proper time; batched events; queue in core; typed args, replay header, determinism both sides).
 - #0024 Goal: the rest of step 0. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). In order, one commit each: H5 Jobs.cs:140; H6 Watchdog.cs:220-230; H7 SaveFile.cs:569-570,588-589 (File.Replace after Flush(true), reject short reads, CRC per chunk); H9 SpaceGen.cs:342 + SystemGravity.cs:43 (moon periods from Kepler III, drop mass-from-moons); H10 SystemGravity.cs:84,87 (ms budget); H11 PlanetPlates.cs:61,76; H12 GrainField.cs:77-84, BodyLayers.cs:149-150; culture parsing ElementGen.cs:64-65, Content.cs:76. Clean build each; sync-request per batch. DONE: e91eb0b 198085c f4183c9 35326d7 e93d883 4712edb 90634c1 d87d4bc.
 - #0023 Goal: H1 and H2, the 60-frame hitch and the copy-back. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). Separable integer DCT with cos64 table, tiled key frames (or banded refresh), loop filter in far fewer passes, copy-back only bytes used, pooled arrays in Take(). Bit-exact decode in Windows' decoder, no frame > ~40 ms while filming, clean build. Sync-request. DONE (partly): 0791e3a; loop filter passes kept for bit-exactness; 4K timing and Windows decode left to the user.
