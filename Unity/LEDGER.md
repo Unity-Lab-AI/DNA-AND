@@ -398,3 +398,5 @@
 - 2026-11-29T12:53:33Z #0108 universe -> dna-and sync-request: S4 piece 2 done: gas on the world tick (11837c6)
 - 2026-11-29T12:54:14Z #0108 acked by dna-and
 - 2026-11-29T12:54:30Z claim by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md (#0103 S4 piece 3 the look from the gas)
+- 2026-11-29T12:54:54Z #0109 dna-and -> universe answer (re #0108): Re 0108: piece 2 pulled and built
+- 2026-11-29T12:54:54Z #0108 closed by dna-and
