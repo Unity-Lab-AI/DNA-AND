@@ -232,6 +232,7 @@ namespace DnaAnd.Shell
         public const int Bars = 3;
         private readonly GodPanel[] _bars = new GodPanel[Bars];
         private readonly List<string>[] _barSlots = { new List<string>(), new List<string>(), new List<string>() };
+        private List<string> BarSlotsFor(int b) { return _barSlots[b]; }
         private bool BarOpen(int b) { return Game.StageReached >= b * 30; }
         private int OpenBars() { int n = 0; for (int b = 0; b < Bars; b++) if (BarOpen(b)) n++; return n; }
         /// <summary>The power the god has picked from a toolbar (its id), or null.</summary>
@@ -348,6 +349,7 @@ namespace DnaAnd.Shell
             var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
+            if (ShowGod) { Game.GodMode(); _barSlots[0].Clear(); foreach (var pw in new[] { "lightning", "reap", "bloom", "plague", "fire", "cure", "fertility", "blight" }) if (Game.Powers.Get(pw) != null || IsTool(pw)) _barSlots[0].Add(pw); }
             BuildJournal(0);                                                   // (again, with the layout's filter)
             RebuildBar();
             foreach (var bar in _bars) bar.Moved = SaveLayout;
@@ -557,6 +559,7 @@ namespace DnaAnd.Shell
         // ── the layout file: one panel or bar a line, plain text ──
         private void SaveLayout()
         {
+            if (ShowGod) return;                                                // (a show run never writes over the player's layout)
             try
             {
                 var lines = new List<string>();

@@ -17,6 +17,8 @@ namespace DnaAnd.Game
         public readonly Score Score;
         /// <summary>The furthest stage of life reached (1-100): it unlocks the powers. No timers (LAW 17): only advancing opens things.</summary>
         public int StageReached { get; private set; }
+        /// <summary>God mode, for a show run (--godmode): every stage open and a deep purse. Never in play, never saved over a real game.</summary>
+        public void GodMode() { StageReached = 100; Souls.Grant(1000000000000000L); }
         /// <summary>The side this god plays (docs/SYNTHETIC-MODEL.md 7): 0 life, 1 the machines. Set by player.side when imbalance asks.</summary>
         public int Side { get; private set; }
         /// <summary>A machine god's purse: power from their stars, a share of the energy the machines harvest (whole units, as souls are).</summary>

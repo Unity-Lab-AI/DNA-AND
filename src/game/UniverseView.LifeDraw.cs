@@ -18,6 +18,18 @@ namespace DnaAnd.Shell
         private ulong _sparkedFor;
         private ulong _spotsFor; private double[] _spotX, _spotY, _spotZ, _spotKm; private int _spotsDone;
 
+        // the show: in god mode the god casts the toolbar's powers in turn at the spot in view, a few seconds apart (a show run's
+        // pacing for the camera, not a clock in the game), lightning first so there is life to work on
+        private double _showNext; private int _showSlot;
+        private void GodShow(Frame world, PlanetLife life, double time)
+        {
+            if (time < _showNext) return; _showNext = time + 5;
+            if (life.Sparks == 0) { PickedPower = "lightning"; }
+            else { var slots = BarSlotsFor(0); if (slots.Count == 0) return; PickedPower = slots[_showSlot++ % slots.Count]; }
+            double x, y, z; CamFromPlanet(out x, out y, out z); double r = Math.Sqrt(x * x + y * y + z * z); if (r <= 0) return;
+            _area = 4; _strength = 8; CastAt(x / r, y / r, z / r);
+        }
+
         partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time)
         {
             if (world == null || Life == null) return;
@@ -33,6 +45,7 @@ namespace DnaAnd.Shell
                 return;
             }
             int n = PlanetLife.Regions * SpotsPerRegion;
+            if (ShowGod) GodShow(world, life, time);
             if (_spotsFor != world.Id || _spotX == null)
             {
                 // a new world: its spots, a little round each region's middle, fixed by its frame so they stay put

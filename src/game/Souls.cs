@@ -32,6 +32,8 @@ namespace DnaAnd.Game
 
         /// <summary>The god's purse, in millionths.</summary>
         public long Purse { get; private set; }
+        /// <summary>Souls given outright (a show run in god mode only; never in play).</summary>
+        public void Grant(long souls) { if (souls > 0) Purse += souls; }
         /// <summary>Everything ever paid in, in millionths (the leaderboard's "life harvested").</summary>
         public long Harvested { get; private set; }
         /// <summary>Deaths that paid nothing (murder), counted for the score's breakdown and the wiki.</summary>

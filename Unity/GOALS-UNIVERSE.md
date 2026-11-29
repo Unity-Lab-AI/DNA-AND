@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- (from the game's TODO, physics-dynamo, picked per #0189) "the field shapes auroras and radiation at the surface": auroras drawn over a world with a magnetic field (PlanetCore.Field): glowing curtains round its magnetic poles, on its night side, as strong as its field and its star's wind; none on a world without a field.
 
 
 
@@ -15,6 +14,8 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0193 the tour draws its own texts with OwnTexts off (the user's "double layered" complaint in tour mode): find why, fix. [CLOSED: not ours, #0196]
+- (from the game's TODO, physics-dynamo, picked per #0189) "the field shapes auroras and radiation at the surface": auroras drawn over a world with a magnetic field (PlanetCore.Field): glowing curtains round its magnetic poles, on its night side, as strong as its field and its star's wind; none on a world without a field. [DONE 8c795de]
 - #0187 our own icons for the god's screen: Ui2D.Icon(name, x, y, size, r,g,b,a), drawn from scratch, crisp at any size, thin lines and a little glow, for the power groups, the hand tools, the machine god groups and the menu's items. [DONE 9e91064]
 - #0176 a state-of-the-art 2D layer (the user's words: "and wtf is up with this ui its all 1990s bullshit thats not hightech and all the panels and cards over lap and shit and u have settings all across the top they dont need to be displayed constantyly u have to properly nest things dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game"): 1 our own smooth SDF font (upper/lower, digits, punctuation, light and bold, kerning, Measure exact); 2 rounded rectangles filled and outline; 3 gradients; 4 soft glow and drop shadow; 5 blur behind a panel; 6 lines of any width, filled circles and rings; 7 easing. API shape first; font first; 4K at 30 fps. [DONE 242e3e0 font, e50f77f shapes, 47b0de0 frost and ease]
 - #0177 test at full size: the user's words "and when u and unity universe test stop opening in 1/16size screens"; --smoke opens full size by default, the small window only behind a flag. [DONE 4e755ac]

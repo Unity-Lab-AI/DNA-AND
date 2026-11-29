@@ -16,6 +16,9 @@ namespace DnaAnd.Shell
         /// <summary>The life of every open world.</summary>
         public LifeSims Life { get; private set; }
 
+        /// <summary>A show run (--godmode): the god with every power, casting through the tour.</summary>
+        public static readonly bool ShowGod = Array.IndexOf(Environment.GetCommandLineArgs(), "--godmode") >= 0;
+
         partial void GameAttach()
         {
             Game = new GameState(World, _content, ZoomLog);
