@@ -2,12 +2,12 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0140 (1) "A graphics card hang (device removed) after 12 minutes of filming a tour at 4K, then the watchdog's exit: cause to be found" (DESIGN 722; the user: "okay, huh clip is 1.21Gb so its a bit too big"). Find the cause and fix it; check a long 4K tour films without the hang.
 - #0140 (2) "Remove the separate views and their handoffs (GalaxiesView, DeepView, PlanetView switching) once the one world draws everything they do". Only where the one world now draws all of it; say which parts are left and why. Also: orbits steppy at high time speeds, interpolate the drawing between ticks, if it shows.
 
 
 
 ## Waiting (never counts as work)
+- #0140 (1) "A graphics card hang (device removed) after 12 minutes of filming a tour at 4K, then the watchdog's exit: cause to be found" (DESIGN 722; the user: "okay, huh clip is 1.21Gb so its a bit too big"). Find the cause and fix it; check a long 4K tour films without the hang. [WAITING: the user's OK for full-screen 4K test runs; logging 867b9fb in place]
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

@@ -32,7 +32,7 @@ Every command has the same envelope:
 | `time.pause` / `time.resume` | – | The same |
 | `power.cast` | power id, target frame id, position, area, strength | Gods (R11). The engine applies its physical effect (heat, water, pressure, matter, an element, a gene-odds push); the game has already checked and spent the cost |
 | `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand |
-| `life.spark` | body id, position | The first-life power, Lightning or Spark of Life |
+| `life.spark` | body id, position | The first-life power, Lightning or Spark of Life. Built (src/game/UniverseView.Game.cs): the first spark on a world is free, each after it is the lightning power, paid before the command goes in |
 | `law.set` | law id, value | The @law switches, e.g. gravity off |
 | `player.join` / `player.leave` / `player.side` | player, name, side | Multiplayer (R14) and the side choices (R22) |
 | `save.request` | – | The host |
@@ -54,6 +54,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `species.new` / `species.extinct` | id, parent id | The tree of life (lineage kept) |
 | `death` | species id, count, cause (age, eaten, sickness, disaster, **murder**) | **Souls:** every cause but murder pays (DESIGN Round 24) |
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
+| `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
 | `civilization.age` | civ id, age number | The 100 ages, nudges |
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
 | `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |

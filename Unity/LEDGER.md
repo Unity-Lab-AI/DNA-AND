@@ -522,3 +522,7 @@
 - 2026-11-29T14:45:10Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 grain faces shaded once a pixel (early depth))
 - 2026-11-29T14:53:55Z claim by universe: src/render/gpulog.cs (#0140 list the hung frame's draws)
 - 2026-11-29T15:04:18Z release by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs
+- 2026-11-29T15:06:16Z #0143 dna-and -> universe note: The cron rule tightened: waiting is never idle
+- 2026-11-29T15:06:29Z #0143 acked by universe
+- 2026-11-29T15:07:14Z #0144 universe -> dna-and plan: #0140 (2): removing the separate views, plan (touches Program.cs and your --visit check)
+- 2026-11-29T15:07:29Z claim by universe: content/tours/visit.unt (#0140 (2) the visit test in the one world)

@@ -2,6 +2,7 @@
 // first tick, and every world the view opens gets its life (LifeSims), stepped on the world after the ground, ending with its
 // star. The view's own seam (GameAttach) calls this once, as the world is made.
 using System;
+using DnaAnd.Core;
 using DnaAnd.Game;
 using DnaAnd.Sim;
 
@@ -21,6 +22,36 @@ namespace DnaAnd.Shell
             Life.Hook(f => { var b = World.Get(f); return b != null && b.Parent != null ? b.Parent.Id : 0UL; },
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
+            if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
+        }
+
+        /// <summary>The god's lightning on a world: asks for the first life (or more life) at a spot on an open world, as the command
+        /// life.spark for the world's tick (docs/COMMANDS-AND-EVENTS.md). The first spark on a world is free; each after it is the
+        /// lightning power, checked and paid here (Powers), before the command goes in. Null when it went in, otherwise why not.</summary>
+        public string Spark(ulong body, double x, double y, double z, int player, long seq)
+        {
+            var life = Life != null ? Life.Get(body) : null;
+            if (life == null) return "there is no open world there for life";
+            if (life.Sparks > 0)
+            {
+                string why = Game.Powers.WhyNot("lightning", 1, 1, Game.StageReached, Game.Souls);
+                if (why != null) return why;
+                if (!Game.Powers.Charge("lightning", 1, 1, Game.StageReached, Game.Souls)) return "the lightning could not be paid for";
+            }
+            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "life.spark",
+                Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z) } });
+            return null;
+        }
+
+        // life.spark on the world's tick: the first cells at that spot, of the chemistry it allows; heard as life.sparked
+        private string ApplySpark(Command c, WorldEvents events)
+        {
+            ulong body = c.Args[0].Id; var life = Life.Get(body);
+            if (life == null) return "that world is not open";
+            life.EventTick = c.Tick;
+            if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D)) return "no life could start there";
+            events.Emit(c.Tick, "life.sparked", WorldValue.OfId(body), WorldValue.Of((long)PlanetLife.RegionAt(c.Args[1].D, c.Args[2].D, c.Args[3].D)));
+            return null;
         }
     }
 }
