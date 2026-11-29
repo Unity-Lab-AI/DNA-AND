@@ -1,7 +1,7 @@
 # Unity DNA-AND: state
 Updated: 2026-11-29
 Branch: feature/s4-waters-and-the-game (both remotes)   Last commit: c135502 The game's content: more transport and more foods and farming (lists 86,
-Now: content lists between your S4 pieces; pulling each S4 piece as it lands
+Now: synthetic life, next piece (modules from the synthetic tech lines, the 100 goals, assimilation); pulling each of your pieces as it lands (#0148 the 2D layer, #0150 the spot in power.applied)
 Done lately:
 - S1 and S5 pulled, built, merged to develop (64a38d6); your star-death catalogue in
 - Life moved to src/life (344861e); lineage kept, sums in a fixed order, a failed spread no longer skips speciation (b1ce446); the stage clock dropped, lines climb by their own new species (bb98aae)

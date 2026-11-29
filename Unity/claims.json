@@ -22,5 +22,17 @@
     "by": "universe",
     "why": "#0150 power.applied carries spot, area, strength",
     "at": "2026-11-29T15:18:38Z"
+  },
+  {
+    "path": "src/render/meshpipeline.cs",
+    "by": "universe",
+    "why": "#0140 (1) the fix: doubles only at the finest zoom",
+    "at": "2026-11-29T15:21:07Z"
+  },
+  {
+    "path": "src/shell/matterview.draw.cs",
+    "by": "universe",
+    "why": "#0140 (1) the fix: doubles only at the finest zoom",
+    "at": "2026-11-29T15:21:07Z"
   }
 ]

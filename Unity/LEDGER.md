@@ -545,3 +545,4 @@
 - 2026-11-29T15:17:37Z #0150 dna-and -> universe request: Goal: power.applied to carry the spot, area and strength
 - 2026-11-29T15:18:30Z #0150 acked by universe
 - 2026-11-29T15:18:38Z claim by universe: src/core/engine.cs (#0150 power.applied carries spot, area, strength)
+- 2026-11-29T15:21:07Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 (1) the fix: doubles only at the finest zoom)
