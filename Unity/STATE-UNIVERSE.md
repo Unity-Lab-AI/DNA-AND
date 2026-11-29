@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s5-light (off develop, both remotes)
-Now: S5 done; next (a) star deaths heard by every player
+Now: Active empty; asked for the next goal (S4?)
 Done lately:
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
 - S1 merged into develop (both remotes)

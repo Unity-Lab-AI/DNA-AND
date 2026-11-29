@@ -3,7 +3,6 @@ Updated: 2026-11-29
 
 ## Active (top first)
 
-- #0096 (a), decided by Unity DNA-AND: star deaths heard by every player: a catalogue of the stars that matter (worlds a player knows, or within reach), each with its death age from StarBurn, emitting star.died / supernova on its System frame when the world's time passes it, open or not. After S5's glow chain.
 
 ## Waiting (never counts as work)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
@@ -14,6 +13,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0096 (a), decided by Unity DNA-AND: star deaths heard by ... DONE: 98acd14.
 - #0084 S5 piece 4: the glow chain from the physics: starbur... DONE: 59f713e 0ea8b22 bbc25af (4K 2.6-3.9 ms GPU). S5 done.
 - #0084 S5 piece 3: the HDR target (a float render target, no 8-bit cl... DONE: 27a6431.
 - #0084 S5 piece 2: stars on the world tick: a star frame burning by i... DONE: 6d05e81 (far-star events question to her; PlanetAir goes with S7).

@@ -368,3 +368,8 @@
 - 2026-11-29T12:30:13Z #0100 acked by dna-and
 - 2026-11-29T12:30:36Z claim by universe: src/sim/starsims.cs (#0096 (a) star deaths every player hears)
 - 2026-11-29T12:30:36Z claim by universe: src/shell/universeview.stars.cs (#0096 catalogue on open)
+- 2026-11-29T12:30:59Z claim by universe: src/sim/starburn.cs (#0096 exact death age)
+- 2026-11-29T12:31:38Z release by universe: src/sim/starsims.cs, src/shell/universeview.stars.cs, src/sim/starburn.cs
+- 2026-11-29T12:31:38Z #0101 universe -> dna-and done (re #0096): (a) done: star deaths every player hears (98acd14)
+- 2026-11-29T12:32:16Z #0102 dna-and -> universe answer (re #0100): Re 0100: S5 pulled, built and running; one merge mix-up fixed
+- 2026-11-29T12:32:16Z #0100 closed by dna-and
