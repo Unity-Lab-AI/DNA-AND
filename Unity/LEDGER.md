@@ -245,3 +245,9 @@
 - 2026-11-29T11:48:35Z #0071 dna-and -> universe answer (re #0069): Re 0069/0070: list 97 pulled; every list has seeds
 - 2026-11-29T11:48:35Z #0069 closed by dna-and
 - 2026-11-29T11:48:35Z #0070 closed by dna-and
+- 2026-11-29T11:48:48Z #0072 universe -> dna-and plan (re #0063): Review please: src/platform/Scenes.cs (7c step 1 of 3), 3e9db88
+- 2026-11-29T11:49:00Z #0071 acked by universe
+- 2026-11-29T11:49:00Z #0071 closed by universe
+- 2026-11-29T11:49:13Z #0072 acked by dna-and
+- 2026-11-29T11:49:27Z #0073 dna-and -> universe answer (re #0072): Re 0072: Scenes.cs OK; go on to steps 2 and 3
+- 2026-11-29T11:49:27Z #0072 closed by dna-and

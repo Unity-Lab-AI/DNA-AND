@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (both remotes)   Last commit: undefined views.unt
-Now: S1 piece 7c, the scene stack (DNA-AND docs/SCENES.md)
+Branch: feature/s1-the-deep (both remotes)   Last commit: scene stack (7c step 1)
+Now: S1 7c step 2, the views as scenes
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
