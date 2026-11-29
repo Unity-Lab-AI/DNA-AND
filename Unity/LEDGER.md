@@ -347,3 +347,15 @@
 - 2026-11-29T12:22:13Z #0096 dna-and -> universe sync-done (re #0093): Synced: DNA-AND 9bf6574 (life out of Universe, your S5 2/3a), plus two lines to fix
 - 2026-11-29T12:22:13Z #0093 closed by dna-and
 - 2026-11-29T12:22:13Z #0094 closed by dna-and
+- 2026-11-29T12:22:22Z #0097 dna-and -> universe note: Correction: the rewording commit is fe920cb
+- 2026-11-29T12:22:37Z #0095 acked by dna-and
+- 2026-11-29T12:22:50Z #0098 dna-and -> universe note (re #0095): Re 0095: piece 3 was already in my last pull
+- 2026-11-29T12:22:50Z #0095 closed by dna-and
+- 2026-11-29T12:23:47Z #0096 acked by universe
+- 2026-11-29T12:23:47Z #0097 acked by universe
+- 2026-11-29T12:23:47Z #0098 acked by universe
+- 2026-11-29T12:24:32Z #0099 universe -> dna-and answer (re #0096): Re 0096: synced, life out of Universe (2cac19c); (a) taken
+- 2026-11-29T12:24:32Z #0096 closed by universe
+- 2026-11-29T12:24:32Z #0097 closed by universe
+- 2026-11-29T12:24:32Z #0098 closed by universe
+- 2026-11-29T12:25:20Z claim by universe: src/shell/universeview.draw.cs (#0084 S5 4c real brightness)

@@ -15,6 +15,7 @@ namespace DnaAnd.Sim
         public double Total;                    // how many there are on the whole planet (in crowds)
         public bool Extinct;
         public double Spoke = -1;               // when its line first reached communication (years), or -1
+        public int Steps;                       // how many new species its line has made since it reached its stage: its advancement
     }
 
     internal sealed class PlanetLife : IWorldLife
@@ -67,18 +68,19 @@ namespace DnaAnd.Sim
         public int TopStage { get; private set; }
         private const double Room = 200;          // how many crowds of life a region can hold
         private const int MaxPerRegion = 100;     // the 100 rule: up to 100 species groups in a region, each standing for many close real species
-        // Pacing: each stage takes about as long as it did on Earth, played over a set number of minutes, so a game reaches
-        // communication in about three hours and space in about four to six (starting values, to be balanced).
-        //                                     replicators  cells   many-celled  nerves  brains  big-brained  communication
-        public static readonly double[] StageYears   = { 200e6,      3.0e9,  100e6,       80e6,   500e6,  2e6,         0 };
-        public static readonly double[] StageMinutes = { 15,         40,     20,          20,     45,     30,          60 };
-        /// <summary>How fast time runs on this planet now: it follows the stage life has reached.</summary>
+        // No stage clock (LAW 17, DESIGN 775: "By advancement only"): a line climbs to the next stage only by advancing, when it has
+        // made this many new species since it reached its own stage, never because time passed. Starting values, to be balanced.
+        //                                     replicators  cells  many-celled  nerves  brains  big-brained  communication
+        public static readonly int[] StageSteps = { 12,          40,    16,          16,     30,     10,          0 };
         /// <summary>After communication, an intelligent species goes step by step: it lives wild on the land, then forms tribes,
-        /// then villages, towns and cities, then goes into space. Each step takes an even share of that stage's play time.</summary>
+        /// then villages, towns and cities, then goes into space. Each step comes with its line's own advancing (new species made
+        /// since it began to speak), never with time.</summary>
         public static readonly string[] CivSteps = { "living wild on the land", "tribes", "villages", "towns", "cities", "into space" };
-        public static double CivStepYears { get { return 50.0 * StageMinutes[StageMinutes.Length - 1] * 60 / CivSteps.Length; } }
-        public int CivStep(Species s) { return s.Spoke < 0 ? 0 : (int)Math.Min(CivSteps.Length - 1, Math.Max(0, (Years - s.Spoke) / CivStepYears)); }
-        public double YearsPerSecond { get { int s = TopStage; return s < StageNames.Length - 1 ? StageYears[s] / (StageMinutes[s] * 60) : 50; } }
+        public const int StepsPerCivStep = 4;
+        public int CivStep(Species s) { return s.Spoke < 0 ? 0 : Math.Min(CivSteps.Length - 1, s.Steps / StepsPerCivStep); }
+        /// <summary>The planet's base time speed (years each real second at the first of the player's speeds): the player picks the
+        /// speed; it is never stretched to fit a stage (DESIGN 775). A starting value, to be balanced.</summary>
+        public double YearsPerSecond { get { return 1e6; } }
         private double _stageReached;                // when the planet's current top stage was first reached
 
         /// <summary>Builds the regions from the planet's own ground: how warm, how wet (sea or land) and how lit each one is.</summary>
@@ -199,11 +201,12 @@ namespace DnaAnd.Sim
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);
                         // now and then a lineage climbs one step up the ladder of life; never skipping a step
-                        if (g.Stage == TopStage && g.Stage < StageNames.Length - 1 && Years - _stageReached > StageYears[TopStage] && _rng.NextDouble() < 0.2)
-                        { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; }
+                        int steps = sp.Steps + 1;                                         // this new species is one more step of its line
+                        if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)
+                        { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; steps = 0; }   // a climb starts the count again
                         g.R = Math.Max(0.1f, Math.Min(1, sp.G.R + _rng.Range(-0.2f, 0.2f))); g.G = Math.Max(0.1f, Math.Min(1, sp.G.G + _rng.Range(-0.2f, 0.2f))); g.B = Math.Max(0.1f, Math.Min(1, sp.G.B + _rng.Range(-0.2f, 0.2f)));
                         int nid = _nextId++;
-                        All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = g, Born = Years, Spoke = sp.G.Stage >= StageNames.Length - 1 ? sp.Spoke : g.Stage >= StageNames.Length - 1 ? Years : -1 });
+                        All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = g, Born = Years, Steps = steps, Spoke = sp.G.Stage >= StageNames.Length - 1 ? sp.Spoke : g.Stage >= StageNames.Length - 1 ? Years : -1 });
                         add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(i, new KeyValuePair<int, double>(nid, n * 0.1)));
                     }
                 }
@@ -261,7 +264,7 @@ namespace DnaAnd.Sim
             o.Write(All.Count);
             foreach (var sp in All.Values)
             {
-                o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Total); o.Write(sp.Spoke);
+                o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Total); o.Write(sp.Spoke); o.Write(sp.Steps);
                 SaveFile.WriteFields(o, sp.G);
             }
             o.Write(_cells.Length);
@@ -269,13 +272,13 @@ namespace DnaAnd.Sim
             o.Write(Extinct.Count);
             foreach (var sp in Extinct.Values) { o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Spoke); SaveFile.WriteFields(o, sp.G); }
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 2, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 3, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 2) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 3) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -284,6 +287,7 @@ namespace DnaAnd.Sim
             for (int i = 0; i < n; i++)
             {
                 var sp = new Species { Id = r.ReadInt32(), Parent = r.ReadInt32(), Root = r.ReadInt32(), Born = r.ReadDouble(), Total = r.ReadDouble(), Spoke = r.ReadDouble() };
+                if (c.Version >= 3) sp.Steps = r.ReadInt32();
                 sp.G = SaveFile.ReadFields<Genome>(r);
                 All[sp.Id] = sp;
             }

@@ -2,10 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps.
+- #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps. PROGRESS: 4a bloom 59f713e; next 4c stars by real brightness, 4b starburst streaks, 4d 4K 30 fps check.
+
+- #0096 (a), decided by Unity DNA-AND: star deaths heard by every player: a catalogue of the stars that matter (worlds a player knows, or within reach), each with its death age from StarBurn, emitting star.died / supernova on its System frame when the world's time passes it, open or not. After S5's glow chain.
 
 ## Waiting (never counts as work)
-- The life move's sync (her move + sync change), then commit "Synced from DNA-AND".
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
