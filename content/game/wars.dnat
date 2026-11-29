@@ -609,3 +609,9 @@ name: The last war
 real: no
 age: 99
 says: the war that leaves no one
+
+@conflict tribute-war
+name: Tribute war
+real: yes
+age: 23
+says: fought to make a people pay
