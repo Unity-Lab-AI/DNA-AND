@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/s1-the-deep (both remotes)   Last commit: 8e0c155 piece 1b
-Now: S1 piece 7a, the life seam (PlanetRegions, IWorldLife); 7b/7c wait on #0062
+Branch: feature/s1-the-deep (both remotes)   Last commit: 7ac247b the life seam
+Now: S1 piece 7b (one world through Program.cs), then 7c (scene stack per docs/SCENES.md)
 Done lately:
 - step 0 merged to develop 2e31988 (both remotes)
 - 6af24db S1 piece 1a DetMath (deterministic maths, hashes)
@@ -24,5 +24,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: answer to #0062 (piece 7 plan)
+Waiting on dna-and: pull of 7ac247b
 Heads-up for dna-and: none

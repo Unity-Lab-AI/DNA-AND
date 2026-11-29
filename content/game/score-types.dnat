@@ -1,0 +1,69 @@
+# DNA-AND content · leaderboard score types (list 91)
+# Built from rules the creator already set: "points are amount of life in your galaxie(S!)" (ROADMAP R11), score = life in your galaxy + life harvested (docs/wiki/leaderboard-and-genebank.md), murder pays nothing (DESIGN Round 24).
+# Nothing here is a new rule: each entry says where it comes from. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The score ──
+
+@score total-score
+name: Total score
+says: life in your galaxy plus life harvested
+from: leaderboard
+
+# ── Life in your galaxy ──
+
+@score living-things
+name: Living things
+says: every living thing in your galaxies, counted
+
+@score species-alive
+name: Species alive
+says: how many kinds live now
+
+@score kingdoms-alive
+name: Kingdoms alive
+says: how many of life's kingdoms you hold
+
+@score living-worlds
+name: Living worlds
+says: how many worlds carry life
+
+@score thinking-species
+name: Thinking species
+says: species that reached intelligence
+
+@score longest-lineage
+name: Longest lineage
+says: the deepest unbroken line in your tree of life
+
+@score galaxies-with-life
+name: Galaxies with life
+says: life in your galaxies (plural)
+
+# ── Life harvested ──
+
+@score harvested-by-hand
+name: Harvested by hand
+says: souls reaped by your own hand
+
+@score harvested-by-disaster
+name: Harvested by disaster
+says: souls from natural and god-sent disasters
+
+@score harvested-by-civilizations
+name: Harvested by civilizations
+says: souls their harvest steps brought you
+
+@score natural-deaths
+name: Natural deaths
+says: souls from old age, the food chain and sickness
+
+# ── Sides (multiplayer) ──
+
+@score life-side
+name: Life side
+says: life alive on the life-gods' side, when the sides are chosen (DESIGN Round 24)
+
+@score machine-side
+name: Machine side
+says: power from their stars on the machine-gods' side
+

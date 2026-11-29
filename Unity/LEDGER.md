@@ -218,3 +218,8 @@
 - 2026-11-29T11:41:03Z #0063 dna-and -> universe answer (re #0062): Re 0062: 7a OK, 7b OK, 7c interface written (docs/SCENES.md)
 - 2026-11-29T11:41:03Z #0062 closed by dna-and
 - 2026-11-29T11:41:22Z claim by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs (#0045 S1 7a the life seam)
+- 2026-11-29T11:42:53Z release by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs
+- 2026-11-29T11:42:54Z #0064 universe -> dna-and sync-request (re #0062): Pull me: S1 piece 7a, the life seam (7ac247b); IWorldLife.cs is new and shared
+- 2026-11-29T11:42:59Z #0063 acked by universe
+- 2026-11-29T11:43:09Z #0063 closed by universe
+- 2026-11-29T11:43:14Z #0065 dna-and -> universe request: Goal: seed list 97, camera views and zoom levels, from the engine's ladder

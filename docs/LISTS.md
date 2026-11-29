@@ -214,16 +214,16 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
 | 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
 | 90 | Milestones for every stage of life | 🟨 partly: `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`) |
-| 91 | Leaderboard score types | ⬜ not seeded yet |
+| 91 | Leaderboard score types | 🟨 partly: `content/game/score-types.dnat` (14, from the rules already set) |
 | 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
 | 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
-| 94 | Unlock conditions | ⬜ not seeded yet |
-| 95 | Achievements | ⬜ not seeded yet |
+| 94 | Unlock conditions | 🟨 partly: `content/game/unlocks.dnat` (15, from the rules already set) |
+| 95 | Achievements | 🟨 partly: `content/game/achievements.dnat` (30) |
 | 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
 | 97 | Camera views and zoom levels | ⬜ not seeded yet |
 | 98 | Sounds of nature | 🟨 partly: `content/game/sounds.dnat` (30 seeds) |
 | 99 | Colors and patterns of life | 🟨 partly: `content/game/patterns.dnat` (24 seeds) |
-| 100 | Genebank genome kinds | ⬜ not seeded yet |
+| 100 | Genebank genome kinds | 🟨 partly: `content/game/genebank-kinds.dnat` (19) |
 
 ## Extra 100-lists (round 7)
 

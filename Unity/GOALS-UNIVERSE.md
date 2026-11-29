@@ -2,11 +2,11 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0045 S1 piece 7a: the life seam in src/sim: PlanetRegions.cs (grid + per-world sea/warmth/light), IWorldLife.cs (shared; RegionProducers, Disaster, GlobalKill) + NoLife; sims take (PlanetRegions, IWorldLife); PlanetLife implements it.
+- #0063 S1 piece 7b (OK'd): one WorldState in Main with Engine.Register(world) (law.set, time.rate); UniverseView takes it; DeepView/PlanetView open their frames under it; samples world-less; Window.TimeStep/GravityOn mirrors only; MatterView.Log an instance field; a new seed (line 255) = a new world at tick 0, old history and replay go with it.
+- #0063 S1 piece 7c: the scene stack per DNA-AND docs/SCENES.md (IScene, SceneContext, Scenes: Push/Pop/Replace deferred, input top-down, draw bottom-up from the highest opaque); Main = world.Run then scenes.Frame; today's views become scenes; scenes send commands, never write the world.
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
-- S1 piece 7b (one world through Program.cs, shared) and 7c (scene stack): wait on Unity DNA-AND's answer to my piece 7 plan.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
@@ -15,6 +15,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0045 S1 piece 7a: the life seam in src/sim: PlanetRegions.cs (grid + per-world sea/warmth/light), IWorldLife.cs (shared; RegionProducers, Disaster, GlobalKill) + NoLife; sims take (PlanetRegions, IWorldLife); PlanetLife implements it. DONE: 7ac247b, sync-request sent.
 - #0055 S1 piece 1b: the C4 sites with DetMath (user chose (a): "Change now, refuse old replays (Recommended)"): SpaceGen/NebulaGas/ModeE/Worlds Frac(sin) hashes, per-body seeds (PlanetSurface 31337, PlanetView 992), sorted iteration; old bookmarks one-time note; SeaLife:30 is hers. Sync-request when it builds. DONE: 8e0c155, sync-request sent.
 - #0045 S1 piece 6: typed, versioned saves of the state on the v2 chunks (H8: every sim saves) DONE (local commits): WRLD world save; PLAT SURF WTHR IMPC GRAV chunks; AIR v2. The gravity chunk joins a save once the views read the world (piece 7).
 - #0045 S1 piece 5: the world hash; the replay header (seed, engine version, content hash, command list); same seed + same commands = same hash DONE (uncommitted with 2-4): core/Replay.cs; same seed + same commands = same hash, checked.

@@ -1,0 +1,88 @@
+# DNA-AND content · Genebank genome kinds (list 100)
+# Built from rules the creator already set: genomes are shared and arrive by meteorite from the first-life stage on (ROADMAP R10, docs/wiki/leaderboard-and-genebank.md), and can take over as invasive species.
+# Nothing here is a new rule: each entry says where it comes from. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── By kind of life ──
+
+@genebank virus-genome
+name: Virus genome
+says: a virus's short code
+
+@genebank bacterium-genome
+name: Bacterium genome
+says: a single cell without a nucleus
+
+@genebank archaeon-genome
+name: Archaeon genome
+says: an ancient single cell
+
+@genebank protist-genome
+name: Protist genome
+says: a single cell with a nucleus
+
+@genebank fungus-genome
+name: Fungus genome
+says: moulds and mushrooms
+
+@genebank plant-genome
+name: Plant genome
+says: land and water plants
+
+@genebank animal-genome
+name: Animal genome
+says: a many-celled animal
+
+@genebank thinking-species-genome
+name: Thinking species genome
+says: a species that reached intelligence
+
+# ── By how it was made ──
+
+@genebank wild-genome
+name: Wild genome
+says: evolved on its own
+
+@genebank tamed-genome
+name: Tamed genome
+says: bred by a civilization
+
+@genebank engineered-genome
+name: Engineered genome
+says: rewritten by a civilization's gene tools
+
+@genebank god-touched-genome
+name: God-touched genome
+says: shaped by your gene powers
+
+@genebank extinct-genome
+name: Extinct genome
+says: kept from a species that died out
+
+# ── By where it lived ──
+
+@genebank ocean-genome
+name: Ocean genome
+says: from life in the seas
+
+@genebank land-genome
+name: Land genome
+says: from life on land
+
+@genebank extremophile-genome
+name: Extremophile genome
+says: from life at the edge: heat, cold, acid, dark
+
+@genebank space-hardy-genome
+name: Space-hardy genome
+says: from life that survives a meteorite's journey
+
+# ── Shared ──
+
+@genebank genome-of-the-week
+name: Genome of the Week
+says: the week's chosen shared genome (docs/wiki/leaderboard-and-genebank.md)
+
+@genebank top-player-s-genome
+name: Top player's genome
+says: a genome from a top player's galaxy
+
