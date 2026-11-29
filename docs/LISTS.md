@@ -201,10 +201,10 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) and `content/game/religions.dnat` (27 more): 47 |
 | 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (36 seeds) |
 | 77 | Arts | 🟨 partly: `content/game/arts.dnat` (40 seeds) |
-| 78 | Languages and writing | 🟨 partly: `content/game/languages.dnat` (30 seeds) |
+| 78 | Languages and writing | 🟨 partly: `content/game/languages.dnat` (45 seeds) |
 | 79 | Jobs and roles | 🟨 partly: `content/game/jobs.dnat` (49 seeds) |
 | 80 | Economies and trade | 🟨 partly: `content/game/society.dnat` (20, how they trade) and `content/game/economies.dnat` (21 more): 41 |
-| 81 | Wars and conflict types | 🟨 partly: `content/game/wars.dnat` (35 seeds) |
+| 81 | Wars and conflict types | 🟨 partly: `content/game/wars.dnat` (51 seeds) |
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
 | 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (46 seeds) |
 | 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (52 seeds) |

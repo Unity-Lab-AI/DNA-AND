@@ -222,3 +222,101 @@ real: no
 age: 99
 says: war across a galaxy
 
+# ── More kinds of conflict ──
+
+@conflict duel
+name: Duel
+real: yes
+age: 30
+says: two settle a quarrel by fighting
+
+@conflict skirmish
+name: Skirmish
+real: yes
+age: 8
+says: a small clash between bands
+
+@conflict pitched-battle
+name: Pitched battle
+real: yes
+age: 26
+says: two armies meet in the open
+
+@conflict raid-on-a-caravan
+name: Raid on a caravan
+real: yes
+age: 37
+says: robbing traders on the road
+
+@conflict peasant-revolt
+name: Peasant revolt
+real: yes
+age: 43
+says: the land's workers rise against the lords
+
+@conflict crusade
+name: Crusade
+real: yes
+age: 43
+says: an army marches for its faith to far lands
+
+@conflict mercenary-war
+name: Mercenary war
+real: yes
+age: 50
+says: armies fought for pay
+
+@conflict trade-war
+name: Trade war
+real: yes
+age: 58
+says: nations fight with tolls and blockades
+
+@conflict war-of-independence
+name: War of independence
+real: yes
+age: 61
+says: a colony fights to rule itself
+
+@conflict partisan-war
+name: Partisan war
+real: yes
+age: 76
+says: fighters hide among the people behind the lines
+
+@conflict insurgency
+name: Insurgency
+real: yes
+age: 80
+says: a long fight from hiding against a government
+
+@conflict peacekeeping
+name: Peacekeeping
+real: yes
+age: 80
+says: soldiers sent to hold two sides apart
+
+@conflict information-war
+name: Information war
+real: yes
+age: 83
+says: lies and truth used as weapons
+
+@conflict drone-war
+name: Drone war
+real: no
+age: 87
+says: machines fight while their makers stay home
+
+@conflict war-for-water
+name: War for water
+real: yes
+age: 86
+says: peoples fight over rivers and wells
+
+@conflict resource-war-in-space
+name: Resource war in space
+real: no
+age: 95
+says: fighting for the asteroids and moons
+
