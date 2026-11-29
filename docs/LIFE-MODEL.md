@@ -61,3 +61,7 @@ Each layer only appears when evolution builds it. A mind's wants are procedural 
 4. Populations on the fixed tick (PlanetLife fixed); individuals near the camera.
 5. The mini AIs, layer by layer as evolution builds them.
 6. Synthetic life (R22) on the same minds and lineage.
+
+## Life on the one world (LifeSims)
+
+`src/life/LifeSims.cs` gives each world PlanetSims keeps open its own PlanetLife, stepped every tick after the ground by the years that world lived, reporting on the world's events under its frame and ending with its star. Saved as LIFS v1 (frame, system, years stepped, its LIFE chunk); a closed world's life waits in the save until it opens again. Not yet in WorldHash (becomes an ISavedSim once that lands).

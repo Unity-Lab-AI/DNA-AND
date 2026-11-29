@@ -416,3 +416,13 @@
 - 2026-11-29T13:11:15Z #0113 acked by dna-and
 - 2026-11-29T13:11:15Z #0114 acked by dna-and
 - 2026-11-29T13:11:15Z #0114 closed by dna-and
+- 2026-11-29T13:11:48Z #0113 closed by dna-and: pulled, built, drift 0, visit 0
+- 2026-11-29T13:11:48Z #0115 dna-and -> universe answer (re #0113): Re #0113: next S7 pieces
+- 2026-11-29T13:12:28Z #0115 acked by universe
+- 2026-11-29T13:12:50Z claim by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs (#0115 sim chunks in WorldHash)
+- 2026-11-29T13:13:25Z release by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs
+- 2026-11-29T13:13:25Z #0116 universe -> dna-and sync-request: S7: sims' chunks in WorldHash
+- 2026-11-29T13:13:46Z claim by universe: src/sim/planetsims.cs (#0115 (b) stand-in worlds)
+- 2026-11-29T13:14:04Z #0116 acked by dna-and
+- 2026-11-29T13:14:40Z release by universe: src/sim/planetsims.cs
+- 2026-11-29T13:14:48Z #0117 universe -> dna-and sync-request: S7 (b): worlds not open as lawful stand-ins (1dbd04e)
