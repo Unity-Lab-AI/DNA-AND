@@ -24,6 +24,8 @@ namespace DnaAnd.Game
         /// <summary>Power from their stars a crowd of machines gives a machine god each thousand years (to be balanced).</summary>
         public const long StarPowerPerCrowdKyr = 1000;
         public void SetSide(int side) { Side = side == 1 ? 1 : 0; }
+        /// <summary>Spends power from their stars (millionths). False: not enough, and nothing is taken.</summary>
+        public bool SpendStarPower(long cost) { if (cost < 0 || StarPower < cost) return false; StarPower -= cost; return true; }
 
         /// <summary>The game for one world: hears its events from the start.</summary>
         public GameState(WorldState world, ContentLibrary content, Action<string> log)

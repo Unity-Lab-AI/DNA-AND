@@ -568,6 +568,43 @@ namespace DnaAnd.Sim
             }
         }
 
+        /// <summary>A machine god's power on the machine kinds at a spot and in rings round it (content/game/machine-powers.dnat):
+        /// "grow" multiplies them, "module" gives each a new module, "rouse" pushes their minds toward their own goals, "kill" sets them
+        /// on the life round them (murder: no souls). Halves each ring out, as the god's other powers do.</summary>
+        public void MachineNudge(double x, double y, double z, int area, string effect, double amount)
+        {
+            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount;
+            var moduled = new HashSet<int>();
+            for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
+            {
+                foreach (int k in ring)
+                {
+                    var cell = _cells[k];
+                    foreach (int id in Sorted(cell))
+                    {
+                        if (!cell.ContainsKey(id)) continue;
+                        var sp = All[id];
+                        if (sp.G.Synth != 1) continue;
+                        if (effect == "grow") cell[id] = Math.Min(Room, cell[id] * (1 + Math.Min(4, a)));
+                        else if (effect == "rouse") { var g = sp.G; g.Hostile = (float)Math.Min(1, g.Hostile + a); sp.G = g; }
+                        else if (effect == "module" && moduled.Add(id) && Tech.Length > 0)
+                        {
+                            var g = sp.G; var free = new List<int>(); for (int t = 0; t < Tech.Length; t++) if (!Has(g, t)) free.Add(t);
+                            if (free.Count > 0) { int pick = free[_rng.Below(free.Count)]; sp.G = Give(g, pick); if (Events != null) Events.Emit(EventTick, "synthetic.module", WorldValue.OfId(Frame), WorldValue.Of((long)id), WorldValue.Of(Tech[pick])); }
+                        }
+                        else if (effect == "kill")
+                        {
+                            _cause = "murder";
+                            try { foreach (int o in Sorted(cell)) { if (All[o].G.Synth == 1) continue; double was = cell[o], m = was * (1 - Math.Min(1, a)); Died(o, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(o); else cell[o] = m; } }
+                            finally { _cause = "disaster"; }
+                        }
+                    }
+                }
+                var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                next.Sort(); ring = next; a *= 0.5;
+            }
+        }
+
         private string _cause = "disaster";                                     // what the deaths Kill causes are told as
 
         /// <summary>The god reaping by hand (harvest.reap): everything living in the region at that spot dies, and with area 2 or more

@@ -2,6 +2,7 @@
 // first tick, and every world the view opens gets its life (LifeSims), stepped on the world after the ground, ending with its
 // star. The view's own seam (GameAttach) calls this once, as the world is made.
 using System;
+using System.Collections.Generic;
 using DnaAnd.Core;
 using DnaAnd.Game;
 using DnaAnd.Sim;
@@ -25,6 +26,13 @@ namespace DnaAnd.Shell
             Life.HearPowers(World.Events, _content);
             PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
             if (!World.Commands.Knows("player.side")) World.Commands.Register("player.side", (c, ev) => { Game.SetSide((int)c.Args[1].L); ev.Emit(c.Tick, "player.sided", WorldValue.Of(c.Args[0].L), WorldValue.Of(c.Args[1].L)); return null; }, WorldValue.Kinds.Long, WorldValue.Kinds.Long);
+            foreach (var p in _content.OfKind("machine-powers.dnat", "machine-power"))
+            {
+                double amt, cost; var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
+                if (double.TryParse(p.Get("machine-amount", ""), fs, ci, out amt) && double.TryParse(p.Get("cost", ""), fs, ci, out cost))
+                { _machinePowers[p.Id] = new KeyValuePair<string, double>(p.Get("machine-effect", "none"), amt); _machineCost[p.Id] = (long)Math.Round(cost * DnaAnd.Game.Souls.PerSoul); }
+            }
+            if (!World.Commands.Knows("machine.cast")) World.Commands.Register("machine.cast", ApplyMachine, WorldValue.Kinds.Text, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
         }
@@ -74,6 +82,33 @@ namespace DnaAnd.Shell
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
             life.Reap(c.Args[1].D, c.Args[2].D, c.Args[3].D, (int)Math.Max(1, Math.Min(8, c.Args[4].L)));
+            return null;
+        }
+
+        private readonly Dictionary<string, KeyValuePair<string, double>> _machinePowers = new Dictionary<string, KeyValuePair<string, double>>(StringComparer.Ordinal);
+        private readonly Dictionary<string, long> _machineCost = new Dictionary<string, long>(StringComparer.Ordinal);
+
+        /// <summary>A machine god's power (content/game/machine-powers.dnat) on an open world: only a god on the machines' side, paid
+        /// from power from their stars before the command goes in (machine.cast, for the world's tick). Null when it went in, else why not.</summary>
+        public string CastMachine(string power, ulong body, double x, double y, double z, int area, int player, long seq)
+        {
+            if (Game.Side != 1) return "only a god on the machines' side has machine powers";
+            long cost; if (!_machineCost.TryGetValue(power ?? "", out cost)) return "there is no machine power called " + power;
+            if (Life == null || Life.Get(body) == null) return "there is no open world there";
+            if (!Game.SpendStarPower(cost)) return "not enough power from their stars: it costs " + (cost / DnaAnd.Game.Souls.PerSoul);
+            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "machine.cast",
+                Args = new[] { WorldValue.Of(power), WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area) } });
+            return null;
+        }
+
+        private string ApplyMachine(Command c, WorldEvents events)
+        {
+            KeyValuePair<string, double> fx; var life = Life.Get(c.Args[1].Id);
+            if (life == null) return "that world is not open";
+            if (!_machinePowers.TryGetValue(c.Args[0].S, out fx)) return "no such machine power";
+            life.EventTick = c.Tick;
+            life.MachineNudge(c.Args[2].D, c.Args[3].D, c.Args[4].D, (int)Math.Max(1, Math.Min(8, c.Args[5].L)), fx.Key, fx.Value);
+            events.Emit(c.Tick, "machine.applied", WorldValue.Of(c.Args[0].S), WorldValue.OfId(c.Args[1].Id));
             return null;
         }
     }
