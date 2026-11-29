@@ -130,3 +130,115 @@ says: take the machine-loving line
 name: Rivals
 says: win a galaxy against a god on the other side
 
+# ── More: Life ──
+
+@achievement photosynthesis
+name: Photosynthesis
+says: life learns to eat light
+
+@achievement into-the-deep
+name: Into the deep
+says: life lives in the deepest sea
+
+@achievement the-first-predator
+name: The first predator
+says: life starts eating life
+
+@achievement eyes
+name: Eyes
+says: life evolves eyes
+
+@achievement a-forest
+name: A forest
+says: plants cover a continent
+
+@achievement warm-blood
+name: Warm blood
+says: life keeps its own heat
+
+@achievement the-first-song
+name: The first song
+says: a species calls to its own kind
+
+@achievement living-on-every-continent
+name: Living on every continent
+says: life reaches every landmass
+
+# ── More: Civilization ──
+
+@achievement the-first-word
+name: The first word
+says: a species speaks
+
+@achievement writing
+name: Writing
+says: a people writes
+
+@achievement the-wheel
+name: The wheel
+says: a people rolls its loads
+
+@achievement sails
+name: Sails
+says: a people crosses water by wind
+
+@achievement the-printing-press
+name: The printing press
+says: a people prints
+
+@achievement electric-light
+name: Electric light
+says: a people lights the night
+
+@achievement flight
+name: Flight
+says: a people flies
+
+@achievement orbit
+name: Orbit
+says: a people circles its world
+
+@achievement another-world
+name: Another world
+says: a people lands on another planet
+
+@achievement another-star
+name: Another star
+says: a people reaches another star
+
+# ── More: God ──
+
+@achievement patient-god
+name: Patient god
+says: reach the first city without a single disaster power
+
+@achievement storm-bringer
+name: Storm bringer
+says: use every weather power
+
+@achievement gardener
+name: Gardener
+says: start life on three worlds
+
+@achievement witness
+name: Witness
+says: watch a star's whole life from birth to death
+
+@achievement second-chance
+name: Second chance
+says: life recovers after a great extinction
+
+# ── More: Synthetic life and sides ──
+
+@achievement guardian-machines
+name: Guardian machines
+says: a benevolent AI stops a wiping spree on its own
+
+@achievement orphan-s-road
+name: Orphan's road
+says: an orphaned AI builds a civilization of its own
+
+@achievement peace-between-kinds
+name: Peace between kinds
+says: life and synthetic life share a world for an age
+
