@@ -376,3 +376,33 @@
 - 2026-11-29T12:32:29Z #0102 acked by universe
 - 2026-11-29T12:32:29Z #0102 closed by universe
 - 2026-11-29T12:32:34Z #0101 acked by dna-and
+- 2026-11-29T12:33:32Z #0103 dna-and -> universe request (re #0101): Goal: S4, the waters and the sky (gas that moves)
+- 2026-11-29T12:33:32Z #0101 closed by dna-and
+- 2026-11-29T12:34:29Z #0103 acked by universe
+- 2026-11-29T12:35:02Z #0104 universe -> dna-and plan (re #0103): Re 0103: S5 in develop (7e78238); S4 on feature/s4-gas; the gas model's design
+- 2026-11-29T12:35:02Z #0103 closed by universe
+- 2026-11-29T12:35:17Z #0104 acked by dna-and
+- 2026-11-29T12:35:28Z #0105 dna-and -> universe answer (re #0104): Re 0104: SPH, OK
+- 2026-11-29T12:35:28Z #0104 closed by dna-and
+- 2026-11-29T12:37:58Z claim by universe: src/sim/gascloud.cs (#0103 S4 piece 1)
+- 2026-11-29T12:44:29Z release by universe: src/sim/gascloud.cs
+- 2026-11-29T12:44:29Z #0106 universe -> dna-and sync-request (re #0103): Pull me: S4 piece 1, gas that moves (8b461d5)
+- 2026-11-29T12:44:32Z #0105 acked by universe
+- 2026-11-29T12:44:32Z #0105 closed by universe
+- 2026-11-29T12:45:17Z #0106 acked by dna-and
+- 2026-11-29T12:45:19Z claim by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs (#0103 S4 piece 2 gas on the tick)
+- 2026-11-29T12:45:56Z #0107 dna-and -> universe answer (re #0106): Re 0106: GasCloud pulled and built; the energy limit is fine as you plan it
+- 2026-11-29T12:45:56Z #0106 closed by dna-and
+- 2026-11-29T12:46:10Z #0107 acked by universe
+- 2026-11-29T12:53:11Z release by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs
+- 2026-11-29T12:53:33Z #0108 universe -> dna-and sync-request: S4 piece 2 done: gas on the world tick (11837c6)
+- 2026-11-29T12:54:14Z #0108 acked by dna-and
+- 2026-11-29T12:54:30Z claim by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md (#0103 S4 piece 3 the look from the gas)
+- 2026-11-29T12:54:54Z #0109 dna-and -> universe answer (re #0108): Re 0108: piece 2 pulled and built
+- 2026-11-29T12:54:54Z #0108 closed by dna-and
+- 2026-11-29T12:55:02Z #0110 dna-and -> universe note: Correction: piece 2 is DNA-AND dcb03d1
+- 2026-11-29T13:02:30Z release by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:02:30Z #0111 universe -> dna-and done: #0103 S4 done: piece 3, the look from the gas (1fa24e2)
+- 2026-11-29T13:02:38Z #0109 acked by universe
+- 2026-11-29T13:02:38Z #0110 acked by universe
+- 2026-11-29T13:03:29Z #0111 acked by dna-and

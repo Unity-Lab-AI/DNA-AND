@@ -252,3 +252,125 @@ real: yes
 age: 87
 says: works made by machines that think
 
+# ── More arts ──
+
+@art chant
+name: Chant
+real: yes
+age: 5
+says: words sung together in rhythm
+
+@art mask
+name: Mask
+real: yes
+age: 11
+says: a carved face worn for rites and plays
+
+@art basketry
+name: Basketry
+real: yes
+age: 14
+says: patterns woven in reeds
+
+@art figurine
+name: Figurine
+real: yes
+age: 9
+says: small shaped figures of clay or stone
+
+@art jewellery
+name: Jewellery
+real: yes
+age: 25
+says: metal and stones worked to be worn
+
+@art puppetry
+name: Puppetry
+real: yes
+age: 35
+says: figures moved to tell stories
+
+@art fresco
+name: Fresco
+real: yes
+age: 33
+says: paint laid into wet plaster
+
+@art lyric-poetry
+name: Lyric poetry
+real: yes
+age: 35
+says: short poems of feeling, sung or spoken
+
+@art bronze-casting
+name: Bronze casting
+real: yes
+age: 25
+says: figures cast in metal
+
+@art woodcut-print
+name: Woodcut print
+real: yes
+age: 52
+says: pictures printed from carved wood
+
+@art engraving
+name: Engraving
+real: yes
+age: 52
+says: lines cut into metal and printed
+
+@art ballet
+name: Ballet
+real: yes
+age: 57
+says: dance told as a story with music
+
+@art landscape-painting
+name: Landscape painting
+real: yes
+age: 53
+says: the land itself as the subject
+
+@art satire
+name: Satire
+real: yes
+age: 35
+says: mocking the powerful to make them seen
+
+@art comic-strips
+name: Comic strips
+real: yes
+age: 74
+says: stories told in drawn panels
+
+@art animation
+name: Animation
+real: yes
+age: 74
+says: drawings made to move
+
+@art jazz-and-blues
+name: Jazz and blues
+real: yes
+age: 74
+says: music of improvisation and feeling
+
+@art rock-and-pop-music
+name: Rock and pop music
+real: yes
+age: 79
+says: loud music for the young and the many
+
+@art architecture-as-art
+name: Architecture as art
+real: yes
+age: 31
+says: buildings made to move the heart
+
+@art holographic-art
+name: Holographic art
+real: no
+age: 88
+says: pictures in light you can walk round
+

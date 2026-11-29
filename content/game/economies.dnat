@@ -136,3 +136,107 @@ real: no
 age: 98
 says: an economy run on a Dyson sphere's energy
 
+# ── More economies ──
+
+@economy hunting-shares
+name: Hunting shares
+real: yes
+age: 8
+says: the kill divided by custom
+
+@economy bride-wealth
+name: Bride wealth
+real: yes
+age: 16
+says: goods paid between families at a marriage
+
+@economy temple-economy
+name: Temple economy
+real: yes
+age: 23
+says: the temple stores, lends and hands out
+
+@economy slave-labour
+name: Slave labour
+real: yes
+age: 26
+says: work forced from the owned
+
+@economy serfdom
+name: Serfdom
+real: yes
+age: 43
+says: farmers bound to the lord's land
+
+@economy fairs
+name: Fairs
+real: yes
+age: 43
+says: great markets held each year
+
+@economy usury-laws
+name: Usury laws
+real: yes
+age: 43
+says: rules against lending for interest
+
+@economy bills-of-exchange
+name: Bills of exchange
+real: yes
+age: 50
+says: a paper promise that moves money between cities
+
+@economy insurance
+name: Insurance
+real: yes
+age: 59
+says: risk shared for a fee
+
+@economy monopoly
+name: Monopoly
+real: yes
+age: 58
+says: one seller for a whole market
+
+@economy labour-unions
+name: Labour unions
+real: yes
+age: 64
+says: workers joined to bargain
+
+@economy welfare-state
+name: Welfare state
+real: yes
+age: 76
+says: the state cares for the old, sick and poor
+
+@economy consumer-economy
+name: Consumer economy
+real: yes
+age: 79
+says: buying as the engine of the economy
+
+@economy gig-economy
+name: Gig economy
+real: yes
+age: 83
+says: work by the task
+
+@economy sharing-economy
+name: Sharing economy
+real: yes
+age: 83
+says: things lent and shared over the network
+
+@economy machine-labour
+name: Machine labour
+real: no
+age: 88
+says: machines do most of the work
+
+@economy universal-income
+name: Universal income
+real: no
+age: 88
+says: money for every person, working or not
+

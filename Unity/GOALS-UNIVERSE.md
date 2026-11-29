@@ -4,6 +4,7 @@ Updated: 2026-11-29
 ## Active (top first)
 
 
+
 ## Waiting (never counts as work)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
@@ -13,6 +14,9 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0103 S4 piece 3: the look from the gas: nebula glow from NebulaGas's emission lines on the moving particles (brightening, fading, reddening as temperature and density change), dust columns reddening and reflecting, drawn into the HDR target; 30 fps at full size. DONE: 1fa24e2 (nearest glowing nebula drawn from its gas; 30 fps, GPU 5.7 ms in the test window; full-size 4K not measured)
+- #0103 S4 piece 2: gas on the world tick: the open region's clouds as ITickSims; supernova remnants from S5's real supernova events (Sedov-Taylor shells), planetary nebulae from the white-dwarf end (the star's shed mass), clouds past Jeans forming stars (star.born, a StarBurn from their mass); events; save. Plus (#0105): a star born from gas goes into the death catalogue at birth; star.born(Region frame, mass). Supernovae injected over their kernel (~64-100 parcels). DONE: 11837c6 (remnant shell 12.3 pc at 10 kyr vs Sedov 12.5; Kroupa clusters from Jeans cores; nebulae; GASS; drift ~21% logged)
+- #0103 S4 piece 1: the gas model in src/sim: a cloud as che... DONE: 8b461d5 (Sedov 0.408; Jeans; deterministic; energy 5% spread / 23% point).
 - #0096 (a), decided by Unity DNA-AND: star deaths heard by ... DONE: 98acd14.
 - #0084 S5 piece 4: the glow chain from the physics: starbur... DONE: 59f713e 0ea8b22 bbc25af (4K 2.6-3.9 ms GPU). S5 done.
 - #0084 S5 piece 3: the HDR target (a float render target, no 8-bit cl... DONE: 27a6431.

@@ -324,3 +324,161 @@ real: no
 age: 96
 says: a ship that crosses between stars
 
+# ── More inventions ──
+
+@invention the-needle
+name: The needle
+real: yes
+age: 6
+says: thread pulled through hide
+
+@invention the-fishing-net
+name: The fishing net
+real: yes
+age: 10
+says: knotted cord that catches many fish
+
+@invention the-kiln
+name: The kiln
+real: yes
+age: 17
+says: an oven hot enough for pottery and metal
+
+@invention the-loom
+name: The loom
+real: yes
+age: 18
+says: a frame for weaving cloth
+
+@invention the-plough
+name: The plough
+real: yes
+age: 22
+says: a blade dragged through the soil
+
+@invention the-potter-s-wheel
+name: The potter's wheel
+real: yes
+age: 17
+says: clay shaped as it spins
+
+@invention the-sundial
+name: The sundial
+real: yes
+age: 28
+says: the hour read from a shadow
+
+@invention the-water-clock
+name: The water clock
+real: yes
+age: 28
+says: time measured by dripping water
+
+@invention the-abacus
+name: The abacus
+real: yes
+age: 27
+says: beads for counting fast
+
+@invention the-lock-and-key
+name: The lock and key
+real: yes
+age: 31
+says: a door only one can open
+
+@invention the-crossbow
+name: The crossbow
+real: yes
+age: 43
+says: a bow drawn by machine
+
+@invention the-windmill
+name: The windmill
+real: yes
+age: 45
+says: the wind put to grinding
+
+@invention the-barometer
+name: The barometer
+real: yes
+age: 57
+says: air pressure measured
+
+@invention the-pendulum-clock
+name: The pendulum clock
+real: yes
+age: 57
+says: time kept by a swinging weight
+
+@invention the-battery
+name: The battery
+real: yes
+age: 67
+says: electricity stored by chemistry
+
+@invention the-sewing-machine
+name: The sewing machine
+real: yes
+age: 64
+says: cloth sewn by machine
+
+@invention the-typewriter
+name: The typewriter
+real: yes
+age: 68
+says: letters printed by keys
+
+@invention the-phonograph
+name: The phonograph
+real: yes
+age: 71
+says: sound recorded and played back
+
+@invention the-bicycle
+name: The bicycle
+real: yes
+age: 68
+says: a machine moved by its rider
+
+@invention the-vacuum-tube
+name: The vacuum tube
+real: yes
+age: 74
+says: a valve that controls electricity
+
+@invention television
+name: Television
+real: yes
+age: 79
+says: pictures sent through the air
+
+@invention the-microchip
+name: The microchip
+real: yes
+age: 79
+says: many transistors on one chip
+
+@invention the-personal-computer
+name: The personal computer
+real: yes
+age: 83
+says: a computer for everyone
+
+@invention the-smartphone
+name: The smartphone
+real: yes
+age: 83
+says: a computer in the hand
+
+@invention the-3d-printer
+name: The 3D printer
+real: yes
+age: 88
+says: things built layer by layer
+
+@invention the-quantum-computer
+name: The quantum computer
+real: yes
+age: 89
+says: a computer that works by the quantum's rules
+

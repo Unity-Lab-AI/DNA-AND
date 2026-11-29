@@ -182,3 +182,89 @@ real: no
 age: 100
 says: energy drawn from a black hole's spin
 
+# ── More energy sources ──
+
+@energy peat
+name: Peat
+real: yes
+age: 16
+says: dug bog turned to fuel
+
+@energy whale-oil
+name: Whale oil
+real: yes
+age: 54
+says: oil from hunted whales for lamps
+
+@energy gunpowder-as-power
+name: Gunpowder as power
+real: yes
+age: 48
+says: burning powder that drives a shot
+
+@energy kerosene
+name: Kerosene
+real: yes
+age: 70
+says: lamp oil refined from crude
+
+@energy diesel
+name: Diesel
+real: yes
+age: 72
+says: a heavy fuel burned by compression
+
+@energy petrol
+name: Petrol
+real: yes
+age: 72
+says: a light fuel for engines
+
+@energy tidal-power
+name: Tidal power
+real: yes
+age: 86
+says: the tide turning turbines
+
+@energy wave-power
+name: Wave power
+real: yes
+age: 86
+says: the sea's swell made into electricity
+
+@energy biofuel
+name: Biofuel
+real: yes
+age: 86
+says: fuel grown from plants
+
+@energy hydrogen-fuel
+name: Hydrogen fuel
+real: yes
+age: 86
+says: the lightest fuel, burned clean
+
+@energy thorium-reactor
+name: Thorium reactor
+real: yes
+age: 86
+says: a reactor run on thorium
+
+@energy space-solar
+name: Space solar
+real: no
+age: 93
+says: starlight collected in orbit and beamed down
+
+@energy helium-3-fusion
+name: Helium-3 fusion
+real: no
+age: 95
+says: fusion fuel mined from moons
+
+@energy zero-point-energy
+name: Zero-point energy
+real: no
+age: 99
+says: energy from empty space itself
+

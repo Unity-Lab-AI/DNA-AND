@@ -288,3 +288,167 @@ real: yes
 age: 83
 says: the expansion is speeding up
 
+# ── More discoveries ──
+
+@discovery fire-makes-things-change
+name: Fire makes things change
+real: yes
+age: 3
+says: heat turns clay hard and meat soft
+
+@discovery the-tides-follow-the-moon
+name: The tides follow the moon
+real: yes
+age: 28
+says: the sea rises and falls with the moon
+
+@discovery eclipses-can-be-foretold
+name: Eclipses can be foretold
+real: yes
+age: 28
+says: the sun and moon's dance repeats
+
+@discovery pi
+name: Pi
+real: yes
+age: 31
+says: every circle's round is the same share of its width
+
+@discovery prime-numbers
+name: Prime numbers
+real: yes
+age: 35
+says: numbers no smaller ones divide
+
+@discovery magnetism
+name: Magnetism
+real: yes
+age: 35
+says: lodestone pulls iron
+
+@discovery static-electricity
+name: Static electricity
+real: yes
+age: 35
+says: rubbed amber pulls straw
+
+@discovery refraction
+name: Refraction
+real: yes
+age: 41
+says: light bends as it passes into water or glass
+
+@discovery optics
+name: Optics
+real: yes
+age: 41
+says: how lenses and eyes make pictures
+
+@discovery vacuum
+name: Vacuum
+real: yes
+age: 57
+says: a space with no air at all
+
+@discovery air-has-weight
+name: Air has weight
+real: yes
+age: 57
+says: the air presses down on everything
+
+@discovery the-spectrum
+name: The spectrum
+real: yes
+age: 57
+says: white light is every colour together
+
+@discovery fossils-are-old-life
+name: Fossils are old life
+real: yes
+age: 60
+says: stones shaped like creatures were once alive
+
+@discovery photosynthesis
+name: Photosynthesis
+real: yes
+age: 60
+says: plants make their food from light and air
+
+@discovery infrared-and-ultraviolet
+name: Infrared and ultraviolet
+real: yes
+age: 61
+says: light the eye can't see
+
+@discovery the-cell-nucleus
+name: The cell nucleus
+real: yes
+age: 69
+says: every cell has a centre that holds its plans
+
+@discovery radioactivity
+name: Radioactivity
+real: yes
+age: 72
+says: some atoms give off rays as they change
+
+@discovery the-electron
+name: The electron
+real: yes
+age: 72
+says: the atom has small charged parts
+
+@discovery isotopes
+name: Isotopes
+real: yes
+age: 73
+says: one element, atoms of different weights
+
+@discovery antimatter
+name: Antimatter
+real: yes
+age: 74
+says: every particle has an opposite
+
+@discovery nuclear-fusion-in-stars
+name: Nuclear fusion in stars
+real: yes
+age: 74
+says: stars shine by joining light atoms
+
+@discovery plate-tectonics
+name: Plate tectonics
+real: yes
+age: 80
+says: the crust is plates that move
+
+@discovery cosmic-background
+name: Cosmic background
+real: yes
+age: 80
+says: the cooled glow of the universe's birth
+
+@discovery quarks
+name: Quarks
+real: yes
+age: 80
+says: protons and neutrons are made of smaller things
+
+@discovery neutron-stars
+name: Neutron stars
+real: yes
+age: 80
+says: a dead star the size of a city
+
+@discovery extremophiles
+name: Extremophiles
+real: yes
+age: 83
+says: life where it should not live: boiling, frozen, acid, dark
+
+@discovery the-higgs-field
+name: The Higgs field
+real: yes
+age: 86
+says: the field that gives particles their mass
+

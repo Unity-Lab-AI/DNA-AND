@@ -252,3 +252,77 @@ real: no
 age: 92
 says: crops grown on moons and stations
 
+# ── More foods and farming ──
+
+@food fermenting
+name: Fermenting
+real: yes
+age: 17
+says: food kept by letting it sour: yoghurt, pickles
+
+@food grinding-mill
+name: Grinding mill
+real: yes
+age: 45
+says: grain ground at a mill
+
+@food sugar-refining
+name: Sugar refining
+real: yes
+age: 54
+says: sugar made from cane
+
+@food plantation-crops
+name: Plantation crops
+real: yes
+age: 58
+says: single crops grown at great scale
+
+@food selective-breeding
+name: Selective breeding
+real: yes
+age: 60
+says: the best plants and animals chosen to breed
+
+@food greenhouse
+name: Greenhouse
+real: yes
+age: 64
+says: a glass house for warmth-loving plants
+
+@food freezing
+name: Freezing
+real: yes
+age: 75
+says: food kept frozen for months
+
+@food hydroponics
+name: Hydroponics
+real: yes
+age: 79
+says: plants grown in water, without soil
+
+@food fish-farms-at-sea
+name: Fish farms at sea
+real: yes
+age: 83
+says: fish raised in pens in the sea
+
+@food precision-farming
+name: Precision farming
+real: yes
+age: 87
+says: fields tended by machines that see each plant
+
+@food algae-farms
+name: Algae farms
+real: yes
+age: 86
+says: algae grown as food
+
+@food insect-protein
+name: Insect protein
+real: yes
+age: 86
+says: insects farmed for food
+

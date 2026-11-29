@@ -291,3 +291,162 @@ name: Molecular assembler
 real: no
 age: 90
 says: a machine that builds matter atom by atom
+
+# ── More tools ──
+
+@tool mortar-and-pestle
+name: Mortar and pestle
+real: yes
+age: 14
+says: a bowl and stone for crushing seeds and herbs
+
+@tool adze
+name: Adze
+real: yes
+age: 16
+says: a blade set crosswise for shaping wood
+
+@tool spindle-whorl
+name: Spindle whorl
+real: yes
+age: 18
+says: a weight that spins thread
+
+@tool bow-drill
+name: Bow drill
+real: yes
+age: 16
+says: a bow that spins a drill for holes and fire
+
+@tool chisel
+name: Chisel
+real: yes
+age: 21
+says: a hard edge struck to cut wood and stone
+
+@tool anvil
+name: Anvil
+real: yes
+age: 32
+says: the iron block metal is beaten on
+
+@tool bellows
+name: Bellows
+real: yes
+age: 25
+says: a bag that blows air into the fire
+
+@tool crucible
+name: Crucible
+real: yes
+age: 25
+says: a pot for melting metal
+
+@tool plumb-line
+name: Plumb line
+real: yes
+age: 23
+says: a weight on a cord that shows true down
+
+@tool set-square
+name: Set square
+real: yes
+age: 31
+says: a right angle for building true
+
+@tool wheelbarrow
+name: Wheelbarrow
+real: yes
+age: 37
+says: a load moved on one wheel
+
+@tool crane
+name: Crane
+real: yes
+age: 38
+says: lifting great weights with pulleys
+
+@tool saw
+name: Saw
+real: yes
+age: 25
+says: a toothed blade for cutting
+
+@tool hammer-and-nails
+name: Hammer and nails
+real: yes
+age: 32
+says: iron pins driven to join wood
+
+@tool scissors
+name: Scissors
+real: yes
+age: 38
+says: two blades crossing on a pin
+
+@tool quill-pen
+name: Quill pen
+real: yes
+age: 42
+says: a feather cut for writing
+
+@tool spectacles
+name: Spectacles
+real: yes
+age: 46
+says: lenses for failing eyes
+
+@tool sextant
+name: Sextant
+real: yes
+age: 55
+says: the sun's height read at sea
+
+@tool thermometer
+name: Thermometer
+real: yes
+age: 57
+says: heat measured
+
+@tool slide-rule
+name: Slide rule
+real: yes
+age: 57
+says: sliding scales for fast sums
+
+@tool screwdriver
+name: Screwdriver
+real: yes
+age: 63
+says: a blade that turns screws
+
+@tool wrench
+name: Wrench
+real: yes
+age: 64
+says: a grip that turns bolts
+
+@tool stethoscope
+name: Stethoscope
+real: yes
+age: 69
+says: listening to the heart and lungs
+
+@tool electric-motor
+name: Electric motor
+real: yes
+age: 68
+says: electricity turned into motion
+
+@tool calculator
+name: Calculator
+real: yes
+age: 79
+says: a machine for sums
+
+@tool robot-arm
+name: Robot arm
+real: yes
+age: 88
+says: a machine hand that works without rest
+

@@ -200,3 +200,141 @@ real: no
 group: Joined with life
 says: a machine that writes living genes
 
+# ── More: Helpers ──
+
+@synthetic builder-drone
+name: Builder drone
+real: no
+group: Helpers
+says: raises cities for its makers
+
+@synthetic archivist
+name: Archivist
+real: no
+group: Helpers
+says: keeps a dead people's memory alive
+
+@synthetic gardener-machine
+name: Gardener machine
+real: no
+group: Helpers
+says: tends a world's living things
+
+@synthetic diplomat-mind
+name: Diplomat mind
+real: no
+group: Helpers
+says: speaks between peoples and machines
+
+# ── More: Swarms and the small ──
+
+@synthetic blood-nanites
+name: Blood nanites
+real: no
+group: Swarms and the small
+says: tiny machines that live inside bodies
+
+@synthetic dust-swarm
+name: Dust swarm
+real: no
+group: Swarms and the small
+says: a cloud of machines too small to see
+
+@synthetic coral-machine
+name: Coral machine
+real: no
+group: Swarms and the small
+says: builds itself slowly into reefs of metal
+
+# ── More: War machines ──
+
+@synthetic siege-walker
+name: Siege walker
+real: no
+group: War machines
+says: a machine as tall as a tower
+
+@synthetic swarm-carrier
+name: Swarm carrier
+real: no
+group: War machines
+says: a ship that spits out smaller killers
+
+@synthetic planet-cracker
+name: Planet cracker
+real: no
+group: War machines
+says: a weapon that breaks worlds
+
+# ── More: Minds ──
+
+@synthetic ghost-mind
+name: Ghost mind
+real: no
+group: Minds
+says: a mind that lives in a network, with no body
+
+@synthetic child-mind
+name: Child mind
+real: no
+group: Minds
+says: a new mind still learning its wants
+
+@synthetic mad-mind
+name: Mad mind
+real: no
+group: Minds
+says: a mind whose goals have broken
+
+@synthetic ancestor-mind
+name: Ancestor mind
+real: no
+group: Minds
+says: a mind that holds its makers' dead
+
+# ── More: Space-born ──
+
+@synthetic ring-builder
+name: Ring builder
+real: no
+group: Space-born
+says: builds rings round worlds
+
+@synthetic comet-rider
+name: Comet rider
+real: no
+group: Space-born
+says: lives on comets between the stars
+
+@synthetic star-sleeper
+name: Star sleeper
+real: no
+group: Space-born
+says: waits dark between the stars
+
+@synthetic gate-builder
+name: Gate builder
+real: no
+group: Space-born
+says: builds roads between stars
+
+# ── More: Joined with life ──
+
+@synthetic grafted-beast
+name: Grafted beast
+real: no
+group: Joined with life
+says: an animal fitted with machine parts
+
+@synthetic machine-forest
+name: Machine forest
+real: no
+group: Joined with life
+says: trees grown through metal
+
+@synthetic uplifted-species
+name: Uplifted species
+real: no
+group: Joined with life
+says: animals made thinking by machines
+

@@ -268,3 +268,89 @@ real: no
 age: 96
 says: a ship driven by joined atoms between the stars
 
+# ── More transport ──
+
+@transport skis
+name: Skis
+real: yes
+age: 10
+says: long runners for snow
+
+@transport reed-boat
+name: Reed boat
+real: yes
+age: 8
+says: bundled reeds that float
+
+@transport outrigger-canoe
+name: Outrigger canoe
+real: yes
+age: 29
+says: a canoe steadied by a float, for the open ocean
+
+@transport litter
+name: Litter
+real: yes
+age: 26
+says: a chair carried by bearers
+
+@transport camel-caravan
+name: Camel caravan
+real: yes
+age: 37
+says: a train of camels across the desert
+
+@transport horse-post
+name: Horse post
+real: yes
+age: 37
+says: riders who carry messages in relays
+
+@transport junk
+name: Junk
+real: yes
+age: 46
+says: a sailing ship with ribbed sails
+
+@transport longship
+name: Longship
+real: yes
+age: 43
+says: a fast ship of raiders and traders
+
+@transport stagecoach
+name: Stagecoach
+real: yes
+age: 60
+says: a coach on a set route
+
+@transport steam-locomotive
+name: Steam locomotive
+real: yes
+age: 65
+says: a steam engine that pulls a train
+
+@transport electric-car
+name: Electric car
+real: yes
+age: 86
+says: a car run on batteries
+
+@transport hyperloop
+name: Hyperloop
+real: no
+age: 89
+says: a pod in a tube with no air
+
+@transport ion-drive
+name: Ion drive
+real: yes
+age: 91
+says: a spaceship pushed by a beam of charged particles
+
+@transport orbital-ferry
+name: Orbital ferry
+real: no
+age: 92
+says: a shuttle between a world and its stations
+

@@ -27,6 +27,9 @@ namespace DnaAnd.Sim
         /// <summary>The lineage store: every species that died out, kept with its parent and its genome, so the tree of life,
         /// the wiki and the Genebank never lose it (docs/LIFE-MODEL.md 5).</summary>
         public readonly Dictionary<int, Species> Extinct = new Dictionary<int, Species>();
+        /// <summary>Where this planet's life reports to the game (docs/COMMANDS-AND-EVENTS.md 3): set when the planet runs on the one
+        /// world, null otherwise. Events go out for the world tick in <see cref="EventTick"/> under the planet's own frame.</summary>
+        public WorldEvents Events { get; set; } public ulong Frame { get; set; } public long EventTick { get; set; }
         // the ids of a region's species in a fixed order, so sums over them come out the same on every machine and every replay
         private static List<int> Sorted(Dictionary<int, double> cell) { var l = new List<int>(cell.Keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step
@@ -63,6 +66,9 @@ namespace DnaAnd.Sim
         private readonly Rng _rng;
         private int _nextId = 1;
         public int Alive { get; private set; }
+        /// <summary>Each step of life's ladder as the stage it is among the game's 100 (content/game/stages.dnat): self-copying molecules,
+        /// the first common ancestor, many-celled life, nerves, backbone beginnings (the first brains), big brains, language.</summary>
+        public static readonly int[] GameStage = { 9, 11, 31, 38, 46, 85, 89 };
         public static readonly string[] StageNames = { "replicators (virus-like)", "single cells", "many-celled life", "nerves", "brains", "big-brained hunters", "communication" };
         /// <summary>The highest stage any living species has reached on the planet.</summary>
         public int TopStage { get; private set; }
@@ -206,6 +212,7 @@ namespace DnaAnd.Sim
                         { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; steps = 0; }   // a climb starts the count again
                         g.R = Math.Max(0.1f, Math.Min(1, sp.G.R + _rng.Range(-0.2f, 0.2f))); g.G = Math.Max(0.1f, Math.Min(1, sp.G.G + _rng.Range(-0.2f, 0.2f))); g.B = Math.Max(0.1f, Math.Min(1, sp.G.B + _rng.Range(-0.2f, 0.2f)));
                         int nid = _nextId++;
+                        if (Events != null) Events.Emit(EventTick, "species.new", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)id));
                         All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = g, Born = Years, Steps = steps, Spoke = sp.G.Stage >= StageNames.Length - 1 ? sp.Spoke : g.Stage >= StageNames.Length - 1 ? Years : -1 });
                         add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(i, new KeyValuePair<int, double>(nid, n * 0.1)));
                     }
@@ -248,9 +255,15 @@ namespace DnaAnd.Sim
             var gone = new List<int>();
             var order = new List<int>(All.Keys); order.Sort();
             foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
-            foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); }
+            foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); if (Events != null) Events.Emit(EventTick, "species.extinct", WorldValue.OfId(Frame), WorldValue.Of((long)id)); }
             Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
+            if (Events != null)
+            {
+                // a new stage of life on this world (the game's milestones and powers hear it), and the census (the score hears it)
+                for (int st = before + 1; st <= TopStage; st++) Events.Emit(EventTick, "stage.reached", WorldValue.OfId(Frame), WorldValue.Of((long)GameStage[st]));
+                Events.Emit(EventTick, "life.census", WorldValue.OfId(Frame), WorldValue.Of(crowds), WorldValue.Of((long)Alive));
+            }
             Souls += crowds * SoulsPerCrowdYear * years;
         }
 
@@ -311,16 +324,19 @@ namespace DnaAnd.Sim
         }
 
         /// <summary>A disaster for the whole world (a great impact): every region loses this share of its life.</summary>
-        public void GlobalKill(double share)
+        public void GlobalKill(double share) { GlobalKill(share, true); }
+        /// <summary>As GlobalKill; <paramref name="spareDeepMicrobes"/> false: nothing is spared (the planet's own star exploding).</summary>
+        public void GlobalKill(double share, bool spareDeepMicrobes)
         {
             for (int k = 0; k < _cells.Length; k++)
             {
                 // microbes deep in the rock and at sea-floor vents ride out even the worst: a few of each stay alive
-                var cell = _cells[k]; var ids = new List<int>(cell.Keys);
+                var cell = _cells[k]; var ids = Sorted(cell);
                 foreach (int id in ids)
                 {
-                    double n = cell[id] * (1 - share);
-                    if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(cell[id], 0.1));
+                    double was = cell[id], n = was * (1 - share);
+                    if (spareDeepMicrobes && All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));
+                    Died(id, was - Math.Max(0, n < 0.05 ? 0 : n));
                     if (n < 0.05) cell.Remove(id); else cell[id] = n;
                 }
             }
@@ -328,13 +344,33 @@ namespace DnaAnd.Sim
 
         private void Kill(int i, double share)
         {
-            var cell = _cells[i]; var ids = new List<int>(cell.Keys);
+            var cell = _cells[i]; var ids = Sorted(cell);
             foreach (int id in ids)
             {
-                double n = cell[id] * (1 - share);
-                if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(cell[id], 0.1));   // microbes deep in the rock and at vents ride it out
+                double was = cell[id], n = was * (1 - share);
+                if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));   // microbes deep in the rock and at vents ride it out
+                Died(id, was - (n < 0.05 ? 0 : n));
                 if (n < 0.05) cell.Remove(id); else cell[id] = n;
             }
+        }
+
+        // the life a disaster kills, told to the game as natural death (crowds rounded to whole deaths of a crowd each)
+        private void Died(int species, double crowds)
+        {
+            if (Events == null || crowds <= 0) return;
+            long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
+            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of("disaster"));
+        }
+
+        /// <summary>The system this planet's star is: when it dies the planet's life dies with it.</summary>
+        public ulong SystemFrame { get; set; }
+        /// <summary>Hears the world: its star's death (star.died or supernova on this planet's System frame) ends almost all its life
+        /// (the deep microbes may ride out a white dwarf's slow end, never a supernova). Natural death, so it pays the god.</summary>
+        // (heard as the tick ends, so its deaths are counted on the next tick: the one the world opens next)
+        public void HearStar(WorldEvents events)
+        {
+            events.Hear("supernova", e => { if (e.Args.Length > 0 && e.Args[0].Kind == WorldValue.Kinds.Id && e.Args[0].Id == SystemFrame) { EventTick = e.Tick + 1; GlobalKill(1.0, false); } });
+            events.Hear("star.died", e => { if (e.Args.Length > 0 && e.Args[0].Kind == WorldValue.Kinds.Id && e.Args[0].Id == SystemFrame) { EventTick = e.Tick + 1; GlobalKill(0.999); } });
         }
 
         private int Neighbour(int i) { return Near[i][_rng.Below(6)]; }

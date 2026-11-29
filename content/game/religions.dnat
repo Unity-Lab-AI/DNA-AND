@@ -174,3 +174,113 @@ real: no
 when: once a thinking species notices the god (omens, miracles)
 says: the player, seen and named: a faith in you, by the omens and miracles you send
 
+# ── More beliefs ──
+
+@belief sacred-animals
+name: Sacred animals
+real: yes
+age: 12
+says: an animal too holy to hunt
+
+@belief sacred-places
+name: Sacred places
+real: yes
+age: 11
+says: a mountain, spring or grove where gods dwell
+
+@belief sacred-fire
+name: Sacred fire
+real: yes
+age: 3
+says: a flame that must never go out
+
+@belief trickster-god
+name: Trickster god
+real: yes
+age: 14
+says: a god of tricks, change and laughter
+
+@belief earth-goddess
+name: Earth goddess
+real: yes
+age: 14
+says: the ground as a mother
+
+@belief storm-god
+name: Storm god
+real: yes
+age: 23
+says: the god of thunder and rain
+
+@belief death-god
+name: Death god
+real: yes
+age: 23
+says: the god who rules the dead
+
+@belief creation-story
+name: Creation story
+real: yes
+age: 24
+says: how the world began, told and written
+
+@belief flood-story
+name: Flood story
+real: yes
+age: 24
+says: a great flood that cleansed the world
+
+@belief holy-war
+name: Holy war
+real: yes
+age: 43
+says: fighting as a duty to a god
+
+@belief pilgrim-faith
+name: Pilgrim faith
+real: yes
+age: 43
+says: a faith walked to holy places
+
+@belief heresy
+name: Heresy
+real: yes
+age: 43
+says: a belief the faithful call wrong
+
+@belief hermits
+name: Hermits
+real: yes
+age: 43
+says: the holy living alone in the wild
+
+@belief end-of-days
+name: End of days
+real: yes
+age: 33
+says: a faith that waits for the world's end
+
+@belief cargo-belief
+name: Cargo belief
+real: yes
+age: 76
+says: a faith born when strangers' goods arrive
+
+@belief science-as-faith
+name: Science as faith
+real: yes
+age: 76
+says: reason held up as the only truth
+
+@belief faith-in-the-stars
+name: Faith in the stars
+real: no
+age: 91
+says: a faith of a people who reach space
+
+@belief machine-cult
+name: Machine cult
+real: no
+age: 88
+says: the worship of thinking machines
+
