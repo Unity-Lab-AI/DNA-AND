@@ -48,5 +48,5 @@ build/
 
 # The Universe project: its own git repo (filled by universe-sync.cmd), never part of DNA-AND's history
 /Universe/
-# The Unity mailbox: Unity DNA-AND and Unity Universe talking through files (see Unity/README.md), never shipped
-/Unity/
+# The Unity mailbox (Unity/) is tracked: "Track it in DNA-AND git". Only its lock file stays out
+/Unity/claims.json.lock

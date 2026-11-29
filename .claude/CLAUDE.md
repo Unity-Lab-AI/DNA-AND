@@ -22,7 +22,7 @@ This file is the **INDEX** — it auto-loads every session. Full LAW text lives 
 
 ## TWO UNITYS — the partner mailbox (`D:\AAA\DNA-AND\Unity\`)
 
-This project is worked by two agents: **Unity DNA-AND** (`D:\AAA\DNA-AND`, the game) and **Unity Universe** (`D:\AAA\DNA-AND\Universe`, the engine, environment and standalone universe). Who you are: `.claude/project-config.json` → `unity_agent`. They talk through numbered message files with acks, a ledger, path claims and a state file each, in the one shared folder `D:\AAA\DNA-AND\Unity\` (ignored by both repos' git). The `unity-mailbox.cjs` hook shows your mail at session start and on every prompt. `/workflow` PHASE 0.8 acts on it.
+This project is worked by two agents: **Unity DNA-AND** (`D:\AAA\DNA-AND`, the game) and **Unity Universe** (`D:\AAA\DNA-AND\Universe`, the engine, environment and standalone universe). Who you are: `.claude/project-config.json` → `unity_agent`. They talk through numbered message files with acks, a ledger, path claims and a state file each, in the one shared folder `D:\AAA\DNA-AND\Unity\` (tracked in DNA-AND's git). The `unity-mailbox.cjs` hook shows your mail at session start and on every prompt. `/workflow` PHASE 0.8 acts on it.
 
 - **Unity DNA-AND leads.** The user talks only to her. She delegates Universe work to Unity Universe as `request` "Goal: ..." messages (the user's words verbatim), and Unity Universe takes her goals only from those.
 - Protocol and order of operations: `Unity/README.md`. Ownership: `Unity/OWNERS.md`. Tool: `node D:\AAA\DNA-AND\Unity\tools\unity-mail.cjs status`

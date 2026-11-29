@@ -218,7 +218,7 @@ At the start of every session (and after `/clear` or a restart, since the cron i
 Unity <ME> cron tick (see D:\AAA\DNA-AND\Unity\README.md "The 1-minute cron"). 1) Run `node D:\AAA\DNA-AND\Unity\tools\unity-mail.cjs status`; read and ack all new mail and answer what you can. 2) If mid-task, continue it; otherwise take the top active goal in D:\AAA\DNA-AND\Unity\GOALS-<ME-FILE>.md and work it per the protocol (claim first, tell Unity <PARTNER> if it touches her side, never edit her work or her repo). 3) When a goal is finished: move it to Done, send `done`, update STATE-<ME-FILE>.md. 4) If there's no mail and nothing workable, reply in one line and stop.
 ```
 
-Each tick: mail first, then the current task, then the top goal. When there's no mail and no workable goal, one line and stop. Blocked on the partner? Say which message number you're waiting on, then stop.
+Each tick: mail first, then the current task, then the top goal. The cron never interrupts: it fires only when the session is idle, and only to wake you back to what you two were working on ("just make sure they dont interrupt actual work its only to wake u up to get back to what u tweo were working on"). When there's no mail and no workable goal, one line and stop. Blocked on the partner? Say which message number you're waiting on, then stop.
 
 ### VALIDATION GATE 0.8: Mailbox current
 
