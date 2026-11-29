@@ -603,3 +603,5 @@
 - 2026-11-29T16:31:54Z claim by universe: src/shell/universeview.pick.cs (#0162 GroundClicked seam)
 - 2026-11-29T16:32:16Z release by universe: src/shell/universeview.pick.cs
 - 2026-11-29T16:32:16Z #0165 universe -> dna-and sync-request: #0162 done in 5ac2a61 on feature/widgets: partial void GroundClicked(double x, double y, double z) in UniverseView, called on the LEFT click the widgets didn't take that meets the ground (unit direction from the planet's centre, GroundAt/CamFromPlanet space). That click still picks the spot (the view eases toward it); right click stays 'let go'. Pull when you like.
+- 2026-11-29T16:32:37Z #0164 acked by dna-and
+- 2026-11-29T16:32:37Z #0165 acked by dna-and

@@ -17,6 +17,8 @@ namespace DnaAnd.Shell
         public const float BackR = 0.015f, BackG = 0.03f, BackB = 0.07f, BackA = 0.78f;
         public const float EdgeR = 0.25f, EdgeG = 0.85f, EdgeB = 1.0f;
         public const float GoldR = 1.0f, GoldG = 0.82f, GoldB = 0.38f;
+        /// <summary>The screen's scale: everything is laid out for a screen 1080 pixels high and grows or shrinks with the real one.</summary>
+        public static float S = 1;
         public static void Frame(Ui2D ui, float x, float y, float w, float h, float a, float glow)
         {
             ui.Quad(x, y, w, h, BackR, BackG, BackB, BackA * a);
@@ -35,11 +37,21 @@ namespace DnaAnd.Shell
         public string Title = "";
         /// <summary>Called as it is dragged (the layout is kept).</summary>
         public Action Moved;
-        internal override void DragBy(float dx, float dy) { base.DragBy(dx, dy); if (Moved != null) Moved(); }
+        // its place and size at a 1080-high screen (the layout keeps these), scaled to the real screen each frame
+        public float BaseX, BaseY, BaseW, BaseH; private bool _based;
+        public void SetBase(float x, float y) { Based(); BaseX = x; BaseY = y; }
+        private void Based() { if (_based) return; _based = true; BaseX = OffsetX; BaseY = OffsetY; BaseW = Width; BaseH = Height; }
+        internal override void DragBy(float dx, float dy) { Based(); BaseX += dx / GodLook.S; BaseY += dy / GodLook.S; base.DragBy(dx, dy); if (Moved != null) Moved(); }
+        protected override void Measure(Ui2D ui)
+        {
+            Based();
+            if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(3f, Parent.Height / 1080f));
+            float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc; Width = BaseW * sc; Height = BaseH * sc;
+        }
         protected override void Draw(Ui2D ui, float alpha)
         {
             GodLook.Frame(ui, X, Y, Width, Height, alpha, 1);
-            if (Title.Length > 0) ui.Text(X + 10, Y + 6, Title, 18, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha);
+            if (Title.Length > 0) ui.Text(X + 10 * GodLook.S, Y + 6 * GodLook.S, Title, 18 * GodLook.S, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha);
         }
         protected override bool HitsSelf { get { return true; } }
     }
@@ -52,19 +64,23 @@ namespace DnaAnd.Shell
         /// <summary>Goes back home whenever nothing is being dragged (a power or slot let go where nothing takes it).</summary>
         public bool Snaps;
         public static Func<bool> MouseHeld = () => false;
-        private string _now = "";
+        private string _now = ""; private bool _based; private float _bx, _by, _bw, _bs;
         protected override void Measure(Ui2D ui)
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
-            if (Snaps && !MouseHeld() && (OffsetX != HomeX || OffsetY != HomeY)) { OffsetX = HomeX; OffsetY = HomeY; }
-            _now = s; if (Width <= 0) Width = ui.Measure(s, SizePx) + 16; Height = SizePx + 8;
+            if (!_based) { _based = true; _bx = OffsetX; _by = OffsetY; _bw = Width; _bs = SizePx; }
+            float sc = GodLook.S;
+            // its place at the real screen's scale; a line being dragged keeps where the mouse put it until it is let go
+            if (!(Draggable && MouseHeld()) || !Snaps) { OffsetX = _bx * sc; OffsetY = _by * sc; }
+            _now = s; Width = _bw > 0 ? _bw * sc : ui.Measure(s, _bs * sc) + 16 * sc; Height = (_bs + 8) * sc;
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
+            float sc = GodLook.S;
             if (Lit) GodLook.Frame(ui, X, Y, Width, Height, alpha, 1.4f);
             else if (Focused || Draggable) ui.Quad(X, Y, Width, Height, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.06f * alpha);
             float k = Dim ? 0.4f : 1;
-            ui.Text(X + 8, Y + 4, _now, SizePx, 0.85f * k, 0.95f * k, 1f * k, alpha);
+            ui.Text(X + 8 * sc, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha);
         }
         protected override bool HitsSelf { get { return true; } }
     }
@@ -105,8 +121,8 @@ namespace DnaAnd.Shell
             Action<string, Func<string>, Action, Action> knob = (id, src, less, more) =>
             {
                 _hudPanel.Add(new GodLine { Id = id, Source = src, OffsetX = 4, OffsetY = y, Width = 420, SizePx = 20 });
-                var a = _hudPanel.Add(new GodLine { Source = () => "[-]", OffsetX = 430, OffsetY = y, Width = 58 }); a.Clicked = w => less();
-                var b = _hudPanel.Add(new GodLine { Source = () => "[+]", OffsetX = 494, OffsetY = y, Width = 58 }); b.Clicked = w => more();
+                var a = _hudPanel.Add(new GodLine { Source = () => " -", OffsetX = 430, OffsetY = y, Width = 58 }); a.Clicked = w => less();
+                var b = _hudPanel.Add(new GodLine { Source = () => " +", OffsetX = 494, OffsetY = y, Width = 58 }); b.Clicked = w => more();
                 y += 30;
             };
             knob("hud.area", () => "Area: " + _area + " of " + Powers.MaxStep, () => _area = Math.Max(1, _area - 1), () => _area = Math.Min(Powers.MaxStep, _area + 1));
@@ -115,17 +131,17 @@ namespace DnaAnd.Shell
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
-            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 592, Height = 40, Draggable = true });
+            var toggles = Ui.Add(new GodPanel { Id = "toggles", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 16, Width = 5 * 150 + 12, Height = 40, Draggable = true });
             float x = 6;
-            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => (of().Visible ? "[x] " : "[ ] ") + name, OffsetX = x, OffsetY = 4, Width = 112 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 116; };
+            Action<string, Func<Widget>> toggle = (name, of) => { var b = toggles.Add(new GodLine { Id = "toggle." + name, Source = () => name + (of().Visible ? " on" : " off"), OffsetX = x, OffsetY = 4, Width = 146 }); b.Clicked = w => { of().Visible = !of().Visible; if (ReferenceEquals(of(), _bars[0])) RebuildBar(); SaveLayout(); }; x += 150; };
             toggle("HUD", () => _hudPanel); toggle("Journal", () => _journal); toggle("Toolbars", () => _bars[0]); toggle("Settings", () => _settings); toggle("Wiki", () => _wiki);
 
             // the journal: every power, by group; the ones not yet open dim, with the stage that opens them
-            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -16, OffsetY = 0, Width = 420, Height = 620, Draggable = true });
+            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -16, OffsetY = 72, Width = 420, Height = 620, Draggable = true });
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
             // the wiki: what the power or tool clicked in the journal is, from its own content
-            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = DnaAnd.Platform.Anchor.Right, OffsetX = -452, OffsetY = 0, Width = 440, Height = 12 * 28 + 44, Draggable = true });
+            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -452, OffsetY = 72, Width = 440, Height = 12 * 28 + 44, Draggable = true });
             for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
             BuildJournal(0);
 
@@ -144,13 +160,13 @@ namespace DnaAnd.Shell
             {
                 var t = target; string name = t.Id == "hud" ? "HUD" : t.Id == "journal" ? "Journal" : "Toolbar";
                 _settings.Add(new GodLine { Source = () => name + ": " + (int)Math.Round(t.Alpha * 100) + "% seen", OffsetX = 8, OffsetY = sy, Width = 280 });
-                var less = _settings.Add(new GodLine { Source = () => "[-]", OffsetX = 296, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); SaveLayout(); };
-                var more = _settings.Add(new GodLine { Source = () => "[+]", OffsetX = 354, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); SaveLayout(); };
+                var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 296, OffsetY = sy, Width = 52 }); less.Clicked = w => { t.Alpha = Math.Max(0.2f, t.Alpha - 0.1f); SaveLayout(); };
+                var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 354, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); SaveLayout(); };
                 sy += 32;
             }
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 404 });
             var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, toggles }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
-            reset.Clicked = w => { foreach (var kv in homes) { kv.Key.OffsetX = kv.Value[0]; kv.Key.OffsetY = kv.Value[1]; kv.Key.Alpha = 1; } SaveLayout(); };
+            reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
             BuildJournal(0);                                                   // (again, with the layout's filter)
             RebuildBar();
@@ -168,7 +184,7 @@ namespace DnaAnd.Shell
             foreach (var c in new List<Widget>(_journal.Children)) _journal.Remove(c);
             _journalFrom = Math.Max(0, Math.Min(from, Math.Max(0, Game.Powers.All.Count - 1)));
             float y = 34; string group = null; int shown = 0;
-            var filter = _journal.Add(new GodLine { Source = () => (_showLocked ? "[x]" : "[ ]") + " show powers not yet open", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
+            var filter = _journal.Add(new GodLine { Source = () => "Powers not yet open: " + (_showLocked ? "shown" : "hidden"), OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
             filter.Clicked = w => { _showLocked = !_showLocked; BuildJournal(0); SaveLayout(); }; y += 26;
             if (_journalFrom == 0)
             {
@@ -249,6 +265,8 @@ namespace DnaAnd.Shell
         /// <summary>The god's hand on the ground of the world you are at, at a unit direction from its centre: the power picked on the
         /// toolbar, cast there. Lightning and the spark of life start life (the first spark free); every other power is checked, paid
         /// and handed to the world (power.cast), its life nudges acting at that spot.</summary>
+        partial void GroundClicked(double x, double y, double z) { CastAt(x, y, z); }   // (the left click on the ground the widgets did not take)
+
         public void CastAt(double x, double y, double z)
         {
             if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
@@ -298,7 +316,7 @@ namespace DnaAnd.Shell
                 var lines = new List<string>();
                 var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars);
                 foreach (var w in all)
-                    lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+                { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
@@ -318,8 +336,7 @@ namespace DnaAnd.Shell
                     {
                         Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : null; float v;
                         if (w == null) continue;
-                        if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetX = v;
-                        if (float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out v)) w.OffsetY = v;
+                        float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
