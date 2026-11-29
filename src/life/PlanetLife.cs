@@ -55,6 +55,8 @@ namespace DnaAnd.Sim
         public double RegionSea(int i) { return _wet[i]; }
         /// <summary>Plant-like life and early microbes on the whole planet (crowds), for the air.</summary>
         public double Producers, Microbes;
+        /// <summary>How much life (not machines) there is on the planet, in crowds, as of the last step.</summary>
+        public double LifeCrowds { get; private set; }
         public const double LightningCost = 4;                     // Lightning is tier 4: tier x area (one strike) x strength (1)
         /// <summary>Living things give off Souls slowly: this many a year for every crowd of life (a starting value, to be balanced).</summary>
         public const double SoulsPerCrowdYear = 5e-11;
@@ -120,7 +122,7 @@ namespace DnaAnd.Sim
         {
             int i = RegionAt(x, y, z);
             // no spot is too dry or too cold for every kind of life: the first cells take the chemistry the spot allows (DESIGN 776)
-            var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)_warm[i],
+            var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)WarmthAt(i),
                 Surface = _rng.Below(64), Shape = 0, R = _rng.Range(0.3f, 1f), G = _rng.Range(0.3f, 1f), B = _rng.Range(0.3f, 1f) };
             int id = _nextId++;
             All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years });
@@ -155,7 +157,7 @@ namespace DnaAnd.Sim
         public static readonly string[] ChemNames = { "carbon life in water", "a cold life of ammonia and methane seas", "a life of rock and heat" };
         // the chemistry a spot allows its first cells: water and carbon where it is wet and mild, a cold chemistry where it is frozen,
         // rock and heat where it is dry
-        private int ChemFor(int i) { return _wet[i] < 0.2 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
+        private int ChemFor(int i) { return _wet[i] < 0.35 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
         // a region's nutrients for a chemistry: carbon life's own (Nutrients), the cold kind's from cold seas, the rock kind's from dry warm ground
         private double ChemNutrients(int i, int chem)
         {
@@ -164,12 +166,16 @@ namespace DnaAnd.Sim
             return Nutrients(i);
         }
 
+        // a region's warmth as life feels it: from its weather when the world has weather, otherwise from its ground; the first cells
+        // are born suited to it and are judged by it
+        private double WarmthAt(int i) { return Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0; }
+
         private double Fit(Genome g, int i, Web w)
         {
             // other chemistries take the region's crowding as carbon life does, from their own nutrients
             if (g.Chem != 0) { double own = Nutrients(i); w.Nutrients = own > 0 ? w.Nutrients / own * ChemNutrients(i, g.Chem) : ChemNutrients(i, g.Chem); }
-            double warmth = Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0;   // the region's own temperature, from the weather
-            double heat = 1 - Math.Abs(warmth - g.Warm) * 2.2;
+            double warmth = WarmthAt(i);
+            double heat = 1 - Math.Abs(warmth - g.Warm) * 1.2;   // (life bears about 33 C either side of what suits it best: its climate may change under it)
             // food: light and nutrients for plant-like life, plant-like life for grazers, other animals for hunters
             double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey;
             double wet = Weather != null && _wet[i] < 0.6 ? Math.Min(1, _wet[i] * Weather.Rain[i]) : _wet[i];   // on land, rain decides how wet it is
@@ -184,7 +190,7 @@ namespace DnaAnd.Sim
         public void Step(double years)
         {
             if (Sparks == 0) { Years += years; return; }
-            Years += years;
+            Years += years; _drifted.Clear(); _took.Clear();
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -195,14 +201,16 @@ namespace DnaAnd.Sim
                 double pm = 0, gm = 0, am = 0, hm = 0;
                 foreach (int id in keys)
                 {
-                    var g0 = All[id].G; double n0 = cell[id];
+                    var g0 = All[id].G; double n0 = cell[id]; if (g0.Synth == 1) continue;
                     pm += n0 * g0.Photo; gm += n0 * g0.Graze; hm += n0 * g0.Hunt; am += n0 * (1 - g0.Photo);
                 }
                 var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + hm + 1),
                     Grazed = 0.5 * gm / (pm + gm + 1), Hunted = 0.6 * hm / (am + hm + 1) };
                 foreach (int id in keys)
                 {
+                    if (!cell.ContainsKey(id)) continue;                                // (killed by a machine kind earlier this step)
                     var sp = All[id]; double n = cell[id];
+                    if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
@@ -240,13 +248,13 @@ namespace DnaAnd.Sim
             {
                 var cell = _cells[i]; if (cell.Count == 0) continue;
                 Array.Clear(totals, 0, totals.Length);
-                foreach (int id in Sorted(cell)) totals[All[id].G.Stage] += cell[id];
+                foreach (int id in Sorted(cell)) if (All[id].G.Synth != 1) totals[All[id].G.Stage] += cell[id];
                 bool over = false; foreach (double t in totals) if (t > Room) over = true;
                 if (!over) continue;
                 var ids = Sorted(cell);
                 foreach (int id in ids)
                 {
-                    double t = totals[All[id].G.Stage]; if (t <= Room) continue;
+                    if (All[id].G.Synth == 1) continue; double t = totals[All[id].G.Stage]; if (t <= Room) continue;
                     double nn = cell[id] * Room / t; if (nn < 0.05) cell.Remove(id); else cell[id] = nn;
                 }
             }
@@ -266,11 +274,13 @@ namespace DnaAnd.Sim
             foreach (var sp in All.Values) sp.Total = 0;
             foreach (var cell in _cells) foreach (int id in Sorted(cell)) All[id].Total += cell[id];
             int before = TopStage;
-            Alive = 0; TopStage = 0; double crowds = 0;
+            Alive = 0; TopStage = 0; double crowds = 0; Machines = 0;
             var gone = new List<int>();
             var order = new List<int>(All.Keys); order.Sort();
-            foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
+            foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; if (sp.G.Synth == 1) { Machines += sp.Total; continue; } crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
             foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); if (Events != null) Events.Emit(EventTick, "species.extinct", WorldValue.OfId(Frame), WorldValue.Of((long)id)); }
+            LifeCrowds = crowds;
+            MakeMachines();
             Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
             if (Events != null)
@@ -278,6 +288,7 @@ namespace DnaAnd.Sim
                 // a new stage of life on this world (the game's milestones and powers hear it), and the census (the score hears it)
                 for (int st = before + 1; st <= TopStage; st++) Events.Emit(EventTick, "stage.reached", WorldValue.OfId(Frame), WorldValue.Of((long)GameStage[st]));
                 Events.Emit(EventTick, "life.census", WorldValue.OfId(Frame), WorldValue.Of(crowds), WorldValue.Of((long)Alive));
+                if (Machines > 0) Events.Emit(EventTick, "synthetic.census", WorldValue.OfId(Frame), WorldValue.Of(Machines), WorldValue.Of(years));
             }
             Souls += crowds * SoulsPerCrowdYear * years;
         }
@@ -357,12 +368,270 @@ namespace DnaAnd.Sim
             }
         }
 
+        /// <summary>A god's nudge to life (the life nudges in powers.dnat): "grow" multiplies, "kill" takes a share of, the chosen kind of
+        /// life (all, plants, grazers, hunters) in the region at the spot and, with area 2 or more, half as much in each ring round it.
+        /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
+        public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
+        {
+            if (amount <= 0 || (effect != "grow" && effect != "kill")) return;
+            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount;
+            for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
+            {
+                foreach (int k in ring)
+                {
+                    var cell = _cells[k];
+                    foreach (int id in Sorted(cell))
+                    {
+                        var g = All[id].G;
+                        bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
+                        if (!fits) continue;
+                        double was = cell[id];
+                        if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
+                        else { double n = was * (1 - Math.Min(1, a)); Died(id, was - (n < 0.05 ? 0 : n)); if (n < 0.05) cell.Remove(id); else cell[id] = n; }
+                    }
+                }
+                var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                next.Sort(); ring = next; a *= 0.5;
+            }
+        }
+
+        /// <summary>The machine goals and wants (content/game/machine-goals.dnat), in content order, with how hostile to life each is
+        /// (its group's: guarding life 0, serving 0.1, its own 0.5, against life 1). Loaded once by the game; empty, kinds hold no named goal.</summary>
+        public static string[] MachineGoals = new string[0];
+        public static double[] MachineGoalHostility = new double[0];
+        public static void LoadMachineGoals(ContentLibrary content)
+        {
+            var ids = new List<string>(); var hs = new List<double>(); double h;
+            foreach (var e in content.OfKind("machine-goals.dnat", "machine-goal"))
+                if (double.TryParse(e.Get("hostility", ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out h)) { ids.Add(e.Id); hs.Add(h); }
+            MachineGoals = ids.ToArray(); MachineGoalHostility = hs.ToArray();
+        }
+
+        /// <summary>The synthetic tech lines (content/game/synthetic-tech.dnat), in content order, and each one's group: the modules a
+        /// machine kind can hold. Body: it bears the god's kills better; Power: it grows faster; Spread: it spreads faster; Against life:
+        /// it kills harder; Mind: its mind holds its makers' intent longer.</summary>
+        public static string[] Tech = new string[0];
+        public static string[] TechGroup = new string[0];
+        public static void LoadTech(ContentLibrary content)
+        {
+            var ids = new List<string>(); var gs = new List<string>();
+            foreach (var e in content.OfKind("synthetic-tech.dnat", "synthetic-tech")) { ids.Add(e.Id); gs.Add(e.Get("group", "")); if (ids.Count == 64) break; }
+            Tech = ids.ToArray(); TechGroup = gs.ToArray();
+        }
+        private static bool Has(Genome g, int k) { return k < 32 ? (g.ModsA & (1 << k)) != 0 : (g.ModsB & (1 << (k - 32))) != 0; }
+        private static Genome Give(Genome g, int k) { if (k < 32) g.ModsA |= 1 << k; else g.ModsB |= 1 << (k - 32); return g; }
+        private static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
+
+        // a machine kind upgrades by its own growth: one module each time its numbers double past ten crowds (advancement, not a clock),
+        // a weapon more likely the more hostile it is, the rest by its makers' image and chance
+        private Genome Upgrade(Species sp, Genome g)
+        {
+            if (Tech.Length == 0) return g;
+            int have = Modules(g, null), want = sp.Total < 10 ? 1 : 1 + (int)Math.Floor(Math.Log(sp.Total / 10) / Math.Log(2));
+            if (All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1) want += 2;     // (its makers' knowledge, while it answers to them)
+            while (have < Math.Min(want, Tech.Length))
+            {
+                var free = new List<int>(); for (int k = 0; k < Tech.Length; k++) if (!Has(g, k)) free.Add(k);
+                var weapons = free.FindAll(k => TechGroup[k] == "Against life");
+                var from = weapons.Count > 0 && _rng.NextDouble() < g.Hostile ? weapons : free;
+                int pick = from[_rng.Below(from.Count)];
+                g = Give(g, pick); have++;
+                if (Events != null) Events.Emit(EventTick, "synthetic.module", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(Tech[pick]));
+            }
+            return g;
+        }
+
+        // the goal a machine mind holds most: one of those whose hostility is nearest its own, the same one while it stays among them
+        private int GoalFor(Genome g)
+        {
+            if (MachineGoals.Length == 0) return 0;
+            double best = double.MaxValue; foreach (double h in MachineGoalHostility) best = Math.Min(best, Math.Abs(h - g.Hostile));
+            if (g.Goal > 0 && g.Goal <= MachineGoals.Length && Math.Abs(MachineGoalHostility[g.Goal - 1] - g.Hostile) <= best + 1e-9) return g.Goal;
+            var near = new List<int>(); for (int k = 0; k < MachineGoals.Length; k++) if (Math.Abs(MachineGoalHostility[k] - g.Hostile) <= best + 1e-9) near.Add(k);
+            return near[_rng.Below(near.Count)] + 1;
+        }
+
+        /// <summary>How much synthetic life there is on the planet (crowds of machines), apart from life's own count.</summary>
+        public double Machines { get; private set; }
+
+        // a machine kind's step: it grows on matter and power, not food (space is its home, so it spreads anywhere); every life it
+        // kills is murder, which feeds no god; its one goal weight drifts toward its makers' intent while they live, toward its own
+        // (rising hostility) once they are gone and it is orphaned (docs/SYNTHETIC-MODEL.md 2, 3, 6)
+        private readonly HashSet<int> _drifted = new HashSet<int>();
+        private readonly HashSet<long> _took = new HashSet<long>();      // (assimilation told once a step for each pair, not per region)
+
+        // two machine kinds in one region fight (docs/SYNTHETIC-MODEL.md 4): its strength is its crowds there times its modules. Three
+        // times the other's or more and it takes it in at once: its crowds, its modules and some of its goals (hostility halfway toward
+        // the taken kind's). Closer than that, it is a war: each loses a share by the other's strength. Machines killing machines feed no god.
+        private void Assimilate(Species sp, Dictionary<int, double> cell, double kyr)
+        {
+            foreach (int id in Sorted(cell))
+            {
+                if (id == sp.Id || !cell.ContainsKey(id) || !cell.ContainsKey(sp.Id)) continue;
+                var other = All[id]; if (other.G.Synth != 1) continue;
+                double mine = cell[sp.Id] * (1 + Modules(sp.G, null)), theirs = cell[id] * (1 + Modules(other.G, null));
+                if (mine >= 3 * theirs)
+                {
+                    var g = sp.G; g.ModsA |= other.G.ModsA; g.ModsB |= other.G.ModsB; g.Hostile = (g.Hostile + other.G.Hostile) / 2; sp.G = g;
+                    cell[sp.Id] = Math.Min(Room, cell[sp.Id] + cell[id]); cell.Remove(id);
+                    if (Events != null && _took.Add(((long)sp.Id << 32) | (uint)id)) Events.Emit(EventTick, "synthetic.assimilated", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of((long)id));
+                }
+                else if (theirs < 3 * mine)
+                {
+                    double t = mine + theirs, lose = Math.Min(0.9, 0.2 * kyr);
+                    _cause = "murder";
+                    try
+                    {
+                        double a = cell[sp.Id] * (1 - lose * theirs / t), b = cell[id] * (1 - lose * mine / t);
+                        Died(sp.Id, cell[sp.Id] - a); Died(id, cell[id] - b);
+                        if (a < 0.05) cell.Remove(sp.Id); else cell[sp.Id] = a;
+                        if (b < 0.05) cell.Remove(id); else cell[id] = b;
+                    }
+                    finally { _cause = "disaster"; }
+                }
+            }
+        }
+        private void StepMachine(Species sp, int i, Dictionary<int, double> cell, double years, List<KeyValuePair<int, KeyValuePair<int, double>>> add)
+        {
+            double kyr = years / 1000.0; var g = sp.G;
+            if (_drifted.Add(sp.Id))                                       // (its mind drifts once a step, however many regions it holds)
+            {
+            bool linked = All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1;
+            if (!linked && g.Orphan == 0) { g.Orphan = 1; if (Events != null) Events.Emit(EventTick, "synthetic.orphaned", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
+            double toward = linked ? 0.1 : 1.0, rate = (linked ? 0.01 : 0.03) / (1 + 0.5 * Modules(g, "Mind"));
+            g.Hostile = (float)(toward + (g.Hostile - toward) * Math.Exp(-rate * kyr));
+            g = Upgrade(sp, g);
+            int goal = GoalFor(g);
+            if (goal != g.Goal) { g.Goal = goal; if (Events != null && goal > 0) Events.Emit(EventTick, "synthetic.goal", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(MachineGoals[goal - 1])); }
+            sp.G = g;
+            }
+            double grow = (0.1 + 0.03 * Modules(g, "Power")) * (g.Cyborg == 1 ? 0.5 + 0.5 * Nutrients(i) : 1);   // (a cyborg kind needs some food too)
+            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, grow * kyr)));
+            cell[sp.Id] = n;
+            double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * (1 + 0.25 * Modules(g, "Against life")) * kyr * Math.Min(1, n / 10));
+            if (share > 0.001)
+            {
+                _cause = "murder";
+                try { foreach (int id in Sorted(cell)) { if (id == sp.Id || All[id].G.Synth == 1) continue; double was = cell[id], m = was * (1 - share); Died(id, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(id); else cell[id] = m; } }
+                finally { _cause = "disaster"; }
+            }
+            if (g.Hostile > 0.5)
+            {
+                // a hostile kind takes living bodies in (animals with nerves and more): they become its cyborg parts, gone from life
+                double took = 0;
+                _cause = "murder";
+                try
+                {
+                    foreach (int id in Sorted(cell))
+                    {
+                        if (id == sp.Id || All[id].G.Synth == 1 || All[id].G.Stage < 3) continue;
+                        double was = cell[id], m = was * (1 - Math.Min(0.5, (g.Hostile - 0.5) * 0.1 * kyr));
+                        Died(id, was - (m < 0.05 ? 0 : m)); took += was - (m < 0.05 ? 0 : m);
+                        if (m < 0.05) cell.Remove(id); else cell[id] = m;
+                    }
+                }
+                finally { _cause = "disaster"; }
+                if (took > 0)
+                {
+                    cell[sp.Id] = Math.Min(Room, cell[sp.Id] + took * 0.5);
+                    if (g.Cyborg == 0) { g.Cyborg = 1; sp.G = g; if (Events != null) Events.Emit(EventTick, "synthetic.cyborg", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
+                }
+            }
+            Assimilate(sp, cell, kyr);
+            if (!cell.ContainsKey(sp.Id)) return;                              // (it was taken in itself)
+            n = cell[sp.Id];
+            if (_rng.NextDouble() < 1 - Math.Exp(-kyr * (0.1 + 0.05 * Modules(g, "Spread"))))
+                add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(Neighbour(i), new KeyValuePair<int, double>(sp.Id, Math.Min(n * 0.2, 1))));
+        }
+
+        // a species whose line reaches the last step of civilisation (into space) makes its first machine kind, once, in its own image
+        // and where most of it lives: by advancement, never by a clock (docs/SYNTHETIC-MODEL.md 8.1)
+        private void MakeMachines()
+        {
+            var made = new HashSet<int>();
+            foreach (var sp in All.Values) if (sp.G.Synth == 1) made.Add(sp.Root);              // (one machine kind per civilisation: per family line)
+            foreach (var sp in Extinct.Values) if (sp.G.Synth == 1) made.Add(sp.Root);
+            var order = new List<int>(All.Keys); order.Sort();
+            foreach (int sid in order)
+            {
+                var sp = All[sid];
+                if (sp.G.Synth == 1 || made.Contains(sp.Root) || CivStep(sp) < CivSteps.Length - 1) continue;
+                int best = -1; double most = 0;
+                for (int k = 0; k < _cells.Length; k++) { double c; if (_cells[k].TryGetValue(sid, out c) && c > most) { most = c; best = k; } }
+                if (best < 0) continue;
+                var g = sp.G; g.Synth = 1; g.Maker = sid; g.Orphan = 0; g.Hostile = 0.1f; g.Photo = 0; g.Graze = 0; g.Hunt = 0;
+                int nid = _nextId++;
+                All.Add(nid, new Species { Id = nid, Parent = sid, Root = sp.Root, G = g, Born = Years, Spoke = -1 });
+                _cells[best][nid] = 1;
+                made.Add(sp.Root);
+                if (Events != null) Events.Emit(EventTick, "synthetic.made", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)sid));
+            }
+        }
+
+        /// <summary>A machine god's power on the machine kinds at a spot and in rings round it (content/game/machine-powers.dnat):
+        /// "grow" multiplies them, "module" gives each a new module, "rouse" pushes their minds toward their own goals, "kill" sets them
+        /// on the life round them (murder: no souls). Halves each ring out, as the god's other powers do.</summary>
+        public void MachineNudge(double x, double y, double z, int area, string effect, double amount)
+        {
+            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount;
+            var moduled = new HashSet<int>();
+            for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
+            {
+                foreach (int k in ring)
+                {
+                    var cell = _cells[k];
+                    foreach (int id in Sorted(cell))
+                    {
+                        if (!cell.ContainsKey(id)) continue;
+                        var sp = All[id];
+                        if (sp.G.Synth != 1) continue;
+                        if (effect == "grow") cell[id] = Math.Min(Room, cell[id] * (1 + Math.Min(4, a)));
+                        else if (effect == "rouse") { var g = sp.G; g.Hostile = (float)Math.Min(1, g.Hostile + a); sp.G = g; }
+                        else if (effect == "module" && moduled.Add(id) && Tech.Length > 0)
+                        {
+                            var g = sp.G; var free = new List<int>(); for (int t = 0; t < Tech.Length; t++) if (!Has(g, t)) free.Add(t);
+                            if (free.Count > 0) { int pick = free[_rng.Below(free.Count)]; sp.G = Give(g, pick); if (Events != null) Events.Emit(EventTick, "synthetic.module", WorldValue.OfId(Frame), WorldValue.Of((long)id), WorldValue.Of(Tech[pick])); }
+                        }
+                        else if (effect == "kill")
+                        {
+                            _cause = "murder";
+                            try { foreach (int o in Sorted(cell)) { if (All[o].G.Synth == 1) continue; double was = cell[o], m = was * (1 - Math.Min(1, a)); Died(o, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(o); else cell[o] = m; } }
+                            finally { _cause = "disaster"; }
+                        }
+                    }
+                }
+                var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                next.Sort(); ring = next; a *= 0.5;
+            }
+        }
+
+        private string _cause = "disaster";                                     // what the deaths Kill causes are told as
+
+        /// <summary>The god reaping by hand (harvest.reap): everything living in the region at that spot dies, and with area 2 or more
+        /// half of what lives in the regions round it, each ring out halving again. Reaped deaths pay souls (DESIGN Round 24).</summary>
+        public void Reap(double x, double y, double z, int area)
+        {
+            _cause = "reaped";
+            try
+            {
+                int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double share = 1;
+                for (int a = 1; a <= Math.Max(1, area) && ring.Count > 0; a++)
+                {
+                    foreach (int k in ring) Kill(k, share);
+                    var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
+                    next.Sort(); ring = next; share *= 0.5;
+                }
+            }
+            finally { _cause = "disaster"; }
+        }
+
         private void Kill(int i, double share)
         {
             var cell = _cells[i]; var ids = Sorted(cell);
             foreach (int id in ids)
             {
-                double was = cell[id], n = was * (1 - share);
+                double s = All[id].G.Synth == 1 ? share / (1 + 0.3 * Modules(All[id].G, "Body")) : share;   // (armour, self-repair: machines bear it better)
+                double was = cell[id], n = was * (1 - s);
                 if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));   // microbes deep in the rock and at vents ride it out
                 Died(id, was - (n < 0.05 ? 0 : n));
                 if (n < 0.05) cell.Remove(id); else cell[id] = n;
@@ -374,7 +643,8 @@ namespace DnaAnd.Sim
         {
             if (Events == null || crowds <= 0) return;
             long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
-            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of("disaster"));
+            string cause = _cause != "murder" && Machines > LifeCrowds ? "held-by-machines" : _cause;   // (a world the machines hold gives off no souls)
+            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of(cause));
         }
 
         /// <summary>The system this planet's star is: when it dies the planet's life dies with it.</summary>

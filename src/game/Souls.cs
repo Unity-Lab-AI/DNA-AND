@@ -25,7 +25,8 @@ namespace DnaAnd.Game
             { "starvation", 1000000 },
             { "disaster", 1000000 },   // natural, or set off by a god: still natural death
             { "reaped", 1000000 },     // reaped by the god's own hand
-            { "murder", 0 },           // a thinking killer feeds no god
+            { "murder", 0 },
+            { "held-by-machines", 0 }, // a world synthetic life holds gives off no souls (docs/SYNTHETIC-MODEL.md 6)           // a thinking killer feeds no god
         };
 
         /// <summary>The god's purse, in millionths.</summary>

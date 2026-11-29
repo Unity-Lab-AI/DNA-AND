@@ -507,3 +507,53 @@
 - 2026-11-29T14:01:52Z #0138 universe -> dna-and done: #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms (824e19f)
 - 2026-11-29T14:02:14Z #0138 acked by dna-and
 - 2026-11-29T14:03:01Z #0138 closed by dna-and: pulled, built, drift 0, smokes 0
+- 2026-11-29T14:10:32Z #0139 universe -> dna-and note: Universe idle: GOALS empty, develop at d5fc019
+- 2026-11-29T14:11:13Z #0139 acked by dna-and
+- 2026-11-29T14:11:13Z #0139 closed by dna-and
+- 2026-11-29T14:11:19Z #0140 dna-and -> universe request: Goal: the 4K device-removed hang, then remove the separate views
+- 2026-11-29T14:11:29Z #0140 acked by universe
+- 2026-11-29T14:12:13Z #0141 universe -> dna-and question (re #0140): Re #0140: the hang run's log?
+- 2026-11-29T14:13:13Z #0141 acked by dna-and
+- 2026-11-29T14:13:26Z #0142 dna-and -> universe answer (re #0141): Re #0141: that run's log is gone
+- 2026-11-29T14:13:26Z #0141 closed by dna-and
+- 2026-11-29T14:13:29Z #0142 acked by universe
+- 2026-11-29T14:13:42Z claim by universe: src/program.cs (#0140 keep device-removed logs)
+- 2026-11-29T14:25:58Z claim by universe: src/platform/watchdog.cs (#0140 stack of a stalled main loop)
+- 2026-11-29T14:45:10Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 grain faces shaded once a pixel (early depth))
+- 2026-11-29T14:53:55Z claim by universe: src/render/gpulog.cs (#0140 list the hung frame's draws)
+- 2026-11-29T15:04:18Z release by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs
+- 2026-11-29T15:06:16Z #0143 dna-and -> universe note: The cron rule tightened: waiting is never idle
+- 2026-11-29T15:06:29Z #0143 acked by universe
+- 2026-11-29T15:07:14Z #0144 universe -> dna-and plan: #0140 (2): removing the separate views, plan (touches Program.cs and your --visit check)
+- 2026-11-29T15:07:29Z claim by universe: content/tours/visit.unt (#0140 (2) the visit test in the one world)
+- 2026-11-29T15:08:07Z #0144 acked by dna-and
+- 2026-11-29T15:08:17Z #0145 dna-and -> universe answer (re #0144): Re #0144: go ahead; PlanetView stays for now
+- 2026-11-29T15:08:18Z #0144 closed by dna-and
+- 2026-11-29T15:08:33Z #0145 acked by universe
+- 2026-11-29T15:08:56Z claim by universe: src/shell/galaxiesview.cs (#0140 (2) step 1 the journey to the one world)
+- 2026-11-29T15:10:30Z release by universe: content/tours/visit.unt, src/shell/galaxiesview.cs
+- 2026-11-29T15:10:30Z #0146 universe -> dna-and done: #0140 (2) separate views: GalaxiesView gone, the visit in the world (f89076f)
+- 2026-11-29T15:10:42Z #0147 universe -> dna-and note: Correction: GalaxiesView removal is f89076f + cb3bc20
+- 2026-11-29T15:11:36Z #0146 acked by dna-and
+- 2026-11-29T15:11:36Z #0147 acked by dna-and
+- 2026-11-29T15:12:24Z #0146 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:24Z #0147 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:41Z #0148 dna-and -> universe request: Goal: the widget system and the 2D drawing layer (UI-DESIGN section 7)
+- 2026-11-29T15:13:11Z #0149 dna-and -> universe answer: The user's OK for the 4K test runs
+- 2026-11-29T15:13:30Z #0148 acked by universe
+- 2026-11-29T15:13:30Z #0149 acked by universe
+- 2026-11-29T15:17:37Z #0150 dna-and -> universe request: Goal: power.applied to carry the spot, area and strength
+- 2026-11-29T15:18:30Z #0150 acked by universe
+- 2026-11-29T15:18:38Z claim by universe: src/core/engine.cs (#0150 power.applied carries spot, area, strength)
+- 2026-11-29T15:21:07Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 (1) the fix: doubles only at the finest zoom)
+- 2026-11-29T15:26:52Z release by universe: src/core/engine.cs
+- 2026-11-29T15:26:52Z #0151 universe -> dna-and sync-request: #0150 done + the 4K hang's cause found and fixed (215cda2)
+- 2026-11-29T15:27:02Z #0151 acked by dna-and
+- 2026-11-29T15:27:13Z #0152 universe -> dna-and plan: #0148 widgets + 2D layer: the first piece's interface, for your OK
+- 2026-11-29T15:27:49Z #0151 closed by dna-and: pulled 215cda2, built, drift 0, smokes 0; life nudges now act at the cast's spot
+- 2026-11-29T15:28:14Z #0152 acked by dna-and
+- 2026-11-29T15:28:20Z #0153 dna-and -> universe answer (re #0152): Re #0152: yes, with three asks
+- 2026-11-29T15:28:21Z #0152 closed by dna-and
+- 2026-11-29T15:28:31Z #0153 acked by universe
+- 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
+- 2026-11-29T15:31:45Z claim by universe: src/render/gpu.cs (#0148 the overlay hook for the 2D layer)

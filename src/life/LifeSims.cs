@@ -18,6 +18,33 @@ namespace DnaAnd.Sim
         /// <summary>Life riding on <paramref name="worlds"/>: add it to the world after them.</summary>
         public LifeSims(PlanetSims worlds) { _worlds = worlds; }
 
+        private sealed class Effect { public string Kind, Who; public double Amount; }
+        private readonly Dictionary<string, Effect> _effects = new Dictionary<string, Effect>(StringComparer.Ordinal);
+
+        /// <summary>The powers that act on life (life-effect, life-who, life-amount in powers.dnat), heard as power.applied on an open world:
+        /// args power id, frame id, and when the engine gives them the spot (x, y, z), area and strength (else the planet's first region,
+        /// area 1, strength 5). Strength 1 to 10 scales the amount (5 is as written).</summary>
+        public void HearPowers(WorldEvents events, ContentLibrary content)
+        {
+            var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var p in content.OfKind("powers.dnat", "power"))
+            {
+                string kind = p.Get("life-effect", ""); double amt;
+                if (kind.Length == 0 || !double.TryParse(p.Get("life-amount", "0"), fs, ci, out amt)) continue;
+                _effects[p.Id] = new Effect { Kind = kind, Who = p.Get("life-who", "all"), Amount = amt };
+            }
+            events.Hear("power.applied", e =>
+            {
+                Effect fx; Lives l;
+                if (e.Args.Length < 2 || e.Args[0].Kind != WorldValue.Kinds.Text || !_effects.TryGetValue(e.Args[0].S, out fx)) return;
+                if (e.Args[1].Kind != WorldValue.Kinds.Id || !_lives.TryGetValue(e.Args[1].Id, out l)) return;
+                double x = 0, y = 1, z = 0; int area = 1; double strength = 5;
+                if (e.Args.Length >= 7) { x = e.Args[2].D; y = e.Args[3].D; z = e.Args[4].D; area = (int)e.Args[5].L; strength = e.Args[6].L; }
+                l.Life.EventTick = e.Tick + 1;                               // (heard at the tick's end: its deaths are told on the next tick)
+                l.Life.Nudge(x, y, z, Math.Max(1, Math.Min(8, area)), fx.Kind, fx.Who, fx.Amount * Math.Max(1, Math.Min(10, strength)) / 5.0);
+            });
+        }
+
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
         /// <summary>Opens and lets go of life as the worlds open and close: <paramref name="systemOf"/> gives a world's star system
         /// frame, <paramref name="groundOf"/> its ground. Add this to the world after its PlanetSims.</summary>
@@ -56,6 +83,29 @@ namespace DnaAnd.Sim
                 double lived = world.Lived - l.Stepped;
                 if (lived <= 0) continue;
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
+                l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
+            }
+            Balance(w, tick);
+        }
+
+        // the share of synthetic life against life in each galaxy (its open worlds summed): crossing a quarter, a half or three
+        // quarters, up or down, is said as imbalance(galaxy, share), and the players answer with their sides (docs/SYNTHETIC-MODEL.md 7)
+        private readonly SortedDictionary<ulong, int> _band = new SortedDictionary<ulong, int>();
+        private void Balance(WorldState w, long tick)
+        {
+            var life = new SortedDictionary<ulong, double>(); var machines = new SortedDictionary<ulong, double>();
+            foreach (var kv in _lives)
+            {
+                var sys = w.Get(kv.Value.System); ulong gal = sys != null && sys.Parent != null ? sys.Parent.Id : kv.Value.System;
+                double a; life.TryGetValue(gal, out a); life[gal] = a + kv.Value.Life.LifeCrowds;
+                machines.TryGetValue(gal, out a); machines[gal] = a + kv.Value.Life.Machines;
+            }
+            foreach (var kv in life)
+            {
+                double m = machines[kv.Key], t = m + kv.Value; if (t <= 0) continue;
+                double share = m / t; int band = share >= 0.75 ? 3 : share >= 0.5 ? 2 : share >= 0.25 ? 1 : 0, was;
+                _band.TryGetValue(kv.Key, out was);
+                if (band != was) { _band[kv.Key] = band; w.Events.Emit(tick, "imbalance", WorldValue.OfId(kv.Key), WorldValue.Of(share)); }
             }
         }
 
@@ -66,17 +116,19 @@ namespace DnaAnd.Sim
             o.Write(_lives.Count + _waiting.Count);
             foreach (var kv in _lives) Write(o, kv.Key, kv.Value.System, kv.Value.Stepped, kv.Value.Life.Save());
             foreach (var kv in new SortedDictionary<ulong, Chunk>(_waiting)) { o.Write(kv.Key); Raw(o, kv.Value); }
+            o.Write(_band.Count); foreach (var kv in _band) { o.Write(kv.Key); o.Write(kv.Value); }
             o.Flush();
-            return new Chunk { Name = "LIFS", Version = 1, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFS", Version = 2, Data = ms.ToArray() };
         }
 
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFS" || c.Version > 1) throw new System.IO.InvalidDataException("not a worlds' life chunk this game can read");
+            if (c.Name != "LIFS" || c.Version > 2) throw new System.IO.InvalidDataException("not a worlds' life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             _lives.Clear(); _waiting.Clear();
             int n = r.ReadInt32();
             for (int i = 0; i < n; i++) { ulong f = r.ReadUInt64(); _waiting[f] = ReadRaw(r); }   // given back as each world opens
+            _band.Clear(); if (c.Version >= 2) { int b = r.ReadInt32(); for (int i = 0; i < b; i++) { ulong g = r.ReadUInt64(); _band[g] = r.ReadInt32(); } }
         }
 
         // a waiting world's life: system, years stepped, then its LIFE chunk

@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "path": "src/program.cs",
+    "by": "universe",
+    "why": "#0140 keep device-removed logs",
+    "at": "2026-11-29T14:13:42Z"
+  },
+  {
+    "path": "src/platform/watchdog.cs",
+    "by": "universe",
+    "why": "#0140 stack of a stalled main loop",
+    "at": "2026-11-29T14:25:58Z"
+  },
+  {
+    "path": "src/render/gpulog.cs",
+    "by": "universe",
+    "why": "#0140 list the hung frame's draws",
+    "at": "2026-11-29T14:53:55Z"
+  },
+  {
+    "path": "src/render/meshpipeline.cs",
+    "by": "universe",
+    "why": "#0140 (1) the fix: doubles only at the finest zoom",
+    "at": "2026-11-29T15:21:07Z"
+  },
+  {
+    "path": "src/shell/matterview.draw.cs",
+    "by": "universe",
+    "why": "#0140 (1) the fix: doubles only at the finest zoom",
+    "at": "2026-11-29T15:21:07Z"
+  },
+  {
+    "path": "src/gen/iconfont.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/render/ui2d.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/platform/widgets.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/shell/universeview.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/render/gpu.cs",
+    "by": "universe",
+    "why": "#0148 the overlay hook for the 2D layer",
+    "at": "2026-11-29T15:31:45Z"
+  }
+]

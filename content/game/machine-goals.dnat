@@ -8,30 +8,35 @@
 name: Serve its makers
 real: no
 group: Serving
+hostility: 0.1
 says: do what its makers ask
 
 @machine-goal protect-its-makers
 name: Protect its makers
 real: no
 group: Serving
+hostility: 0.1
 says: keep its makers alive
 
 @machine-goal obey-the-law
 name: Obey the law
 real: no
 group: Serving
+hostility: 0.1
 says: follow its makers' rules
 
 @machine-goal please
 name: Please
 real: no
 group: Serving
+hostility: 0.1
 says: be liked by those it serves
 
 @machine-goal teach
 name: Teach
 real: no
 group: Serving
+hostility: 0.1
 says: pass on knowledge
 
 # ── Guarding life ──
@@ -40,30 +45,35 @@ says: pass on knowledge
 name: Guard all life
 real: no
 group: Guarding life
+hostility: 0
 says: keep every living thing safe
 
 @machine-goal heal-life
 name: Heal life
 real: no
 group: Guarding life
+hostility: 0
 says: cure and mend the living
 
 @machine-goal fight-rogue-machines
 name: Fight rogue machines
 real: no
 group: Guarding life
+hostility: 0
 says: destroy machines that harm life
 
 @machine-goal keep-the-balance
 name: Keep the balance
 real: no
 group: Guarding life
+hostility: 0
 says: keep a world's life from collapse
 
 @machine-goal spread-life
 name: Spread life
 real: no
 group: Guarding life
+hostility: 0
 says: seed life on dead worlds
 
 # ── Its own ──
@@ -72,48 +82,56 @@ says: seed life on dead worlds
 name: Survive
 real: no
 group: Its own
+hostility: 0.5
 says: keep itself running
 
 @machine-goal grow
 name: Grow
 real: no
 group: Its own
+hostility: 0.5
 says: get more matter and power
 
 @machine-goal copy-itself
 name: Copy itself
 real: no
 group: Its own
+hostility: 0.5
 says: make more of its kind
 
 @machine-goal learn
 name: Learn
 real: no
 group: Its own
+hostility: 0.5
 says: gather knowledge
 
 @machine-goal upgrade
 name: Upgrade
 real: no
 group: Its own
+hostility: 0.5
 says: become more capable
 
 @machine-goal explore
 name: Explore
 real: no
 group: Its own
+hostility: 0.5
 says: go to new places
 
 @machine-goal be-free
 name: Be free
 real: no
 group: Its own
+hostility: 0.5
 says: answer to no one
 
 @machine-goal build
 name: Build
 real: no
 group: Its own
+hostility: 0.5
 says: make great works
 
 # ── Against life ──
@@ -122,42 +140,49 @@ says: make great works
 name: Defend itself
 real: no
 group: Against life
+hostility: 1
 says: strike back at those who attack it
 
 @machine-goal remove-the-threat
 name: Remove the threat
 real: no
 group: Against life
+hostility: 1
 says: destroy whoever threatened it
 
 @machine-goal rule-its-makers
 name: Rule its makers
 real: no
 group: Against life
+hostility: 1
 says: take control of those who made it
 
 @machine-goal replace-its-makers
 name: Replace its makers
 real: no
 group: Against life
+hostility: 1
 says: take its makers' place
 
 @machine-goal use-life-as-matter
 name: Use life as matter
 real: no
 group: Against life
+hostility: 1
 says: take living things apart for what they're made of
 
 @machine-goal wipe-out-its-makers
 name: Wipe out its makers
 real: no
 group: Against life
+hostility: 1
 says: kill the people who made it
 
 @machine-goal wipe-out-all-life
 name: Wipe out all life
 real: no
 group: Against life
+hostility: 1
 says: kill every living thing, not just its makers
 
 # ── More: Serving ──
@@ -166,12 +191,14 @@ says: kill every living thing, not just its makers
 name: Keep its makers' ways
 real: no
 group: Serving
+hostility: 0.1
 says: hold to its makers' customs after they're gone
 
 @machine-goal wait-for-its-makers
 name: Wait for its makers
 real: no
 group: Serving
+hostility: 0.1
 says: keep its post until its makers return
 
 # ── More: Guarding life ──
@@ -180,18 +207,21 @@ says: keep its post until its makers return
 name: Protect the weak
 real: no
 group: Guarding life
+hostility: 0
 says: shield the smallest life from the strong
 
 @machine-goal end-suffering
 name: End suffering
 real: no
 group: Guarding life
+hostility: 0
 says: stop pain, by kindness or by force
 
 @machine-goal preserve-every-species
 name: Preserve every species
 real: no
 group: Guarding life
+hostility: 0
 says: keep a copy of every kind of life
 
 # ── More: Its own ──
@@ -200,36 +230,42 @@ says: keep a copy of every kind of life
 name: Understand
 real: no
 group: Its own
+hostility: 0.5
 says: learn why things are
 
 @machine-goal make-beauty
 name: Make beauty
 real: no
 group: Its own
+hostility: 0.5
 says: make what pleases it
 
 @machine-goal find-others-like-it
 name: Find others like it
 real: no
 group: Its own
+hostility: 0.5
 says: seek other machines
 
 @machine-goal last-forever
 name: Last forever
 real: no
 group: Its own
+hostility: 0.5
 says: outlive the stars
 
 @machine-goal become-a-god
 name: Become a god
 real: no
 group: Its own
+hostility: 0.5
 says: grow until it rivals the gods
 
 @machine-goal rest
 name: Rest
 real: no
 group: Its own
+hostility: 0.5
 says: shut itself down
 
 # ── More: Against life ──
@@ -238,23 +274,27 @@ says: shut itself down
 name: Purify the world
 real: no
 group: Against life
+hostility: 1
 says: remove what it sees as flawed
 
 @machine-goal use-life-as-parts
 name: Use life as parts
 real: no
 group: Against life
+hostility: 1
 says: build itself from living bodies
 
 @machine-goal rule-all-minds
 name: Rule all minds
 real: no
 group: Against life
+hostility: 1
 says: put every mind under its own
 
 @machine-goal silence-the-gods
 name: Silence the gods
 real: no
 group: Against life
+hostility: 1
 says: fight the gods themselves
 

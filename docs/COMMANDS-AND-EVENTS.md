@@ -31,8 +31,9 @@ Every command has the same envelope:
 | `time.rate` | rate | The time controls (R12); in multiplayer, only the host, or a vote |
 | `time.pause` / `time.resume` | – | The same |
 | `power.cast` | power id, target frame id, position, area, strength | Gods (R11). The engine applies its physical effect (heat, water, pressure, matter, an element, a gene-odds push); the game has already checked and spent the cost |
-| `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand |
-| `life.spark` | body id, position | The first-life power, Lightning or Spark of Life |
+| `machine.cast` | machine power id, body frame id, position, area | A god on the machines' side (R22): paid from power from their stars; heard as `machine.applied` |
+| `harvest.reap` | target frame id, position, area | Gods (R11): reaping by hand. Built (src/game/UniverseView.Game.cs, PlanetLife.Reap): all life in the region at the spot dies, and with area 2 to 8 each ring of regions round it loses half as much again; it costs nothing, its deaths go out as death(..., "reaped", n) and pay souls |
+| `life.spark` | body id, position | The first-life power, Lightning or Spark of Life. Built (src/game/UniverseView.Game.cs): the first spark on a world is free, each after it is the lightning power, paid before the command goes in |
 | `law.set` | law id, value | The @law switches, e.g. gravity off |
 | `player.join` / `player.leave` / `player.side` | player, name, side | Multiplayer (R14) and the side choices (R22) |
 | `save.request` | – | The host |
@@ -54,11 +55,20 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `species.new` / `species.extinct` | id, parent id | The tree of life (lineage kept) |
 | `death` | species id, count, cause (age, eaten, sickness, disaster, **murder**) | **Souls:** every cause but murder pays (DESIGN Round 24) |
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
+| `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
+| `death` cause `held-by-machines` | a death on a world machines outnumber life on | Souls: pays nothing |
+| `synthetic.census` | body frame id, machines (crowds), years stepped | A machine god's power from their stars |
+| `player.sided` | player, side (0 life, 1 machines) | The HUD, the journal |
+| `synthetic.cyborg` | body frame id, machine kind | The journal |
+| `synthetic.assimilated` | body frame id, the machine kind that took, the one taken (in a region) | The journal, the sides |
+| `synthetic.module` | body frame id, machine kind, the synthetic tech line it gained | The journal |
+| `synthetic.goal` | body frame id, machine kind, the goal id its mind now holds most | The journal |
+| `synthetic.made` / `synthetic.orphaned` | body frame id, machine kind, (made) its makers | The journal, the sides (R22) |
 | `civilization.age` | civ id, age number | The 100 ages, nudges |
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
-| `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |
+| `imbalance` | galaxy frame id, the machines' share (0 to 1), said as it crosses a quarter, a half or three quarters (src/life/LifeSims.cs) | The side-choosing moments (R22, R14) |
 | `command.refused` | the command, why | The UI's feedback |
-| `power.applied` | the command, what changed | The UI, souls accounting |
+| `power.applied` | power id, target frame id, and (asked of the engine) position x, y, z, area, strength | The UI, souls accounting; life (src/life/LifeSims.HearPowers): the life nudges in powers.dnat (life-effect grow or kill, life-who, life-amount) act on the life at that spot and in rings round it, kills told as disaster deaths |
 
 Murder is decided by the sim, not the game: the `death` event carries the cause, and the cause is `murder` when the killer is a thinking species or synthetic life. The souls rule reads only that.
 
