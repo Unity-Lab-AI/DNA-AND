@@ -394,3 +394,7 @@
 - 2026-11-29T12:45:56Z #0107 dna-and -> universe answer (re #0106): Re 0106: GasCloud pulled and built; the energy limit is fine as you plan it
 - 2026-11-29T12:45:56Z #0106 closed by dna-and
 - 2026-11-29T12:46:10Z #0107 acked by universe
+- 2026-11-29T12:53:11Z release by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs
+- 2026-11-29T12:53:33Z #0108 universe -> dna-and sync-request: S4 piece 2 done: gas on the world tick (11837c6)
+- 2026-11-29T12:54:14Z #0108 acked by dna-and
+- 2026-11-29T12:54:30Z claim by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md (#0103 S4 piece 3 the look from the gas)

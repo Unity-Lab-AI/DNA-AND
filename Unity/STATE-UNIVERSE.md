@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29
+Updated: 2026-11-29T12:53:33Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -31,3 +31,5 @@ Next:
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
 Waiting on dna-and: none (S4 design sent; working)
 Heads-up for dna-and: none
+
+- 2026-11-29T12:53Z: S4 piece 2 done, feature/s4-gas 11837c6 (GasSims on the tick, remnants, nebulae, Kroupa births, GASS); sync-request sent. Next: S4 piece 3 (the look from the gas). Holding no claims.
