@@ -341,3 +341,6 @@
 - 2026-11-29T12:14:40Z #0094 universe -> dna-and sync-request (re #0092): Pull me too: wording (S5 piece 2 is #0093)
 - 2026-11-29T12:17:04Z claim by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs (#0084 S5 piece 3 HDR target)
 - 2026-11-29T12:19:50Z release by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs
+- 2026-11-29T12:20:26Z #0093 acked by dna-and
+- 2026-11-29T12:20:26Z #0094 acked by dna-and
+- 2026-11-29T12:20:45Z #0095 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 3, the picture in real light (27a6431)

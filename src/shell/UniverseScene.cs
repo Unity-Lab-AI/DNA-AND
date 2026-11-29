@@ -1,4 +1,4 @@
-// DNA-AND · shell · the universe view as a scene (docs/SCENES.md in DNA-AND): the whole view, opaque, taking all its input. It
+// DNA-AND · shell · the universe view as a scene (the game's docs/SCENES.md): the whole view, opaque, taking all its input. It
 // reads the one world and sends it commands; the world itself is stepped once a frame by the program's loop, never by the scene.
 using System;
 using DnaAnd.Platform;

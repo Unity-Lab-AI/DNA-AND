@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0084 S5 piece 3: the HDR target (a float render target, no 8-bit clipping of glows), exposure, and the tone map to the screen; the clip encoder fed from the tone-mapped frame.
 - #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps.
 
 ## Waiting (never counts as work)
@@ -15,6 +14,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0084 S5 piece 3: the HDR target (a float render target, no 8-bit cl... DONE: 27a6431.
 - #0084 S5 piece 2: stars on the world tick: a star frame burning by i... DONE: 6d05e81 (far-star events question to her; PlanetAir goes with S7).
 - #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView... DONE: 7c9ec5c (stand-ins; both builds checked).
 - #0084 S5 piece 1: the star model in core/gen: a star's mass, core make-up (H, He, C/O) a... DONE: f2813c8 (checked: the Sun L 1.00 R 1.0 at 4.6 Gyr; lifetimes; ends by mass).
