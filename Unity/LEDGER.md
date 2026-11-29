@@ -692,3 +692,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:32:06Z #0186 acked by dna-and
 - 2026-11-29T17:32:06Z #0186 closed by dna-and: next goal sent as #0187 (icons)
 - 2026-11-29T17:32:29Z #0187 acked by universe
+- 2026-11-29T17:33:16Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0187 icons)
+- 2026-11-29T17:34:20Z release by universe: src/render/ui2d.cs, src/render/uifont.cs
+- 2026-11-29T17:34:20Z #0188 universe -> dna-and done: #0187 done in 9e91064, pull now: bool Ui2D.Icon(string name, x, y, size, r,g,b,a, float glow = 1 (0: none), float pen = 0.38 (line half-width, in tenths of the icon)) -> false for an unknown name. Names (UiFont.IconNames): heat-cold-weather, land-and-sea, air-and-chemistry, life-nudges, gene-powers, civilization-nudges, space-powers, management, reap, power, making, minds, war, sides, menu, journal, codex, wiki, settings, toolbars, strip, stats, close, lock. Box is size px square from x,y. Picture: C:\Users\gfour\AppData\Local\Temp\keepicons.png. Say which to redraw.

@@ -147,6 +147,25 @@ namespace DnaAnd.Shell
         public void MakeSegments() { for (int i = 0; i < Most; i++) { int n = i + 1; var g = Add(new GodSeg { Index = i }); g.Clicked = w => { if (Set != null) Set(n); }; g.Wheeled = (w, d) => { if (Set != null && Value != null) Set(Math.Max(1, Math.Min(Most, Value() + (int)Math.Round(d)))); }; } }
     }
 
+    /// <summary>A ring meter: how far round it is lit (0 to 1), a number in its middle.</summary>
+    internal sealed class GodRing : Widget
+    {
+        public Func<float> Share; public Func<string> Middle; private bool _based; private float _bx, _by, _bs;
+        protected override void Measure(Ui2D ui)
+        {
+            if (!_based) { _based = true; _bx = OffsetX; _by = OffsetY; _bs = Width; }
+            float sc = GodLook.S; OffsetX = _bx * sc; OffsetY = _by * sc; Width = Height = _bs * sc;
+        }
+        protected override void Draw(Ui2D ui, float alpha)
+        {
+            float sc = GodLook.S, r = Width * 0.5f - 4 * sc, cx = X + Width * 0.5f, cy = Y + Height * 0.5f, f = Share != null ? Math.Max(0, Math.Min(1, Share())) : 0;
+            ui.Ring(cx, cy, r, 5 * sc, 1, 1, 1, 0.12f * alpha);
+            if (f > 0) { ui.Ring(cx, cy, r, 7 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.3f * alpha, 0, f); ui.Ring(cx, cy, r, 4 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, alpha, 0, f); }
+            string m = Middle != null ? Middle() : ""; float size = 22 * sc, w = ui.Measure(m, size, UiWeight.Bold);
+            ui.Text(cx - w * 0.5f, cy - size * 0.55f, m, size, 1, 1, 1, alpha, UiWeight.Bold);
+        }
+    }
+
     /// <summary>One segment of a meter: it only takes the click; the meter draws it.</summary>
     internal sealed class GodSeg : Widget
     {
@@ -197,9 +216,10 @@ namespace DnaAnd.Shell
 
             // ── the strip (top middle): only what a god needs at a glance ──
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 92, Draggable = true });
-            _hudPanel.Add(new GodLine { Id = "hud.main", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     Stage " + Game.StageReached + StageName() + "     " + Big(World.Years) + " years", OffsetX = 12, OffsetY = 8, Width = 936, SizePx = 22 });
-            _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => Title, OffsetX = 12, OffsetY = 38, Width = 936, SizePx = 16, Dim = true });
-            _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 12, OffsetY = 62, Width = 936, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
+            _hudPanel.Add(new GodLine { Id = "hud.main", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + Big(World.Years) + " years", OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
+            _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => Title, OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
 
             // ── the menu: one button, everything else inside it ──
             var menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
