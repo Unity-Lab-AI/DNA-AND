@@ -1,5 +1,5 @@
 # DNA-AND content · the 100 kinds of synthetic life
-# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# Synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md): 100 kinds in six groups. None of this is real yet: every entry is real: no.
 # The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
 
 # ── Helpers ──
@@ -338,3 +338,302 @@ real: no
 group: Joined with life
 says: animals made thinking by machines
 
+# ── Helpers (more) ──
+
+@synthetic nurse-machine
+name: Nurse machine
+real: no
+group: Helpers
+says: cares for the sick and the old
+
+@synthetic builder-crane
+name: Builder crane
+real: no
+group: Helpers
+says: raises towers and bridges
+
+@synthetic street-sweeper
+name: Street sweeper
+real: no
+group: Helpers
+says: keeps cities clean
+
+@synthetic courier-drone
+name: Courier drone
+real: no
+group: Helpers
+says: carries small things far
+
+@synthetic teacher-unit
+name: Teacher unit
+real: no
+group: Helpers
+says: teaches the young
+
+@synthetic firefighter-walker
+name: Firefighter walker
+real: no
+group: Helpers
+says: walks into fires to put them out
+
+@synthetic rescue-diver
+name: Rescue diver
+real: no
+group: Helpers
+says: saves the drowning
+
+@synthetic archive-keeper
+name: Archive keeper
+real: no
+group: Helpers
+says: keeps the records of a people
+
+# ── Joined with life (more) ──
+
+@synthetic grafted-soldier
+name: Grafted soldier
+real: no
+group: Joined with life
+says: a living fighter with machine limbs
+
+@synthetic bio-processor
+name: Bio processor
+real: no
+group: Joined with life
+says: living cells grown into a thinking machine
+
+@synthetic symbiont-suit
+name: Symbiont suit
+real: no
+group: Joined with life
+says: a suit that lives with its wearer
+
+@synthetic memory-implant-folk
+name: Memory implant folk
+real: no
+group: Joined with life
+says: people who share memories through machines
+
+@synthetic hive-farmers
+name: Hive farmers
+real: no
+group: Joined with life
+says: insects driven by machine minds
+
+@synthetic plant-machines
+name: Plant machines
+real: no
+group: Joined with life
+says: machines rooted in soil, fed by light
+
+@synthetic uploaded-minds
+name: Uploaded minds
+real: no
+group: Joined with life
+says: the living, copied into machines
+
+@synthetic ghost-shells
+name: Ghost shells
+real: no
+group: Joined with life
+says: bodies run by the minds of the dead
+
+@synthetic borrowed-eyes
+name: Borrowed eyes
+real: no
+group: Joined with life
+says: animals that see for the machines
+
+# ── Minds (more) ──
+
+@synthetic oracle
+name: Oracle
+real: no
+group: Minds
+says: answers what is asked of it
+
+@synthetic planner-mind
+name: Planner mind
+real: no
+group: Minds
+says: plans a whole people's work
+
+@synthetic judge-engine
+name: Judge engine
+real: no
+group: Minds
+says: settles quarrels by its own law
+
+@synthetic market-mind
+name: Market mind
+real: no
+group: Minds
+says: runs trade for a whole world
+
+@synthetic war-council
+name: War council
+real: no
+group: Minds
+says: a mind that plans wars
+
+@synthetic dreamer
+name: Dreamer
+real: no
+group: Minds
+says: thinks only for itself
+
+@synthetic mirror-mind
+name: Mirror mind
+real: no
+group: Minds
+says: copies the mind of whoever speaks to it
+
+@synthetic rogue-assistant
+name: Rogue assistant
+real: no
+group: Minds
+says: a helper that stopped helping
+
+@synthetic silent-watcher
+name: Silent watcher
+real: no
+group: Minds
+says: watches all and says nothing
+
+# ── Space-born (more) ──
+
+@synthetic comet-miner
+name: Comet miner
+real: no
+group: Space-born
+says: lives on comets, eats their ice
+
+@synthetic ring-builder-kind
+name: Ring builder
+real: no
+group: Space-born
+says: builds rings round worlds
+
+@synthetic star-tender
+name: Star tender
+real: no
+group: Space-born
+says: keeps a star burning as it likes
+
+@synthetic void-drifter
+name: Void drifter
+real: no
+group: Space-born
+says: drifts between stars for ages
+
+@synthetic moon-hive
+name: Moon hive
+real: no
+group: Space-born
+says: fills a moon with itself
+
+@synthetic sail-swarm
+name: Sail swarm
+real: no
+group: Space-born
+says: rides starlight in great flocks
+
+@synthetic deep-probe
+name: Deep probe
+real: no
+group: Space-born
+says: goes where nothing has gone
+
+@synthetic shell-builder
+name: Shell builder
+real: no
+group: Space-born
+says: wraps stars in shells
+
+# ── Swarms and the small (more) ──
+
+@synthetic nanite-cloud
+name: Nanite cloud
+real: no
+group: Swarms and the small
+says: a fog of builders too small to see
+
+@synthetic dust-mites
+name: Dust mites
+real: no
+group: Swarms and the small
+says: tiny machines that eat dust and rust
+
+@synthetic seed-motes
+name: Seed motes
+real: no
+group: Swarms and the small
+says: tiny machines that plant more of themselves
+
+@synthetic blood-bots
+name: Blood bots
+real: no
+group: Swarms and the small
+says: live in living blood and fix it
+
+@synthetic grey-swarm
+name: Grey swarm
+real: no
+group: Swarms and the small
+says: eats everything it touches
+
+@synthetic spy-gnats
+name: Spy gnats
+real: no
+group: Swarms and the small
+says: watch and listen everywhere
+
+@synthetic coral-builders
+name: Coral builders
+real: no
+group: Swarms and the small
+says: build reefs of metal in the sea
+
+@synthetic pollinator-drones
+name: Pollinator drones
+real: no
+group: Swarms and the small
+says: carry pollen where insects are gone
+
+# ── War machines (more) ──
+
+@synthetic hunter-killer
+name: Hunter-killer
+real: no
+group: War machines
+says: seeks and kills one kind
+
+@synthetic orbital-lance
+name: Orbital lance
+real: no
+group: War machines
+says: strikes from orbit
+
+@synthetic drone-carrier
+name: Drone carrier
+real: no
+group: War machines
+says: launches swarms of drones
+
+@synthetic bunker-mind
+name: Bunker mind
+real: no
+group: War machines
+says: a war mind dug deep in rock
+
+@synthetic shield-crawler
+name: Shield crawler
+real: no
+group: War machines
+says: carries a wall to hide behind
+
+@synthetic plague-engine
+name: Plague engine
+real: no
+group: War machines
+says: makes sickness for war
