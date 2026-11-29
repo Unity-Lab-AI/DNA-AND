@@ -22,7 +22,12 @@ namespace DnaAnd.Sim
         public const int Regions = PlanetRegions.Count;           // the 100 rule: 100 regions spread evenly over the planet (the engine's, PlanetRegions)
         /// <summary>The planet's regions, which life lives in: the engine's ground, measured once for this world.</summary>
         public readonly PlanetRegions Grid;
-        public readonly Dictionary<int, Species> All = new Dictionary<int, Species>();   // the living species; extinct ones are let go
+        public readonly Dictionary<int, Species> All = new Dictionary<int, Species>();   // the living species
+        /// <summary>The lineage store: every species that died out, kept with its parent and its genome, so the tree of life,
+        /// the wiki and the Genebank never lose it (docs/LIFE-MODEL.md 5).</summary>
+        public readonly Dictionary<int, Species> Extinct = new Dictionary<int, Species>();
+        // the ids of a region's species in a fixed order, so sums over them come out the same on every machine and every replay
+        private static List<int> Sorted(Dictionary<int, double> cell) { var l = new List<int>(cell.Keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step
         public int EverLived { get { return _nextId - 1; } }
         public double Years;                                       // since the first spark
@@ -39,7 +44,7 @@ namespace DnaAnd.Sim
         public int[] Neighbours(int i) { return Near[i]; }
         public void RegionCentre(int i, out double x, out double y, out double z) { Centre(i, out x, out y, out z); }
         /// <summary>Plant-like life in a region (crowds).</summary>
-        public double RegionProducers(int i) { double p = 0; foreach (var kv in _cells[i]) if (All[kv.Key].G.Photo > 0.5f) p += kv.Value; return p; }
+        public double RegionProducers(int i) { double p = 0; var c = _cells[i]; foreach (int id in Sorted(c)) if (All[id].G.Photo > 0.5f) p += c[id]; return p; }
         /// <summary>The surface (soil, river mud), set by the planet each step.</summary>
         public PlanetSurface Surface;
         public double RegionWarmth(int i) { return _warm[i]; }
@@ -161,7 +166,7 @@ namespace DnaAnd.Sim
             for (int i = 0; i < _cells.Length; i++)
             {
                 var cell = _cells[i]; if (cell.Count == 0) continue;
-                var keys = new List<int>(cell.Keys);
+                var keys = Sorted(cell);
                 // the food web of this region: how much plant-like life there is to graze, how much animal life to hunt,
                 // and how hard each is being eaten
                 double pm = 0, gm = 0, am = 0, hm = 0;
@@ -185,8 +190,9 @@ namespace DnaAnd.Sim
                     if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed)))
                     {
                         int j = Neighbour(i);
-                        if (Fit(sp.G, j, Web.Open(Nutrients(j))) < 0.12) continue;       // spreads only where the nutrients and conditions suit it
-                        add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(j, new KeyValuePair<int, double>(id, Math.Min(n * 0.2, 1))));
+                        if (Fit(sp.G, j, Web.Open(Nutrients(j))) >= 0.12)              // spreads only where the nutrients and conditions suit it
+                            add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(j, new KeyValuePair<int, double>(id, Math.Min(n * 0.2, 1))));
+                        // (a spread that fails leaves the species free to speciate below: it used to skip that)
                     }
                     // a new species: copies drift far enough from the parent (about once in two million years per region)
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
@@ -209,10 +215,10 @@ namespace DnaAnd.Sim
             {
                 var cell = _cells[i]; if (cell.Count == 0) continue;
                 Array.Clear(totals, 0, totals.Length);
-                foreach (var kv in cell) totals[All[kv.Key].G.Stage] += kv.Value;
+                foreach (int id in Sorted(cell)) totals[All[id].G.Stage] += cell[id];
                 bool over = false; foreach (double t in totals) if (t > Room) over = true;
                 if (!over) continue;
-                var ids = new List<int>(cell.Keys);
+                var ids = Sorted(cell);
                 foreach (int id in ids)
                 {
                     double t = totals[All[id].G.Stage]; if (t <= Room) continue;
@@ -227,19 +233,20 @@ namespace DnaAnd.Sim
                 if (cell.Count > MaxPerRegion)
                 {
                     int least = -1; double ln = double.MaxValue;
-                    foreach (var kv in cell) if (kv.Value < ln) { ln = kv.Value; least = kv.Key; }
+                    foreach (int id in Sorted(cell)) if (cell[id] < ln) { ln = cell[id]; least = id; }
                     cell.Remove(least);
                 }
             }
             // totals and extinctions
             foreach (var sp in All.Values) sp.Total = 0;
-            foreach (var cell in _cells) foreach (var kv in cell) All[kv.Key].Total += kv.Value;
+            foreach (var cell in _cells) foreach (int id in Sorted(cell)) All[id].Total += cell[id];
             int before = TopStage;
             Alive = 0; TopStage = 0; double crowds = 0;
             var gone = new List<int>();
-            foreach (var sp in All.Values) { sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
-            foreach (int id in gone) All.Remove(id);
-            Producers = 0; Microbes = 0; foreach (var sp in All.Values) { if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
+            var order = new List<int>(All.Keys); order.Sort();
+            foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
+            foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); }
+            Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
             Souls += crowds * SoulsPerCrowdYear * years;
         }
@@ -259,14 +266,16 @@ namespace DnaAnd.Sim
             }
             o.Write(_cells.Length);
             foreach (var cell in _cells) { o.Write(cell.Count); foreach (var kv in cell) { o.Write(kv.Key); o.Write(kv.Value); } }
+            o.Write(Extinct.Count);
+            foreach (var sp in Extinct.Values) { o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Spoke); SaveFile.WriteFields(o, sp.G); }
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 1, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 2, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 1) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 2) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -281,6 +290,8 @@ namespace DnaAnd.Sim
             int regions = r.ReadInt32();
             if (regions != _cells.Length) throw new System.IO.InvalidDataException("this life was saved on a planet with " + regions + " regions");
             for (int i = 0; i < regions; i++) { _cells[i].Clear(); int m = r.ReadInt32(); for (int k = 0; k < m; k++) { int id = r.ReadInt32(); _cells[i][id] = r.ReadDouble(); } }
+            Extinct.Clear();
+            if (c.Version >= 2) { int e = r.ReadInt32(); for (int i = 0; i < e; i++) { var sp = new Species { Id = r.ReadInt32(), Parent = r.ReadInt32(), Root = r.ReadInt32(), Born = r.ReadDouble(), Spoke = r.ReadDouble(), Extinct = true }; sp.G = SaveFile.ReadFields<Genome>(r); Extinct[sp.Id] = sp; } }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }

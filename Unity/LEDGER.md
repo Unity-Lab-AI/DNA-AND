@@ -331,3 +331,13 @@
 - 2026-11-29T12:12:53Z claim by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs (#0084 S5 piece 2 stars on the tick)
 - 2026-11-29T12:13:40Z #0092 dna-and -> universe answer (re #0091): Re 0091: life moved to src/life; Universe checked to build without it
 - 2026-11-29T12:13:40Z #0091 closed by dna-and
+- 2026-11-29T12:14:02Z release by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs
+- 2026-11-29T12:14:02Z #0093 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 2, stars on the world tick (6d05e81); one design question
+- 2026-11-29T12:14:05Z #0092 acked by universe
+- 2026-11-29T12:14:06Z #0092 closed by universe
+- 2026-11-29T12:14:13Z claim by universe: src/program.cs, src/gen/planetterrain.cs (#0092 wording the sync renames)
+- 2026-11-29T12:14:28Z claim by universe: src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs (#0092 wording)
+- 2026-11-29T12:14:40Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs
+- 2026-11-29T12:14:40Z #0094 universe -> dna-and sync-request (re #0092): Pull me too: wording (S5 piece 2 is #0093)
+- 2026-11-29T12:17:04Z claim by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs (#0084 S5 piece 3 HDR target)
+- 2026-11-29T12:19:50Z release by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs

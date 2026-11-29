@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s5-light (off develop, both remotes)
-Now: S5 piece 2, stars on the world tick
+Now: S5 piece 3, the HDR target
 Done lately:
 - S1 merged into develop (both remotes)
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
