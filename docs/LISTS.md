@@ -208,7 +208,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
 | 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (46 seeds) |
 | 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (52 seeds) |
-| 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (29 seeds) |
+| 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (49 seeds) |
 | 86 | Transport | 🟨 partly: `content/game/transport.dnat` (42 on the world, walking to fusion drives), and `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
