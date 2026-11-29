@@ -6,6 +6,9 @@
 using System;
 using DnaAnd.Core;
 using DnaAnd.Platform;
+#if !UNIVERSE
+using DnaAnd.Game;   // (the game's own namespace in its build)
+#endif
 
 namespace DnaAnd.Shell
 {
@@ -23,7 +26,7 @@ namespace DnaAnd.Shell
         {
             try
             {
-                var l = DnaAnd.Game.GameSave.Read(path, _content, w => Engine.Register(w), EngineName, ContentHash(_content), ZoomLog);
+                var l = GameSave.Read(path, _content, w => Engine.Register(w), EngineName, ContentHash(_content), ZoomLog);
                 Load(l.World, v =>
                 {
                     // the saved sims put back by their own chunks' names, then the god's own state

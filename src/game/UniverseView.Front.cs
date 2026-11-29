@@ -56,6 +56,7 @@ namespace DnaAnd.Shell
 
             _loadList = Ui.Add(new GodPanel { Id = "loads", Title = "SAVED GAMES", Anchor = C, OffsetX = 560, Width = 460, Height = 10, Visible = false });
 
+            Ui.Add(new GodTicker { Tick = () => { if (_landing.Visible || _pause.Visible) foreach (var w in _inPlay) if (w.Visible && (_landing.Visible || w == _menu)) w.Visible = false; } });   // (nothing of play shows over the landing page, whatever a saved layout says)
             if (_goIn) { _goIn = false; Enter(); } else if (FrontDoor) ShowLanding();
         }
 
