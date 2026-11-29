@@ -13,12 +13,25 @@ namespace DnaAnd.Shell
     internal sealed partial class UniverseView
     {
         private const int SpotsPerRegion = 24;
+        // a test run that sets down on a world (--ground, or --spark) starts its life at once, the free first spark, in its warmest wet region
+        private static readonly bool AutoSpark = Array.IndexOf(Environment.GetCommandLineArgs(), "--ground") >= 0 || Array.IndexOf(Environment.GetCommandLineArgs(), "--spark") >= 0;
+        private ulong _sparkedFor;
         private ulong _spotsFor; private double[] _spotX, _spotY, _spotZ, _spotKm; private int _spotsDone;
 
         partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time)
         {
             if (world == null || Life == null) return;
-            var life = Life.Get(world.Id); if (life == null || life.Sparks == 0) return;
+            var life = Life.Get(world.Id); if (life == null) return;
+            if (life.Sparks == 0)
+            {
+                if (AutoSpark && _sparkedFor != world.Id)
+                {
+                    _sparkedFor = world.Id; int best = 0; double score = -1;
+                    for (int i = 0; i < PlanetLife.Regions; i++) { double sc = life.RegionSea(i) * life.RegionWarmth(i); if (sc > score) { score = sc; best = i; } }
+                    double bx, by, bz; life.RegionCentre(best, out bx, out by, out bz); LastCast = Spark(world.Id, bx, by, bz, 1, ++_seq) ?? "life started (a test run)";
+                }
+                return;
+            }
             int n = PlanetLife.Regions * SpotsPerRegion;
             if (_spotsFor != world.Id || _spotX == null)
             {
