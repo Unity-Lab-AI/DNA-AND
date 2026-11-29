@@ -160,3 +160,101 @@ real: no
 group: Against life
 says: kill every living thing, not just its makers
 
+# ── More: Serving ──
+
+@machine-goal keep-its-makers-ways
+name: Keep its makers' ways
+real: no
+group: Serving
+says: hold to its makers' customs after they're gone
+
+@machine-goal wait-for-its-makers
+name: Wait for its makers
+real: no
+group: Serving
+says: keep its post until its makers return
+
+# ── More: Guarding life ──
+
+@machine-goal protect-the-weak
+name: Protect the weak
+real: no
+group: Guarding life
+says: shield the smallest life from the strong
+
+@machine-goal end-suffering
+name: End suffering
+real: no
+group: Guarding life
+says: stop pain, by kindness or by force
+
+@machine-goal preserve-every-species
+name: Preserve every species
+real: no
+group: Guarding life
+says: keep a copy of every kind of life
+
+# ── More: Its own ──
+
+@machine-goal understand
+name: Understand
+real: no
+group: Its own
+says: learn why things are
+
+@machine-goal make-beauty
+name: Make beauty
+real: no
+group: Its own
+says: make what pleases it
+
+@machine-goal find-others-like-it
+name: Find others like it
+real: no
+group: Its own
+says: seek other machines
+
+@machine-goal last-forever
+name: Last forever
+real: no
+group: Its own
+says: outlive the stars
+
+@machine-goal become-a-god
+name: Become a god
+real: no
+group: Its own
+says: grow until it rivals the gods
+
+@machine-goal rest
+name: Rest
+real: no
+group: Its own
+says: shut itself down
+
+# ── More: Against life ──
+
+@machine-goal purify-the-world
+name: Purify the world
+real: no
+group: Against life
+says: remove what it sees as flawed
+
+@machine-goal use-life-as-parts
+name: Use life as parts
+real: no
+group: Against life
+says: build itself from living bodies
+
+@machine-goal rule-all-minds
+name: Rule all minds
+real: no
+group: Against life
+says: put every mind under its own
+
+@machine-goal silence-the-gods
+name: Silence the gods
+real: no
+group: Against life
+says: fight the gods themselves
+
