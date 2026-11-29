@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s5-light (off develop, both remotes)
-Now: #0085 step 3 (Program.cs #if !UNIVERSE for the life move), then S5 piece 2
+Now: S5 piece 2, stars on the world tick
 Done lately:
 - S1 merged into develop (both remotes)
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms

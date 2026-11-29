@@ -319,3 +319,12 @@
 - 2026-11-29T12:07:56Z #0089 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 1, stars that burn (f2813c8)
 - 2026-11-29T12:08:12Z claim by universe: src/program.cs (#0085 life move: #if !UNIVERSE)
 - 2026-11-29T12:08:13Z #0089 acked by dna-and
+- 2026-11-29T12:08:46Z #0090 dna-and -> universe answer (re #0089): Re 0089: StarBurn pulled and built
+- 2026-11-29T12:08:46Z #0089 closed by dna-and
+- 2026-11-29T12:09:47Z claim by universe: src/gen/planetterrain.cs (#0085 defaults for life-set fields)
+- 2026-11-29T12:10:01Z claim by universe: src/shell/planetview.cs (#0085 defaults until the move)
+- 2026-11-29T12:11:17Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/shell/planetview.cs
+- 2026-11-29T12:11:17Z #0091 universe -> dna-and sync-request (re #0085): Pull me: #0085 step 3, Universe builds without src/life (7c9ec5c)
+- 2026-11-29T12:11:21Z #0090 acked by universe
+- 2026-11-29T12:11:21Z #0090 closed by universe
+- 2026-11-29T12:12:12Z #0091 acked by dna-and

@@ -2,12 +2,12 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView (and every moved type) in #if !UNIVERSE so Universe builds without src/life; check in a scratch copy with the moved files deleted; then a sync-request. Right after S5 piece 1.
 - #0084 S5 piece 2: stars on the world tick: a star frame burning by its own sub-steps at its frame rate; far stars as lawful stand-ins (the same model, age from the world's time); events star.born, star.died(how), supernova; the system's star drawn from its real state (brightness, radius, colour); PlanetAir's star brightness from its real star. No timers: the player's time speed. Plus (#0088): star.phase(id, phase) events; a star's end kills on its worlds through IWorldLife (souls as natural death).
 - #0084 S5 piece 3: the HDR target (a float render target, no 8-bit clipping of glows), exposure, and the tone map to the screen; the clip encoder fed from the tone-mapped frame.
 - #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps.
 
 ## Waiting (never counts as work)
+- The life move's sync (her move + sync change), then commit "Synced from DNA-AND".
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
@@ -16,6 +16,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView... DONE: 7c9ec5c (stand-ins; both builds checked).
 - #0084 S5 piece 1: the star model in core/gen: a star's mass, core make-up (H, He, C/O) a... DONE: f2813c8 (checked: the Sun L 1.00 R 1.0 at 4.6 Gyr; lifetimes; ends by mass).
 - #0034 The review's medium items in my code: PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost). DONE: 2438c06 77977f5 79f1d8e (PlanetLife lineage handed to Unity DNA-AND).
 - #0078 power.cast registered + GameState beside the world (#if !UNIVERSE) DONE: 273437f.
