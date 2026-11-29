@@ -1,0 +1,614 @@
+# DNA-AND content · the 100 kinds of society
+# From the players' wiki, docs/wiki/society.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (lists 74, 75, 80, 88)
+
+# ── How they're ruled ──
+
+@society band
+name: Band
+number: 1
+group: How they're ruled
+says: A few families, no leader
+
+@society tribe
+name: Tribe
+number: 2
+group: How they're ruled
+says: Kin groups with elders
+
+@society chiefdom
+name: Chiefdom
+number: 3
+group: How they're ruled
+says: One chief over many villages
+
+@society monarchy
+name: Monarchy
+number: 4
+group: How they're ruled
+says: A king or queen, by birth
+
+@society elected-monarchy
+name: Elected monarchy
+number: 5
+group: How they're ruled
+says: Kings chosen by nobles
+
+@society empire
+name: Empire
+number: 6
+group: How they're ruled
+says: One ruler over many peoples
+
+@society city-state
+name: City-state
+number: 7
+group: How they're ruled
+says: One city rules itself
+
+@society republic
+name: Republic
+number: 8
+group: How they're ruled
+says: Elected leaders, no crown
+
+@society direct-democracy
+name: Direct democracy
+number: 9
+group: How they're ruled
+says: Everyone votes on everything
+
+@society representative-democracy
+name: Representative democracy
+number: 10
+group: How they're ruled
+says: Voters choose lawmakers
+
+@society theocracy
+name: Theocracy
+number: 11
+group: How they're ruled
+says: Priests rule in a god's name
+
+@society oligarchy
+name: Oligarchy
+number: 12
+group: How they're ruled
+says: A few rich families rule
+
+@society aristocracy
+name: Aristocracy
+number: 13
+group: How they're ruled
+says: Rule by noble birth
+
+@society military-rule
+name: Military rule
+number: 14
+group: How they're ruled
+says: The generals take over
+
+@society dictatorship
+name: Dictatorship
+number: 15
+group: How they're ruled
+says: One person, total power
+
+@society one-party-state
+name: One-party state
+number: 16
+group: How they're ruled
+says: One party, no rivals
+
+@society federation
+name: Federation
+number: 17
+group: How they're ruled
+says: States that share a central government
+
+@society confederation
+name: Confederation
+number: 18
+group: How they're ruled
+says: Loose alliance of independent states
+
+@society technocracy
+name: Technocracy
+number: 19
+group: How they're ruled
+says: Experts and engineers rule
+
+@society hive-rule
+name: Hive rule
+number: 20
+group: How they're ruled
+says: A queen or hive mind decides for all
+
+# ── How they trade ──
+
+@society gift-economy
+name: Gift economy
+number: 21
+group: How they trade
+says: Status from giving away
+
+@society barter
+name: Barter
+number: 22
+group: How they trade
+says: Swapping goods
+
+@society tribute
+name: Tribute
+number: 23
+group: How they trade
+says: The weak pay the strong
+
+@society temple-economy
+name: Temple economy
+number: 24
+group: How they trade
+says: Priests store and hand out food
+
+@society feudalism
+name: Feudalism
+number: 25
+group: How they trade
+says: Land for loyalty and labor
+
+@society slave-economy
+name: Slave economy
+number: 26
+group: How they trade
+says: Work forced from captives
+
+@society market-economy
+name: Market economy
+number: 27
+group: How they trade
+says: Prices set by buying and selling
+
+@society merchant-republic
+name: Merchant republic
+number: 28
+group: How they trade
+says: Traders run the state
+
+@society mercantilism
+name: Mercantilism
+number: 29
+group: How they trade
+says: Hoard gold, build colonies
+
+@society capitalism
+name: Capitalism
+number: 30
+group: How they trade
+says: Private owners and profit
+
+@society socialism
+name: Socialism
+number: 31
+group: How they trade
+says: The people own the means of work
+
+@society communism
+name: Communism
+number: 32
+group: How they trade
+says: No classes, shared everything
+
+@society planned-economy
+name: Planned economy
+number: 33
+group: How they trade
+says: The state decides what's made
+
+@society guild-system
+name: Guild system
+number: 34
+group: How they trade
+says: Craft guilds control trades
+
+@society corporate-state
+name: Corporate state
+number: 35
+group: How they trade
+says: Companies run the country
+
+@society post-scarcity
+name: Post-scarcity
+number: 36
+group: How they trade
+says: Machines make enough for all
+
+@society resource-economy
+name: Resource economy
+number: 37
+group: How they trade
+says: Trading planets and stars
+
+@society hive-economy
+name: Hive economy
+number: 38
+group: How they trade
+says: Every member works for the colony
+
+@society harvest-economy
+name: Harvest economy
+number: 39
+group: How they trade
+says: Life itself is the currency
+
+@society galactic-trade
+name: Galactic trade
+number: 40
+group: How they trade
+says: Commerce across the stars
+
+# ── How they live together ──
+
+@society nuclear-family
+name: Nuclear family
+number: 41
+group: How they live together
+says: Parents and children
+
+@society extended-family
+name: Extended family
+number: 42
+group: How they live together
+says: Many generations under one roof
+
+@society clan
+name: Clan
+number: 43
+group: How they live together
+says: Everyone descends from one ancestor
+
+@society polygamy
+name: Polygamy
+number: 44
+group: How they live together
+says: Many partners
+
+@society communal-raising
+name: Communal raising
+number: 45
+group: How they live together
+says: The whole group raises the young
+
+@society caste-system
+name: Caste system
+number: 46
+group: How they live together
+says: Born into a rank, forever
+
+@society class-system
+name: Class system
+number: 47
+group: How they live together
+says: Ranks by wealth
+
+@society nomads
+name: Nomads
+number: 48
+group: How they live together
+says: Always on the move
+
+@society settlers
+name: Settlers
+number: 49
+group: How they live together
+says: Fixed homes and farms
+
+@society villagers
+name: Villagers
+number: 50
+group: How they live together
+says: Small farm communities
+
+@society city-dwellers
+name: City dwellers
+number: 51
+group: How they live together
+says: Dense, crowded life
+
+@society monastic-orders
+name: Monastic orders
+number: 52
+group: How they live together
+says: Groups who give up the world
+
+@society warrior-society
+name: Warrior society
+number: 53
+group: How they live together
+says: Fighting is the highest honor
+
+@society matriarchy
+name: Matriarchy
+number: 54
+group: How they live together
+says: Women hold power
+
+@society patriarchy
+name: Patriarchy
+number: 55
+group: How they live together
+says: Men hold power
+
+@society equal-society
+name: Equal society
+number: 56
+group: How they live together
+says: No one ranks above another
+
+@society age-ranks
+name: Age ranks
+number: 57
+group: How they live together
+says: The oldest decide
+
+@society hive-castes
+name: Hive castes
+number: 58
+group: How they live together
+says: Workers, soldiers, breeders
+
+@society pack-hierarchy
+name: Pack hierarchy
+number: 59
+group: How they live together
+says: An alpha leads
+
+@society mixed-species-society
+name: Mixed-species society
+number: 60
+group: How they live together
+says: Different species living as one
+
+# ── What they believe ──
+
+@society animism
+name: Animism
+number: 61
+group: What they believe
+says: Everything has a spirit
+
+@society ancestor-worship
+name: Ancestor worship
+number: 62
+group: What they believe
+says: The dead guide the living
+
+@society shamanism
+name: Shamanism
+number: 63
+group: What they believe
+says: Healers who talk to spirits
+
+@society polytheism
+name: Polytheism
+number: 64
+group: What they believe
+says: Many gods
+
+@society monotheism
+name: Monotheism
+number: 65
+group: What they believe
+says: One god
+
+@society star-worship
+name: Star worship
+number: 66
+group: What they believe
+says: Their own star is a god
+
+@society nature-worship
+name: Nature worship
+number: 67
+group: What they believe
+says: Earth and life are holy
+
+@society prophet-faith
+name: Prophet faith
+number: 68
+group: What they believe
+says: A prophet's word is law
+
+@society mystery-cults
+name: Mystery cults
+number: 69
+group: What they believe
+says: Secret rites
+
+@society philosophy-schools
+name: Philosophy schools
+number: 70
+group: What they believe
+says: Reason instead of gods
+
+@society secularism
+name: Secularism
+number: 71
+group: What they believe
+says: Belief kept out of rule
+
+@society atheism
+name: Atheism
+number: 72
+group: What they believe
+says: No gods at all
+
+@society science-faith
+name: Science faith
+number: 73
+group: What they believe
+says: Truth from experiment
+
+@society machine-worship
+name: Machine worship
+number: 74
+group: What they believe
+says: Their machines are holy
+
+@society hive-faith
+name: Hive faith
+number: 75
+group: What they believe
+says: The colony is everything
+
+@society cult-of-you
+name: Cult of you
+number: 76
+group: What they believe
+says: They worship their real god, you
+
+@society apocalypse-faith
+name: Apocalypse faith
+number: 77
+group: What they believe
+says: Waiting for the end
+
+@society rebirth-faith
+name: Rebirth faith
+number: 78
+group: What they believe
+says: Souls come back
+
+@society harvest-faith
+name: Harvest faith
+number: 79
+group: What they believe
+says: Giving life to the god is holy
+
+@society galactic-faith
+name: Galactic faith
+number: 80
+group: What they believe
+says: A belief that spans the stars
+
+# ── How they keep order ──
+
+@society custom
+name: Custom
+number: 81
+group: How they keep order
+says: Unwritten tradition
+
+@society elders-council
+name: Elders' council
+number: 82
+group: How they keep order
+says: The old judge
+
+@society blood-feud
+name: Blood feud
+number: 83
+group: How they keep order
+says: Families settle scores
+
+@society written-law
+name: Written law
+number: 84
+group: How they keep order
+says: Rules carved in stone
+
+@society religious-law
+name: Religious law
+number: 85
+group: How they keep order
+says: Holy books are law
+
+@society royal-law
+name: Royal law
+number: 86
+group: How they keep order
+says: The ruler's word is law
+
+@society courts
+name: Courts
+number: 87
+group: How they keep order
+says: Judges and trials
+
+@society juries
+name: Juries
+number: 88
+group: How they keep order
+says: Ordinary people judge
+
+@society police
+name: Police
+number: 89
+group: How they keep order
+says: Paid keepers of order
+
+@society secret-police
+name: Secret police
+number: 90
+group: How they keep order
+says: Fear keeps order
+
+@society constitution
+name: Constitution
+number: 91
+group: How they keep order
+says: A founding law above all
+
+@society human-rights-law
+name: Human-rights law
+number: 92
+group: How they keep order
+says: Rights for every person
+
+@society martial-law
+name: Martial law
+number: 93
+group: How they keep order
+says: The army keeps order
+
+@society surveillance-state
+name: Surveillance state
+number: 94
+group: How they keep order
+says: Everyone is watched
+
+@society machine-law
+name: Machine law
+number: 95
+group: How they keep order
+says: Machines judge
+
+@society hive-order
+name: Hive order
+number: 96
+group: How they keep order
+says: Instinct keeps order
+
+@society pack-law
+name: Pack law
+number: 97
+group: How they keep order
+says: Strength keeps order
+
+@society world-court
+name: World court
+number: 98
+group: How they keep order
+says: One court for a planet
+
+@society colony-charters
+name: Colony charters
+number: 99
+group: How they keep order
+says: Rules for new worlds
+
+@society galactic-law
+name: Galactic law
+number: 100
+group: How they keep order
+says: One law across the stars
+

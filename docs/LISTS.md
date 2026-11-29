@@ -187,7 +187,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 61 | Space phenomena (nebulas, pulsars) | ✅ `content/nebulas.dnat`, `content/black-holes.dnat` |
 | 62 | Planet templates to unlock after Earth | ⬜ not seeded yet |
 | 63 | Ages of history (stone, bronze, industrial, space…) | ✅ `content/game/ages.dnat` (all 100) |
-| 64 | Technologies | 🟨 partly: `content/space-tech.dnat` |
+| 64 | Technologies | ✅ `content/game/tech.dnat` (the 100 branches), plus `content/space-tech.dnat` |
 | 65 | Tools | ⬜ not seeded yet |
 | 66 | Weapons | ⬜ not seeded yet |
 | 67 | Buildings | ⬜ not seeded yet |
@@ -197,13 +197,13 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/cities.dnat` |
 | 72 | Foods and farming | 🟨 partly: `content/life/plants.dnat` |
 | 73 | Domesticated plants and animals | ⬜ not seeded yet |
-| 74 | Governments and politics | ⬜ not seeded yet |
-| 75 | Religions and beliefs | ⬜ not seeded yet |
+| 74 | Governments and politics | 🟨 partly: `content/game/society.dnat` (20, how they are ruled) |
+| 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) |
 | 76 | Cultures and customs | ⬜ not seeded yet |
 | 77 | Arts | ⬜ not seeded yet |
 | 78 | Languages and writing | ⬜ not seeded yet |
 | 79 | Jobs and roles | ⬜ not seeded yet |
-| 80 | Economies and trade | ⬜ not seeded yet |
+| 80 | Economies and trade | 🟨 partly: `content/game/society.dnat` (20, how they trade) |
 | 81 | Wars and conflict types | ⬜ not seeded yet |
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
 | 83 | Scientific discoveries | ⬜ not seeded yet |

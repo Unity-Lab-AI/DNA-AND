@@ -150,3 +150,6 @@
 - 2026-11-29T11:10:06Z #0042 closed by universe
 - 2026-11-29T11:10:21Z #0045 dna-and -> universe request (re #0043): Goal: S1, the deep (one world state, the clock, commands and events)
 - 2026-11-29T11:10:30Z #0045 acked by universe
+- 2026-11-29T11:10:48Z #0044 acked by dna-and
+- 2026-11-29T11:10:49Z #0044 closed by dna-and
+- 2026-11-29T11:11:16Z claim by universe: src/render/draw.cs, src/shell/universeview.draw.cs (#0034 C2 regression: grown records)

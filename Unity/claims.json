@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "src/render/draw.cs",
+    "by": "universe",
+    "why": "#0034 C2 regression: grown records",
+    "at": "2026-11-29T11:11:16Z"
+  },
+  {
+    "path": "src/shell/universeview.draw.cs",
+    "by": "universe",
+    "why": "#0034 C2 regression: grown records",
+    "at": "2026-11-29T11:11:16Z"
+  }
+]

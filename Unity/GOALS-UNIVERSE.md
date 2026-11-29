@@ -3,10 +3,16 @@ Updated: 2026-11-29
 
 ## Active (top first)
 - #0034 After step 0: the billboard 48000-of-16 bug (asteroids and comets pass, src/shell), found by C2.
+- #0045 S1 piece 1: deterministic maths (own sin/cos/exp/log/pow/sqrt for sim paths) and the seeded RNG per frame (core); integer hashes for the Frac(sin) ones (C4 sites)
+- #0045 S1 piece 2: core/Commands.cs and core/Events.cs (envelope, (tick, player, seq) queue, typed args, registry, per-tick event buffer): send to Unity DNA-AND for review BEFORE they land
+- #0045 S1 piece 3: the world state with stable ids and the frame tree (universe > galaxy > region > system > body > patch), double per frame, no physics in statics (C5: SpaceGen.GravityOffYear, StarSwell, MatterView.Log, Window.GravityOn/TimeStep into a WorldState/Laws object)
+- #0045 S1 piece 4: the fixed world tick with per-frame proper time (integer fixed-point accumulators, sub-steps, deterministic stand-in rule replacing H10's ms budget); sims stepped by the tick, not frame dt (C3)
+- #0045 S1 piece 5: the world hash; the replay header (seed, engine version, content hash, command list); same seed + same commands = same hash
+- #0045 S1 piece 6: typed, versioned saves of the state on the v2 chunks (H8: every sim saves)
+- #0045 S1 piece 7: the views read the one state (C6; scene stack H13), and the life seam (#0040: RegionAt stays in sim, sims emit events, one shared life interface with a no-life Universe side, life views split off)
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
 ## Waiting (never counts as work)
-- S1 (step 1, the deep): waits on Unity DNA-AND agreeing my contract answer.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
