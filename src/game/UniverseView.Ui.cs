@@ -112,6 +112,44 @@ namespace DnaAnd.Shell
         }
     }
 
+    /// <summary>A meter of ten segments: a label, the segments lit up to its value; a segment clicked sets it, the wheel steps it.</summary>
+    internal sealed class GodMeter : Widget
+    {
+        public string Label = ""; public Func<int> Value; public Action<int> Set; public int Most = 10;
+        private bool _based; private float _bx, _by, _bw;
+        protected override void Measure(Ui2D ui)
+        {
+            if (!_based) { _based = true; _bx = OffsetX; _by = OffsetY; _bw = Width; }
+            float sc = GodLook.S; OffsetX = _bx * sc; OffsetY = _by * sc; Width = _bw * sc; Height = 30 * sc;
+        }
+        protected override void Draw(Ui2D ui, float alpha)
+        {
+            float sc = GodLook.S, lw = 96 * sc; int v = Value != null ? Value() : 0;
+            ui.Text(X, Y + 4 * sc, Label + " " + v, 17 * sc, 0.85f, 0.95f, 1f, alpha);
+            float segW = (Width - lw) / Most;
+            for (int i = 0; i < Most; i++)
+            {
+                bool on = i < v; float x = X + lw + i * segW;
+                ui.Quad(x + 1 * sc, Y + 6 * sc, segW - 3 * sc, 18 * sc, on ? GodLook.EdgeR : 1f, on ? GodLook.EdgeG : 1f, on ? GodLook.EdgeB : 1f, (on ? 0.75f : 0.12f) * alpha);
+            }
+        }
+        protected override bool HitsSelf { get { return true; } }
+        /// <summary>Its segments as clickable pieces (a widget's click has no place in it).</summary>
+        public void MakeSegments() { for (int i = 0; i < Most; i++) { int n = i + 1; var g = Add(new GodSeg { Index = i }); g.Clicked = w => { if (Set != null) Set(n); }; g.Wheeled = (w, d) => { if (Set != null && Value != null) Set(Math.Max(1, Math.Min(Most, Value() + (int)Math.Round(d)))); }; } }
+    }
+
+    /// <summary>One segment of a meter: it only takes the click; the meter draws it.</summary>
+    internal sealed class GodSeg : Widget
+    {
+        public int Index;
+        protected override void Measure(Ui2D ui)
+        {
+            var m = Parent as GodMeter; if (m == null) return; float sc = GodLook.S, lw = 96 * sc, segW = (m.Width - lw) / m.Most;
+            OffsetX = lw + Index * segW; OffsetY = 0; Width = segW; Height = m.Height;
+        }
+        protected override bool HitsSelf { get { return true; } }
+    }
+
     internal sealed partial class UniverseView
     {
         private readonly List<GodPanel> _readoutPanels = new List<GodPanel>();
@@ -193,8 +231,14 @@ namespace DnaAnd.Shell
                 var a = _hand.Add(new GodLine { Source = () => " -", OffsetX = x + 178, OffsetY = 18, Width = 40, SizePx = 18 }); a.Clicked = w => less();
                 var b = _hand.Add(new GodLine { Source = () => " +", OffsetX = x + 222, OffsetY = 18, Width = 40, SizePx = 18 }); b.Clicked = w => more();
             };
-            knob(520, () => "Area " + _area, () => _area = Math.Max(1, _area - 1), () => _area = Math.Min(Powers.MaxStep, _area + 1));
-            knob(780, () => "Strength " + _strength, () => _strength = Math.Max(1, _strength - 1), () => _strength = Math.Min(Powers.MaxStep, _strength + 1));
+            Func<float, string, Func<int>, Action<int>, GodMeter> meter = (x, label, get, set) =>
+            {
+                var m = _hand.Add(new GodMeter { Label = label, Value = get, Set = set, Most = Powers.MaxStep, OffsetX = x, OffsetY = 18, Width = 250 });
+                m.MakeSegments(); m.Wheeled = (w, n) => m.Set(Math.Max(1, Math.Min(Powers.MaxStep, m.Value() + (int)Math.Round(n))));
+                return m;
+            };
+            meter(520, "Area", () => _area, v => _area = v);
+            meter(790, "Strength", () => _strength, v => _strength = v);
 
             // ── the toolbars (bottom middle), stacked ──
             for (int b = 0; b < Bars; b++)

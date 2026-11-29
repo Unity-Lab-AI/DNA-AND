@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0176 a state-of-the-art 2D layer (the user's words: "and wtf is up with this ui its all 1990s bullshit thats not hightech and all the panels and cards over lap and shit and u have settings all across the top they dont need to be displayed constantyly u have to properly nest things dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game"): 1 our own smooth SDF font (upper/lower, digits, punctuation, light and bold, kerning, Measure exact); 2 rounded rectangles filled and outline; 3 gradients; 4 soft glow and drop shadow; 5 blur behind a panel; 6 lines of any width, filled circles and rings; 7 easing. API shape first; font first; 4K at 30 fps.
 
 
 
@@ -15,6 +14,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0176 a state-of-the-art 2D layer (the user's words: "and wtf is up with this ui its all 1990s bullshit thats not hightech and all the panels and cards over lap and shit and u have settings all across the top they dont need to be displayed constantyly u have to properly nest things dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game"): 1 our own smooth SDF font (upper/lower, digits, punctuation, light and bold, kerning, Measure exact); 2 rounded rectangles filled and outline; 3 gradients; 4 soft glow and drop shadow; 5 blur behind a panel; 6 lines of any width, filled circles and rings; 7 easing. API shape first; font first; 4K at 30 fps. [DONE 242e3e0 font, e50f77f shapes, 47b0de0 frost and ease]
 - #0177 test at full size: the user's words "and when u and unity universe test stop opening in 1/16size screens"; --smoke opens full size by default, the small window only behind a flag. [DONE 4e755ac]
 - #0174 a test flight down to a world's ground, for pictures: "add a test flag (e.g. --ground, or a tour in content/tours) that flies to the nearest rocky world with water and sets down a few hundred metres above its sea, then holds there, working with --shot and --smoke" [DONE 16d0bda]
 - #0169 every text the view draws into the god's screen (no double layers): the user's words "as yall build the hud ui remmenber all the old lists and text and stuff need to plug into the beterr formated and fonmted and styled for 4k ui hud not leave all the tour stuff platered across the screen unable to see anthing double layered shit". Stop drawing them (behind a switch the game turns off) and give each as a live text source (id, title, Func<string>): stats, scale bar, You:, tour captions and titles, Making the universe and its progress, any other overlay. [DONE 06bc336]
