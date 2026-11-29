@@ -268,3 +268,346 @@ group: More colour and pattern
 stage: by its life
 says: colour borrowed from what grows on the body
 
+# ── More colours and patterns, from the first pigment to a god's mark ──
+
+@pattern bark-mimic
+name: Bark mimic
+real: yes
+stage: by its life
+says: looks like the bark it rests on
+
+@pattern stone-mimic
+name: Stone mimic
+real: yes
+stage: by its life
+says: looks like a pebble
+
+@pattern sand-coat
+name: Sand coat
+real: yes
+stage: by its life
+says: the colour of the sand it lives on
+
+@pattern snow-coat
+name: Snow coat
+real: yes
+stage: by its life
+says: white against the snow
+
+@pattern leaf-litter
+name: Leaf litter
+real: yes
+stage: by its life
+says: browns of fallen leaves
+
+@pattern moss-coat
+name: Moss coat
+real: yes
+stage: by its life
+says: green and soft as moss
+
+@pattern twig-shape
+name: Twig shape
+real: yes
+stage: by its life
+says: thin and brown as a twig
+
+@pattern thorn-shape
+name: Thorn shape
+real: yes
+stage: by its life
+says: shaped like a thorn on a stem
+
+@pattern shadow-stripes
+name: Shadow stripes
+real: yes
+stage: by its life
+says: stripes like the shade of grass
+
+@pattern dappled
+name: Dappled
+real: yes
+stage: by its life
+says: spots like sunlight through leaves
+
+@pattern sea-blue-back
+name: Sea-blue back
+real: yes
+stage: by its life
+says: blue above to match the sea
+
+@pattern silver-sides
+name: Silver sides
+real: yes
+stage: by its life
+says: mirror sides that hide in water
+
+@pattern clear-body
+name: Glass body
+real: yes
+stage: by its life
+says: so clear you see through it
+
+@pattern red-in-the-deep
+name: Red in the deep
+real: yes
+stage: by its life
+says: red that looks black where no red light reaches
+
+@pattern bands-of-warning
+name: Warning bands
+real: yes
+stage: by its life
+says: bold bands that say it is poison
+
+@pattern orange-belly
+name: Orange belly
+real: yes
+stage: by its life
+says: a bright belly shown when threatened
+
+@pattern skull-mark
+name: Skull mark
+real: yes
+stage: by its life
+says: a pattern like a face on its back
+
+@pattern wasp-mimic
+name: Wasp mimic
+real: yes
+stage: by its life
+says: harmless, dressed as a stinger
+
+@pattern snake-mimic
+name: Snake mimic
+real: yes
+stage: by its life
+says: a pattern like a snake's head
+
+@pattern eyespots-on-wings
+name: Wing eyes
+real: yes
+stage: by its life
+says: eyes painted on wings to startle
+
+@pattern bright-gape
+name: Bright gape
+real: yes
+stage: by its life
+says: a bright mouth flashed open
+
+@pattern rattle-tail
+name: Banded tail
+real: yes
+stage: by its life
+says: a ringed tail held up as a warning
+
+@pattern courtship-plumes
+name: Courtship plumes
+real: yes
+stage: by its life
+says: long feathers grown to be seen
+
+@pattern coloured-skin
+name: Coloured skin
+real: yes
+stage: by its life
+says: bare bright skin for display
+
+@pattern shimmer
+name: Shimmer
+real: yes
+stage: by its life
+says: colour that shifts as it moves
+
+@pattern dance-colours
+name: Dance colours
+real: yes
+stage: by its life
+says: colours shown only in a courtship dance
+
+@pattern frills
+name: Frills
+real: yes
+stage: by its life
+says: a collar raised to look bigger
+
+@pattern spines-bright
+name: Bright spines
+real: yes
+stage: by its life
+says: coloured spines that warn and display
+
+@pattern sail-back
+name: Sail back
+real: yes
+stage: by its life
+says: a fin on the back, bright with blood
+
+@pattern mane
+name: Mane
+real: yes
+stage: by its life
+says: a ruff of hair round the head
+
+@pattern dominance-colours
+name: Rank colours
+real: yes
+stage: by its life
+says: colour that shows who leads
+
+@pattern mating-blush
+name: Mating blush
+real: yes
+stage: by its life
+says: skin that flushes in season
+
+@pattern herd-stripes
+name: Herd stripes
+real: yes
+stage: by its life
+says: stripes that blur a herd together
+
+@pattern school-flash
+name: School flash
+real: yes
+stage: by its life
+says: a whole shoal flashing as one
+
+@pattern night-eyes
+name: Night shine
+real: yes
+stage: by its life
+says: eyes that glow in light
+
+@pattern lure-light
+name: Lure light
+real: yes
+stage: by its life
+says: a glowing bait to draw prey
+
+@pattern blackout-skin
+name: Blackout skin
+real: yes
+stage: by its life
+says: black that drinks every light
+
+@pattern ultraviolet-marks
+name: Hidden marks
+real: yes
+stage: by its life
+says: patterns only some eyes can see
+
+@pattern ink-cloud
+name: Ink cloud
+real: yes
+stage: by its life
+says: a cloud of colour to hide in
+
+@pattern ripple-skin
+name: Ripple skin
+real: yes
+stage: by its life
+says: skin that sends waves of colour
+
+@pattern scar-patterns
+name: Scars
+real: yes
+stage: by its life
+says: marks of a long life
+
+@pattern weathered-grey
+name: Weathered grey
+real: yes
+stage: by its life
+says: colour faded by sun and age
+
+@pattern first-colour
+name: First colour
+real: yes
+stage: by its life
+says: the first pigment life makes, catching light
+
+@pattern cell-tint
+name: Cell tint
+real: yes
+stage: by its life
+says: the faint colour of single cells in the water
+
+@pattern bloom-stain
+name: Bloom stain
+real: yes
+stage: by its life
+says: water stained by a bloom of tiny life
+
+@pattern coral-colours
+name: Reef colours
+real: yes
+stage: by its life
+says: every colour of a crowded reef
+
+@pattern flower-colours
+name: Flower colours
+real: yes
+stage: by its life
+says: petals coloured to call pollinators
+
+@pattern fruit-colours
+name: Ripe fruit
+real: yes
+stage: by its life
+says: colour that says ready to eat
+
+@pattern autumn-leaves
+name: Turning leaves
+real: yes
+stage: by its life
+says: leaves yellow and red as they die back
+
+@pattern painted-body
+name: Painted body
+real: yes
+stage: by its life
+says: colour a thinking kind puts on itself
+
+@pattern woven-colours
+name: Woven colours
+real: yes
+stage: by its life
+says: dyed cloth worn to show who you are
+
+@pattern machine-chrome
+name: Machine chrome
+real: no
+stage: by its life
+says: the bare metal of a made body
+
+@pattern machine-lights
+name: Machine lights
+real: no
+stage: by its life
+says: running lights on a made body
+
+@pattern god-mark
+name: God's mark
+real: no
+stage: by its life
+says: a pattern a god leaves on its favoured
+
+@pattern family-colour
+name: Family colour
+real: yes
+stage: by its life
+says: the colour a whole family line keeps, drifting a little each generation
+
+@pattern dimming-coat
+name: Dimming coat
+real: yes
+stage: by its life
+says: a coat that darkens in a cold age
+
+@pattern crown-of-colour
+name: Crown of colour
+real: yes
+stage: by its life
+says: bright only on the head
