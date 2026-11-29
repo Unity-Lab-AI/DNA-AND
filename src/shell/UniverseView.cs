@@ -61,7 +61,18 @@ namespace DnaAnd.Shell
         public DnaAnd.Sim.GasSims Gas { get; private set; }
         /// <summary>The worlds on the world's tick (S7): each open world's inside, plates, impacts, air, weather and surface.</summary>
         public readonly DnaAnd.Sim.PlanetSims Planets = new DnaAnd.Sim.PlanetSims();
+        /// <summary>The open systems' gravity on the world's tick (S2): orbits, and each world's frame placed and timed by relativity.</summary>
+        public readonly DnaAnd.Sim.SystemSims Systems = new DnaAnd.Sim.SystemSims();
+        /// <summary>The nearest real stars moving by gravity on the world's tick (S2): each other's pulls and the rest of the galaxy's.</summary>
+        public readonly DnaAnd.Sim.RegionSims Region = new DnaAnd.Sim.RegionSims();
+        /// <summary>Galaxies falling together on the world's tick (S2): the pair near you and their test stars.</summary>
+        public readonly DnaAnd.Sim.WebSims Falls = new DnaAnd.Sim.WebSims();
+        /// <summary>The stars round the nearest feeding black hole in its N-body on the world's tick (S3).</summary>
+        public readonly DnaAnd.Sim.HoleSims Holes = new DnaAnd.Sim.HoleSims();
         private Frame _sysFrame;
+        /// <summary>Where whatever rides the world (the game's state and life) hears it, made once with the world (the world is never
+        /// made again in a view). Universe has no body for it.</summary>
+        partial void GameAttach();
         /// <summary>The time control's step: the world's (its laws), so a save or a replay keeps it.</summary>
         public int TimeStep { get { return World.Laws.TimeStep; } set { World.Laws.TimeStep = value; } }
         private int _timeBeforePause = 2;   // (starts at a minute a second: a day of 10 to 40 hours passes in 10 to 40 minutes, the worlds and their stars moving calmly)
@@ -107,7 +118,7 @@ namespace DnaAnd.Shell
             ulong seed = world.Seed;
             // the one world, made in Main with the engine's commands (core/Engine.cs); this view shows it and sends it commands
             World = world; World.TimeSpeeds = TimeSpeeds; if (World.Tick == 0) World.Laws.TimeStep = 2;   // (a new world's time starts at a minute a second: a day of 10 to 40 hours in 10 to 40 minutes)
-            World.AddSim(Stars); Gas = new DnaAnd.Sim.GasSims(World, Stars); World.AddSim(Gas); World.AddSim(Planets);   // (after the stars: the gas acts on their deaths the tick after it hears them)
+            World.AddSim(Stars); Gas = new DnaAnd.Sim.GasSims(World, Stars); World.AddSim(Gas); World.AddSim(Falls); World.AddSim(Holes); World.AddSim(Region); World.AddSim(Systems); World.AddSim(Planets); Planets.Hear(World);
             World.Events.Hear("law.changed", LawChanged);
             World.Events.Hear("time.changed", e => { int st = (int)e.Args[0].L; if (st > 0) _timeBeforePause = st; MenuChanged = true; });
             using (DnaAnd.Platform.Watchdog.Hold())   // (making the universe can take longer than a stall: the watchdog waits)
@@ -154,6 +165,7 @@ namespace DnaAnd.Shell
             _ox = 30; _oy = 14; _oz = 22;
             LookAt(0, 0, 0);
             }
+            GameAttach();   // (last, with everything set: the game rides the world here; its body is the game's own, in Universe nothing)
         }
 
         // ── the tour's reach: the places it went to against every galaxy, star, world and moon there is ──

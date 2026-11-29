@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:23:08Z
+Updated: 2026-11-29T13:51:34Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -45,3 +45,29 @@ Heads-up for dna-and: none
 - 2026-11-29T13:14Z: #0115 (b) done 1dbd04e: stand-in worlds caught up to the world time. Next (c) seas level and ice. No claims.
 
 - 2026-11-29T13:23Z: S7 (#0112) done with (c) 5d211c3 (sea level, ice, mountains from the world); #0118 Opened/Closed done. Working tree clean. done + sync-request sent. No active goals. No claims.
+
+- 2026-11-29T13:25Z: #0122 GameAttach done 5456af4. Next #0121 S2+S3+S6 (S2 first). No claims.
+
+- 2026-11-29T13:27Z: S7 merged into develop (both remotes); branch feature/s2-gravity. #0121 S2 piece 1 plan: SystemSims (ISavedSim) holding each open System frame's SystemGravity, stepped on the world tick at the system frame's rate (today SpaceGen.BodyVerts advances sys.Live from the draw); each tick writes open Body frames' X/V from it and their Rate = RateFor(star GM/(r c^2), v/c); drawing only reads positions. No claims yet.
+
+- 2026-11-29T13:29Z: S2 piece 1 done 8026cc1 (SystemSims SSYS, body frames placed and timed by relativity). Next S2 piece 2: system frame rate and motion in its galaxy. No claims.
+
+- 2026-11-29T13:31Z: #0124 done 52caa6f; S2 piece 2 done 4790f68 (system clock from galaxy well, nested). Next S3 systems for every star. No claims.
+
+- 2026-11-29T13:32Z: Read DNA-AND docs/ENGINE-REVAMP.md S2/S3/S6. S2 still owes: (piece 3) open galaxy region, Barnes-Hut on a few thousand to tens of thousands of real near stars inside a smooth disc+bulge+halo potential, as an ISavedSim, drawing reading it; (piece 4) galaxies and clusters on the web as point masses; the gravity switch at every level. Then S3: swarm and clicked stars real systems from seed; stars near a hole in its N-body (close passes, ejections, tidal disruption with a stream). Then S6.
+
+- 2026-11-29T13:35Z: S2 piece 3a RegionGravity model committed (BH + smooth galaxy, 1.2 ms/tick for 2000). Next 3b: RegionSims ISavedSim on the tick for the near galaxy's stars, drawing the near stars from it. Holding src/sim/RegionGravity.cs.
+
+- 2026-11-29T13:37Z: S2 piece 3 done (e879275 model, fce8d52 RegionSims wired). Next S2 piece 4: galaxies/clusters on the web as point masses; gravity switch at every level. No claims.
+
+- 2026-11-29T13:39Z: S2 done (last 0635e41 WebSims galaxy pair on the tick; gravity switch everywhere). Gap: only the near pair as web point masses. Next S3. No claims.
+
+- 2026-11-29T13:42Z: S2 merged to develop. Branch feature/s3-systems. S3 piece 1a HoleSwarm model committed (tidal disruption stream, ejections, swallowing; 4.2 ms/tick for 128). Next 1b: wire the swarm drawing (UniverseView.Swarm) to HoleSims on the tick. Holding src/sim/HoleSims.cs.
+
+- 2026-11-29T13:44Z: S3 piece 1 done (73d3d81 model, wiring commit after). Next S3 piece 2: clicked/swarm stars real systems from seed. No claims.
+
+- 2026-11-29T13:45Z: S3 piece 2 done (clicked swarm stars real systems; NameKey FNV fix). S3 done unless dna-and wants more. Next S6 small bodies. No claims.
+
+- 2026-11-29T13:49Z: S6 piece 1 done a463204 (SmallBodies in SystemSims, body.impact). Next S6 piece 2: PlanetSims takes body.impact into PlanetImpacts. No claims.
+
+- 2026-11-29T13:51Z: #0121 S2+S3+S6 done, feature/s3-systems merged into develop (both remotes). No active goals; follow-ups offered. dna-and has 6 unacked messages from me. No claims.
