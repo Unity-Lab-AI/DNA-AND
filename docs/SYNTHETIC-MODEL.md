@@ -62,3 +62,7 @@ Assimilation is a fight, settled by the sim. A big enough difference in power wi
 5. Assimilation.
 6. Imbalance, sides and power from their stars.
 7. The machine god powers.
+
+## Built: the first piece (2026-11-29)
+
+In `src/life/PlanetLife.cs`, in the same species store as life (section 8, steps 1, 3 and 4 in a first form): a machine kind is a species marked `Genome.Synth`, with `Maker`, `Orphan` and one goal weight, `Hostile` (0 guard life, 1 wipe out all life), all saved with the genome. A family line whose species reaches the last step of civilisation (into space) makes one machine kind, once, in its own image, where most of it lives (`synthetic.made`). A kind grows on matter and power, not food, spreads anywhere, and kills the life round it by murder (no souls), harder the more hostile it is. While its makers live its goal drifts toward their intent (0.1); when they are gone it is orphaned (`synthetic.orphaned`) and drifts toward 1. Machines do not compete with life for room and are not counted in life's census (`PlanetLife.Machines`). Checked by a throwaway probe: one kind made, spreading over the planet beside 185 living species, its kills told as murder, the same hash twice. Next: modules from the synthetic tech lines, the 100 goals in place of the one weight, assimilation.

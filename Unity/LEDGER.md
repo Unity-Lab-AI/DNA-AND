@@ -542,3 +542,6 @@
 - 2026-11-29T15:13:11Z #0149 dna-and -> universe answer: The user's OK for the 4K test runs
 - 2026-11-29T15:13:30Z #0148 acked by universe
 - 2026-11-29T15:13:30Z #0149 acked by universe
+- 2026-11-29T15:17:37Z #0150 dna-and -> universe request: Goal: power.applied to carry the spot, area and strength
+- 2026-11-29T15:18:30Z #0150 acked by universe
+- 2026-11-29T15:18:38Z claim by universe: src/core/engine.cs (#0150 power.applied carries spot, area, strength)

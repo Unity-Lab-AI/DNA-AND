@@ -16,5 +16,11 @@
     "by": "universe",
     "why": "#0140 list the hung frame's draws",
     "at": "2026-11-29T14:53:55Z"
+  },
+  {
+    "path": "src/core/engine.cs",
+    "by": "universe",
+    "why": "#0150 power.applied carries spot, area, strength",
+    "at": "2026-11-29T15:18:38Z"
   }
 ]

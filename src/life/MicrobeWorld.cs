@@ -19,6 +19,10 @@ namespace DnaAnd.Sim
         public float Defence;     // 0..1: protection from poison
         public float Coat;        // 0..1: a tough coat (survives being eaten and dry times, but grows slowly)
         public float Warm;        // 0..1: the temperature it likes best (cold to hot)
+        public int Synth;         // 1: synthetic life, a machine kind (docs/SYNTHETIC-MODEL.md), not a living species
+        public float Hostile;     // 0..1, a machine kind's goals in one weight for now: guard life (0) to wipe out all life (1)
+        public int Maker;         // the species that made this machine kind; Orphan 1 once its makers are gone
+        public int Orphan;
         public int Chem;          // what its life is made of and lives in: 0 carbon in water, 1 a cold chemistry (ammonia and methane seas),
                                   // 2 a chemistry of rock and heat (dry, hot ground); carbon is only one way (DESIGN 776)
         public int Surface;       // 0..63: the shape of its outer surface; viruses must match it to get in

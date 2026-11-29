@@ -199,14 +199,16 @@ namespace DnaAnd.Sim
                 double pm = 0, gm = 0, am = 0, hm = 0;
                 foreach (int id in keys)
                 {
-                    var g0 = All[id].G; double n0 = cell[id];
+                    var g0 = All[id].G; double n0 = cell[id]; if (g0.Synth == 1) continue;
                     pm += n0 * g0.Photo; gm += n0 * g0.Graze; hm += n0 * g0.Hunt; am += n0 * (1 - g0.Photo);
                 }
                 var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + hm + 1),
                     Grazed = 0.5 * gm / (pm + gm + 1), Hunted = 0.6 * hm / (am + hm + 1) };
                 foreach (int id in keys)
                 {
+                    if (!cell.ContainsKey(id)) continue;                                // (killed by a machine kind earlier this step)
                     var sp = All[id]; double n = cell[id];
+                    if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
@@ -244,13 +246,13 @@ namespace DnaAnd.Sim
             {
                 var cell = _cells[i]; if (cell.Count == 0) continue;
                 Array.Clear(totals, 0, totals.Length);
-                foreach (int id in Sorted(cell)) totals[All[id].G.Stage] += cell[id];
+                foreach (int id in Sorted(cell)) if (All[id].G.Synth != 1) totals[All[id].G.Stage] += cell[id];
                 bool over = false; foreach (double t in totals) if (t > Room) over = true;
                 if (!over) continue;
                 var ids = Sorted(cell);
                 foreach (int id in ids)
                 {
-                    double t = totals[All[id].G.Stage]; if (t <= Room) continue;
+                    if (All[id].G.Synth == 1) continue; double t = totals[All[id].G.Stage]; if (t <= Room) continue;
                     double nn = cell[id] * Room / t; if (nn < 0.05) cell.Remove(id); else cell[id] = nn;
                 }
             }
@@ -270,11 +272,12 @@ namespace DnaAnd.Sim
             foreach (var sp in All.Values) sp.Total = 0;
             foreach (var cell in _cells) foreach (int id in Sorted(cell)) All[id].Total += cell[id];
             int before = TopStage;
-            Alive = 0; TopStage = 0; double crowds = 0;
+            Alive = 0; TopStage = 0; double crowds = 0; Machines = 0;
             var gone = new List<int>();
             var order = new List<int>(All.Keys); order.Sort();
-            foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
+            foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; if (sp.G.Synth == 1) { Machines += sp.Total; continue; } crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
             foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); if (Events != null) Events.Emit(EventTick, "species.extinct", WorldValue.OfId(Frame), WorldValue.Of((long)id)); }
+            MakeMachines();
             Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
             if (Events != null)
@@ -385,6 +388,57 @@ namespace DnaAnd.Sim
                 }
                 var next = new List<int>(); foreach (int k in ring) foreach (int j in Near[k]) if (done.Add(j)) next.Add(j);
                 next.Sort(); ring = next; a *= 0.5;
+            }
+        }
+
+        /// <summary>How much synthetic life there is on the planet (crowds of machines), apart from life's own count.</summary>
+        public double Machines { get; private set; }
+
+        // a machine kind's step: it grows on matter and power, not food (space is its home, so it spreads anywhere); every life it
+        // kills is murder, which feeds no god; its one goal weight drifts toward its makers' intent while they live, toward its own
+        // (rising hostility) once they are gone and it is orphaned (docs/SYNTHETIC-MODEL.md 2, 3, 6)
+        private void StepMachine(Species sp, int i, Dictionary<int, double> cell, double years, List<KeyValuePair<int, KeyValuePair<int, double>>> add)
+        {
+            double kyr = years / 1000.0; var g = sp.G;
+            bool linked = All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1;
+            if (!linked && g.Orphan == 0) { g.Orphan = 1; if (Events != null) Events.Emit(EventTick, "synthetic.orphaned", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
+            double toward = linked ? 0.1 : 1.0, rate = linked ? 0.01 : 0.03;
+            g.Hostile = (float)(toward + (g.Hostile - toward) * Math.Exp(-rate * kyr));
+            sp.G = g;
+            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, 0.1 * kyr)));
+            cell[sp.Id] = n;
+            double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * kyr * Math.Min(1, n / 10));
+            if (share > 0.001)
+            {
+                _cause = "murder";
+                try { foreach (int id in Sorted(cell)) { if (id == sp.Id || All[id].G.Synth == 1) continue; double was = cell[id], m = was * (1 - share); Died(id, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(id); else cell[id] = m; } }
+                finally { _cause = "disaster"; }
+            }
+            if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.1))
+                add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(Neighbour(i), new KeyValuePair<int, double>(sp.Id, Math.Min(n * 0.2, 1))));
+        }
+
+        // a species whose line reaches the last step of civilisation (into space) makes its first machine kind, once, in its own image
+        // and where most of it lives: by advancement, never by a clock (docs/SYNTHETIC-MODEL.md 8.1)
+        private void MakeMachines()
+        {
+            var made = new HashSet<int>();
+            foreach (var sp in All.Values) if (sp.G.Synth == 1) made.Add(sp.Root);              // (one machine kind per civilisation: per family line)
+            foreach (var sp in Extinct.Values) if (sp.G.Synth == 1) made.Add(sp.Root);
+            var order = new List<int>(All.Keys); order.Sort();
+            foreach (int sid in order)
+            {
+                var sp = All[sid];
+                if (sp.G.Synth == 1 || made.Contains(sp.Root) || CivStep(sp) < CivSteps.Length - 1) continue;
+                int best = -1; double most = 0;
+                for (int k = 0; k < _cells.Length; k++) { double c; if (_cells[k].TryGetValue(sid, out c) && c > most) { most = c; best = k; } }
+                if (best < 0) continue;
+                var g = sp.G; g.Synth = 1; g.Maker = sid; g.Orphan = 0; g.Hostile = 0.1f; g.Photo = 0; g.Graze = 0; g.Hunt = 0;
+                int nid = _nextId++;
+                All.Add(nid, new Species { Id = nid, Parent = sid, Root = sp.Root, G = g, Born = Years, Spoke = -1 });
+                _cells[best][nid] = 1;
+                made.Add(sp.Root);
+                if (Events != null) Events.Emit(EventTick, "synthetic.made", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)sid));
             }
         }
 

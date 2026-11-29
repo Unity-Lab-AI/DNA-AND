@@ -55,6 +55,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `death` | species id, count, cause (age, eaten, sickness, disaster, **murder**) | **Souls:** every cause but murder pays (DESIGN Round 24) |
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
 | `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
+| `synthetic.made` / `synthetic.orphaned` | body frame id, machine kind, (made) its makers | The journal, the sides (R22) |
 | `civilization.age` | civ id, age number | The 100 ages, nudges |
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
 | `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |
