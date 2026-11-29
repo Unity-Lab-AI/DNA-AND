@@ -31,7 +31,7 @@ Lightning, heat, cold, water and spark of life, plus **add genes** and **add any
 
 ## 💸 Cost and unlocks
 - Powers cost **Souls**: tier (T1–T100, every power ranked weakest to strongest) × area × strength.
-- T81–T100 have cooldowns. Lower tiers don't.
+- No cooldowns, no timers (LAW 17): "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers".
 - 100 unlock points = the 100 stages of life. Every power unlocks at exactly one stage, and the 5 starters at stage 1.
 
 ## 🚫 No direct editing
@@ -45,7 +45,7 @@ Gene powers have "differnt outcomes good and bad depending."
 
 ## 📌 Decided specs (build from these)
 
-- 100 powers. Each has one unlock stage (1–100) and one tier (T1–T100). The table is in `docs/wiki/god-powers.md`. T81–T100 have cooldowns. Cost = tier × area × strength. #4 is Starshine and #81 is Stellar Flare.
+- 100 powers. Each has one unlock stage (1–100) and one tier (T1–T100). The table is in `docs/wiki/god-powers.md`. No cooldowns (LAW 17). Cost = tier × area × strength. #4 is Starshine and #81 is Stellar Flare.
 - 100 nudges, each mapped to the powers that do it (`docs/wiki/nudges.md`).
 - 100 soul sources (`docs/wiki/souls-and-harvesting.md`). Milestones pay no souls.
 

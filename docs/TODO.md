@@ -509,6 +509,7 @@ Order: galactic scale down, the same order as the sample sets.
   - 100 unlock points = the 100 stages of life: "Stages + ranked tiers (Suggested)".
 - [ ] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you"
   - The currency is **Souls**. Cost = tier × area × strength. 100 tiers, T1–T100. T81–T100 have cooldowns.
+  - Replaced (LAW 17, DESIGN 774): no cooldowns: "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers"
   - Harvesting is slow and shows as a glow that scares intelligent life. Mass deaths give lots of souls.
   - Read right (DESIGN Round 24): only natural death pays, reaping included; murder by a thinking killer pays nothing (see R22 below).
 - [ ] Build the Dark Harvest system: 100 methods, each gated by age, pushed by powers, paying souls per death (`docs/wiki/dark-harvest.md`)
@@ -536,7 +537,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Open-ended play: "open ended till u resarts to get a new world and galaxy"
 - [ ] Non-intrusive HUD, world fills the screen: "and we havent talked about the hud much but it should be intrusive so the game window is as big as possible and everthing is click to open and click hold drag to move and everything is properly wow type of game paly action bar buiold your own with setting and wiki and you main curancy and coutnes and time at the header and all of that and things like the element tree and abilityis to add things liek them and water and head with painter tools and brush sizes unlockable as time goes on making things like harvest and powers effeect bigger areas as time goes on and life stpreads"
   - [ ] Header bar: settings, wiki, souls, life, harvested, score, time controls, date
-  - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps
+  - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps (no cooldowns now: LAW 17)
   - [ ] Click-to-open panels, click-hold-drag to move
   - [ ] Element tree panel (periodic table)
   - [ ] Painter tools: element, water, heat, cold, gene, power, harvest brushes

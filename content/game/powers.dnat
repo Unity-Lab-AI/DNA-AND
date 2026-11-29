@@ -1,6 +1,6 @@
 # DNA-AND content · the 100 god powers
 # From docs/POWERS.md (the 100 already written there), so the game reads the same
-# list the players read. Tiers, unlock stages and cooldowns from docs/wiki/god-powers.md (T81-T100 have cooldowns). Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 89)
+# list the players read. Tiers and unlock stages from docs/wiki/god-powers.md. No cooldowns: no timers in the game (LAW 17). Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 89)
 
 # ── Heat, cold and weather ──
 
@@ -149,7 +149,6 @@ name: Climate nudge
 number: 15
 tier: 87
 unlocks-at-stage: 62
-cooldown: yes
 group: Heat, cold and weather
 says: Slowly warms or cools a region
 plus: Long-term habitat shaping
@@ -242,7 +241,6 @@ name: Tidal wave
 number: 24
 tier: 86
 unlocks-at-stage: 36
-cooldown: yes
 group: Land and sea
 says: Huge wave
 plus: Brings sea life inland
@@ -253,7 +251,6 @@ name: Sea level
 number: 25
 tier: 85
 unlocks-at-stage: 34
-cooldown: yes
 group: Land and sea
 says: Raises or lowers the sea
 plus: Connects or splits continents
@@ -304,7 +301,6 @@ name: Continental drift
 number: 30
 tier: 96
 unlocks-at-stage: 58
-cooldown: yes
 group: Land and sea
 says: Speeds or slows plate movement
 plus: Splits and merges continents
@@ -621,7 +617,6 @@ name: Spark of mind
 number: 61
 tier: 95
 unlocks-at-stage: 51
-cooldown: yes
 group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Nudges toward intelligence
 plus: Path to civilization
@@ -704,7 +699,6 @@ name: Miracle
 number: 69
 tier: 94
 unlocks-at-stage: 92
-cooldown: yes
 group: Civilization nudges
 says: Visible god act
 plus: Faith and unity
@@ -745,7 +739,6 @@ name: Peace
 number: 73
 tier: 81
 unlocks-at-stage: 94
-cooldown: yes
 group: Civilization nudges
 says: Calms a conflict
 plus: Saves lives
@@ -776,7 +769,6 @@ name: Golden age
 number: 76
 tier: 93
 unlocks-at-stage: 91
-cooldown: yes
 group: Civilization nudges
 says: Boosts culture and science
 plus: Leaps forward
@@ -787,7 +779,6 @@ name: Dark age
 number: 77
 tier: 83
 unlocks-at-stage: 97
-cooldown: yes
 group: Civilization nudges
 says: Slows progress
 plus: Stops a runaway path
@@ -798,7 +789,6 @@ name: Rebellion
 number: 78
 tier: 82
 unlocks-at-stage: 96
-cooldown: yes
 group: Civilization nudges
 says: Sparks an uprising
 plus: Overthrows a tyrant
@@ -831,7 +821,6 @@ name: Stellar flare
 number: 81
 tier: 84
 unlocks-at-stage: 98
-cooldown: yes
 group: Space powers
 says: A burst from your star
 plus: Auroras, can boost some life
@@ -872,7 +861,6 @@ name: Life seed
 number: 85
 tier: 92
 unlocks-at-stage: 77
-cooldown: yes
 group: Space powers
 says: Sends life to another planet by rock
 plus: Spreads life
@@ -883,7 +871,6 @@ name: Moon shift
 number: 86
 tier: 88
 unlocks-at-stage: 68
-cooldown: yes
 group: Space powers
 says: Moves a moon's pull
 plus: Tides, stable seasons
@@ -894,7 +881,6 @@ name: Orbit nudge
 number: 87
 tier: 97
 unlocks-at-stage: 75
-cooldown: yes
 group: Space powers
 says: Moves a planet a bit closer or further from its star
 plus: Fixes climate
@@ -905,7 +891,6 @@ name: Star brighten
 number: 88
 tier: 90
 unlocks-at-stage: 72
-cooldown: yes
 group: Space powers
 says: Star gives more light
 plus: Warms the system
@@ -916,7 +901,6 @@ name: Star dim
 number: 89
 tier: 89
 unlocks-at-stage: 71
-cooldown: yes
 group: Space powers
 says: Star gives less light
 plus: Cools the system
@@ -937,7 +921,6 @@ name: Wormhole
 number: 91
 tier: 98
 unlocks-at-stage: 78
-cooldown: yes
 group: Space powers
 says: Shortcut through space
 plus: Fast travel for civilizations
@@ -948,7 +931,6 @@ name: Black hole
 number: 92
 tier: 99
 unlocks-at-stage: 99
-cooldown: yes
 group: Space powers
 says: Creates or moves one
 plus: Energy for advanced civilizations
@@ -959,7 +941,6 @@ name: Supernova
 number: 93
 tier: 100
 unlocks-at-stage: 100
-cooldown: yes
 group: Space powers
 says: Explodes a star
 plus: Spreads heavy elements
@@ -970,7 +951,6 @@ name: Nebula
 number: 94
 tier: 91
 unlocks-at-stage: 76
-cooldown: yes
 group: Space powers
 says: Makes a star-forming cloud
 plus: New stars and planets later

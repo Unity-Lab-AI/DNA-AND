@@ -296,7 +296,7 @@ As life advances, it makes **artificial life**. Sometimes it's helpful, sometime
 | 🔓 **100 unlock points** | Each of the 100 stages of life unlocks its own power. Nothing is missing, nothing doubled |
 | 🌋 **Examples** | Fire, flood, drought, volcano, plague, cure, miracle, prophet, stellar flare, supernova, wormhole |
 | 🧬 **Gene powers** | Radiation bursts, viral gene carry, spark of mind. Good outcomes and bad |
-| 🏷️ **100 tiers** | Every power is ranked T1 (weakest) to T100 (strongest). The top 20 have cooldowns |
+| 🏷️ **100 tiers** | Every power is ranked T1 (weakest) to T100 (strongest). No cooldowns, no timers: the strongest unlock last and cost the most |
 
 👉 [100 God Powers](docs/wiki/god-powers.md "Every power, its pluses and minuses")
 

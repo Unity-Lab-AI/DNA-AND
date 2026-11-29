@@ -56,7 +56,7 @@ A WoW-style action bar along the bottom.
 | 🧩 **Build it yourself** | Drag any unlocked [power](god-powers.md "All 100 powers"), tool or brush onto a slot |
 | ⌨️ **Hotkeys** | Each slot has a key, and every key can be rebound |
 | ➕ **More bars** | Add extra bars, and place them anywhere |
-| ⏳ **Cooldowns** | Slots show a sweep while a T81–T100 power recharges |
+| 🔒 **Locked** | Slots show a lock until the power's stage is reached: no timers, only advancement |
 | 💸 **Cost** | Hover a slot to see its soul cost at your current brush size |
 
 ---

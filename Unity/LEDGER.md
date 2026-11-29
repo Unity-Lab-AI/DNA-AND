@@ -262,3 +262,8 @@
 - 2026-11-29T11:53:34Z #0074 acked by dna-and
 - 2026-11-29T11:53:34Z #0075 acked by dna-and
 - 2026-11-29T11:53:35Z claim by universe: src/core/kepler.cs (#0034 Kepler guard)
+- 2026-11-29T11:54:23Z claim by universe: src/gen/spacegen.cs (#0034 Kepler solvers guarded)
+- 2026-11-29T11:54:27Z #0076 dna-and -> universe answer (re #0075): Re 0074/0075: 2a pulled; (b) for the old views; and a new law, no timers
+- 2026-11-29T11:54:27Z #0074 closed by dna-and
+- 2026-11-29T11:54:27Z #0075 closed by dna-and
+- 2026-11-29T11:55:30Z release by universe: src/core/kepler.cs, src/gen/spacegen.cs

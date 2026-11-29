@@ -19,9 +19,9 @@ name: Gene powers
 says: the later gene powers, good outcomes and bad
 when: their stages
 
-@unlock top-tier-cooldowns
-name: Top-tier cooldowns
-says: the 20 strongest powers (T81-T100) unlock with a cooldown
+@unlock top-tiers
+name: The strongest powers
+says: the 20 strongest powers (T81-T100) unlock last and cost the most; no cooldowns, no timers (LAW 17)
 when: their stages
 
 # ── Elements ──

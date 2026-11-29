@@ -4,9 +4,9 @@
 >
 > "think populous form back in the day but gneological twists" / "no direct edit besids using powers to influence things to happen" / gene powers "has differnt outcomes good and bad depending."
 
-**Status: APPROVED** ("Use them as is"). The 100 powers are grouped by type. The ones you named yourself are marked ★. Costs, unlock points and cooldowns are on the [God Powers wiki page](wiki/god-powers.md).
+**Status: APPROVED** ("Use them as is"). The 100 powers are grouped by type. The ones you named yourself are marked ★. Costs and unlock points are on the [God Powers wiki page](wiki/god-powers.md).
 
-📖 Player wiki version, with costs, unlocks and cooldowns: [God Powers](wiki/god-powers.md)
+📖 Player wiki version, with costs and unlocks: [God Powers](wiki/god-powers.md)
 
 ## Heat, cold and weather
 | # | Power | What it does | Plus | Minus |
@@ -142,4 +142,4 @@
 
 ## Decisions on this list
 - Powers are paid for in **Souls** from life and harvesting. Later, intelligent life harvests for you (`docs/DESIGN.md`, round 3).
-- Cost = tier × area × strength, with 100 tiers (T1–T100). T81–T100 have cooldowns (`docs/DESIGN.md`, round 9).
+- Cost = tier × area × strength, with 100 tiers (T1–T100). No cooldowns: no timers in the game (LAW 17, DESIGN 774); the strongest powers are held back by their unlock stage and cost.
