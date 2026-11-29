@@ -53,6 +53,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `life.arose` | body id, species id | Milestones, the first stage |
 | `species.new` / `species.extinct` | id, parent id | The tree of life (lineage kept) |
 | `death` | species id, count, cause (age, eaten, sickness, disaster, **murder**) | **Souls:** every cause but murder pays (DESIGN Round 24) |
+| `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
 | `civilization.age` | civ id, age number | The 100 ages, nudges |
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
 | `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |

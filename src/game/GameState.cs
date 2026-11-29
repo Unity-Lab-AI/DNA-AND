@@ -14,6 +14,7 @@ namespace DnaAnd.Game
         public readonly Souls Souls = new Souls();
         public readonly Powers Powers;
         public readonly Milestones Milestones;
+        public readonly Score Score;
         /// <summary>The furthest stage of life reached (1-100): it unlocks the powers. No timers (LAW 17): only advancing opens things.</summary>
         public int StageReached { get; private set; }
 
@@ -23,6 +24,7 @@ namespace DnaAnd.Game
             World = world; Powers = new Powers(content); Milestones = new Milestones(content); StageReached = 1;
             Souls.Hear(world.Events, log);
             Milestones.Hear(world.Events);
+            Score = new Score(Souls); Score.Hear(world.Events);
             // the furthest stage reached: life's own sim emits stage.reached(body, stage) when a world's life completes a stage
             world.Events.Hear("stage.reached", e =>
             {
@@ -47,7 +49,7 @@ namespace DnaAnd.Game
         }
 
         /// <summary>The game's chunk in a save (with the world's).</summary>
-        public void Write(BinaryWriter o) { o.Write(2); Souls.Write(o); o.Write(StageReached); Milestones.Write(o); }
-        public void Read(BinaryReader r) { int v = r.ReadInt32(); if (v < 1 || v > 2) throw new InvalidDataException("the game's save is version " + v + ", this game reads 1 and 2"); Souls.Read(r); StageReached = r.ReadInt32(); if (v >= 2) Milestones.Read(r); }
+        public void Write(BinaryWriter o) { o.Write(3); Souls.Write(o); o.Write(StageReached); Milestones.Write(o); Score.Write(o); }
+        public void Read(BinaryReader r) { int v = r.ReadInt32(); if (v < 1 || v > 3) throw new InvalidDataException("the game's save is version " + v + ", this game reads 1 to 3"); Souls.Read(r); StageReached = r.ReadInt32(); if (v >= 2) Milestones.Read(r); if (v >= 3) Score.Read(r); }
     }
 }
