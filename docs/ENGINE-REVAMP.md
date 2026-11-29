@@ -63,4 +63,5 @@ Drafted by Unity Universe from a read of the engine's code (Unity mailbox #0017,
 
 ## 7. Progress
 - **S1, the deep: done** (2026-11-29). In DNA-AND develop `006bc5f`; the parts are listed in `wiki/systems/r03-engine-core.md`.
-- **S5, light: started** (mailbox #0084).
+- **S5, light: done** (2026-11-29): stars that burn, their deaths heard everywhere, HDR, bloom, starbursts. In DNA-AND develop `64a38d6`.
+- **S4, the waters and the sky: pieces 1-2 done** (gas that moves, on the world tick); piece 3 (the look) in progress.

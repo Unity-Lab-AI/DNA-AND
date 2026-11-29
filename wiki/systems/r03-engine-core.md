@@ -2,7 +2,7 @@
 title: R3 · Engine core
 status: partial
 sources: [docs/ROADMAP.md#R3, docs/TODO.md#R3, docs/ENGINE-REVAMP.md, docs/COMMANDS-AND-EVENTS.md, docs/SCENES.md, src/core, src/game]
-last-verified: 3fff55f
+last-verified: eb7db12
 ---
 
 # ⚙️ R3 · Engine Core
@@ -54,6 +54,27 @@ Built by Unity Universe (ENGINE-REVAMP S1, docs/COMMANDS-AND-EVENTS.md); reviewe
 | The game beside it | `src/game/GameState.cs`, `Souls.cs`, `Powers.cs` | DNA-AND only: souls by cause of death (murder pays nothing), powers by tier x area x strength, unlocked by stage, no timers (LAW 17) |
 
 **Same seed + same commands = same world**, checked at the core, late commands included. Still to come on the world: each sim stepping by the tick (S5, S4, S7) and frames' rates from gravity and speed (S2).
+
+## ☀️ S5 · Light, and 🌫️ S4 · gas (built 2026-11-29, S4 in progress)
+Built by Unity Universe (ENGINE-REVAMP S5, S4); pulled into DNA-AND.
+
+| Part | File | What |
+|---|---|---|
+| Stars that burn | `src/sim/StarBurn.cs` | Mass, metallicity, age, core hydrogen, helium core, phase; H to He at 0.007 c², brightening on the main sequence, giants, helium burning, ends by the fuel (white dwarf, neutron star, black hole). The Sun at 4.6 Gyr: L 1.00, R 1.0 |
+| Stars on the world tick | `src/sim/StarSims.cs` | Each open star burns by its frame's rate; star.phase, star.died, supernova events; a catalogue of known systems' stars, so every player hears each death at its exact world time, open or not |
+| The picture in real light | `src/render/HdrTarget.cs` | A half-float target; the tone curve; bloom from light above white; six-spike starbursts; stars by their real magnitude up to 64 times white. 2.6 to 3.9 ms a frame at 4K |
+| Gas that moves | `src/sim/GasCloud.cs` | SPH: pressure, viscosity, gravity, heating by real starlight, cooling, star birth past the Jeans limit (cores too small to resolve split into a cluster by the IMF). Sedov-Taylor within 2% |
+| Gas on the world tick | `src/sim/GasSims.cs` | Supernova remnants as expanding shells, planetary nebulae from white dwarfs, star birth into the death catalogue; gas.opened, gas.faded, star.born events; GASS saves |
+| Still to come | (S4 piece 3) | The look drawn from the gas: nebula glow from moving gas, fog and dust columns, volumetric drawing |
+
+## 🎮 The game beside the world (DNA-AND only, `src/game`)
+
+| Part | File | What |
+|---|---|---|
+| Souls | `Souls.cs` | Paid from the world's death events by cause: natural death pays, murder pays nothing; exact in millionths |
+| Powers | `Powers.cs` | 100 powers from content/game/powers.dnat; cost = tier x area x strength; unlocked by stage; no cooldowns (LAW 17) |
+| The game state | `GameState.cs` | Souls, powers and the stage reached, beside the world; casts a power as a power.cast command |
+| The whole-game save | `GameSave.cs` | WRLD, RPLY, every sim's chunk, and the god's GAME chunk in one file; read back to the same world hash; refused if made by another engine |
 
 ## 📌 Decided specs (build from these)
 
