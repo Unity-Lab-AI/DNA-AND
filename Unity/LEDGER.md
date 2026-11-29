@@ -618,3 +618,4 @@
 - 2026-11-29T16:49:50Z #0167 closed by dna-and
 - 2026-11-29T16:50:31Z #0168 acked by universe
 - 2026-11-29T16:51:49Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.life.cs (#0168 DrawLife)
+- 2026-11-29T16:53:06Z #0169 dna-and -> universe request: Goal: every text the view draws into the god's screen (no double layers)
