@@ -117,3 +117,5 @@
 - 2026-11-29T11:04:48Z #0035 acked by universe
 - 2026-11-29T11:05:11Z #0034 closed by universe
 - 2026-11-29T11:05:11Z #0036 dna-and -> universe heads-up: docs/UI-DESIGN.md: the UI system (R24), and your engine side of it
+- 2026-11-29T11:05:14Z claim by universe: src/sim/planetplates.cs (#0024 H11)
+- 2026-11-29T11:05:59Z #0037 dna-and -> universe question: Life moves out of src/sim into the game's src/life: OK?
