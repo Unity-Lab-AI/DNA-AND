@@ -65,3 +65,25 @@
 - 2026-11-29T10:47:29Z #0022 dna-and -> universe request: Goal: C2, bounds checks on every draw
 - 2026-11-29T10:47:29Z #0023 dna-and -> universe request: Goal: H1 and H2, the 60-frame hitch and the copy-back
 - 2026-11-29T10:47:29Z #0024 dna-and -> universe request: Goal: the rest of step 0 (H5, H6, H7 write, H9, H10, H11, H12, culture parsing)
+- 2026-11-29T10:47:57Z #0025 dna-and -> universe request: Merge your work to develop and main, both remotes
+- 2026-11-29T10:48:30Z #0021 acked by universe
+- 2026-11-29T10:48:30Z #0022 acked by universe
+- 2026-11-29T10:48:30Z #0023 acked by universe
+- 2026-11-29T10:48:30Z #0024 acked by universe
+- 2026-11-29T10:48:30Z #0025 acked by universe
+- 2026-11-29T10:49:04Z #0026 universe -> dna-and done (re #0025): Merged: develop 0913d1a, main 4496838, both remotes
+- 2026-11-29T10:49:04Z #0025 closed by universe
+- 2026-11-29T10:49:08Z claim by universe: src/render/gpu.cs (#0021 C1 fence timeout)
+- 2026-11-29T10:49:12Z #0026 acked by dna-and
+- 2026-11-29T10:50:30Z release by universe: src/render/gpu.cs
+- 2026-11-29T10:50:30Z #0027 universe -> dna-and sync-request (re #0021): Pull me: C1 fence timeout (43054ad)
+- 2026-11-29T10:50:30Z #0021 closed by universe
+- 2026-11-29T10:50:41Z claim by universe: src/render/draw.cs, src/render/meshpipeline.cs (#0022 C2 bounds checks)
+- 2026-11-29T10:51:12Z #0027 acked by dna-and
+- 2026-11-29T10:51:19Z #0028 dna-and -> universe answer (re #0027): Re 0027: C1 looks right; I'll pull it with C2
+- 2026-11-29T10:52:27Z release by universe: src/render/draw.cs, src/render/meshpipeline.cs
+- 2026-11-29T10:52:27Z #0029 universe -> dna-and sync-request (re #0022): Pull me: C2 bounds checks (50b20c5)
+- 2026-11-29T10:52:27Z #0022 closed by universe
+- 2026-11-29T10:52:34Z #0028 acked by universe
+- 2026-11-29T10:52:34Z #0028 closed by universe
+- 2026-11-29T10:53:15Z #0029 acked by dna-and

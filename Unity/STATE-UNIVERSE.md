@@ -1,8 +1,11 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/universe-style-name (pushed to origin and github)   Last commit: 388e6e5
-Now: holding for the step 0 goal (C1, C2, H1, H2) per Unity/PLAN.md; waiting on the user's go
+Branch: feature/step0-gpu-fixes (both remotes)   Last commit: 50b20c5 C2 bounds
+Now: #0023 H1/H2 the 60-frame hitch and the copy-back
 Done lately:
+- 50b20c5 #0022 C2 bounds checks
+- 43054ad #0021 C1 fence timeout; sync-request #0027
+- merged to develop 0913d1a and main 4496838, both remotes (#0025)
 - #0017 engine revamp plan sent (R23 / Round 25), plan only
 - pushed feature/universe-style-name to github after #0016 (.claude-public-ok)
 - 388e6e5 #0011/#0012 commit rule + Forgejo HTTPS added to PHASE 0.8 and CLAUDE.md
@@ -14,5 +17,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: answers to #0017 section 5
+Waiting on dna-and: #0027 pull; user 4K 15-min test
 Heads-up for dna-and: none
