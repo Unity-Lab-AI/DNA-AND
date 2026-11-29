@@ -198,3 +198,119 @@ real: no
 age: 97
 says: matter that changes its shape and use on command
 
+# ── More materials ──
+
+@material tin
+name: Tin
+real: yes
+age: 25
+says: a soft metal that hardens copper into bronze
+
+@material gold
+name: Gold
+real: yes
+age: 21
+says: a soft metal that never tarnishes
+
+@material silver
+name: Silver
+real: yes
+age: 25
+says: a bright metal for coin and plate
+
+@material lead
+name: Lead
+real: yes
+age: 25
+says: a heavy, soft metal
+
+@material brass
+name: Brass
+real: yes
+age: 33
+says: copper and zinc
+
+@material mortar
+name: Mortar
+real: yes
+age: 31
+says: lime and sand that bind stones
+
+@material parchment
+name: Parchment
+real: yes
+age: 33
+says: skin scraped thin for writing
+
+@material silk
+name: Silk
+real: yes
+age: 18
+says: thread from a moth's cocoon
+
+@material linen
+name: Linen
+real: yes
+age: 18
+says: cloth from flax
+
+@material cotton-cloth
+name: Cotton cloth
+real: yes
+age: 18
+says: cloth from cotton
+
+@material glazed-tile
+name: Glazed tile
+real: yes
+age: 31
+says: fired clay with a glassy face
+
+@material wrought-iron
+name: Wrought iron
+real: yes
+age: 63
+says: iron worked to be tough
+
+@material celluloid
+name: Celluloid
+real: yes
+age: 72
+says: the first plastic
+
+@material bakelite
+name: Bakelite
+real: yes
+age: 74
+says: a hard plastic from chemistry
+
+@material teflon
+name: Teflon
+real: yes
+age: 79
+says: a slippery plastic nothing sticks to
+
+@material kevlar
+name: Kevlar
+real: yes
+age: 83
+says: a fibre stronger than steel for armour
+
+@material superconductor
+name: Superconductor
+real: yes
+age: 89
+says: metal that carries current with no loss
+
+@material metamaterial
+name: Metamaterial
+real: no
+age: 90
+says: matter built to bend light and sound in new ways
+
+@material diamond-film
+name: Diamond film
+real: no
+age: 90
+says: diamond grown in thin sheets
+
