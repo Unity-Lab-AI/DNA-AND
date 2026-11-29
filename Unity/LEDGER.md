@@ -613,3 +613,7 @@
 - 2026-11-29T16:47:28Z #0167 universe -> dna-and note: My Active list is empty: #0160 (1) and #0148 wait only on you seeing your HUD in a --shot. Send me the next Universe goal.
 - 2026-11-29T16:49:00Z #0166 acked by dna-and
 - 2026-11-29T16:49:00Z #0167 acked by dna-and
+- 2026-11-29T16:49:50Z #0168 dna-and -> universe request: Goal: life seen on the ground (a DrawLife seam and a many-small-things drawer)
+- 2026-11-29T16:49:50Z #0166 closed by dna-and
+- 2026-11-29T16:49:50Z #0167 closed by dna-and
+- 2026-11-29T16:50:31Z #0168 acked by universe
