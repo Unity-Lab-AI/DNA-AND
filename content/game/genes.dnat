@@ -313,3 +313,181 @@ real: yes
 says: writes a virus's RNA back into the host's DNA
 builds: Surface
 
+# ── More: every cell ──
+
+@gene telomerase
+name: Telomerase
+symbol: TERT
+real: yes
+says: rebuilds the ends of chromosomes, so cells can keep dividing
+builds: lifespan
+
+@gene p53
+name: p53
+symbol: TP53
+real: yes
+says: stops a damaged cell from dividing
+builds: mutation rate
+
+@gene sodium-pump
+name: Sodium pump
+symbol: ATP1A
+real: yes
+says: keeps salt and water in balance across the cell
+builds: Warm
+
+@gene aquaporin
+name: Aquaporin
+symbol: AQP
+real: yes
+says: lets water through the cell's skin fast
+builds: Coat
+
+# ── More: food and energy ──
+
+@gene hemoglobin
+name: Hemoglobin
+symbol: HB
+real: yes
+says: carries oxygen in the blood
+builds: Speed
+
+@gene myoglobin
+name: Myoglobin
+symbol: MB
+real: yes
+says: stores oxygen in muscle for diving
+builds: Speed
+
+@gene alcohol-dehydrogenase
+name: Alcohol dehydrogenase
+symbol: ADH
+real: yes
+says: breaks down alcohol from rotting fruit
+builds: Graze
+
+@gene uricase
+name: Uricase
+symbol: UOX
+real: yes
+says: breaks down waste; lost in some apes
+builds: Graze
+
+# ── More: bodies ──
+
+@gene keratin
+name: Keratin
+symbol: KRT
+real: yes
+says: builds hair, scales, claws, horn and feathers
+builds: Armour
+
+@gene collagen
+name: Collagen
+symbol: COL
+real: yes
+says: the body's ropes: skin, tendon, bone
+builds: Size
+
+@gene bone-morphogen
+name: Bone morphogen
+symbol: BMP
+real: yes
+says: shapes bones, beaks and teeth
+builds: Head
+
+@gene ectodysplasin
+name: Ectodysplasin
+symbol: EDA
+real: yes
+says: makes armour plates, scales and teeth
+builds: Armour
+
+@gene antifreeze-protein
+name: Antifreeze protein
+symbol: AFP
+real: yes
+says: stops blood freezing in icy seas
+builds: Warm
+
+@gene silk-protein
+name: Silk protein
+symbol: fibroin
+real: yes
+says: the thread of spiders and silk moths
+builds: Branch
+
+# ── More: senses and minds ──
+
+@gene taste-receptors
+name: Taste receptors
+symbol: TAS
+real: yes
+says: sweet, bitter and the other tastes
+builds: Head
+
+@gene heat-sensor
+name: Heat sensor
+symbol: TRPV1
+real: yes
+says: feels heat; why chilli burns
+builds: Eyes
+
+@gene magnetic-sense
+name: Magnetic sense
+symbol: cry
+real: yes
+says: may let birds feel the planet's field
+builds: Eyes
+
+@gene oxytocin
+name: Oxytocin
+symbol: OXT
+real: yes
+says: bonds parents, mates and groups
+builds: Head
+
+@gene dopamine-receptor
+name: Dopamine receptor
+symbol: DRD
+real: yes
+says: the urge to seek and explore
+builds: Head
+
+# ── More: defence and display ──
+
+@gene toll-like-receptors
+name: Toll-like receptors
+symbol: TLR
+real: yes
+says: the body's first alarm against germs
+builds: Defence
+
+@gene lysozyme
+name: Lysozyme
+symbol: LYZ
+real: yes
+says: breaks the walls of bacteria
+builds: Defence
+
+@gene ink-sac-genes
+name: Ink sac genes
+symbol: ink
+real: yes
+says: squid and octopus ink for escape
+builds: Defence
+
+@gene electric-organ
+name: Electric organ
+symbol: elec
+real: yes
+says: turns muscle into a battery that shocks
+builds: Hunt
+
+@gene carotenoid-uptake
+name: Carotenoid uptake
+symbol: BCO
+real: yes
+says: red and yellow colour from food
+builds: R, G, B
+
