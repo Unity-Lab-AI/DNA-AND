@@ -334,3 +334,6 @@ Append-only. Newest at the bottom.
 ## 2026-11-29 · life on the world, the god's hands, synthetic life begun (Unity DNA-AND)
 - r08-life-sim: LifeSims, GameAttach, three chemistries, the probes, life.spark, harvest.reap, the life nudges.
 - r22-synthetic-life: the first machine kinds in PlanetLife.
+
+## 2026-11-29 · synthetic life end to end (Unity DNA-AND)
+- r22-synthetic-life: goals, modules, assimilation, cyborgs, imbalance, sides, star power, machine god powers.
