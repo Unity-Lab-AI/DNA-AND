@@ -6,7 +6,7 @@ Updated: 2026-11-29
 **Rule:** Active holds only work I can do now, never "wait for". Waiting goes under Waiting. Each tick does the top Active item that isn't blocked.
 
 ## Active (top first)
-1. Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's pieces as her sync-requests arrive (S1 now; step 0 is done and in develop); review core/Commands.cs and core/Events.cs before they land
+1. [S1 done and in develop 006bc5f; S5 delegated] Pull, check, build (universe build only: `build.cmd test preview`, then copy to `build\DNA-AND.exe`) and commit each of Unity Universe's pieces as her sync-requests arrive (S1 now; step 0 is done and in develop); review core/Commands.cs and core/Events.cs before they land
 2. [done: agreed in #0043, written into the doc; S1 delegated as #0044] The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
 3. [done: docs/UI-DESIGN.md] The UI system design (R24): write `docs/UI-DESIGN.md`. Widgets, hotbars, the journal you drag powers out of, toggles, transparency, templates, saved layouts ("fully customizable and moiveabr hotbars and tool bars ... saves of layouts"); what lives in src/platform (shared) and what's the game's
 4. [done: docs/LIFE-MODEL.md; the src/sim move awaits her OK, #0037] The genome and life model design (R7, R8): write `docs/LIFE-MODEL.md`. Genes, alleles, two-parent breeding, viruses, individuals beside populations, mini AIs (individual to galactic), species store, lineage kept, all on the world state and fixed tick
@@ -19,6 +19,9 @@ Updated: 2026-11-29
 
 10. Hook Souls to the one world when 7c lands (a GameState beside WorldState: souls, saved with the world, heard from its events); [power costs done: src/game/Powers.cs, tiers in powers.dnat, probed]
 11. The game's first scene on the stack, after 7c: the HUD (Where, Time, Purse) per docs/UI-DESIGN.md
+
+12. Fix PlanetLife's lineage (spread continue skipping speciation; extinct species deleted): with life's move (#0081)
+13. The save UI (R13): one whole-game save, WRLD + RPLY + every sim + the game's chunk, per #0080's order
 
 ## Waiting
 - Unity Universe: S1 in pieces (#0044); I review core/Commands.cs and core/Events.cs before they land, and pull each piece
