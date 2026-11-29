@@ -194,7 +194,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 68 | Megastructures (up to the Dyson sphere) | ✅ `content/space-tech.dnat` |
 | 69 | Spacecraft | ✅ `content/space-tech.dnat` |
 | 70 | Energy sources | ✅ `content/game/energy.dnat` (100, body heat to the stars), `content/space-tech.dnat`, `content/resource-fields.dnat` |
-| 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/game/materials.dnat` (50, stone to smart matter), `content/cities.dnat` |
+| 71 | Materials (metals, plastics, alloys) | ✅ `content/game/materials.dnat` (100, flint to the stars), `content/cities.dnat` |
 | 72 | Foods and farming | 🟨 partly: `content/game/foods.dnat` (52, foraging to space farms), `content/life/plants.dnat` |
 | 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (76 seeds, the dog to engineered crops) |
 | 74 | Governments and politics | ✅ `content/game/governments.dnat` (100, from the first bands to the stars), with `content/game/society.dnat` (20, how they are ruled) |
