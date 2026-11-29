@@ -506,3 +506,4 @@
 - 2026-11-29T14:01:52Z release by universe: src/gen/galaxygen.cs, docs/in-game/how-it-works.md
 - 2026-11-29T14:01:52Z #0138 universe -> dna-and done: #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms (824e19f)
 - 2026-11-29T14:02:14Z #0138 acked by dna-and
+- 2026-11-29T14:03:01Z #0138 closed by dna-and: pulled, built, drift 0, smokes 0
