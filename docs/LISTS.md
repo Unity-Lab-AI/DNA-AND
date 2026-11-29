@@ -188,7 +188,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 62 | Planet templates to unlock after Earth | ✅ `content/game/planet-templates.dnat` (all 100) |
 | 63 | Ages of history (stone, bronze, industrial, space…) | ✅ `content/game/ages.dnat` (all 100) |
 | 64 | Technologies | ✅ `content/game/tech.dnat` (the 100 branches), plus `content/space-tech.dnat` |
-| 65 | Tools | 🟨 partly: `content/game/tools.dnat` (45 real seeds, Stone Age to atom by atom) |
+| 65 | Tools | 🟨 partly: `content/game/tools.dnat` (46 real seeds, Stone Age to atom by atom) |
 | 66 | Weapons | ⬜ not seeded yet |
 | 67 | Buildings | ⬜ not seeded yet |
 | 68 | Megastructures (up to the Dyson sphere) | ✅ `content/space-tech.dnat` |
