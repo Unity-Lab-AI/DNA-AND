@@ -308,3 +308,143 @@ real: no
 age: 96
 says: takes a ship to other stars
 
+# ── More jobs ──
+
+@job fisher
+name: Fisher
+real: yes
+age: 10
+says: takes fish from river and sea
+
+@job tanner
+name: Tanner
+real: yes
+age: 6
+says: turns hides into leather
+
+@job brewer
+name: Brewer
+real: yes
+age: 17
+says: makes beer and wine
+
+@job baker
+name: Baker
+real: yes
+age: 14
+says: bakes the bread
+
+@job mason
+name: Mason
+real: yes
+age: 23
+says: cuts and lays stone
+
+@job carpenter
+name: Carpenter
+real: yes
+age: 23
+says: works wood into houses and ships
+
+@job miner
+name: Miner
+real: yes
+age: 25
+says: digs ore from the ground
+
+@job herald
+name: Herald
+real: yes
+age: 26
+says: carries the ruler's word
+
+@job spy
+name: Spy
+real: yes
+age: 26
+says: learns an enemy's secrets
+
+@job courtesan
+name: Courtesan
+real: yes
+age: 26
+says: companion to the powerful
+
+@job gladiator
+name: Gladiator
+real: yes
+age: 38
+says: fights for the crowd
+
+@job lawyer
+name: Lawyer
+real: yes
+age: 38
+says: argues the law for others
+
+@job cartographer
+name: Cartographer
+real: yes
+age: 54
+says: draws the maps
+
+@job apothecary
+name: Apothecary
+real: yes
+age: 46
+says: mixes the medicines
+
+@job journalist
+name: Journalist
+real: yes
+age: 61
+says: reports the news
+
+@job police-officer
+name: Police officer
+real: yes
+age: 64
+says: keeps order in the cities
+
+@job accountant
+name: Accountant
+real: yes
+age: 59
+says: keeps the books
+
+@job photographer
+name: Photographer
+real: yes
+age: 67
+says: makes pictures with light
+
+@job mechanic
+name: Mechanic
+real: yes
+age: 72
+says: mends the machines
+
+@job air-traffic-controller
+name: Air traffic controller
+real: yes
+age: 79
+says: guides the aircraft
+
+@job data-scientist
+name: Data scientist
+real: yes
+age: 83
+says: finds meaning in great numbers
+
+@job gene-counsellor
+name: Gene counsellor
+real: yes
+age: 84
+says: explains what a person's DNA means
+
+@job asteroid-miner
+name: Asteroid miner
+real: no
+age: 95
+says: strips rock in space for metal
+
