@@ -85,8 +85,37 @@ namespace DnaAnd.Shell
         protected override bool HitsSelf { get { return true; } }
     }
 
+    /// <summary>A block of lines read live (several lines split on newlines), sized to its text: a readout the view hands the game.</summary>
+    internal sealed class GodBlock : Widget
+    {
+        public Func<string> Source; public float SizePx = 16; public float MinW = 160;
+        private string[] _lines = new string[0];
+        protected override void Measure(Ui2D ui)
+        {
+            string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
+            _lines = s.Split(new[] { (char)10 }, StringSplitOptions.None);
+            float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
+            Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
+            var panel = Parent as GodPanel; if (panel != null) { panel.BaseW = Width / sc + 8; panel.BaseH = Height / sc + 38; }
+        }
+        protected override void Draw(Ui2D ui, float alpha)
+        {
+            float sc = GodLook.S, y = Y + 4 * sc;
+            foreach (var l in _lines) { ui.Text(X + 8 * sc, y, l, SizePx * sc, 0.85f, 0.95f, 1f, alpha); y += (SizePx + 6) * sc; }
+        }
+    }
+
     internal sealed partial class UniverseView
     {
+        private readonly List<GodPanel> _readouts = new List<GodPanel>();
+        /// <summary>A readout the view hands the game, as its own god panel (glass, gold title, scaled, draggable, toggleable, kept in the
+        /// layout): the view stops drawing it itself, so nothing lies twice or under the panels.</summary>
+        private GodPanel AddReadout(string id, string title, Func<string> text, DnaAnd.Platform.Anchor anchor, float x, float y)
+        {
+            var p = Ui.Add(new GodPanel { Id = "readout." + id, Title = title, Anchor = anchor, OffsetX = x, OffsetY = y, Width = 200, Height = 60, Draggable = true });
+            p.Add(new GodBlock { Source = text, OffsetX = 4, OffsetY = 30 });
+            p.Moved = SaveLayout; _readouts.Add(p); return p;
+        }
         private GodPanel _hudPanel, _journal, _settings, _wiki;
         private string _wikiOf;
         /// <summary>The toolbars: the first open from the start, a second at stage 30, a third at stage 60 (the instruments upgrading).</summary>
@@ -314,7 +343,7 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars); all.AddRange(_readouts);
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
@@ -334,7 +363,7 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : null; float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : (Widget)_readouts.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
