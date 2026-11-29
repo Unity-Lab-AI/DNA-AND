@@ -1,12 +1,12 @@
-set 1 | Spiral galaxy | Populous-like
-set 1 | Barred spiral galaxy | Populous-like
-set 1 | Elliptical galaxy | Populous-like
-set 4 | Temperate planet | Populous-like
-set 4 | Ocean planet | Populous-like
-set 4 | Desert planet | Populous-like
-set 4 | Lava planet | Populous-like
-set 4 | Snowball planet | Populous-like
-set 4 | Tidally locked planet | Populous-like
-set 4 | Gas giant | Populous-like
-set 4 | Ice giant | Populous-like
-set 4 | Hot Jupiter | Populous-like
+set 1 | Spiral galaxy | DNA-AND style
+set 1 | Barred spiral galaxy | DNA-AND style
+set 1 | Elliptical galaxy | DNA-AND style
+set 4 | Temperate planet | DNA-AND style
+set 4 | Ocean planet | DNA-AND style
+set 4 | Desert planet | DNA-AND style
+set 4 | Lava planet | DNA-AND style
+set 4 | Snowball planet | DNA-AND style
+set 4 | Tidally locked planet | DNA-AND style
+set 4 | Gas giant | DNA-AND style
+set 4 | Ice giant | DNA-AND style
+set 4 | Hot Jupiter | DNA-AND style

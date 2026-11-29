@@ -1,5 +1,5 @@
 // DNA-AND · generators · a single star seen up close, built from content/stars.dnat.
-// The star is a ball of faceted points (Populous-like) with surface detail that depends on the kind:
+// The star is a ball of faceted points (DNA-AND style) with surface detail that depends on the kind:
 // granulation and spots, giant convection cells, bands on brown dwarfs, beams on pulsars.
 using System;
 using System.Collections.Generic;

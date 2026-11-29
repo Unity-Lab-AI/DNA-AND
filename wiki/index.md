@@ -11,7 +11,7 @@ How the game gets built, system by system, all from scratch. 🟢 = verified aga
 | 🟠 | [R3 · Engine core](systems/r03-engine-core.md "Math, memory, giant arrays, threads, saves") | The base every system sits on |
 | 🟢 | [R4 · Renderer](systems/r04-renderer.md "AAA 3D graphics from scratch") | Graphics; the one-world camera (the cosmic web and the supermassive black holes down to the quarks, no handoffs; every mineral's real crystal, things on grains at real sizes, all clickable), the CDF 9/7 coefficient waveform and mode-E, reversed float depth, background ground building, the preview menu |
 | 🟠 | [R4.4 · Live generators](systems/r04b-generators.md "Every asset built on the fly, nothing pre-built") | Creature, city, space tech and 15 more generators (18 in all) |
-| 🟢 | [R4.5 · Style samples](systems/r04-renderer.md#-style-samples-come-first "The style is locked; sets 1-8 approved") | Locked: Populous-like for everything. Sets 1–8 approved (galaxies to microbes, elements, Dyson sphere), the journey built |
+| 🟢 | [R4.5 · Style samples](systems/r04-renderer.md#-style-samples-come-first "The style is locked; sets 1-8 approved") | Locked: DNA-AND style for everything. Sets 1–8 approved (galaxies to microbes, elements, Dyson sphere), the journey built |
 
 ## 🌌 The world
 | | Page | What it covers |
@@ -35,6 +35,7 @@ How the game gets built, system by system, all from scratch. 🟢 = verified aga
 | 🟡 | [R12 · Time](systems/r12-time.md "Pause + 5 speeds, milestone slow-downs") | Clock and pacing |
 | 🟡 | [R13 · Game shell](systems/r13-game-shell.md "Menus, wiki, settings, saves") | Everything around the world |
 | 🟡 | [R14 · Multiplayer](systems/r14-multiplayer.md "Host-based, shared cursors") | Single, co-op, multi |
+| 🟡 | [R22 · Synthetic life](systems/r22-synthetic-life.md "Life's machines, and god, life and machines fighting for control") | Plan: machines made by life, assimilation, the machine-loving god, choosing sides |
 | 🟡 | [R15 · Leaderboard + Genebank](systems/r15-leaderboard-genebank.md "jsonbin behind a swappable side car") | Scores and shared genomes |
 | 🟠 | [R16 · Packaging](systems/r16-packaging.md "The Windows exe and installer") | Shipping: built (the installer, the zip, both release pages, the Universe project, the Linux script); native Mac and Linux later |
 | 🟠 | [R17 · Docs + image capture](systems/r17-docs-and-capture.md "Docs, wikis, auto-filled image slots") | Docs written and kept current; the image "botting" tool still to build |

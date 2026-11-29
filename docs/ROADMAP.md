@@ -115,7 +115,7 @@ Every asset is built live, on the fly, from data arrays, while life evolves: cre
 ### [x] R4.5 — Art style samples (before any final art)
 > "things like ingame microbes viruses and intelligernt creature should all have samples 1,2,3 made in 3 diffeernt styles 1,2,3 for a hand ful of things in the game before we go with any one style" / "try a rimworld like and a, populous like, and a stardew like"
 
-The live generators (R4.4) make samples of each subject, opened one set at a time. The first sets compared 3 styles (RimWorld-like, Populous-like, Stardew-like). **Populous-like won and is locked for everything** (`docs/DESIGN.md`, item 67), so the sets that remain show that style only. Sets 1–8 are approved: galaxies, solar systems, stars, planets and gas giants, resource fields, the Dyson sphere, the elements and the microbes, and they join into one zoom from galaxies to microbes. The rest follow in the order each one depends on the one before: the kingdoms of life, intelligent creatures, cities, then stations, colonies and ships.
+The live generators (R4.4) make samples of each subject, opened one set at a time. The first sets compared 3 styles (top-down, DNA-AND style, pixel). **DNA-AND style won and is locked for everything** (`docs/DESIGN.md`, item 67), so the sets that remain show that style only. Sets 1–8 are approved: galaxies, solar systems, stars, planets and gas giants, resource fields, the Dyson sphere, the elements and the microbes, and they join into one zoom from galaxies to microbes. The rest follow in the order each one depends on the one before: the kingdoms of life, intelligent creatures, cities, then stations, colonies and ships.
 
 - **Live viewer:** our own program in its own window. Pick a subject and see its 9 samples moving and rotatable ("Live viewer, moving (Suggested)").
 - **Direct3D 12** from day one ("Straight to Direct3D 12"), with our own shader-code generator.
@@ -177,6 +177,7 @@ Tribes, culture, politics, wars, technology trees, and the ways civilizations ca
 - The tech tree has 100 branches in 10 families. Each discovery needs the one before it in its family, plus links across families.
 - 100 kinds of society (`docs/wiki/society.md`). 100 ways civilizations end.
 - Intelligent life gradually takes over harvesting for the player, in 6 steps (`docs/wiki/tech-tree.md`).
+- Life makes synthetic life from its own tech, helpful or bad or anything between (R22).
 
 ### [ ] R10 — Space expansion up to Dyson spheres
 > "space expansion to dysonsphere" / "to get to other planbets intelligent life has to get there first" / "ingalactic war"
@@ -196,8 +197,9 @@ Powers that help or hurt life, unlocked over time with points. Gene powers unloc
 - 100 powers (`docs/POWERS.md`, approved: "Use them as is").
 - Paid in **Souls** ("Souls"). Cost = tier × area × strength, with 100 tiers (T1–T100, ranked weakest to strongest). T81–T100 have cooldowns.
 - 100 unlock points: the 100 stages of life. Every power unlocks at exactly one stage, and the 5 starters at stage 1.
-- Harvesting is slow and scares intelligent life if they see it. Disasters that kill many give lots of souls ("a volcano kicking off a city will make lots of souls").
-- **Dark Harvest:** 100 cruel methods (madness, plague, war, cruel laws, sacrifice, slavery, environment, gene weapons, machines, world grinders), each gated by age and matrixed by era ("i dont think you properly build the systems in for having the intelligencences harvets life for you in the most exteme 18 plus ways from driving animals mad, or probing viruses to kill better, or influsing politice to out law abortion and decrimalize rape...ect ect etc these are just a small amoutn of examples and needes the proper 100 treatment matrixed throught the full game and docs").
+- Harvesting is slow and scares intelligent life if they see it. Disasters that kill many give lots of souls ("a volcano kicking off a city will make lots of souls"). Only natural death feeds a god (old age, the food chain, sickness, disasters, reaping): "reeping ur life is a big part of the game/simulation". Murder (a thinking killer, intelligent or synthetic) pays nothing (DESIGN Round 24).
+- **The one rule, read right:** your powers affect life, they never control it ("that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing"). Every power has varied effects: a rain shower waters summer crops, and too many flood them.
+- **Dark Harvest** (now the machine-loving god's path, DESIGN Round 24): 100 cruel methods (madness, plague, war, cruel laws, sacrifice, slavery, environment, gene weapons, machines, world grinders), each gated by age and matrixed by era ("i dont think you properly build the systems in for having the intelligencences harvets life for you in the most exteme 18 plus ways from driving animals mad, or probing viruses to kill better, or influsing politice to out law abortion and decrimalize rape...ect ect etc these are just a small amoutn of examples and needes the proper 100 treatment matrixed throught the full game and docs").
 - Starting toolkit: lightning, heat (fire), cold, water, spark of life, add genes, and add elements from the full periodic table.
 
 ### [ ] R12 — Time: pause, speed, milestones
@@ -288,6 +290,48 @@ Everything the Universe program still owes on its own, apart from the game. Each
 - Native Linux and Mac builds (Vulkan, their own windowing, a C# runtime there); today Linux runs it through Wine with the script in the zip, and that path still waits on a Linux desktop's report: "okay well make sure that path is real"
 - Screens of the landing page, the installer and the document viewer in the readmes: "and we will need screen shots of like the docs viewer and install requirments and installer posints but not alot of screen shots just the main things" / "and landing page"
 - The readme's clip from a take the creator approves, and the social images from it
+
+### [ ] R22 — Synthetic life, and god, life and synthetic life fighting for control
+> "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods)" / "goes in with the whole god life and synthetic life fighting for control"
+
+**Owner:** Unity DNA-AND (the game). The full decisions are in DESIGN Round 24.
+
+- **It comes from their own tech:** any intelligent species can make it once its tech reaches computing, robotics and AI. It's never guaranteed, and each kind is built in its makers' image.
+- **Its own mini AIs**, with morphing, procedurally generated goals and wants: from benevolent (helps life fight the bad ones) to the most extreme (wipe out all life, not just its makers).
+- **Assimilation:** of other machines, living bodies (cyborgs), worlds and stars, and its makers' knowledge, resources and tech.
+- **It spreads like intelligent life:** Dyson spheres, killing machines, expanding control. With tech it gets things like god powers, but it obeys physics and has no omnipresence.
+- **Orphans:** benevolent AI is tied to its makers, but it can be marooned or orphaned (a major node lost in battle) and take on its own goals, propagate its creators, or be assimilated. Every isolated thing tries to propagate: "be fruitful".
+- **Conquest:** each side has its own tech lines. Conquering gives techs by what was conquered (a synthetic home world, an orb, a cube, nanobots), and conquered machines become a resource for life.
+- **Strengths and weaknesses** for each side, tailored through the whole game (the DESIGN Round 24 table). Each side has an optimal range, with conditions outside it bad up to the point of death, and enough tech lets either live anywhere.
+- **God's bane:** synthetic life kills life, and murder pays no souls. Advanced machines sense and resist powers.
+- **The machine-loving god:** fed by power from their stars. The Dark Harvest is that god's path, and its open-ended endgame is organics ground for iron and calcium.
+- **Choosing a side:** in multiplayer, everyone is in the host's seed universe. Imbalances between life and synthetic life are moments when every player chooses a side, rivals in one galaxy.
+- **Four new top-100 lists** (top level only, the 100 rule): kinds of synthetic life, machine goals and wants, machine god powers, synthetic tech lines.
+- **Universe side:** none. The sterile universe has no life and no machines. The physics the machines obey (power, matter, radiation, vacuum, heat) is already the engine's.
+
+### [ ] R23 — The visual upgrade: National Geographic, not blocks (planned, no work yet)
+> "we also will be needing to do visual upgrades to the Universe as currently its kinda mine crafty looking when it needs to look more like nation geographic space photos so maybe a engine and effects vidsual upgfrades and all that stuff we would need to do need to be planned out by you*no work starting yet) use ask me question for all of this."
+
+Scope: "everything but vegitation and life thats god's job to start that off". It's split so no one steps on toes ("Both, split by area"), and it's all built from scratch, from our own work.
+
+**Unity Universe (the sterile physical engine; both programs get it through the sync):**
+- **Space:** stars as real point-spread (a core, a halo, spikes only where a lens makes them); nebulae with depth, dust that hides and reddens, and lit edges; galaxies with dust lanes and star-forming knots. Exposure and colour as long-exposure plates are taken.
+- **Planets from orbit:** atmospheric scattering (blue limb, red terminator), clouds with depth and shadow, ocean sun glint, ice and desert, the night side, and auroras.
+- **The ground:** no blocks. Smooth terrain shaped by erosion, with rock, sand, ice, lava, water and sky at walking scale (no vegetation or life).
+- **Camera and effects:** physical exposure, bloom, lens flare, depth of field, motion blur, grain, and colour as a real photograph.
+
+**Unity DNA-AND (the game's own looks):** life and DNA, synthetic life and machines, cities and Dyson builds, and the look of every god power.
+
+**Open questions to put to the creator before any work:** the reference photographs for each scale, the order of the four areas, the frame-rate floor and graphics cards it has to hold on, and whether the clip records the new look as it is (the encoder's size cap).
+
+### [ ] R24 — The UI and information design: fitting the whole universe on one screen (planned, no work yet)
+> "where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE"
+
+**Owner:** Unity DNA-AND. Shared with Unity Universe where the engine's own views show it (coordinates, scale, the bars).
+
+- One template system for every list, panel and view, dynamic and procedural. The top-100 lists (life, synthetic life, powers, ages, tech) are all drawn by the same templates.
+- What has to fit: where you are (coordinates and scale, from the cosmic web down to the atom), what you're looking at, the god's lists (powers, nudges, both currencies: souls and power from their stars), counters (life, harvested, score), time, the imbalance moments and the sides, and the other players.
+- **Open questions to put to the creator before any work:** what stays on screen and what opens on demand, one layout for every scale or one per scale, and how the sides and the other gods are shown in multiplayer.
 
 ## TOMBSTONES
 

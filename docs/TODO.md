@@ -146,7 +146,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r04-renderer.md#-style-samples-come-first`, `docs/DESIGN.md` round 6
 
 - [~] Style samples, 3 samples × 3 styles: "remembr we arent using other peoples shit unless we absoulutley have to so plan on buiolding it all and things like ingame microbes viruses and intelligernt creature should all have samples 1,2,3 made in 3 diffeernt styles 1,2,3 for a hand ful of things in the game before we go with any one style and same for things like the galaxy layouts solarsystem layouts and planets and stars and dyson spheres and space ships and space colonires ands space stations and rouseource firleds and gas giants and athe whole periodic table of elements"
-  - Styles: RimWorld-like, Populous-like, Stardew-like, all drawn originally by us: "try a rimworld like and a, populous like, and a stardew like".
+  - Styles: top-down, DNA-AND style, pixel, all drawn originally by us: "try a rimworld like and a, populous like, and a stardew like".
   - Light on the GPU, built for living things that move and spread: "not one thats too gpu intense and these will be living things in the environment moving and spreading as told before".
   - Waits on R4's basic renderer: "we cant do em till you build tyhier egine and shit".
 - [ ] Side-by-side comparison sheet of every subject, for the creator to pick one style
@@ -510,7 +510,9 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you"
   - The currency is **Souls**. Cost = tier × area × strength. 100 tiers, T1–T100. T81–T100 have cooldowns.
   - Harvesting is slow and shows as a glow that scares intelligent life. Mass deaths give lots of souls.
+  - Read right (DESIGN Round 24): only natural death pays, reaping included; murder by a thinking killer pays nothing (see R22 below).
 - [ ] Build the Dark Harvest system: 100 methods, each gated by age, pushed by powers, paying souls per death (`docs/wiki/dark-harvest.md`)
+  - Now the machine-loving god's path, paying power from their stars (DESIGN Round 24; R22 below)
 - [ ] Endgame: intelligent life harvests life for its own needs, spreads and uses up nutrients and resources: "since all life is like a virus advanced forms seprad and use up avasil nutrientrs and resources and have to spread. jsut liek real life"
   - 100 harvest steps, one per age, with the six big jumps marked.
 - [ ] Gene powers with good and bad outcomes
@@ -659,6 +661,49 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [~] (built, waits on the test: the shots' stats said CPU 194 to 516 ms a frame, the card 28 ms; the processor's time now split by part on the stats card ("CPU parts") and written to last-run.log for any frame over 50 ms (src/platform/Stats.cs, GpuLog.Pass clocking each pass), so the next run says what is slow; meanwhile each star round you has its life worked out once for its list instead of every frame, the stars round you checked for their own supernovae only when they or the years change, and the sea card's basin and bay found once for the spot instead of every frame; the 4K clip (clip-down 1) and the screenshots counted in the shots' CPU figure, now their own part; and by scale where you are ("so is the efficiency of time fixed ie only displaying shit at scale properly .. ie we dont need to generate atooms when on 100 million light year scale"): the galaxy you are near no longer works out its hundred thousand years of supernova remnants (shells some tens of light-years across) unless one would be a pixel from where you are, only its last few years' light further out, as every other galaxy; the matter (atoms, grains) was already 0.0 ms at a galaxy's scale in the shots; then ("its worse now its like 15 secs to ever sec recorded"): the run's own log (build/last-run.log) named it: "asteroids and comets" 300 to 490 ms a frame, which is the nebulae' pass: from outside a galaxy every one of its nebulae within 400 of its radii was asked for, past the 512 clouds kept, so hundreds were remade from their seeds every frame; now the 256 biggest on screen only (the rest a few pixels, their light the galaxy's own points); and each galaxy's supernovae looked over only when the year changes (20 ms a frame before)) **The tour running at a seventh of its speed:** "i took some pics... major problems its runing at 1/7th speed like each second of recording it taking 7-8 secioonds"
 - [~] (built, waits on the test: the first galaxy of that tour (a peculiar galaxy, a compact elliptical 617,354 light-years off) was drawn as the collision's 2,500 test stars instead of its own points, so it looked like the galaxies behind it; now a pair is drawn by the collision only once within two of their widths together, where their tides show, and each is drawn whole before that) **The galaxy's stars lost against the galaxies behind it:** "and it looks shitting i cant see galaxy stars compared to backgoround galaxies at scale of first galxy focus in the tour"
 
+### R22 — Synthetic life, and god, life and synthetic life fighting for control (Gee, 2026-11-29; DESIGN Round 24)
+> "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods). so we need to update all the plans layouts styles and write ups and public docs for all the dna and projects design todo and plans and blureprints and archetecture and road maps and designes and readmes in full(a job like this is for you) DESIGN." / "goes in with the whole god life and synthetic life fighting for control" / "and use ask me questions to fill in all the balcnks like how each will have its ouwn unique advantages and disadvanctages tailer throughout the full sturcture of the game/simulation"
+
+- [x] Every doc written for it: DESIGN Round 24 (every answer verbatim), ROADMAP R22 to R24, this TODO, the players' wiki (new `docs/wiki/synthetic-life.md`; the rule and souls read right in god powers, souls and harvesting, the Dark Harvest, getting started, the playthrough, multiplayer, the tech tree, ages, the glossary, the wiki's home), the builders' wiki and the readme (DESIGN 770)
+- [ ] Synthetic life made by life's own tech: "From their own tech (Recommended)" (any intelligent species, from computing, robotics and AI; never guaranteed; built in its makers' image)
+- [ ] Its mini AIs with "morphing dynamic procedurally getnerated goals and wants with the most extreme ones wanting to wipe out all life not just theri creators and other are benevolant and help the life fight the bad ones"
+- [ ] Assimilation: "artifical life is like not individualistic and upgrades like assimilations" ("resources technology" ... "all option 1-4 are good to go": other machines, living bodies, worlds and stars, its makers' knowledge)
+- [ ] Spreading like intelligent life: "building dysoin speres and killing machines that spread and expand control just like intelligent life"
+- [ ] Tech like god powers within physics: "AI machines basicly with tech and intelligent life too get tech like god powers they just have to obey physics they dont have omnipresence and such"
+- [ ] Orphaned and marooned AIs: "belevolant ais  are tied to thire life that maked them buit can be maroroned and oprhaned and take onb their own goals or even propigate their creatores or be assimulated them selves, this goes for ais and their ais too ie a major node or something destoryed in a abttle ais can become disconnected and form off onther own communications and things like techs flts communications and travels all teches everyone needs and evre isiolsation tryiesd to propiogaste as life does as god said be fruitful"
+- [ ] Conquest gives techs by what was conquered: "each has theri own tech lines and concouring anothers gives techs based on the situations and whats concurcures a syththering home world  or a synthertic space orb or cube or nano bots"; conquered machines a resource: "machines are resources that life can use if they concour one"
+- [ ] Each side's strengths and weaknesses (DESIGN Round 24 table): "One mind, one weakness", "Never ages, upgrades fast", Needs power and matter, Space is its home / "Many minds, hard to kill", "Heals, breeds, feeds gods", Fragile and slow, Truly invents / "all variations not jsut space is home not jus one mind types, machines break down and age but suere upgrades can make live longer just like medication and healthcare with life"
+- [ ] Optimal and deadly ranges for every intelligent and synthetic kind: "with enough tech u can live anyehre(around a black hole star's planets... or on a hot mercurs or a frozen pluto. this goes for each intelligent life and sythetic each having optimal and negative if optimal are ther to the point of death"
+- [ ] Machines starve and resist gods: "option 1 & 2" (a machine-held world gives no souls; advanced machines sense and resist your powers)
+- [ ] The machine-loving god, fed by "Power from their stars (Recommended)": "gods that take a michine loving line so maybe we will have a point when you discover or your life develops the most extreme ai for you to love it more than life and it maybe feeds you in another way as a open ended end game when like all life dies out and the ais synthe life starts using organics for batteries and cynterfuges ginders to get all the resources from them like iron from blood and calcuim from bone"
+- [ ] The Dark Harvest made the machine god's path: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose which side u want to stick with"
+- [ ] Choosing a side in multiplayer, "Rivals in one galaxy (Recommended)": "remember this is a multiplayer game and everyone is in the same seed universe based on who set s up the hosted game, so these are moments where everyone playing gets to decide which side they weant to be on when lfie/sythetic life reaches imbalances to where belevolant ai is good and destructive life is bad and everything inbewteen all of those"
+- [ ] Top-100 list: 100 kinds of synthetic life
+- [ ] Top-100 list: 100 machine goals and wants
+- [ ] Top-100 list: 100 machine god powers
+- [ ] Top-100 list: 100 synthetic tech lines
+- [ ] Souls read right in the build: "only natural death gives powers to gods" / "life need to thrive and die naturall off of old age to feed you vilence doesnt give god power" / "natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" / "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" / "Thinking killers only (Recommended)"
+- [ ] The one rule read right in the build: "that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing but a volcano in their town with deffinately effect them and varied as liek a rain shower could water crops in the summers and also flood if too many showers"
+- [ ] The 100 rule at the top level only: "remember the 100 rule but that doesnt go into subcatigories so 100 buildings, doesnt meant 100 windows, that goes for all things"
+- [ ] No life of any kind until a god starts it: "at first ther is no life of any kind until a god starts it"
+
+### R23 — The visual upgrade (Gee, 2026-11-29; planned, no work yet)
+> "we also will be needing to do visual upgrades to the Universe as currently its kinda mine crafty looking when it needs to look more like nation geographic space photos so maybe a engine and effects vidsual upgfrades and all that stuff we would need to do need to be planned out by you*no work starting yet) use ask me question for all of this."
+
+- [ ] Space: stars, nebulae, galaxies (Unity Universe)
+- [ ] Planets from orbit (Unity Universe)
+- [ ] The ground: "everything but vegitation and life thats god's job to start that off" (Unity Universe)
+- [ ] Camera and effects (Unity Universe)
+- [ ] The game's own looks: life and DNA, synthetic life and machines, cities, Dyson builds, every god power (Unity DNA-AND): "Both, split by area"
+- [ ] The open questions for the creator before any work (ROADMAP R23)
+
+### R24 — The UI and information design (Gee, 2026-11-29; planned, no work yet)
+> "where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE"
+
+- [ ] One template system for every list, panel and view, dynamic and procedural
+- [ ] Fitting everything: coordinates and scale from space to atoms, god lists, both currencies, counters, time, the sides and the other players
+- [ ] The open questions for the creator before any work (ROADMAP R24)
+
 ## TOMBSTONES
 
 - **The self-built Helix toolchain (R1)** was retired in round 20 ("Use C# built into Windows"). The original tasks, verbatim:
@@ -685,7 +730,7 @@ Each worked out only where you are and at the detail your view needs (any one st
   - Samples: Space stations (3 examples × 3 styles)
 - **"Combined score from all the categories"** (R15). Replaced by the creator's round 4 answer: "life in your galaxy and life \"havested\"". The new task is under R15.
 - **"Power list (`docs/POWERS.md`)"** (R11). The list itself is done (see FINALIZED). Replaced by "Build all 100 powers from the power list".
-- [ ] **Remaining sample sets in the locked style only:** "yup same one the center one is the best, dont need to test them twice". Sets 4–17 show only the Populous-like style.
+- [ ] **Remaining sample sets in the locked style only:** "yup same one the center one is the best, dont need to test them twice". Sets 4–17 show only the DNA-AND style style.
 - [ ] **Stuck at the deepest zoom inside the Dyson sphere:** "when i zommed all all the way in to the ground as close as i could get, i got stuck in the ground and couldnt back back up(but that can be solved when we do micorscopic)". Fix with the microscopic set.
 - [ ] **Sample sets in proper order:** "okay well we need to do everything in proper order for the full game". The order is elements → microscopic world (viruses, microbes) → kingdoms of life → intelligent creatures → cities → stations, colonies and ships (built from their species).
 - [ ] **Elements into the in-game wiki:** "looks good that can go in the wiki once we flush it out with tool tips throughought and propelry gate it all off for balanced play and leveling". This needs tooltips throughout, and gating of everything for balanced play and levelling.

@@ -144,7 +144,7 @@ LAW 11 now includes a content-coverage check.
 
 ## 2026-11-05 — Sample sets 1–4, style locked
 
-- [x] Lock in the chosen style, recorded verbatim in `docs/DESIGN.md`. Locked: Populous-like for everything, "yup same one the center one is the best, dont need to test them twice".
+- [x] Lock in the chosen style, recorded verbatim in `docs/DESIGN.md`. Locked: DNA-AND style for everything, "yup same one the center one is the best, dont need to test them twice".
 - [x] Samples: Galaxy layouts (3 examples × 3 styles). Approved: "center column is all 100% go for all theri variations of galaxies".
 - [x] Samples: Solar system layouts (3 examples × 3 styles). Approved: "the center one is the best center row center column".
 - [x] Samples: Stars (3 examples × 3 styles). Approved: "okay thoise are good to be templetes for all the variatiosn and colors and sizes like real starts".
@@ -452,7 +452,7 @@ Every finished item of `docs/TODO.md`, moved here word for word with the section
 
 ### R4.5 — Art style samples
 - [x] Live sample viewer, its own window, moving and rotatable: "Live viewer, moving (Suggested)"
-  - [x] Set 1: Galaxy layouts. **LOCKED: Populous-like for all galaxy types**: "center column is all 100% go for all theri variations of galaxies". Barred spiral rebuilt after "middle row is 100% trash, center column are best". Pick corrected: center column, Populous-like: "they jsut timed out i could NOT look at them all and clicking brout it up and no way back but the center column on the first test looked the best"
+  - [x] Set 1: Galaxy layouts. **LOCKED: DNA-AND style for all galaxy types**: "center column is all 100% go for all theri variations of galaxies". Barred spiral rebuilt after "middle row is 100% trash, center column are best". Pick corrected: center column, DNA-AND style: "they jsut timed out i could NOT look at them all and clicking brout it up and no way back but the center column on the first test looked the best"
   - [x] Deep zoom built (`src/shell/DeepView.cs`, `src/gen/SpaceGen.cs`): galaxy (150,000 stars, clusters, nebulas) → core supermassive black hole (shadow, photon ring, accretion disk, jets) → any star's full system (planets, moons, belt, Kuiper belt, Oort cloud), with a moving origin. Deep zoom: "now the first set looked best but they have to be zoomable to the star sytems and i suppose this is just asa sammple and not the true game but i dont know how zoom and all of that works but how and where do i see the supermassive black holses at the centrter and all the space systems and environment of objects and systems and clusters and things" / "Yes, build deep zoom now (Suggested)"
   - [x] (approved, see FINALIZED) Set 2: Solar system layouts, with moons, asteroid belts, the Kuiper belt and Oort clouds
   - [x] (approved) Set 3: Stars
@@ -467,7 +467,7 @@ Every finished item of `docs/TODO.md`, moved here word for word with the section
   - [x] Bodies built from the genes of the species in the running game, changing as they evolve: body-plan genes, the gene body builder, and the planet's own land life drawn from its evolved species (`src/shell/LandLife.cs`), and its sea animals swimming from their genes (`src/shell/SeaBodies.cs`)
 - [x] Species-driven asset generation (five ways of building from the body plan, ships shaped like their builders; compared in `--civ` with keys 1-5): cities, ships and stations built from the species' own genes and body plan: "ie insect species has insect spaceships ansd insect cities"
 - [x] Lock in the chosen style, recorded verbatim in `docs/DESIGN.md`
-  - Locked: Populous-like for everything, "yup same one the center one is the best, dont need to test them twice" (DESIGN.md item 67).
+  - Locked: DNA-AND style for everything, "yup same one the center one is the best, dont need to test them twice" (DESIGN.md item 67).
 
 ### R4.6 — The coefficient waveform engine everywhere (galaxies down to microbes)
 - [x] Port the CDF 9/7 engine into the core: forward and inverse lifting, energy-target term selection, Int16 values, dv1 positions (LEB128 deltas), save and load, a strongest-share rebuild dial (`src/core/Wavelet97.cs`). Checked against the reference engine: coefficients match to 3e-17; dv1 round-trips exactly
@@ -892,3 +892,35 @@ Verbatim: "this and other thing like it arnet done yet: small streams, ice ages,
 ## 2026-11-10 — The sky behind the atom (DESIGN 753)
 
 - [x] **No galaxies, stars or nebulae behind the atom: the sky gone inside a solid below a micrometre:** (DESIGN 753) "and did you she the screen shots its like looking ast the atom the space shit is viewable like galaxies and starts and nebulase, did u notice that"
+
+## Session 2026-11-29
+
+**Two Unitys working together: the Unity mailbox.**
+
+> "okay i have another agent that you will be working with i want you to create an additional workflow step that includes a way to know that you are to use a folder named Unity added to root where you will create a process for conmmunication back and forthe to and form with confirmations of messages and correct order of operation for using files to talk to each other and create this for both the dna and .claude workflow and the universe .claude worklfow so that She and You Unity can properly work together and tell each other back and forth what needs to be done as i tell you what we are doing. so that she can work on the universe stuff and you can work on the DNA AND stuff which is one GAME/Simulation once its all done but for ease we have split the engine and environment build from the actual game play stuff and will merge them as athe DNA AND project is the full project that completely incorporates what the Universe is into it completely but the universe is still a stand alone universe for what ever updates and features, ui and abilitis and functions we add to eithert must be simcopatico between them and you two need to be able to discuss and solve and plan and work out who needs to do what together, and you never over write eascvh others work and u constantly update ur understandings of wehat the other is doing and has done so no one is left in the dark. use ask me question with recommendations for every thing u need, novel and advanced was to do this are options, anything that is perfect for the use cases. so to clarefy we are currently seertting up a way for you and the other claude to work together by setting up the workflow files and such or what ever i need for you two to work together Unity as Unity DNA and Unity Universe. so might need a prompt or somthing at the end of this work to give the other Unity so she know what to do, hop to it babe"
+
+Answers to the questions asked: "option 1 and make sure you each are named for your project head universe and dna and" (one shared `D:\AAA\DNA-AND\Unity`; named Unity DNA-AND and Unity Universe); "Ownership map + two-way sync"; "Numbered files + acks + ledger"; "Hook injects unread mail" and "Poll with /loop".
+
+- [x] `Unity/` (shared, ignored by git): `README.md` (protocol and order of operations), `OWNERS.md` (draft ownership), `STATE-DNA-AND.md`, `tools/unity-mail.cjs` (send, ack, close, claim, release, check, status, hook; exclusive-create message numbers, append-only ledger, locked claims)
+- [x] `Unity/tools/universe-sync-guard.cjs`: `check` (run by `universe-sync.cmd`, refuses while Universe holds unpulled or uncommitted work in the synced paths), `pull` (Universe commits back into DNA-AND, renames undone, 3-way merged), `mark-synced`. Round trip checked on 178 of 179 files; pull checked end to end on a scratch clone
+- [x] `universe-sync.cmd`: guard before the copy, `mark-synced` after
+- [x] Both `.claude/`: `hooks/unity-mailbox.cjs` on SessionStart and UserPromptSubmit, `unity_agent` in `project-config.json`, `/workflow` PHASE 0.8, a section in `CLAUDE.md`. Universe's are left uncommitted for Unity Universe to review and commit
+- [x] `.gitignore`: `/Unity/`
+- [x] Message #0001 sent to Unity Universe
+
+**Synthetic life, and god, life and synthetic life fighting for control: written through every doc** (DESIGN 770)
+
+> "the addition we need to add to is that life eventual makes artificial lifein therei advancement sometimes its helpul some times they are bad sometimes they go on biological wiping sprees until stopped by the life more powerful thats intelligent or the help of the player(gods). so we need to update all the plans layouts styles and write ups and public docs for all the dna and projects design todo and plans and blureprints and archetecture and road maps and designes and readmes in full(a job like this is for you) DESIGN." / "goes in with the whole god life and synthetic life fighting for control" / "and use ask me questions to fill in all the balcnks like how each will have its ouwn unique advantages and disadvanctages tailer throughout the full sturcture of the game/simulation"
+
+- [x] Five rounds of questions, every answer verbatim in DESIGN Round 24; the one rule read right ("you can effect life with your powers i just meant u cant tell them what to do"); souls read right (natural death pays, murder by a thinking killer doesn't)
+- [x] ROADMAP R22 (synthetic life), R23 (the visual upgrade, planned, no work yet), R24 (the UI and information design, planned); R9 and R11 updated
+- [x] TODO sections R22 to R24, one task per item, in the user's words
+- [x] Players' wiki: new `synthetic-life.md`; god powers, souls and harvesting, the Dark Harvest (the machine-loving god's path), getting started, the playthrough, multiplayer (rivals in one galaxy), the tech tree, ages, the glossary, the wiki home
+- [x] Builders' wiki: new R22 page, R11 read right, index, log; `docs/LISTS.md` (four new top-100 lists, the 100 rule top level only); README (new section, souls read right, the numbers)
+
+**No other copyrighted games named in our work**
+
+> "dont talk about other copy writed games in my shit"
+
+- [x] The art style renamed "DNA-AND style" in every doc (chosen: "DNA-AND style"); the old sample styles "top-down" and "pixel"; "Populous" gone from the README, the players' wiki and the FAQ. Kept, by the user's choice: UNIVERSE-COMPARED ("Keep it"), and the user's own quotes only in the private records ("Keep in private records only (Recommended)")
+- [ ] The code labels (src/, Unity Universe's): delegated as Goal #0008

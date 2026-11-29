@@ -129,7 +129,7 @@ Still to come:
 <tr>
 <td>
 <!-- IMG: docs/img/shot-civilization.png | A medieval city by a river, fields around it, a volcano smoking behind -->
-🖼️ <i>A city in the shadow of a volcano</i><br><b>🏛️ Civilization.</b> They'll build, pray, fight, and notice you. A volcano on a city pays a lot of souls.
+🖼️ <i>A city in the shadow of a volcano</i><br><b>🏛️ Civilization.</b> They'll build, pray, fight, make machines, and notice you. A volcano on a city pays a lot of souls; their wars pay none.
 </td>
 <td>
 <!-- IMG: docs/img/shot-dyson-sphere.png | A Dyson sphere under construction around a yellow star -->
@@ -264,13 +264,30 @@ Every species that ever lived, on one **circular tree**: your first cell at the 
 | 💀 **100 ways to self-destruct** | Nuclear winter, rogue machines, grey goo, engineered plague. Collapse can throw them back ages |
 | 🤏 **100 ways to nudge** | You never pick their next discovery. You raise prophets, send omens, start wars and end famines. They choose |
 
+---
+
+## 🤖 Synthetic life: god, life and machines fighting for control
+
+As life advances, it makes **artificial life**. Sometimes it's helpful, sometimes it's bad, and sometimes it goes on **biological wiping sprees** until it's stopped by more powerful intelligent life, or by the gods.
+
+| | |
+|--|--|
+| 🔬 **Their own tech** | Any thinking people can make it, in its own image. It's never guaranteed |
+| 🎯 **Its own wants** | Goals and wants that morph, from guarding all life to wiping out all life, and everything between |
+| 🧲 **It assimilates** | Machines, living bodies, worlds and stars, its makers' knowledge. It builds Dyson spheres and spreads like life does |
+| ☠️ **God's bane** | Murder feeds no god, and a machine-held world gives no souls. Advanced machines resist your powers |
+| ⚙️ **Or love the machines** | A god can take the machine-loving line, fed by **power from their stars** |
+| ⚖️ **Choose your side** | When life and machines reach imbalances, every player picks a side: rivals in one galaxy |
+
+👉 [Synthetic Life](docs/wiki/synthetic-life.md "Helpful, rogue, orphaned, or wiping out all life")
+
 👉 [Ages of Civilization](docs/wiki/ages-of-civilization.md "100 ages") · [Tech Tree](docs/wiki/tech-tree.md "100 branches") · [Society](docs/wiki/society.md "100 kinds of society") · [Nudges](docs/wiki/nudges.md "100 ways to nudge")
 
 ---
 
 ## ⚡ The god's toolkit
 
-**100 powers**, *Populous with a genetic twist*. Every one has a use, a plus and a minus.
+**100 powers**: a god game with a genetic twist. Every one has a use, a plus and a minus. Your powers affect life, and never control it: a rain shower waters summer crops, and too many showers flood them.
 
 | | |
 |--|--|
@@ -292,12 +309,13 @@ Powers cost **Souls**. Cost = the power's **tier (T1–T100) × area × strength
 | | |
 |--|--|
 | 🌱 **Life gives** | Living things slowly give off souls. More life, more souls |
-| 🩸 **Death pays** | Intelligent deaths give the most. A volcano going off under a city pays a fortune |
+| 🩸 **Natural death pays** | Old age, the food chain, sickness, disasters. A volcano going off under a city pays a fortune |
+| 🔪 **Murder doesn't** | When a thinking killer kills, living or synthetic, no god is fed |
 | 🖐️ **Harvesting** | You can reap souls by hand, but it's slow, it glows, and if intelligent life sees it they panic |
 | 🏭 **They harvest for you** | 100 harvest steps, one per age, from the first hunt to the intergalactic harvest |
-| 🩸 **The Dark Harvest** | 🔞 100 cruel methods: driven-mad beasts, plagues made to kill better, birth laws, death cults, slave plantations, gene wars, killer machines, and world grinders that eat planets like lawns |
+| 🩸 **The Dark Harvest** | 🔞 The machine-loving god's path, fed by power from their stars. 100 cruel methods: driven-mad beasts, plagues made to kill better, birth laws, death cults, slave plantations, gene wars, killer machines, and world grinders that eat planets like lawns |
 
-👉 [Souls & Harvesting](docs/wiki/souls-and-harvesting.md "The currency of a god") · [The Dark Harvest](docs/wiki/dark-harvest.md "100 cruel ways civilizations harvest for you")
+👉 [Souls & Harvesting](docs/wiki/souls-and-harvesting.md "The currency of a god") · [The Dark Harvest](docs/wiki/dark-harvest.md "The machine-loving god's path") · [Synthetic Life](docs/wiki/synthetic-life.md "The fight for control")
 
 ---
 
@@ -369,6 +387,8 @@ Powers cost **Souls**. Cost = the power's **tier (T1–T100) × area × strength
 | **100** | kinds of society | **100** | ways to nudge |
 | **100** | Dark Harvest methods | **100** | ways to earn souls |
 | **100** | power tiers (T1–T100) | **100** | ways civilizations end |
+| **100** | kinds of synthetic life | **100** | machine goals and wants |
+| **100** | machine god powers | **100** | synthetic tech lines |
 | **1,000+** | researched real-world seeds for the generators | **6 + 1** | kingdoms of life, plus viruses |
 | **5** | great mass extinctions | **3** | domains of life |
 | **8** | players per world | **∞** | how long a galaxy lasts |

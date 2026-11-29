@@ -20,6 +20,7 @@
 | 🔁 **Real history order** | On Earth, the ages follow how real human history unfolded. |
 | 🐺 **Any species** | Wolf-folk, bird-folk and hive minds climb the ages too, each in its own way. See [Groups & Flocking](groups-and-flocking.md "All things flock together"). |
 | 💀 **They can fail** | Civilizations can stall, collapse or wipe themselves out. Intelligent life has amazing ways of killing itself. |
+| 🤖 **They make machines** | From **Thinking Machines** (87), **Robots** (88) and **Tiny Machines** (90), a people can make [synthetic life](synthetic-life.md "Helpful, rogue, or wiping out all life"): sometimes helpful, sometimes bad, sometimes on a wiping spree. |
 | 🌳 **Every age is a set of discoveries** | See the [Tech Tree](tech-tree.md "How every discovery connects") for how they link. |
 
 > ⚠️ **Watch out:** the higher they climb, the bigger their weapons. An Atomic Age civilization can end itself in an afternoon.

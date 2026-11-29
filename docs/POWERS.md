@@ -94,7 +94,7 @@
 | 65 | Size | Nudges bigger or smaller bodies | Fits the environment | Bigger needs more food |
 | 66 | Senses | Sharpens a sense | Better hunting and escape | Costs energy |
 
-## Civilization nudges (Populous-style)
+## Civilization nudges
 | # | Power | What it does | Plus | Minus |
 |---|---|---|---|---|
 | 67 | Inspiration | Speeds a discovery | Faster technology | May skip safety |

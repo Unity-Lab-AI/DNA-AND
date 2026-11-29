@@ -47,14 +47,15 @@ Welcome, god. This is everything you need to know — from the first lightning b
 | 🔬 | [Tech Tree](tech-tree.md) | 100 branches, and 100 ways they harvest life for you |
 | 🗳️ | [Society](society.md) | 100 kinds of society: rule, trade, family, belief, law |
 | 🤏 | [Nudges](nudges.md) | 100 ways to nudge a civilization |
-| 🩸 | [The Dark Harvest](dark-harvest.md) | 🔞 100 cruel ways civilizations harvest life for you, matrixed by era |
+| 🩸 | [The Dark Harvest](dark-harvest.md) | 🔞 100 cruel ways life is harvested: the machine-loving god's path, matrixed by era |
 | ☀️ | [Space & Dyson Spheres](space-and-dyson-spheres.md "100 space objects, impacts, world matrix, travel ladder, resources, colonies") | Leaving home, spreading life, conquering galaxies |
+| 🤖 | [Synthetic Life](synthetic-life.md "Helpful, rogue, orphaned, or wiping out all life") | The machines life makes, and god, life and machines fighting for control |
 
 ## ⚡ Being a god
 
 | | Page | What you'll learn |
 |:-:|---|---|
-| 🔥 | [God Powers](god-powers.md) | All 100 powers, their pluses and their minuses |
+| 🔥 | [God Powers](god-powers.md) | All 100 powers, their pluses and their minuses. They affect life, and never control it |
 | 👻 | [Souls & Harvesting](souls-and-harvesting.md) | The energy behind every power |
 | 🏆 | [Leaderboard & Genebank](leaderboard-and-genebank.md) | Scores, top players, and shared genomes |
 | 🤝 | [Multiplayer](multiplayer.md) | Single player, co-op, and shared worlds |
