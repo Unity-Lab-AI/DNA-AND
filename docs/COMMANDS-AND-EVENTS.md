@@ -63,7 +63,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `synthetic.made` / `synthetic.orphaned` | body frame id, machine kind, (made) its makers | The journal, the sides (R22) |
 | `civilization.age` | civ id, age number | The 100 ages, nudges |
 | `synthetic.arose` / `synthetic.assimilated` / `synthetic.orphaned` | ids | R22 |
-| `imbalance` | life vs synthetic share, frame id | The side-choosing moments (R22, R14) |
+| `imbalance` | galaxy frame id, the machines' share (0 to 1), said as it crosses a quarter, a half or three quarters (src/life/LifeSims.cs) | The side-choosing moments (R22, R14) |
 | `command.refused` | the command, why | The UI's feedback |
 | `power.applied` | power id, target frame id, and (asked of the engine) position x, y, z, area, strength | The UI, souls accounting; life (src/life/LifeSims.HearPowers): the life nudges in powers.dnat (life-effect grow or kill, life-who, life-amount) act on the life at that spot and in rings round it, kills told as disaster deaths |
 
