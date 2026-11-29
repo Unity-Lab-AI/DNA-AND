@@ -328,3 +328,4 @@ Append-only. Newest at the bottom.
 - 2026-11-10 (the orbitals' unplaced points drawn as rainbow discs, and the tour paused by F8, in 0.1.5): DESIGN 752.
 - 2026-11-10 (the sky gone inside a solid below a micrometre: nothing of space behind an atom, in 0.1.5): DESIGN 753.
 - 2026-11-29 (synthetic life and the fight for control, the one rule and souls read right, R22 planned; R23 visual upgrade and R24 UI planned): DESIGN 770.
+- 2026-11-29 (S1, the deep: one world, the fixed clock, commands and events, exact replay, saves, the life seam, the scene stack; the game beside it: souls, powers; LAW 17 no timers; every top-100 list seeded): DESIGN 773-775.

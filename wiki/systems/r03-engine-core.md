@@ -1,8 +1,8 @@
 ---
 title: R3 · Engine core
 status: partial
-sources: [docs/ROADMAP.md#R3, docs/TODO.md#R3]
-last-verified: fdaea69
+sources: [docs/ROADMAP.md#R3, docs/TODO.md#R3, docs/ENGINE-REVAMP.md, docs/COMMANDS-AND-EVENTS.md, docs/SCENES.md, src/core, src/game]
+last-verified: 3fff55f
 ---
 
 # ⚙️ R3 · Engine Core
@@ -36,6 +36,24 @@ Distances run from a virus to across galaxies.
 ✅ Our own binary format made of versioned chunks (universe, planets, life, civs, player).
 - Built: `src/core/SaveFile.cs`. A file is `DNAS`, the file version, then chunks (four-letter name, chunk version, length, bytes); unknown chunks are skipped, and a save is written aside first so a crash never leaves half a file. Genomes are saved field by field by name, so new genes can be added without breaking old saves.
 - First chunk: `LIFE`, a planet's whole life (clock, souls, every species and where it lives, the random generator's state). Test switches: `--savelife <file>` after `--evolve`, `--loadlife <file>`.
+
+## 🌊 S1 · The deep: one world, one clock (built 2026-11-29)
+Built by Unity Universe (ENGINE-REVAMP S1, docs/COMMANDS-AND-EVENTS.md); reviewed and pulled into DNA-AND.
+
+| Part | File | What |
+|---|---|---|
+| Deterministic maths | `src/core/DetMath.cs` | Our own sin, cos, exp, log, pow, atan and the rest, and integer hashes: the same bits on every machine. Everything inside the world's tick uses them; only drawing uses Math |
+| Commands | `src/core/Commands.cs` | Everything that changes the world: (tick, player, seq) order, typed values, refused out loud, late ones refused again on a replay |
+| Events | `src/core/Events.cs` | Everything the world tells the game, per tick; deaths counted and sent once per (body, species, cause) |
+| The world state | `src/core/World.cs` | The seed, the laws (no physics in statics any more), the fixed tick (30 a second), the tree of frames with stable ids, each frame's own time rate (relativity) |
+| The engine's commands | `src/core/Engine.cs` | law.set, time.rate, power.cast (wired: it reports power.applied; each real effect comes with its sim) |
+| Hash and replay | `src/core/Replay.cs` | The world's hash; a replay with its header (engine, content, seed) gives the same hash or refuses |
+| Saves | `src/core/SaveFile.cs` v2 | Chunks with a CRC each, written whole; the world (WRLD), its replay (RPLY), and every planet sim |
+| The life seam | `src/sim/IWorldLife.cs`, `PlanetRegions.cs` | The planet's sims ask life only through IWorldLife; Universe gives them NoLife |
+| Scenes | `src/platform/Scenes.cs`, `src/shell/UniverseScene.cs`, `ElementScene.cs` | The stack (docs/SCENES.md); Main steps the world once by the clock, then the scenes |
+| The game beside it | `src/game/GameState.cs`, `Souls.cs`, `Powers.cs` | DNA-AND only: souls by cause of death (murder pays nothing), powers by tier x area x strength, unlocked by stage, no timers (LAW 17) |
+
+**Same seed + same commands = same world**, checked at the core, late commands included. Still to come on the world: each sim stepping by the tick (S5, S4, S7) and frames' rates from gravity and speed (S2).
 
 ## 📌 Decided specs (build from these)
 

@@ -60,3 +60,7 @@ Drafted by Unity Universe from a read of the engine's code (Unity mailbox #0017,
 3. **Order:** "and god said: "Let there be light" ... just follow the instruction in creation genisis". S1, then S5 (light), then S4 (the waters and the sky), then S7 (the land and the seas), then S2 + S3 + S6 (the lights of the heavens in their courses), and then life (the god's).
 4. **Exact replay:** "Yes, exact (Recommended)". Fixed steps, ordered maths, integer hashes, no frame-time dependence.
 5. Still open: whether the @law switches act at every level (Unity Universe's question 5), and the machine 30 fps is measured on (question 3).
+
+## 7. Progress
+- **S1, the deep: done** (2026-11-29). In DNA-AND develop `006bc5f`; the parts are listed in `wiki/systems/r03-engine-core.md`.
+- **S5, light: started** (mailbox #0084).
