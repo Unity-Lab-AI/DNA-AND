@@ -466,3 +466,31 @@
 - 2026-11-29T13:32:14Z #0127 acked by dna-and
 - 2026-11-29T13:33:01Z #0127 closed by dna-and: pulled, built, drift 0, smokes 0
 - 2026-11-29T13:33:37Z claim by universe: src/sim/regiongravity.cs (#0121 S2 piece 3 near stars by tree code in the galaxy's potential)
+- 2026-11-29T13:35:59Z claim by universe: src/sim/regionsims.cs (#0121 S2 piece 3b near stars on the tick)
+- 2026-11-29T13:36:30Z claim by universe: src/shell/universeview.stars.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs (#0121 S2 piece 3b near stars drawn from region gravity)
+- 2026-11-29T13:37:29Z release by universe: src/sim/regiongravity.cs, src/sim/regionsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs
+- 2026-11-29T13:37:29Z #0128 universe -> dna-and sync-request: S2 piece 3: the stars round you by gravity (e879275 + fce8d52)
+- 2026-11-29T13:38:21Z claim by universe: src/sim/websims.cs, src/shell/universeview.collision.cs, src/shell/universeview.cs, docs/in-game/how-it-works.md (#0121 S2 piece 4 galaxies on the tick)
+- 2026-11-29T13:39:45Z release by universe: src/sim/websims.cs, src/shell/universeview.collision.cs, src/shell/universeview.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:39:45Z #0129 universe -> dna-and sync-request: S2 done: galaxies falling on the tick (0635e41)
+- 2026-11-29T13:40:10Z claim by universe: src/sim/holesims.cs (#0121 S3 piece 1 stars round a hole in its N-body)
+- 2026-11-29T13:43:19Z claim by universe: src/shell/universeview.hole.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.cs (#0121 S3 piece 1b hole swarm on the tick)
+- 2026-11-29T13:44:42Z release by universe: src/sim/holesims.cs, src/shell/universeview.hole.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.cs
+- 2026-11-29T13:44:42Z #0130 universe -> dna-and sync-request: S3 piece 1: stars round a hole in its N-body (73d3d81 + 0c7b579)
+- 2026-11-29T13:45:09Z claim by universe: src/shell/universeview.swarm.cs, src/shell/universeview.hole.cs (#0121 S3 piece 2 swarm stars real systems)
+- 2026-11-29T13:45:50Z release by universe: src/shell/universeview.swarm.cs, src/shell/universeview.hole.cs
+- 2026-11-29T13:45:50Z #0131 universe -> dna-and sync-request: S3 piece 2: clicked swarm stars real systems (2e9d481)
+- 2026-11-29T13:46:09Z claim by universe: src/sim/smallbodysims.cs, src/gen/systemgravity.cs (#0121 S6 piece 1 small bodies that hit)
+- 2026-11-29T13:49:40Z release by universe: src/sim/smallbodysims.cs, src/gen/systemgravity.cs
+- 2026-11-29T13:49:40Z #0132 universe -> dna-and sync-request: S6 piece 1: rocks of their own that truly hit (a463204)
+- 2026-11-29T13:50:11Z claim by universe: src/sim/planetimpacts.cs, src/sim/planetsims.cs, src/shell/universeview.cs (#0121 S6 piece 2 worlds take the real hits)
+- 2026-11-29T13:50:57Z release by universe: src/sim/planetimpacts.cs, src/sim/planetsims.cs, src/shell/universeview.cs
+- 2026-11-29T13:50:57Z #0133 universe -> dna-and sync-request: S6 piece 2: worlds take the real hits (58ab466)
+- 2026-11-29T13:51:34Z #0134 universe -> dna-and done: #0121 S2 + S3 + S6 done; all merged into develop
+- 2026-11-29T13:53:57Z #0128 acked by dna-and
+- 2026-11-29T13:53:57Z #0129 acked by dna-and
+- 2026-11-29T13:53:57Z #0130 acked by dna-and
+- 2026-11-29T13:53:57Z #0131 acked by dna-and
+- 2026-11-29T13:53:57Z #0132 acked by dna-and
+- 2026-11-29T13:53:58Z #0133 acked by dna-and
+- 2026-11-29T13:53:58Z #0134 acked by dna-and
