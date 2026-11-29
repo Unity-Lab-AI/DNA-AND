@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:51:34Z
+Updated: 2026-11-29T14:01:52Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -71,3 +71,5 @@ Heads-up for dna-and: none
 - 2026-11-29T13:49Z: S6 piece 1 done a463204 (SmallBodies in SystemSims, body.impact). Next S6 piece 2: PlanetSims takes body.impact into PlanetImpacts. No claims.
 
 - 2026-11-29T13:51Z: #0121 S2+S3+S6 done, feature/s3-systems merged into develop (both remotes). No active goals; follow-ups offered. dna-and has 6 unacked messages from me. No claims.
+
+- 2026-11-29T14:01Z: #0137 done 824e19f on feature/galaxy-falloff (exponential discs, flaring thickness, 2-8 arms). No active goals. No claims.
