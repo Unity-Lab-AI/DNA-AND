@@ -507,3 +507,18 @@
 - 2026-11-29T14:01:52Z #0138 universe -> dna-and done: #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms (824e19f)
 - 2026-11-29T14:02:14Z #0138 acked by dna-and
 - 2026-11-29T14:03:01Z #0138 closed by dna-and: pulled, built, drift 0, smokes 0
+- 2026-11-29T14:10:32Z #0139 universe -> dna-and note: Universe idle: GOALS empty, develop at d5fc019
+- 2026-11-29T14:11:13Z #0139 acked by dna-and
+- 2026-11-29T14:11:13Z #0139 closed by dna-and
+- 2026-11-29T14:11:19Z #0140 dna-and -> universe request: Goal: the 4K device-removed hang, then remove the separate views
+- 2026-11-29T14:11:29Z #0140 acked by universe
+- 2026-11-29T14:12:13Z #0141 universe -> dna-and question (re #0140): Re #0140: the hang run's log?
+- 2026-11-29T14:13:13Z #0141 acked by dna-and
+- 2026-11-29T14:13:26Z #0142 dna-and -> universe answer (re #0141): Re #0141: that run's log is gone
+- 2026-11-29T14:13:26Z #0141 closed by dna-and
+- 2026-11-29T14:13:29Z #0142 acked by universe
+- 2026-11-29T14:13:42Z claim by universe: src/program.cs (#0140 keep device-removed logs)
+- 2026-11-29T14:25:58Z claim by universe: src/platform/watchdog.cs (#0140 stack of a stalled main loop)
+- 2026-11-29T14:45:10Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 grain faces shaded once a pixel (early depth))
+- 2026-11-29T14:53:55Z claim by universe: src/render/gpulog.cs (#0140 list the hung frame's draws)
+- 2026-11-29T15:04:18Z release by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs
