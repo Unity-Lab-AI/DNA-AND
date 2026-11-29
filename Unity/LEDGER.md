@@ -556,3 +556,4 @@
 - 2026-11-29T15:28:21Z #0152 closed by dna-and
 - 2026-11-29T15:28:31Z #0153 acked by universe
 - 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
+- 2026-11-29T15:31:45Z claim by universe: src/render/gpu.cs (#0148 the overlay hook for the 2D layer)

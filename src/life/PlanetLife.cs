@@ -288,6 +288,7 @@ namespace DnaAnd.Sim
                 // a new stage of life on this world (the game's milestones and powers hear it), and the census (the score hears it)
                 for (int st = before + 1; st <= TopStage; st++) Events.Emit(EventTick, "stage.reached", WorldValue.OfId(Frame), WorldValue.Of((long)GameStage[st]));
                 Events.Emit(EventTick, "life.census", WorldValue.OfId(Frame), WorldValue.Of(crowds), WorldValue.Of((long)Alive));
+                if (Machines > 0) Events.Emit(EventTick, "synthetic.census", WorldValue.OfId(Frame), WorldValue.Of(Machines), WorldValue.Of(years));
             }
             Souls += crowds * SoulsPerCrowdYear * years;
         }

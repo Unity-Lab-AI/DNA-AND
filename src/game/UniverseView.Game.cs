@@ -24,6 +24,7 @@ namespace DnaAnd.Shell
             World.AddSim(Life);
             Life.HearPowers(World.Events, _content);
             PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
+            if (!World.Commands.Knows("player.side")) World.Commands.Register("player.side", (c, ev) => { Game.SetSide((int)c.Args[1].L); ev.Emit(c.Tick, "player.sided", WorldValue.Of(c.Args[0].L), WorldValue.Of(c.Args[1].L)); return null; }, WorldValue.Kinds.Long, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
         }

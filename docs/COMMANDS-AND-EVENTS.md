@@ -56,6 +56,8 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
 | `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
 | `death` cause `held-by-machines` | a death on a world machines outnumber life on | Souls: pays nothing |
+| `synthetic.census` | body frame id, machines (crowds), years stepped | A machine god's power from their stars |
+| `player.sided` | player, side (0 life, 1 machines) | The HUD, the journal |
 | `synthetic.cyborg` | body frame id, machine kind | The journal |
 | `synthetic.assimilated` | body frame id, the machine kind that took, the one taken (in a region) | The journal, the sides |
 | `synthetic.module` | body frame id, machine kind, the synthetic tech line it gained | The journal |
