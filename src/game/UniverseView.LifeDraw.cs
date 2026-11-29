@@ -34,6 +34,7 @@ namespace DnaAnd.Shell
         {
             if (world == null || Life == null) return;
             var life = Life.Get(world.Id); if (life == null) return;
+            if (ShowGod) GodShow(world, life, time);   // (first: on a lifeless world its lightning is what starts life)
             if (life.Sparks == 0)
             {
                 if (AutoSpark && _sparkedFor != world.Id)
@@ -45,7 +46,6 @@ namespace DnaAnd.Shell
                 return;
             }
             int n = PlanetLife.Regions * SpotsPerRegion;
-            if (ShowGod) GodShow(world, life, time);
             if (_spotsFor != world.Id || _spotX == null)
             {
                 // a new world: its spots, a little round each region's middle, fixed by its frame so they stay put
