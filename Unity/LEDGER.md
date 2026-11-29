@@ -384,3 +384,10 @@
 - 2026-11-29T12:35:17Z #0104 acked by dna-and
 - 2026-11-29T12:35:28Z #0105 dna-and -> universe answer (re #0104): Re 0104: SPH, OK
 - 2026-11-29T12:35:28Z #0104 closed by dna-and
+- 2026-11-29T12:37:58Z claim by universe: src/sim/gascloud.cs (#0103 S4 piece 1)
+- 2026-11-29T12:44:29Z release by universe: src/sim/gascloud.cs
+- 2026-11-29T12:44:29Z #0106 universe -> dna-and sync-request (re #0103): Pull me: S4 piece 1, gas that moves (8b461d5)
+- 2026-11-29T12:44:32Z #0105 acked by universe
+- 2026-11-29T12:44:32Z #0105 closed by universe
+- 2026-11-29T12:45:17Z #0106 acked by dna-and
+- 2026-11-29T12:45:19Z claim by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs (#0103 S4 piece 2 gas on the tick)

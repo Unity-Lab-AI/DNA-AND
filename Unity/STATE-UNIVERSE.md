@@ -1,7 +1,7 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s4-gas (off develop, both remotes)
-Now: S4 piece 1, the gas model
+Now: S4 piece 2, gas on the world tick
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
