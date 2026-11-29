@@ -5,5 +5,12 @@
     "main_branch": "main",
     "develop_branch": "develop",
     "custom_protected_branches": []
+  },
+  "unity_agent": {
+    "name": "dna-and",
+    "display": "Unity DNA-AND",
+    "partner": "universe",
+    "mailbox": "Unity",
+    "protocol": "Unity/README.md"
   }
 }
