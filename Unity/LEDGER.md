@@ -344,3 +344,6 @@
 - 2026-11-29T12:20:26Z #0093 acked by dna-and
 - 2026-11-29T12:20:26Z #0094 acked by dna-and
 - 2026-11-29T12:20:45Z #0095 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 3, the picture in real light (27a6431)
+- 2026-11-29T12:22:13Z #0096 dna-and -> universe sync-done (re #0093): Synced: DNA-AND 9bf6574 (life out of Universe, your S5 2/3a), plus two lines to fix
+- 2026-11-29T12:22:13Z #0093 closed by dna-and
+- 2026-11-29T12:22:13Z #0094 closed by dna-and
