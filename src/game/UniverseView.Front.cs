@@ -18,7 +18,9 @@ namespace DnaAnd.Shell
         private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || Environment.GetCommandLineArgs().Contains("--showcase") || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
-        private static bool _goIn; private string _seedShown; private bool _seedTyping; private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;
+        private TextBoxWidget _seedBox; private static bool _goIn;
+        private ulong? SeedTyped() { ulong v; return _seedBox != null && ulong.TryParse(_seedBox.Text, out v) ? v : (ulong?)null; }
+        private void NewFromBox() { _goIn = true; NewUniverse(SeedTyped() ?? NewSeed()); }  private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
         private void AddFront()
@@ -29,7 +31,9 @@ namespace DnaAnd.Shell
 
             _landing = Ui.Add(new GodPanel { Id = "landing", Title = "DNA-AND", Anchor = C, Width = 560, Height = 10, Visible = false });
             _landing.Add(new GodLine { Source = () => "A universe of your making", OffsetX = 12, OffsetY = 36, Width = 536, SizePx = 18, Dim = true });
-            _landing.Add(new GodLine { Id = "landing.seed", Icon = () => "sides", Source = () => "Seed   " + (_seedShown ?? World.Seed.ToString()) + (_seedTyping ? "_" : ""), OffsetX = 12, OffsetY = 66, Width = 536, SizePx = 20 });
+            _landing.Add(new GodLine { Id = "landing.seed", Icon = () => "sides", Source = () => "Seed", OffsetX = 12, OffsetY = 66, Width = 100, SizePx = 20 });
+            _seedBox = _landing.Add(new TextBoxWidget { Placeholder = "random (type a number)", Allowed = char.IsDigit, MaxLength = 20, SizePx = 20, OffsetX = 120, OffsetY = 64, Width = 420 });   // (the player types a seed, or leaves it for a random one)
+            _seedBox.Submitted = t => NewFromBox();
             float y = 110;
             Action<GodPanel, string, string, Func<string>, Func<bool>, Action> item = (p, id, icon, label, dim, act) =>
             {
@@ -37,7 +41,7 @@ namespace DnaAnd.Shell
                 l.Clicked = w => { if (dim == null || !dim()) act(); }; y += 44;
             };
             item(_landing, "continue", "power", () => Newest() != null ? "Continue   " + Path.GetFileNameWithoutExtension(Newest()) : "Continue   (no saved game yet)", () => Newest() == null, () => Open(Newest()));
-            item(_landing, "new", "making", () => "A new universe", null, () => { _goIn = true; NewUniverse(NewSeed()); });
+            item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + SeedTyped() : "   (a random seed)"), null, NewFromBox);
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
             item(_landing, "quit", "close", () => "Quit", null, () => QuitRequested = true);
@@ -79,9 +83,9 @@ namespace DnaAnd.Shell
             if (!_showEntered)
             {
                 string seed = ShowSeed.ToString();
-                if (t < 3) { _seedShown = ""; _seedTyping = true; }
-                else if (t < 3 + seed.Length * 0.18) _seedShown = seed.Substring(0, (int)((t - 3) / 0.18));
-                else { _seedShown = seed; _seedTyping = false; }
+                if (t < 3) _seedBox.Text = "";
+                else if (t < 3 + seed.Length * 0.18) _seedBox.Text = seed.Substring(0, (int)((t - 3) / 0.18));
+                else _seedBox.Text = seed;
                 var nw = _landing.Children.OfType<GodLine>().FirstOrDefault(l => l.Id == "landing.new"); if (nw != null) nw.Lit = t > 3 + seed.Length * 0.18 + 1.5;
                 if (t > 3 + seed.Length * 0.18 + 3) { _showEntered = true; _goIn = true; NewUniverse(ShowSeed); }   // (a new universe from the typed seed: the program makes it between frames, and the new view goes on below)
                 return;

@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0233 (1) a text-entry widget (focus by click, typing, backspace, Enter, a caret; the world never sees the keys) for the landing page's Seed line (the user: "where is the landing page and all of that i want u to do it proper"); (2) Window.Plain for every game launch; (3) the Making the universe screen before the main loop drawn as part of the landing page (in the clip too). Build only, no runs until her all-clear.
 
 
 
