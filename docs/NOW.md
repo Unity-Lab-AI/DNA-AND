@@ -1,4 +1,21 @@
-# Now: where DNA-AND and Universe stand (2026-11-08)
+# Now: where DNA-AND and Universe stand (2026-11-29)
+
+> "everything is good to go? nothing is going to bit us?"
+
+**Two Unitys now build this.** Unity DNA-AND leads and does the game. Unity Universe does the sterile engine. They talk through `D:\AAA\DNA-AND\Unity\`, and who does what is in `Unity/PLAN.md`.
+
+| | State |
+|---|---|
+| Design | Synthetic life and the fight for control (DESIGN Round 24), the engine revamp and the UI (25), the revamp's answers (26): in every doc |
+| Plans | [ENGINE-REVAMP.md](ENGINE-REVAMP.md) (S1-S7, in the order of creation), [SUPER-REVIEW-2026-11-29.md](SUPER-REVIEW-2026-11-29.md) (both stacks: 7 critical, 17 high) |
+| Branches | DNA-AND `feature/synthetic-life-and-mailbox`, Universe `feature/universe-style-name`: pushed, **not merged** to develop or main |
+| Still live | The 4K hang (likely C1, the ignored fence timeout) and the 60-frame hitch (H1): found, not fixed; step 0 waits on the creator's go |
+| Risks | The `Unity/` mailbox isn't backed up (ignored by git); claims are on trust; the 1-minute crons cost tokens while idle; the sync's rename undo needs a look at flagged lines; Forgejo sign-ins expire |
+| Waiting on the creator | Step 0's go; the 30 fps machine; @law switches at every level; how sides show in multiplayer; the compiler (C# 5) |
+
+---
+
+## Before: 2026-11-08
 
 > "go ahead and wrap up finish doc checks write Now .md showing whre we are , just minor bugs to find and pin point but its working rather well"
 
