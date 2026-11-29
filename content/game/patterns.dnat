@@ -611,3 +611,21 @@ name: Crown of colour
 real: yes
 stage: by its life
 says: bright only on the head
+
+@pattern fin-flags
+name: Fin flags
+real: yes
+stage: by its life
+says: coloured fins raised as signals
+
+@pattern belly-spots
+name: Belly spots
+real: yes
+stage: by its life
+says: spots only on the underside
+
+@pattern tail-tip
+name: Tail tip
+real: yes
+stage: by its life
+says: a bright tip on the tail to follow
