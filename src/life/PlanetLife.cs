@@ -188,7 +188,7 @@ namespace DnaAnd.Sim
         public void Step(double years)
         {
             if (Sparks == 0) { Years += years; return; }
-            Years += years;
+            Years += years; _drifted.Clear();
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -391,20 +391,48 @@ namespace DnaAnd.Sim
             }
         }
 
+        /// <summary>The machine goals and wants (content/game/machine-goals.dnat), in content order, with how hostile to life each is
+        /// (its group's: guarding life 0, serving 0.1, its own 0.5, against life 1). Loaded once by the game; empty, kinds hold no named goal.</summary>
+        public static string[] MachineGoals = new string[0];
+        public static double[] MachineGoalHostility = new double[0];
+        public static void LoadMachineGoals(ContentLibrary content)
+        {
+            var ids = new List<string>(); var hs = new List<double>(); double h;
+            foreach (var e in content.OfKind("machine-goals.dnat", "machine-goal"))
+                if (double.TryParse(e.Get("hostility", ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out h)) { ids.Add(e.Id); hs.Add(h); }
+            MachineGoals = ids.ToArray(); MachineGoalHostility = hs.ToArray();
+        }
+
+        // the goal a machine mind holds most: one of those whose hostility is nearest its own, the same one while it stays among them
+        private int GoalFor(Genome g)
+        {
+            if (MachineGoals.Length == 0) return 0;
+            double best = double.MaxValue; foreach (double h in MachineGoalHostility) best = Math.Min(best, Math.Abs(h - g.Hostile));
+            if (g.Goal > 0 && g.Goal <= MachineGoals.Length && Math.Abs(MachineGoalHostility[g.Goal - 1] - g.Hostile) <= best + 1e-9) return g.Goal;
+            var near = new List<int>(); for (int k = 0; k < MachineGoals.Length; k++) if (Math.Abs(MachineGoalHostility[k] - g.Hostile) <= best + 1e-9) near.Add(k);
+            return near[_rng.Below(near.Count)] + 1;
+        }
+
         /// <summary>How much synthetic life there is on the planet (crowds of machines), apart from life's own count.</summary>
         public double Machines { get; private set; }
 
         // a machine kind's step: it grows on matter and power, not food (space is its home, so it spreads anywhere); every life it
         // kills is murder, which feeds no god; its one goal weight drifts toward its makers' intent while they live, toward its own
         // (rising hostility) once they are gone and it is orphaned (docs/SYNTHETIC-MODEL.md 2, 3, 6)
+        private readonly HashSet<int> _drifted = new HashSet<int>();
         private void StepMachine(Species sp, int i, Dictionary<int, double> cell, double years, List<KeyValuePair<int, KeyValuePair<int, double>>> add)
         {
             double kyr = years / 1000.0; var g = sp.G;
+            if (_drifted.Add(sp.Id))                                       // (its mind drifts once a step, however many regions it holds)
+            {
             bool linked = All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1;
             if (!linked && g.Orphan == 0) { g.Orphan = 1; if (Events != null) Events.Emit(EventTick, "synthetic.orphaned", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
             double toward = linked ? 0.1 : 1.0, rate = linked ? 0.01 : 0.03;
             g.Hostile = (float)(toward + (g.Hostile - toward) * Math.Exp(-rate * kyr));
+            int goal = GoalFor(g);
+            if (goal != g.Goal) { g.Goal = goal; if (Events != null && goal > 0) Events.Emit(EventTick, "synthetic.goal", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(MachineGoals[goal - 1])); }
             sp.G = g;
+            }
             double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, 0.1 * kyr)));
             cell[sp.Id] = n;
             double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * kyr * Math.Min(1, n / 10));
