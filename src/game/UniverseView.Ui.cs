@@ -149,6 +149,7 @@ namespace DnaAnd.Shell
                 sy += 32;
             }
             LoadLayout();
+            BuildJournal(0);                                                   // (again, with the layout's filter)
             RebuildBar();
             foreach (var bar in _bars) bar.Moved = SaveLayout;
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
@@ -157,11 +158,14 @@ namespace DnaAnd.Shell
 
         // the journal's page: groups in content order, a page of powers at a time, turned by the wheel over it
         private int _journalFrom;
+        private bool _showLocked = true;                                       // the journal's filter: powers not yet open shown (dim) or hidden
         private void BuildJournal(int from)
         {
             foreach (var c in new List<Widget>(_journal.Children)) _journal.Remove(c);
             _journalFrom = Math.Max(0, Math.Min(from, Math.Max(0, Game.Powers.All.Count - 1)));
             float y = 34; string group = null; int shown = 0;
+            var filter = _journal.Add(new GodLine { Source = () => (_showLocked ? "[x]" : "[ ]") + " show powers not yet open", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
+            filter.Clicked = w => { _showLocked = !_showLocked; BuildJournal(0); SaveLayout(); }; y += 26;
             if (_journalFrom == 0)
             {
                 _journal.Add(new GodLine { Source = () => "Hand tools", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
@@ -172,6 +176,7 @@ namespace DnaAnd.Shell
                 var p = Game.Powers.All[i]; string g = GroupOf(p.Id);
                 if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
                 var pid = p.Id; bool open = p.UnlocksAtStage <= Game.StageReached;
+                if (!open && !_showLocked) continue;
                 var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
                 line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(pid); y += 26; shown++;
             }
@@ -274,6 +279,7 @@ namespace DnaAnd.Shell
                 var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki }; all.AddRange(_bars);
                 foreach (var w in all)
                     lines.Add("panel " + w.Id + " " + w.OffsetX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + w.OffsetY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+                lines.Add("journal-locked " + (_showLocked ? 1 : 0));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
             }
@@ -297,6 +303,7 @@ namespace DnaAnd.Shell
                         w.Visible = f[4] != "0";
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
+                    else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
                     else if (f.Length >= 2 && (f[0] == "bar" || f[0] == "bar2" || f[0] == "bar3"))
                     {
                         int b = f[0] == "bar" ? 0 : f[0] == "bar2" ? 1 : 2;
