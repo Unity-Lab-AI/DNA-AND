@@ -18,7 +18,7 @@ namespace DnaAnd.Shell
         private static readonly bool FrontDoor = Environment.GetCommandLineArgs().Contains("--front") || Showcase || !Environment.GetCommandLineArgs().Any(a => Array.IndexOf(SkipFront, a) >= 0);
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
-        private static bool _goIn; private string _seedShown; private bool _seedTyping, _showEntered; private GodPanel _landing, _pause, _loadList; private string _frontNote;
+        private static bool _goIn; private string _seedShown; private bool _seedTyping; private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
         private void AddFront()
@@ -59,7 +59,7 @@ namespace DnaAnd.Shell
 
             Ui.Add(new GodTicker { Tick = () => { if (_landing.Visible || _pause.Visible) foreach (var w in _inPlay) if (w.Visible && (_landing.Visible || w == _menu)) w.Visible = false; } });   // (nothing of play shows over the landing page, whatever a saved layout says)
             if (Showcase) Ui.Add(new GodTicker { Tick = DirectShowcase });
-            if (_goIn) { _goIn = false; Enter(); } else if (FrontDoor) ShowLanding();
+            if (_goIn) { _goIn = false; Enter(); if (Showcase) { ShowClock.Restart(); StartTour("grand-tour"); } } else if (FrontDoor) ShowLanding();
         }
 
         // Esc in play: the pause menu opens (or closes); on the landing page Esc does nothing (Quit is there to leave)
@@ -78,12 +78,12 @@ namespace DnaAnd.Shell
             double t = _showcase.Elapsed.TotalSeconds; if (Loading) { _showcase.Restart(); return; }
             if (!_showEntered)
             {
-                string seed = World.Seed.ToString();
+                string seed = ShowSeed.ToString();
                 if (t < 3) { _seedShown = ""; _seedTyping = true; }
                 else if (t < 3 + seed.Length * 0.18) _seedShown = seed.Substring(0, (int)((t - 3) / 0.18));
                 else { _seedShown = seed; _seedTyping = false; }
                 var nw = _landing.Children.OfType<GodLine>().FirstOrDefault(l => l.Id == "landing.new"); if (nw != null) nw.Lit = t > 3 + seed.Length * 0.18 + 1.5;
-                if (t > 3 + seed.Length * 0.18 + 3) { _showEntered = true; Enter(); ShowClock.Restart(); StartTour("grand-tour"); }
+                if (t > 3 + seed.Length * 0.18 + 3) { _showEntered = true; _goIn = true; NewUniverse(ShowSeed); }   // (a new universe from the typed seed: the program makes it between frames, and the new view goes on below)
                 return;
             }
             if (!Touring && !TourPaused && !Loading) QuitRequested = true;
