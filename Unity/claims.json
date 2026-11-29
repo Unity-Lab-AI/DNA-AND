@@ -28,5 +28,29 @@
     "by": "universe",
     "why": "#0140 (1) the fix: doubles only at the finest zoom",
     "at": "2026-11-29T15:21:07Z"
+  },
+  {
+    "path": "src/gen/iconfont.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/render/ui2d.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/platform/widgets.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
+  },
+  {
+    "path": "src/shell/universeview.cs",
+    "by": "universe",
+    "why": "#0148 first piece: 2D layer, font, text widget",
+    "at": "2026-11-29T15:28:45Z"
   }
 ]

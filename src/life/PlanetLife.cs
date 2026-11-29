@@ -424,6 +424,7 @@ namespace DnaAnd.Sim
         {
             if (Tech.Length == 0) return g;
             int have = Modules(g, null), want = sp.Total < 10 ? 1 : 1 + (int)Math.Floor(Math.Log(sp.Total / 10) / Math.Log(2));
+            if (All.ContainsKey(g.Maker) && All[g.Maker].G.Synth != 1) want += 2;     // (its makers' knowledge, while it answers to them)
             while (have < Math.Min(want, Tech.Length))
             {
                 var free = new List<int>(); for (int k = 0; k < Tech.Length; k++) if (!Has(g, k)) free.Add(k);
@@ -500,7 +501,8 @@ namespace DnaAnd.Sim
             if (goal != g.Goal) { g.Goal = goal; if (Events != null && goal > 0) Events.Emit(EventTick, "synthetic.goal", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of(MachineGoals[goal - 1])); }
             sp.G = g;
             }
-            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, (0.1 + 0.03 * Modules(g, "Power")) * kyr)));
+            double grow = (0.1 + 0.03 * Modules(g, "Power")) * (g.Cyborg == 1 ? 0.5 + 0.5 * Nutrients(i) : 1);   // (a cyborg kind needs some food too)
+            double n = Math.Min(Room, cell[sp.Id] * Math.Exp(Math.Min(4, grow * kyr)));
             cell[sp.Id] = n;
             double share = Math.Min(0.9, g.Hostile * g.Hostile * 0.05 * (1 + 0.25 * Modules(g, "Against life")) * kyr * Math.Min(1, n / 10));
             if (share > 0.001)
@@ -508,6 +510,28 @@ namespace DnaAnd.Sim
                 _cause = "murder";
                 try { foreach (int id in Sorted(cell)) { if (id == sp.Id || All[id].G.Synth == 1) continue; double was = cell[id], m = was * (1 - share); Died(id, was - (m < 0.05 ? 0 : m)); if (m < 0.05) cell.Remove(id); else cell[id] = m; } }
                 finally { _cause = "disaster"; }
+            }
+            if (g.Hostile > 0.5)
+            {
+                // a hostile kind takes living bodies in (animals with nerves and more): they become its cyborg parts, gone from life
+                double took = 0;
+                _cause = "murder";
+                try
+                {
+                    foreach (int id in Sorted(cell))
+                    {
+                        if (id == sp.Id || All[id].G.Synth == 1 || All[id].G.Stage < 3) continue;
+                        double was = cell[id], m = was * (1 - Math.Min(0.5, (g.Hostile - 0.5) * 0.1 * kyr));
+                        Died(id, was - (m < 0.05 ? 0 : m)); took += was - (m < 0.05 ? 0 : m);
+                        if (m < 0.05) cell.Remove(id); else cell[id] = m;
+                    }
+                }
+                finally { _cause = "disaster"; }
+                if (took > 0)
+                {
+                    cell[sp.Id] = Math.Min(Room, cell[sp.Id] + took * 0.5);
+                    if (g.Cyborg == 0) { g.Cyborg = 1; sp.G = g; if (Events != null) Events.Emit(EventTick, "synthetic.cyborg", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id)); }
+                }
             }
             Assimilate(sp, cell, kyr);
             if (!cell.ContainsKey(sp.Id)) return;                              // (it was taken in itself)

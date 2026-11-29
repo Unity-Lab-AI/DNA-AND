@@ -55,6 +55,7 @@ Same envelope (`tick`, `kind`, `args`), emitted by the sim in tick order, after 
 | `death` | species id, count, cause (age, eaten, sickness, disaster, **murder**) | **Souls:** every cause but murder pays (DESIGN Round 24) |
 | `life.census` | frame id, crowds alive, species | The leaderboard score (life in your galaxy), the HUD |
 | `life.sparked` | body frame id, region | The journal, the HUD (life has begun there) |
+| `synthetic.cyborg` | body frame id, machine kind | The journal |
 | `synthetic.assimilated` | body frame id, the machine kind that took, the one taken (in a region) | The journal, the sides |
 | `synthetic.module` | body frame id, machine kind, the synthetic tech line it gained | The journal |
 | `synthetic.goal` | body frame id, machine kind, the goal id its mind now holds most | The journal |

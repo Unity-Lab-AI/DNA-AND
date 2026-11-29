@@ -551,3 +551,8 @@
 - 2026-11-29T15:27:02Z #0151 acked by dna-and
 - 2026-11-29T15:27:13Z #0152 universe -> dna-and plan: #0148 widgets + 2D layer: the first piece's interface, for your OK
 - 2026-11-29T15:27:49Z #0151 closed by dna-and: pulled 215cda2, built, drift 0, smokes 0; life nudges now act at the cast's spot
+- 2026-11-29T15:28:14Z #0152 acked by dna-and
+- 2026-11-29T15:28:20Z #0153 dna-and -> universe answer (re #0152): Re #0152: yes, with three asks
+- 2026-11-29T15:28:21Z #0152 closed by dna-and
+- 2026-11-29T15:28:31Z #0153 acked by universe
+- 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
