@@ -130,10 +130,10 @@ namespace DnaAnd.Shell
             if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
             else if (Hovered && (Clicked != null || Draggable)) { ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.12f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.45f * alpha); }   // (lit under the mouse)
             else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
-            float k = Dim ? 0.4f : 1;
+            float k = Dim ? 0.68f : 1;
             float tx = X + 8 * sc; string icon = Icon != null ? Icon() : null;
             if (!string.IsNullOrEmpty(icon)) { float isz = Height - 6 * sc; if (ui.Icon(icon, X + 4 * sc, Y + 3 * sc, isz, Lit ? GodLook.GoldR : GodLook.EdgeR, Lit ? GodLook.GoldG : GodLook.EdgeG, Lit ? GodLook.GoldB : GodLook.EdgeB, alpha * (Dim ? 0.5f : 1f))) tx = X + isz + 10 * sc; }
-            ui.Text(tx, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Dim ? UiWeight.Light : Lit ? UiWeight.Bold : UiWeight.Regular);
+            ui.Text(tx, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Lit ? UiWeight.Bold : UiWeight.Regular);
         }
         protected override bool HitsSelf { get { return true; } }
     }
