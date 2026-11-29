@@ -3,6 +3,7 @@ Updated: 2026-11-29
 
 ## Active (top first)
 - #0063 S1 piece 7b (OK'd): one WorldState in Main with Engine.Register(world) (law.set, time.rate); UniverseView takes it; DeepView/PlanetView open their frames under it; samples world-less; Window.TimeStep/GravityOn mirrors only; MatterView.Log an instance field; a new seed (line 255) = a new world at tick 0, old history and replay go with it.
+- #0065 Seed list 97, camera views and zoom levels: content/views.unt (views.dnat in DNA-AND), one @view per scale or view (universe, galaxy, system, body, ground, grain, crystal, molecule, atom, nucleus, quark; deep, planet, matter views) with name, range in metres, what it shows; then a heads-up. Low priority: after 7b or between 7b and 7c.
 - #0063 S1 piece 7c: the scene stack per DNA-AND docs/SCENES.md (IScene, SceneContext, Scenes: Push/Pop/Replace deferred, input top-down, draw bottom-up from the highest opaque); Main = world.Run then scenes.Frame; today's views become scenes; scenes send commands, never write the world.
 - #0034 The review's medium items in my code: Kepler.cs guard (no convergence/NaN guard, r=0 divides by zero); PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost).
 
