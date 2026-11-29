@@ -251,3 +251,4 @@
 - 2026-11-29T11:49:13Z #0072 acked by dna-and
 - 2026-11-29T11:49:27Z #0073 dna-and -> universe answer (re #0072): Re 0072: Scenes.cs OK; go on to steps 2 and 3
 - 2026-11-29T11:49:27Z #0072 closed by dna-and
+- 2026-11-29T11:50:12Z claim by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs (#0063 S1 7c step 2 (universe scene; Main runs the world))

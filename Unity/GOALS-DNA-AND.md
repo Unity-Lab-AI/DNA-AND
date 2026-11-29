@@ -15,7 +15,10 @@ Updated: 2026-11-29
 7. [done: docs/SYNTHETIC-MODEL.md] Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
 
 8. [done: 31 kinds, 25 goals, 14 powers, 20 tech lines] The four synthetic top-100 lists (DESIGN Round 24): seed content/game/synthetic-kinds.dnat, machine-goals.dnat, machine-powers.dnat, synthetic-tech.dnat
-9. Write the game layer's first code where it doesn't wait on S1: the souls accounting from death events, by cause (a listener on WorldEvents)
+9. [done: src/game/Souls.cs, probed] Write the game layer's first code where it doesn't wait on S1: the souls accounting from death events, by cause (a listener on WorldEvents)
+
+10. Hook Souls to the one world when 7c lands (a GameState beside WorldState: souls, saved with the world, heard from its events); then the power costs (tier x area x strength) from content/game/powers.dnat
+11. The game's first scene on the stack, after 7c: the HUD (Where, Time, Purse) per docs/UI-DESIGN.md
 
 ## Waiting
 - Unity Universe: S1 in pieces (#0044); I review core/Commands.cs and core/Events.cs before they land, and pull each piece
