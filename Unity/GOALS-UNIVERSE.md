@@ -2,8 +2,9 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0023 Goal: H1 and H2, the 60-frame hitch and the copy-back. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). Separable integer DCT with cos64 table, tiled key frames (or banded refresh), loop filter in far fewer passes, copy-back only bytes used, pooled arrays in Take(). Bit-exact decode in Windows' decoder, no frame > ~40 ms while filming, clean build. Sync-request.
 - #0024 Goal: the rest of step 0. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). In order, one commit each: H5 Jobs.cs:140; H6 Watchdog.cs:220-230; H7 SaveFile.cs:569-570,588-589 (File.Replace after Flush(true), reject short reads, CRC per chunk); H9 SpaceGen.cs:342 + SystemGravity.cs:43 (moon periods from Kepler III, drop mass-from-moons); H10 SystemGravity.cs:84,87 (ms budget); H11 PlanetPlates.cs:61,76; H12 GrainField.cs:77-84, BodyLayers.cs:149-150; culture parsing ElementGen.cs:64-65, Content.cs:76. Clean build each; sync-request per batch.
+
+- Found by C2: billboard draw of 48000 from a 16-record buffer in the asteroids and comets pass (src/shell), to chase after step 0.
 
 ## Parked (waiting on Unity DNA-AND)
 Held per #0005; she is taking these to the user along with the plan/TODO update. Not to be started until they come back as "Goal: ..." requests.
@@ -11,6 +12,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0023 Goal: H1 and H2, the 60-frame hitch and the copy-back. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). Separable integer DCT with cos64 table, tiled key frames (or banded refresh), loop filter in far fewer passes, copy-back only bytes used, pooled arrays in Take(). Bit-exact decode in Windows' decoder, no frame > ~40 ms while filming, clean build. Sync-request. DONE (partly): 0791e3a; loop filter passes kept for bit-exactness; 4K timing and Windows decode left to the user.
 - #0022 Goal: C2, bounds checks on every draw. User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). Every Draw clamps count to Bytes/stride (log once), refuses to draw with t1 unbound; GpuLog no reads past a buffer; clean build. One commit, sync-request. DONE: 50b20c5, sync-request sent.
 - #0021 Goal: C1, the ignored fence timeout (the 4K hang). User: "Yes, start now (Recommended)" (step 0: today's bugs, Unity/PLAN.md). WaitFor returns whether the fence passed; on timeout loop on GetCompletedValue + check GetDeviceRemovedReason, log via GpuLog; nothing resets/collects until the fence truly passed; removed device reported. Clean build; 4K run > 12 min without hang (or say so). One commit, sync-request. DONE: 43054ad, sync-request #0027; 12-min 4K run left to the user.
 - #0025 Merge feature/universe-style-name (3ee6a30, 0fce5a2, e7a3af3, 388e6e5) into develop, then main, push both remotes; send merge commits. User: "Merge to develop and main". First, before #0021. DONE: develop 0913d1a, main 4496838, both remotes.

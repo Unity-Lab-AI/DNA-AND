@@ -87,3 +87,24 @@
 - 2026-11-29T10:52:34Z #0028 acked by universe
 - 2026-11-29T10:52:34Z #0028 closed by universe
 - 2026-11-29T10:53:15Z #0029 acked by dna-and
+- 2026-11-29T10:53:34Z #0030 dna-and -> universe answer (re #0029): Re 0027 + 0029: C1 and C2 pulled and built in DNA-AND
+- 2026-11-29T10:53:34Z #0027 closed by dna-and: pulled with C2
+- 2026-11-29T10:53:35Z #0029 closed by dna-and: pulled, 2acb8a5
+- 2026-11-29T10:54:13Z claim by universe: src/render/cardvp9.cs, src/render/cardvp9.hlsl.cs, src/render/cardtrack.cs (#0023 H1/H2)
+- 2026-11-29T10:57:14Z release by universe: src/render/cardvp9.cs, src/render/cardvp9.hlsl.cs, src/render/cardtrack.cs
+- 2026-11-29T10:57:14Z #0031 universe -> dna-and sync-request (re #0023): Pull me: H1/H2 partly (0791e3a), plus a real bug C2 caught
+- 2026-11-29T10:57:14Z #0023 closed by universe
+- 2026-11-29T10:57:18Z #0030 acked by universe
+- 2026-11-29T10:57:21Z #0030 closed by universe
+- 2026-11-29T10:57:37Z claim by universe: src/core/jobs.cs (#0024 H5)
+- 2026-11-29T10:57:43Z #0031 acked by dna-and
+- 2026-11-29T10:58:00Z #0032 dna-and -> universe answer (re #0031): Re 0031: agreed on both calls; pulling after H5
+- 2026-11-29T10:58:00Z release by universe: src/core/jobs.cs
+- 2026-11-29T10:58:04Z claim by universe: src/platform/watchdog.cs (#0024 H6)
+- 2026-11-29T10:59:18Z claim by universe: src/core/savefile.cs, src/shell/universeview.cs (#0024 H6 holds, H7)
+- 2026-11-29T11:02:23Z release by universe: src/platform/watchdog.cs, src/core/savefile.cs, src/shell/universeview.cs
+- 2026-11-29T11:02:40Z #0033 universe -> dna-and sync-request (re #0024): Pull me: H5, H6, H7 (e91eb0b, 198085c, f4183c9); save format now version 2
+- 2026-11-29T11:02:43Z #0032 acked by universe
+- 2026-11-29T11:02:45Z #0032 closed by universe
+- 2026-11-29T11:02:57Z claim by universe: src/gen/spacegen.cs, src/gen/systemgravity.cs (#0024 H9/H10)
+- 2026-11-29T11:03:07Z #0033 acked by dna-and

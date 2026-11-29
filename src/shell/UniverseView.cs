@@ -92,6 +92,8 @@ namespace DnaAnd.Shell
 
         public UniverseView(Gpu gpu, BillboardPipeline pipe, MeshPipes meshes, ContentLibrary content, ulong seed)
         {
+            using (DnaAnd.Platform.Watchdog.Hold())   // (making the universe can take longer than a stall: the watchdog waits)
+            {
             _meshes = meshes; _gpu = gpu; _hud = new ScaleHud(gpu.Device); _matter = new MatterView(gpu, pipe, content); MatterView.Log = ZoomLog; _dots = new BillboardDrawer(gpu.CommandList, pipe); _content = content; Physics.Load(content); NebulaGas.Load(content);   // (the laws of nature, content/physics.dnat)
             var types = new List<string>(); var names = new List<string>();
             foreach (var e in content.OfKind("galaxies.dnat", "galaxy")) { types.Add(e.Id); names.Add(e.Name); }
@@ -133,6 +135,7 @@ namespace DnaAnd.Shell
             // start out among the galaxies, looking at the first one
             _ox = 30; _oy = 14; _oz = 22;
             LookAt(0, 0, 0);
+            }
         }
 
         // ── the tour's reach: the places it went to against every galaxy, star, world and moon there is ──
