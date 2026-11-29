@@ -10,8 +10,8 @@ Updated: 2026-11-29
 2. [sent #0035, awaiting her answer; fold in her changes when it comes] The command and event contract (the seam the game plugs into, step 1): write `docs/COMMANDS-AND-EVENTS.md`. Every command input, UI, powers and remote players send; every event the sim emits; how powers affect and never control ("you can effect life with your powers i just meant u cant tell them what to do"); exact replay; relativistic local time. Send it to Unity Universe as a `plan` for her side
 3. [done: docs/UI-DESIGN.md] The UI system design (R24): write `docs/UI-DESIGN.md`. Widgets, hotbars, the journal you drag powers out of, toggles, transparency, templates, saved layouts ("fully customizable and moiveabr hotbars and tool bars ... saves of layouts"); what lives in src/platform (shared) and what's the game's
 4. [done: docs/LIFE-MODEL.md; the src/sim move awaits her OK, #0037] The genome and life model design (R7, R8): write `docs/LIFE-MODEL.md`. Genes, alleles, two-parent breeding, viruses, individuals beside populations, mini AIs (individual to galactic), species store, lineage kept, all on the world state and fixed tick
-5. Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
-6. Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
+5. [blocked on her answer to #0037: the code is in her src/sim] Life's content: move life's traits, kingdoms, stages and body plans from code into content files (`content/life/`), so the generators draw on the top-100 lists
+6. [in progress: 63 ages and 82 endings done, in content/game; next the other game lists 64-81, 83-100] Seed the top-100 lists: the 30 not seeded and the 45 partly seeded (`docs/LISTS.md`), plus the 4 synthetic-life lists
 7. Synthetic life's model (R22) on top of 4: kinds, goals and wants, assimilation, orphans
 
 ## Waiting
