@@ -86,3 +86,143 @@ says: the week's chosen shared genome (docs/wiki/leaderboard-and-genebank.md)
 name: Top player's genome
 says: a genome from a top player's galaxy
 
+# ── More: By what it survived ──
+
+@genebank mass-extinction-survivor
+name: Mass-extinction survivor
+real: no
+group: By what it survived
+says: a line that came through a great dying
+
+@genebank ice-age-genome
+name: Ice-age genome
+real: no
+group: By what it survived
+says: life shaped by a frozen world
+
+@genebank hothouse-genome
+name: Hothouse genome
+real: no
+group: By what it survived
+says: life shaped by a hot, wet world
+
+@genebank impact-survivor
+name: Impact survivor
+real: no
+group: By what it survived
+says: life that lived through a great impact
+
+@genebank supernova-scarred
+name: Supernova-scarred
+real: no
+group: By what it survived
+says: life from a world a supernova touched
+
+# ── More: By what it does ──
+
+@genebank light-eater
+name: Light-eater
+real: no
+group: By what it does
+says: it lives on light
+
+@genebank grazer
+name: Grazer
+real: no
+group: By what it does
+says: it eats what grows
+
+@genebank hunter
+name: Hunter
+real: no
+group: By what it does
+says: it hunts
+
+@genebank poisoner
+name: Poisoner
+real: no
+group: By what it does
+says: it makes toxins
+
+@genebank swarm-former
+name: Swarm former
+real: no
+group: By what it does
+says: its kind moves as a crowd
+
+@genebank hive-genome
+name: Hive genome
+real: no
+group: By what it does
+says: a hive's shared code
+
+@genebank flyer
+name: Flyer
+real: no
+group: By what it does
+says: it flies
+
+@genebank burrower
+name: Burrower
+real: no
+group: By what it does
+says: it lives underground
+
+# ── More: By where it came from ──
+
+@genebank meteorite-seed
+name: Meteorite seed
+real: no
+group: By where it came from
+says: arrived on a falling rock
+
+@genebank ice-moon-genome
+name: Ice-moon genome
+real: no
+group: By where it came from
+says: from under the ice of a moon
+
+@genebank ocean-world-genome
+name: Ocean-world genome
+real: no
+group: By where it came from
+says: from a world of only water
+
+@genebank desert-world-genome
+name: Desert-world genome
+real: no
+group: By where it came from
+says: from a dry world
+
+@genebank twin-sun-genome
+name: Twin-sun genome
+real: no
+group: By where it came from
+says: from a world with two suns
+
+# ── More: Rare ──
+
+@genebank living-fossil
+name: Living fossil
+real: no
+group: Rare
+says: a line almost unchanged for ages
+
+@genebank hybrid
+name: Hybrid
+real: no
+group: Rare
+says: two species joined
+
+@genebank first-of-its-stage
+name: First of its stage
+real: no
+group: Rare
+says: the first line to reach a new stage on its world
+
+@genebank last-of-its-kind
+name: Last of its kind
+real: no
+group: Rare
+says: the final genome of a species that died out
+
