@@ -56,6 +56,7 @@ namespace DnaAnd.Sim
                 double lived = world.Lived - l.Stepped;
                 if (lived <= 0) continue;
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
+                l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }
         }
 

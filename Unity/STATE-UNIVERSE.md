@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T15:04:18Z
+Updated: 2026-11-29T15:10:30Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -75,3 +75,5 @@ Heads-up for dna-and: none
 - 2026-11-29T14:01Z: #0137 done 824e19f on feature/galaxy-falloff (exponential discs, flaring thickness, 2-8 arms). No active goals. No claims.
 
 - 2026-11-29T15:04Z: #0140 (1): hang reproduced at 4K (--native) on the grain face (300 to 1.7 micrometres), with or without recording, intermittent. Ruled out: octave cost (6 octaves still hung) and grain overdraw (early-depth variant still hung; reverted, it broke the look). Logging committed on feature/4k-hang. Next: catch the hung frame draw list (needs full-screen runs; waiting for the user's OK).
+
+- 2026-11-29T15:10Z: #0140 (2) done (f89076f). #0140 (1) Waiting on the user's OK for full-screen runs. Active now empty: told dna-and.

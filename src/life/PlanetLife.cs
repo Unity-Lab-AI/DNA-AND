@@ -120,7 +120,7 @@ namespace DnaAnd.Sim
         {
             int i = RegionAt(x, y, z);
             // no spot is too dry or too cold for every kind of life: the first cells take the chemistry the spot allows (DESIGN 776)
-            var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)_warm[i],
+            var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)WarmthAt(i),
                 Surface = _rng.Below(64), Shape = 0, R = _rng.Range(0.3f, 1f), G = _rng.Range(0.3f, 1f), B = _rng.Range(0.3f, 1f) };
             int id = _nextId++;
             All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years });
@@ -164,12 +164,16 @@ namespace DnaAnd.Sim
             return Nutrients(i);
         }
 
+        // a region's warmth as life feels it: from its weather when the world has weather, otherwise from its ground; the first cells
+        // are born suited to it and are judged by it
+        private double WarmthAt(int i) { return Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0; }
+
         private double Fit(Genome g, int i, Web w)
         {
             // other chemistries take the region's crowding as carbon life does, from their own nutrients
             if (g.Chem != 0) { double own = Nutrients(i); w.Nutrients = own > 0 ? w.Nutrients / own * ChemNutrients(i, g.Chem) : ChemNutrients(i, g.Chem); }
-            double warmth = Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0;   // the region's own temperature, from the weather
-            double heat = 1 - Math.Abs(warmth - g.Warm) * 2.2;
+            double warmth = WarmthAt(i);
+            double heat = 1 - Math.Abs(warmth - g.Warm) * 1.2;   // (life bears about 33 C either side of what suits it best: its climate may change under it)
             // food: light and nutrients for plant-like life, plant-like life for grazers, other animals for hunters
             double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey;
             double wet = Weather != null && _wet[i] < 0.6 ? Math.Min(1, _wet[i] * Weather.Rain[i]) : _wet[i];   // on land, rain decides how wet it is

@@ -526,3 +526,11 @@
 - 2026-11-29T15:06:29Z #0143 acked by universe
 - 2026-11-29T15:07:14Z #0144 universe -> dna-and plan: #0140 (2): removing the separate views, plan (touches Program.cs and your --visit check)
 - 2026-11-29T15:07:29Z claim by universe: content/tours/visit.unt (#0140 (2) the visit test in the one world)
+- 2026-11-29T15:08:07Z #0144 acked by dna-and
+- 2026-11-29T15:08:17Z #0145 dna-and -> universe answer (re #0144): Re #0144: go ahead; PlanetView stays for now
+- 2026-11-29T15:08:18Z #0144 closed by dna-and
+- 2026-11-29T15:08:33Z #0145 acked by universe
+- 2026-11-29T15:08:56Z claim by universe: src/shell/galaxiesview.cs (#0140 (2) step 1 the journey to the one world)
+- 2026-11-29T15:10:30Z release by universe: content/tours/visit.unt, src/shell/galaxiesview.cs
+- 2026-11-29T15:10:30Z #0146 universe -> dna-and done: #0140 (2) separate views: GalaxiesView gone, the visit in the world (f89076f)
+- 2026-11-29T15:10:42Z #0147 universe -> dna-and note: Correction: GalaxiesView removal is f89076f + cb3bc20
