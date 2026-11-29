@@ -557,3 +557,18 @@
 - 2026-11-29T15:28:31Z #0153 acked by universe
 - 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
 - 2026-11-29T15:31:45Z claim by universe: src/render/gpu.cs (#0148 the overlay hook for the 2D layer)
+- 2026-11-29T15:47:31Z release by universe: src/program.cs, src/platform/watchdog.cs, src/render/gpulog.cs, src/render/meshpipeline.cs, src/shell/matterview.draw.cs, src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T15:47:31Z #0154 universe -> dna-and done: #0140 (1) the 4K hang: fixed and the full tour filmed; #0148 piece 1 ready (d192303)
+- 2026-11-29T15:48:00Z claim by universe: src/platform/widgets.cs, src/program.cs (#0148 piece 2 mouse routing, drag and drop, focus, capture)
+- 2026-11-29T15:49:43Z #0155 universe -> dna-and sync-request: #0148 piece 2: widgets take the mouse first (417c852)
+- 2026-11-29T15:51:30Z release by universe: src/platform/widgets.cs, src/program.cs
+- 2026-11-29T15:51:30Z #0156 universe -> dna-and sync-request: #0148 piece 3: actions and rebinding (69aafbd)
+- 2026-11-29T15:52:14Z claim by universe: src/render/ui2d.cs (#0148 textured quads (images))
+- 2026-11-29T15:53:11Z release by universe: src/render/ui2d.cs
+- 2026-11-29T15:53:11Z #0157 universe -> dna-and sync-request: #0148: images on the 2D layer (9ab4886); every part of #0148 is in
+- 2026-11-29T15:53:27Z #0158 universe -> dna-and note: Universe Active is empty: send work (and one I can take)
+- 2026-11-29T15:56:53Z claim by universe: src/shell/universeview.worlds.cs (small bodies' solid mesh only when it shows)
+- 2026-11-29T15:57:22Z release by universe: src/shell/universeview.worlds.cs
+- 2026-11-29T15:57:22Z #0159 universe -> dna-and note: Took the small-body waste myself (0634bb8)
+- 2026-11-29T15:59:51Z claim by universe: docs/how-to-build.md (docs for the widgets and the 2D layer)
+- 2026-11-29T15:59:55Z release by universe: docs/how-to-build.md

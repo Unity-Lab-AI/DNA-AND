@@ -18,11 +18,11 @@ namespace DnaAnd.Game
 
     internal sealed class Powers
     {
-        /// <summary>The souls one tier costs at the smallest area and strength, in millionths. A starting value, to be balanced
-        /// (as DESIGN 132's rates are): T1 at the smallest costs one soul.</summary>
-        public const long PerTier = Souls.PerSoul;
-        /// <summary>Area and strength are steps 1 to 10 (the power's own slider): cost grows with each, so a T50 power over a wide area
-        /// at full strength costs 50 x 10 x 10 = 5,000 souls.</summary>
+        /// <summary>An incremental climb (DESIGN 778, "its all scaled for game play incrimental build to billions and trilliosn of
+        /// itelligent beings"): a tier-1 power at the smallest costs one soul, and each tier costs about 32% more than the one before,
+        /// so tier 100 costs a trillion souls (10 to the 12th), before area and strength.</summary>
+        public static long TierCost(int tier) { return (long)Math.Round(Math.Pow(10, (Math.Max(1, Math.Min(100, tier)) - 1) * 12.0 / 99.0)) * Souls.PerSoul; }
+        /// <summary>Area and strength are steps 1 to 10 (the power's own slider): cost grows with each, up to a hundred times its tier's.</summary>
         public const int MaxStep = 10;
         private readonly Dictionary<string, Power> _byId = new Dictionary<string, Power>(StringComparer.Ordinal);
         public readonly List<Power> All = new List<Power>();
@@ -41,12 +41,12 @@ namespace DnaAnd.Game
 
         public Power Get(string id) { Power p; return id != null && _byId.TryGetValue(id, out p) ? p : null; }
 
-        /// <summary>What a power costs: tier x area x strength x PerTier, in millionths of a soul. -1: no such power or a step out of range.</summary>
+        /// <summary>What a power costs, in souls: its tier's cost x area x strength. -1: no such power or a step out of range.</summary>
         public long Cost(string id, int area, int strength)
         {
             var p = Get(id);
             if (p == null || area < 1 || area > MaxStep || strength < 1 || strength > MaxStep) return -1;
-            return p.Tier * (long)area * strength * PerTier;
+            return TierCost(p.Tier) * area * strength;
         }
 
         /// <summary>Why a power can't be used now, or null if it can: unknown, not yet unlocked, or too dear. Never "wait": no timers.</summary>

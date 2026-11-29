@@ -25,7 +25,7 @@ namespace DnaAnd.Game
                     chunks.Add(c);
                 }
             var ms = new MemoryStream(); var o = new BinaryWriter(ms); game.Write(o); o.Flush();
-            chunks.Add(new Chunk { Name = "GAME", Version = 4, Data = ms.ToArray() });
+            chunks.Add(new Chunk { Name = "GAME", Version = 5, Data = ms.ToArray() });
             SaveFile.Write(path, chunks);
         }
 
@@ -58,7 +58,7 @@ namespace DnaAnd.Game
             loaded.Game = new GameState(loaded.World, content, log);
             if (gam != null)
             {
-                if (gam.Version > 4) throw new InvalidDataException("this save's game is from a newer program (game version " + gam.Version + ")");
+                if (gam.Version > 5) throw new InvalidDataException("this save's game is from a newer program (game version " + gam.Version + ")");
                 loaded.Game.Read(new BinaryReader(new MemoryStream(gam.Data)));
             }
             return loaded;

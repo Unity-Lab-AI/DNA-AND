@@ -12,21 +12,22 @@ namespace DnaAnd.Game
 {
     internal sealed class Souls
     {
-        /// <summary>Millionths of a soul, so a god's purse is exact.</summary>
-        public const long PerSoul = 1000000;
+        /// <summary>Whole souls: the game is incremental, building to billions and trillions of thinking beings (DESIGN 778), so a purse
+        /// counts souls one by one, up to nine quintillion, exactly.</summary>
+        public const long PerSoul = 1;
 
-        // what one death pays, by its cause, in millionths: natural death pays, murder pays nothing (DESIGN Round 24).
+        // what one death pays, by its cause, in souls: natural death pays, murder pays nothing (DESIGN Round 24).
         // Starting values, to be balanced (as DESIGN 132's are).
         private static readonly Dictionary<string, long> PayFor = new Dictionary<string, long>(StringComparer.Ordinal)
         {
-            { "age", 1000000 },        // a quiet soul at the end
-            { "eaten", 1000000 },      // the food chain: prey and predator alike
-            { "sickness", 1000000 },
-            { "starvation", 1000000 },
-            { "disaster", 1000000 },   // natural, or set off by a god: still natural death
-            { "reaped", 1000000 },     // reaped by the god's own hand
-            { "murder", 0 },
-            { "held-by-machines", 0 }, // a world synthetic life holds gives off no souls (docs/SYNTHETIC-MODEL.md 6)           // a thinking killer feeds no god
+            { "age", 1 },        // a quiet soul at the end
+            { "eaten", 1 },      // the food chain: prey and predator alike
+            { "sickness", 1 },
+            { "starvation", 1 },
+            { "disaster", 1 },   // natural, or set off by a god: still natural death
+            { "reaped", 1 },     // reaped by the god's own hand
+            { "murder", 0 },           // a thinking killer feeds no god
+            { "held-by-machines", 0 }, // a world synthetic life holds gives off no souls (docs/SYNTHETIC-MODEL.md 6)
         };
 
         /// <summary>The god's purse, in millionths.</summary>
@@ -67,6 +68,8 @@ namespace DnaAnd.Game
         }
 
         public void Write(BinaryWriter o) { o.Write(Purse); o.Write(Harvested); o.Write(Unpaid); }
+        /// <summary>A save from before whole souls (GAME v4 and older) counted millionths: brought to whole souls.</summary>
+        public void FromMillionths() { Purse /= 1000000; Harvested /= 1000000; }
         public void Read(BinaryReader r) { Purse = r.ReadInt64(); Harvested = r.ReadInt64(); Unpaid = r.ReadInt64(); }
     }
 }

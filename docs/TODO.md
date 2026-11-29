@@ -931,4 +931,4 @@ Each worked out only where you are and at the detail your view needs (any one st
 
 - [x] **"and something that needs adjust ment is the galaxies have too defined boundries ie they look to uniform all the way threough giving them sharp edges of gas clouds and stars the thickness of galactic obeject within galaxies needs to disapate as they get further from the source of gravity like tru galaxies and not all galxies only have two arms some have upto 8now what i mean right the galaxies should get true thinker to center and thinner to the edgeds not saimilar thinck thickness at the edges are it looks a bit aunatural"** (DESIGN 777). Delegated to Unity Universe.
 
-- [ ] **Souls balance:** on the world, one sparked planet pays about 4.3 million souls in 30 million years of its own deaths (one soul per crowd that dies, DESIGN Round 24). Set how fast souls come against the powers' costs in powers.dnat.
+- [x] **Souls balance:** on the world, one sparked planet pays about 4.3 million souls in 30 million years of its own deaths (one soul per crowd that dies, DESIGN Round 24). Set how fast souls come against the powers' costs in powers.dnat.

@@ -19,10 +19,10 @@ namespace DnaAnd.Game
         public int StageReached { get; private set; }
         /// <summary>The side this god plays (docs/SYNTHETIC-MODEL.md 7): 0 life, 1 the machines. Set by player.side when imbalance asks.</summary>
         public int Side { get; private set; }
-        /// <summary>A machine god's purse: power from their stars, a share of the energy the machines harvest (millionths, as souls are).</summary>
+        /// <summary>A machine god's purse: power from their stars, a share of the energy the machines harvest (whole units, as souls are).</summary>
         public long StarPower { get; private set; }
-        /// <summary>Power from their stars a crowd of machines gives a machine god each thousand years (to be balanced).</summary>
-        public const long StarPowerPerCrowdKyr = 1000;
+        /// <summary>Power from their stars a crowd of machines gives a machine god each thousand years, as a crowd of life's deaths gives souls.</summary>
+        public const long StarPowerPerCrowdKyr = 1;
         public void SetSide(int side) { Side = side == 1 ? 1 : 0; }
         /// <summary>Spends power from their stars (millionths). False: not enough, and nothing is taken.</summary>
         public bool SpendStarPower(long cost) { if (cost < 0 || StarPower < cost) return false; StarPower -= cost; return true; }
@@ -64,7 +64,7 @@ namespace DnaAnd.Game
         }
 
         /// <summary>The game's chunk in a save (with the world's).</summary>
-        public void Write(BinaryWriter o) { o.Write(4); Souls.Write(o); o.Write(StageReached); Milestones.Write(o); Score.Write(o); o.Write(Side); o.Write(StarPower); }
-        public void Read(BinaryReader r) { int v = r.ReadInt32(); if (v < 1 || v > 4) throw new InvalidDataException("the game's save is version " + v + ", this game reads 1 to 4"); Souls.Read(r); StageReached = r.ReadInt32(); if (v >= 2) Milestones.Read(r); if (v >= 3) Score.Read(r); if (v >= 4) { Side = r.ReadInt32(); StarPower = r.ReadInt64(); } }
+        public void Write(BinaryWriter o) { o.Write(5); Souls.Write(o); o.Write(StageReached); Milestones.Write(o); Score.Write(o); o.Write(Side); o.Write(StarPower); }
+        public void Read(BinaryReader r) { int v = r.ReadInt32(); if (v < 1 || v > 5) throw new InvalidDataException("the game's save is version " + v + ", this game reads 1 to 5"); Souls.Read(r); if (v < 5) Souls.FromMillionths(); StageReached = r.ReadInt32(); if (v >= 2) Milestones.Read(r); if (v >= 3) Score.Read(r); if (v >= 4) { Side = r.ReadInt32(); StarPower = r.ReadInt64(); if (v < 5) StarPower /= 1000000; } }
     }
 }

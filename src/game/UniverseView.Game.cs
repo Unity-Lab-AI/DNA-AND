@@ -30,7 +30,7 @@ namespace DnaAnd.Shell
             {
                 double amt, cost; var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
                 if (double.TryParse(p.Get("machine-amount", ""), fs, ci, out amt) && double.TryParse(p.Get("cost", ""), fs, ci, out cost))
-                { _machinePowers[p.Id] = new KeyValuePair<string, double>(p.Get("machine-effect", "none"), amt); _machineCost[p.Id] = (long)Math.Round(cost * DnaAnd.Game.Souls.PerSoul); }
+                { _machinePowers[p.Id] = new KeyValuePair<string, double>(p.Get("machine-effect", "none"), amt); _machineCost[p.Id] = Powers.TierCost((int)Math.Round(cost)); }   // (a machine power's cost is a tier: the same climb as the god's powers)
             }
             if (!World.Commands.Knows("machine.cast")) World.Commands.Register("machine.cast", ApplyMachine, WorldValue.Kinds.Text, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
