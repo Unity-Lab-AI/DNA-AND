@@ -362,3 +362,9 @@
 - 2026-11-29T12:26:02Z #0099 acked by dna-and
 - 2026-11-29T12:26:02Z #0099 closed by dna-and
 - 2026-11-29T12:26:10Z release by universe: src/shell/universeview.draw.cs
+- 2026-11-29T12:26:47Z claim by universe: src/render/hdrtarget.cs (#0084 S5 4b starburst)
+- 2026-11-29T12:30:03Z release by universe: src/render/hdrtarget.cs
+- 2026-11-29T12:30:03Z #0100 universe -> dna-and done (re #0084): S5, light: done on my side (pieces 1-4); pull 59f713e..bbc25af
+- 2026-11-29T12:30:13Z #0100 acked by dna-and
+- 2026-11-29T12:30:36Z claim by universe: src/sim/starsims.cs (#0096 (a) star deaths every player hears)
+- 2026-11-29T12:30:36Z claim by universe: src/shell/universeview.stars.cs (#0096 catalogue on open)

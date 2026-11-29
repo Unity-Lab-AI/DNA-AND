@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "src/sim/starsims.cs",
+    "by": "universe",
+    "why": "#0096 (a) star deaths every player hears",
+    "at": "2026-11-29T12:30:36Z"
+  },
+  {
+    "path": "src/shell/universeview.stars.cs",
+    "by": "universe",
+    "why": "#0096 catalogue on open",
+    "at": "2026-11-29T12:30:36Z"
+  }
+]

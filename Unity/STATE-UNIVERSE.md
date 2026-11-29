@@ -1,8 +1,9 @@
 # Unity Universe: state
 Updated: 2026-11-29
 Branch: feature/s5-light (off develop, both remotes)
-Now: S5 piece 4c, stars drawn by their real brightness
+Now: S5 done; next (a) star deaths heard by every player
 Done lately:
+- S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
 - S1 merged into develop (both remotes)
 - review medium items: 2438c06 star brightening, 77977f5 Oort cloud, 79f1d8e storms
 - S1 complete: 1a-7c (DetMath ... scene stack), Kepler guards f6a9b5e, periodic table scene 7365bd1

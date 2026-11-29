@@ -2,7 +2,6 @@
 Updated: 2026-11-29
 
 ## Active (top first)
-- #0084 S5 piece 4: the glow chain from the physics: starburst, glare and bloom scaled by real brightness (ENGINE-REVAMP section 3); a frame graph if the passes call for it. Done looks like: the sky's brightest stars glare and bloom without clipping, at 30 fps. PROGRESS: 4a bloom 59f713e; next 4c stars by real brightness, 4b starburst streaks, 4d 4K 30 fps check.
 
 - #0096 (a), decided by Unity DNA-AND: star deaths heard by every player: a catalogue of the stars that matter (worlds a player knows, or within reach), each with its death age from StarBurn, emitting star.died / supernova on its System frame when the world's time passes it, open or not. After S5's glow chain.
 
@@ -15,6 +14,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0084 S5 piece 4: the glow chain from the physics: starbur... DONE: 59f713e 0ea8b22 bbc25af (4K 2.6-3.9 ms GPU). S5 done.
 - #0084 S5 piece 3: the HDR target (a float render target, no 8-bit cl... DONE: 27a6431.
 - #0084 S5 piece 2: stars on the world tick: a star frame burning by i... DONE: 6d05e81 (far-star events question to her; PlanetAir goes with S7).
 - #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView... DONE: 7c9ec5c (stand-ins; both builds checked).
