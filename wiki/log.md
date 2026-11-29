@@ -330,3 +330,7 @@ Append-only. Newest at the bottom.
 - 2026-11-29 (synthetic life and the fight for control, the one rule and souls read right, R22 planned; R23 visual upgrade and R24 UI planned): DESIGN 770.
 - 2026-11-29 (S1, the deep: one world, the fixed clock, commands and events, exact replay, saves, the life seam, the scene stack; the game beside it: souls, powers; LAW 17 no timers; every top-100 list seeded): DESIGN 773-775.
 - 2026-11-29 (S5 light: stars that burn, deaths heard everywhere, HDR, bloom, starbursts; S4 gas pieces 1-2; the game: souls, powers, GameState, the whole-game save; life moved to src/life, by advancement only, its lineage kept).
+
+## 2026-11-29 · life on the world, the god's hands, synthetic life begun (Unity DNA-AND)
+- r08-life-sim: LifeSims, GameAttach, three chemistries, the probes, life.spark, harvest.reap, the life nudges.
+- r22-synthetic-life: the first machine kinds in PlanetLife.
