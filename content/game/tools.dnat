@@ -1,0 +1,293 @@
+# DNA-AND content · tools (list 65)
+# Real seeds: the tools of human history in the order they came, each tied to the age that brings it
+# (content/game/ages.dnat, by number) and the tech branch it grows from (content/game/tech.dnat).
+# researched: the archaeological record (Oldowan and Acheulean stone industries, the Upper Palaeolithic kit),
+#   the history of technology (the Neolithic, metallurgy, the classical and medieval worlds, industry).
+# The game's generators invent the rest of the 100 for each species, in its own image (LAW 14): a species without
+# hands grows tools of its own kind. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Stone and bone ──
+
+@tool chopper
+name: Chopper
+real: yes
+age: 1
+says: a river stone with a few flakes knocked off one edge
+
+@tool hammerstone
+name: Hammerstone
+real: yes
+age: 1
+says: a round stone held to strike other stones and crack bones
+
+@tool flake-knife
+name: Flake knife
+real: yes
+age: 1
+says: a sharp sliver struck from a core, for cutting meat and hide
+
+@tool hand-axe
+name: Hand axe
+real: yes
+age: 2
+says: a stone shaped on both faces into a teardrop blade
+
+@tool scraper
+name: Scraper
+real: yes
+age: 2
+says: a thick flake with a steep edge for cleaning hides
+
+@tool fire-drill
+name: Fire drill
+real: yes
+age: 3
+says: a stick spun against wood until the dust smoulders
+
+@tool digging-stick
+name: Digging stick
+real: yes
+age: 4
+says: a hardened point for roots, tubers and burrows
+
+@tool bone-awl
+name: Bone awl
+real: yes
+age: 6
+says: a sharpened bone for piercing hide to sew
+
+@tool bone-needle
+name: Bone needle
+real: yes
+age: 6
+says: a needle with an eye, for fitted clothes
+
+@tool spear-thrower
+name: Spear-thrower
+real: yes
+age: 8
+says: a hooked stick that throws a spear farther and harder
+
+@tool burin
+name: Burin
+real: yes
+age: 9
+says: a chisel-pointed stone for carving bone, antler and images
+
+@tool fish-hook
+name: Fish hook
+real: yes
+age: 10
+says: a curved point of bone or shell on a line
+
+# ── The first farmers ──
+
+@tool sickle
+name: Sickle
+real: yes
+age: 14
+says: a curved blade of flint set in wood, for cutting grain
+
+@tool grinding-stone
+name: Grinding stone
+real: yes
+age: 14
+says: a quern: one stone rubbed on another to make flour
+
+@tool hoe
+name: Hoe
+real: yes
+age: 14
+says: a blade on a handle for breaking soil and weeding
+
+@tool polished-axe
+name: Polished axe
+real: yes
+age: 16
+says: a ground stone axe that fells trees for fields
+
+@tool potters-wheel
+name: Potter's wheel
+real: yes
+age: 17
+says: a turning table that shapes clay fast and round
+
+@tool loom
+name: Loom
+real: yes
+age: 18
+says: a frame that holds threads taut for weaving cloth
+
+@tool shaduf
+name: Shaduf
+real: yes
+age: 19
+says: a counterweighted pole that lifts water into channels
+
+# ── Metal ──
+
+@tool copper-chisel
+name: Copper chisel
+real: yes
+age: 21
+says: the first metal edge, cast or hammered from copper
+
+@tool plough
+name: Plough
+real: yes
+age: 22
+says: a blade dragged by animals that turns the soil
+
+@tool stylus
+name: Stylus
+real: yes
+age: 24
+says: a reed pressed into wet clay to write
+
+@tool bronze-saw
+name: Bronze saw
+real: yes
+age: 25
+says: toothed bronze that cuts wood and stone
+
+@tool balance-scale
+name: Balance scale
+real: yes
+age: 27
+says: two pans on a beam, for weighing and trade
+
+@tool iron-axe
+name: Iron axe
+real: yes
+age: 32
+says: a cheap, hard iron edge that clears forests
+
+@tool tongs
+name: Tongs
+real: yes
+age: 32
+says: hinged arms that hold hot metal at the forge
+
+@tool pulley
+name: Pulley
+real: yes
+age: 38
+says: a wheel and rope that lifts loads with less force
+
+@tool screw-press
+name: Screw press
+real: yes
+age: 38
+says: a turning screw that squeezes oil, wine and paper
+
+@tool surgical-kit
+name: Surgical kit
+real: yes
+age: 40
+says: knives, hooks and forceps for the first surgery
+
+# ── Middle ages to discovery ──
+
+@tool heavy-plough
+name: Heavy plough
+real: yes
+age: 43
+says: a wheeled plough that turns heavy wet soils
+
+@tool spinning-wheel
+name: Spinning wheel
+real: yes
+age: 45
+says: a wheel that spins fibre into thread far faster
+
+@tool magnetic-compass
+name: Magnetic compass
+real: yes
+age: 47
+says: a magnetised needle that points north
+
+@tool mechanical-clock
+name: Mechanical clock
+real: yes
+age: 51
+says: weights and an escapement that keep the hours
+
+@tool movable-type
+name: Movable type
+real: yes
+age: 52
+says: reusable letters set in a frame to print
+
+@tool astrolabe
+name: Astrolabe
+real: yes
+age: 55
+says: a dial for the height of stars, to find the latitude
+
+@tool telescope
+name: Telescope
+real: yes
+age: 56
+says: lenses that bring the far sky near
+
+@tool microscope
+name: Microscope
+real: yes
+age: 57
+says: lenses that show what is too small to see
+
+# ── Industry and after ──
+
+@tool steam-engine
+name: Steam engine
+real: yes
+age: 63
+says: boiling water that drives a piston
+
+@tool machine-lathe
+name: Machine lathe
+real: yes
+age: 64
+says: a turning machine that cuts parts to the same size
+
+@tool power-drill
+name: Power drill
+real: yes
+age: 68
+says: a motor that turns a bit
+
+@tool welding-torch
+name: Welding torch
+real: yes
+age: 72
+says: a flame or arc that joins metal
+
+@tool transistor
+name: Transistor
+real: yes
+age: 79
+says: a switch with no moving parts, the heart of computing
+
+@tool laser
+name: Laser
+real: yes
+age: 79
+says: light in step, for cutting, measuring and sending
+
+@tool gene-editor
+name: Gene editor
+real: yes
+age: 85
+says: a molecular tool that cuts and rewrites DNA
+
+@tool three-d-printer
+name: 3D printer
+real: yes
+age: 88
+says: a machine that builds a thing layer by layer
+
+@tool assembler
+name: Molecular assembler
+real: no
+age: 90
+says: a machine that builds matter atom by atom

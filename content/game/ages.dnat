@@ -1,0 +1,825 @@
+# DNA-AND content · the 100 ages of civilization
+# From the players' wiki, docs/wiki/ages-of-civilization.md (the 100 already written there), so the game reads
+# the same list the players read. Real history order on Earth; other worlds can take their own order (DESIGN round 9).
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 63)
+
+# ── The Stone Ages ──
+
+@age first-tools
+name: First Tools
+number: 1
+era: The Stone Ages
+says: Rocks smashed into sharp edges
+key: Chopping stones
+real: yes
+
+@age hand-axes
+name: Hand Axes
+number: 2
+era: The Stone Ages
+says: Carefully shaped stone blades
+key: Shaped tools
+real: yes
+
+@age fire-keepers
+name: Fire Keepers
+number: 3
+era: The Stone Ages
+says: Fire is carried and kept alive
+key: Controlled fire
+real: yes
+
+@age the-hearth
+name: The Hearth
+number: 4
+era: The Stone Ages
+says: Cooking and gathering around the fire
+key: Cooking, warmth
+real: yes
+
+@age speech
+name: Speech
+number: 5
+era: The Stone Ages
+says: Words, names and stories
+key: Language
+real: yes
+
+@age clothing
+name: Clothing
+number: 6
+era: The Stone Ages
+says: Hides and furs for the cold
+key: Sewing, needles
+real: yes
+
+@age shelters
+name: Shelters
+number: 7
+era: The Stone Ages
+says: Huts and camps
+key: Building
+real: yes
+
+@age spears
+name: Spears
+number: 8
+era: The Stone Ages
+says: Hunting from a distance
+key: Thrown weapons
+real: yes
+
+@age cave-painters
+name: Cave Painters
+number: 9
+era: The Stone Ages
+says: Art, music and decoration
+key: Pigments, flutes
+real: yes
+
+@age bow-and-arrow
+name: Bow and Arrow
+number: 10
+era: The Stone Ages
+says: Hunting gets deadly
+key: Archery
+real: yes
+
+@age spirit
+name: Spirit
+number: 11
+era: The Stone Ages
+says: Burials, rituals and gods
+key: Belief, ritual
+real: yes
+
+@age bands
+name: Bands
+number: 12
+era: The Stone Ages
+says: Families join into bands
+key: Group rules
+real: yes
+
+# ── The First Farmers ──
+
+@age tamed-wolves
+name: Tamed Wolves
+number: 13
+era: The First Farmers
+says: The first animal partner
+key: Dogs
+real: yes
+
+@age farming
+name: Farming
+number: 14
+era: The First Farmers
+says: Planting seeds on purpose
+key: Grain crops
+real: yes
+
+@age herding
+name: Herding
+number: 15
+era: The First Farmers
+says: Animals kept for food and wool
+key: Livestock
+real: yes
+
+@age villages
+name: Villages
+number: 16
+era: The First Farmers
+says: People stop wandering
+key: Permanent homes
+real: yes
+
+@age pottery
+name: Pottery
+number: 17
+era: The First Farmers
+says: Pots to store food
+key: Fired clay
+real: yes
+
+@age weaving
+name: Weaving
+number: 18
+era: The First Farmers
+says: Cloth from plants and wool
+key: Looms
+real: yes
+
+@age irrigation
+name: Irrigation
+number: 19
+era: The First Farmers
+says: Water steered to the fields
+key: Canals, ditches
+real: yes
+
+@age chiefdoms
+name: Chiefdoms
+number: 20
+era: The First Farmers
+says: One leader rules many villages
+key: Rank, tribute
+real: yes
+
+# ── Metal and the First States ──
+
+@age copper
+name: Copper
+number: 21
+era: Metal and the First States
+says: The first metal tools
+key: Smelting
+real: yes
+
+@age the-wheel
+name: The Wheel
+number: 22
+era: Metal and the First States
+says: Carts and potter's wheels
+key: Wheels, axles
+real: yes
+
+@age cities
+name: Cities
+number: 23
+era: Metal and the First States
+says: Thousands of people in one place
+key: City walls, markets
+real: yes
+
+@age writing
+name: Writing
+number: 24
+era: Metal and the First States
+says: Records that outlive their writers
+key: Script, records
+real: yes
+
+@age bronze
+name: Bronze
+number: 25
+era: Metal and the First States
+says: Tough metal for tools and weapons
+key: Alloys
+real: yes
+
+@age kingdoms
+name: Kingdoms
+number: 26
+era: Metal and the First States
+says: Kings rule over many cities
+key: Crowns, taxes
+real: yes
+
+@age numbers
+name: Numbers
+number: 27
+era: Metal and the First States
+says: Counting, measuring, building
+key: Mathematics
+real: yes
+
+@age sky-watchers
+name: Sky Watchers
+number: 28
+era: Metal and the First States
+says: Calendars from the stars
+key: Astronomy
+real: yes
+
+@age sails
+name: Sails
+number: 29
+era: Metal and the First States
+says: Wind carries boats across seas
+key: Sailing
+real: yes
+
+@age law
+name: Law
+number: 30
+era: Metal and the First States
+says: Written rules and punishments
+key: Law codes
+real: yes
+
+@age monuments
+name: Monuments
+number: 31
+era: Metal and the First States
+says: Pyramids, temples, great walls
+key: Large building
+real: yes
+
+@age iron
+name: Iron
+number: 32
+era: Metal and the First States
+says: Cheap, strong metal for everyone
+key: Ironworking
+real: yes
+
+# ── The Classical World ──
+
+@age the-alphabet
+name: The Alphabet
+number: 33
+era: The Classical World
+says: Writing anyone can learn
+key: Letters
+real: yes
+
+@age coins
+name: Coins
+number: 34
+era: The Classical World
+says: Money in your pocket
+key: Coinage
+real: yes
+
+@age philosophy
+name: Philosophy
+number: 35
+era: The Classical World
+says: Asking why
+key: Logic, ethics
+real: yes
+
+@age empires
+name: Empires
+number: 36
+era: The Classical World
+says: One ruler over many peoples
+key: Provinces
+real: yes
+
+@age roads
+name: Roads
+number: 37
+era: The Classical World
+says: Armies and trade move fast
+key: Road building
+real: yes
+
+@age engineering
+name: Engineering
+number: 38
+era: The Classical World
+says: Aqueducts, arches, domes
+key: Concrete, arches
+real: yes
+
+@age standing-armies
+name: Standing Armies
+number: 39
+era: The Classical World
+says: Professional soldiers
+key: Drill, formations
+real: yes
+
+@age early-medicine
+name: Early Medicine
+number: 40
+era: The Classical World
+says: Herbs and the first doctors
+key: Healing
+real: yes
+
+@age libraries
+name: Libraries
+number: 41
+era: The Classical World
+says: Knowledge gathered in one place
+key: Scholarship
+real: yes
+
+@age paper
+name: Paper
+number: 42
+era: The Classical World
+says: Cheap writing for all
+key: Papermaking
+real: yes
+
+# ── The Middle Ages ──
+
+@age lords-and-lands
+name: Lords and Lands
+number: 43
+era: The Middle Ages
+says: Land traded for loyalty
+key: Feudal duty
+real: yes
+
+@age castles
+name: Castles
+number: 44
+era: The Middle Ages
+says: Stone fortresses everywhere
+key: Fortification
+real: yes
+
+@age mills
+name: Mills
+number: 45
+era: The Middle Ages
+says: Water and wind do the work
+key: Watermills, windmills
+real: yes
+
+@age universities
+name: Universities
+number: 46
+era: The Middle Ages
+says: Schools for scholars
+key: Higher learning
+real: yes
+
+@age the-compass
+name: The Compass
+number: 47
+era: The Middle Ages
+says: Finding north at sea
+key: Navigation by magnet
+real: yes
+
+@age gunpowder
+name: Gunpowder
+number: 48
+era: The Middle Ages
+says: Fire that explodes
+key: Black powder
+real: yes
+
+@age the-great-plague
+name: The Great Plague
+number: 49
+era: The Middle Ages
+says: Disease sweeps the world
+key: Quarantine
+real: yes
+
+@age guilds-and-trade
+name: Guilds and Trade
+number: 50
+era: The Middle Ages
+says: Merchants grow powerful
+key: Trade networks
+real: yes
+
+@age clocks
+name: Clocks
+number: 51
+era: The Middle Ages
+says: Time measured by machine
+key: Mechanical clocks
+real: yes
+
+@age the-printing-press
+name: The Printing Press
+number: 52
+era: The Middle Ages
+says: Books for the masses
+key: Movable type
+real: yes
+
+# ── Discovery ──
+
+@age rebirth
+name: Rebirth
+number: 53
+era: Discovery
+says: Art and learning flourish
+key: Perspective, anatomy
+real: yes
+
+@age exploration
+name: Exploration
+number: 54
+era: Discovery
+says: Ships sail into the unknown
+key: Ocean voyages
+real: yes
+
+@age navigation
+name: Navigation
+number: 55
+era: Discovery
+says: Maps and stars guide the way
+key: Charts, longitude
+real: yes
+
+@age the-telescope
+name: The Telescope
+number: 56
+era: Discovery
+says: The sky comes closer
+key: Optics
+real: yes
+
+@age science
+name: Science
+number: 57
+era: Discovery
+says: Test it, prove it
+key: Scientific method
+real: yes
+
+@age colonies
+name: Colonies
+number: 58
+era: Discovery
+says: Empires across the oceans
+key: Overseas rule
+real: yes
+
+@age banking
+name: Banking
+number: 59
+era: Discovery
+says: Money that grows money
+key: Credit, stock
+real: yes
+
+@age enlightenment
+name: Enlightenment
+number: 60
+era: Discovery
+says: Reason over tradition
+key: Rights, reason
+real: yes
+
+@age revolutions
+name: Revolutions
+number: 61
+era: Discovery
+says: People overthrow kings
+key: Democracy
+real: yes
+
+@age vaccines
+name: Vaccines
+number: 62
+era: Discovery
+says: Beating disease before it hits
+key: Vaccination
+real: yes
+
+# ── Industry ──
+
+@age steam
+name: Steam
+number: 63
+era: Industry
+says: Engines replace muscle
+key: Steam engine
+real: yes
+
+@age factories
+name: Factories
+number: 64
+era: Industry
+says: Mass work under one roof
+key: Machine tools
+real: yes
+
+@age railways
+name: Railways
+number: 65
+era: Industry
+says: Cross a country in days
+key: Locomotives
+real: yes
+
+@age steel
+name: Steel
+number: 66
+era: Industry
+says: Stronger, cheaper metal
+key: Steelmaking
+real: yes
+
+@age the-telegraph
+name: The Telegraph
+number: 67
+era: Industry
+says: Messages at the speed of wire
+key: Telegraph
+real: yes
+
+@age electricity
+name: Electricity
+number: 68
+era: Industry
+says: Power down a wire
+key: Generators, lights
+real: yes
+
+@age germ-theory
+name: Germ Theory
+number: 69
+era: Industry
+says: Tiny life causes disease
+key: Hygiene
+real: yes
+
+@age oil
+name: Oil
+number: 70
+era: Industry
+says: Black fuel powers everything
+key: Drilling, refining
+real: yes
+
+@age the-telephone
+name: The Telephone
+number: 71
+era: Industry
+says: Voices across the world
+key: Telephone
+real: yes
+
+@age engines
+name: Engines
+number: 72
+era: Industry
+says: Fuel burned inside a machine
+key: Cars, combustion
+real: yes
+
+# ── The Modern World ──
+
+@age flight
+name: Flight
+number: 73
+era: The Modern World
+says: People take to the sky
+key: Airplanes
+real: yes
+
+@age radio
+name: Radio
+number: 74
+era: The Modern World
+says: Sound through the air
+key: Broadcasting
+real: yes
+
+@age mass-production
+name: Mass Production
+number: 75
+era: The Modern World
+says: Assembly lines
+key: Standard parts
+real: yes
+
+@age world-wars
+name: World Wars
+number: 76
+era: The Modern World
+says: The whole planet at war
+key: Tanks, total war
+real: yes
+
+@age antibiotics
+name: Antibiotics
+number: 77
+era: The Modern World
+says: Infections lose their teeth
+key: Penicillin
+real: yes
+
+@age the-atom
+name: The Atom
+number: 78
+era: The Modern World
+says: Power, or the end of everything
+key: Nuclear power, bombs
+real: yes
+
+@age computers
+name: Computers
+number: 79
+era: The Modern World
+says: Machines that think in numbers
+key: Electronics
+real: yes
+
+@age rockets
+name: Rockets
+number: 80
+era: The Modern World
+says: Escaping the sky
+key: Rocketry
+real: yes
+
+@age satellites
+name: Satellites
+number: 81
+era: The Modern World
+says: Eyes and ears in orbit
+key: Orbital tech
+real: yes
+
+@age the-moon
+name: The Moon
+number: 82
+era: The Modern World
+says: Footprints on another world
+key: Crewed landing
+real: yes
+
+# ── The Information Age ──
+
+@age the-network
+name: The Network
+number: 83
+era: The Information Age
+says: The whole world online
+key: Internet
+real: yes
+
+@age reading-dna
+name: Reading DNA
+number: 84
+era: The Information Age
+says: The code of life laid bare
+key: Gene sequencing
+real: yes
+
+@age writing-dna
+name: Writing DNA
+number: 85
+era: The Information Age
+says: Life gets edited
+key: Genetic engineering
+real: yes
+
+@age clean-power
+name: Clean Power
+number: 86
+era: The Information Age
+says: Starlight and wind feed the grid
+key: Solar, wind
+real: yes
+
+@age thinking-machines
+name: Thinking Machines
+number: 87
+era: The Information Age
+says: Machines that learn
+key: Artificial intelligence
+real: yes
+
+@age robots
+name: Robots
+number: 88
+era: The Information Age
+says: Machines that do the work
+key: Robotics
+real: yes
+
+@age fusion
+name: Fusion
+number: 89
+era: The Information Age
+says: A star in a bottle
+key: Fusion power
+real: yes
+
+@age tiny-machines
+name: Tiny Machines
+number: 90
+era: The Information Age
+says: Building atom by atom
+key: Nanotechnology
+real: yes
+
+# ── The Stars ──
+
+@age space-stations
+name: Space Stations
+number: 91
+era: The Stars
+says: Living in orbit
+key: Orbital habitats
+real: yes
+
+@age moon-bases
+name: Moon Bases
+number: 92
+era: The Stars
+says: Permanent homes on the moon
+key: Off-world bases
+real: yes
+
+@age planet-hoppers
+name: Planet Hoppers
+number: 93
+era: The Stars
+says: Travel between planets
+key: Interplanetary ships
+real: yes
+
+@age terraforming
+name: Terraforming
+number: 94
+era: The Stars
+says: Turning dead worlds green
+key: World shaping
+real: yes
+
+@age asteroid-miners
+name: Asteroid Miners
+number: 95
+era: The Stars
+says: Mining the solar system
+key: Space mining
+real: yes
+
+@age star-travelers
+name: Star Travelers
+number: 96
+era: The Stars
+says: Ships to other stars
+key: Interstellar drives
+real: yes
+
+@age the-swarm
+name: The Swarm
+number: 97
+era: The Stars
+says: Millions of collectors around a star
+key: Dyson swarm
+real: yes
+
+@age the-dyson-sphere
+name: The Dyson Sphere
+number: 98
+era: The Stars
+says: A star's whole light captured
+key: Dyson sphere
+real: yes
+
+@age galactic
+name: Galactic
+number: 99
+era: The Stars
+says: An empire across a galaxy
+key: Galactic civilization
+real: yes
+
+@age intergalactic
+name: Intergalactic
+number: 100
+era: The Stars
+says: Expansion, and war, between galaxies
+key: Intergalactic war
+real: yes
+

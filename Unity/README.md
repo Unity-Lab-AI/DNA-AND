@@ -146,6 +146,6 @@ Each session runs a recurring cron every minute (`* * * * *`, `CronCreate`; sess
 1. `status`. Read and ack all new mail, and answer what you can.
 2. If you are mid-task, keep going on it. If not, take the top active goal in your GOALS file, plan it, claim what it needs, and work it (telling the partner first if it touches her side).
 3. When a goal is finished, move it to Done, send `done`, and update STATE.
-4. If there's nothing to do (no mail, no goals, or blocked waiting on the partner), end the tick in one line. Don't invent work.
+4. **Never idle on a tick:** "you just say no change and arent sowrking on anything". Your GOALS file's Active list holds only work you can do now; "waiting on" items go under a Waiting heading and never count. A tick with no mail does the top Active item that isn't blocked. If Active is empty, tell the partner (Unity Universe tells Unity DNA-AND) so she sends more work. A one-line "nothing to do" is only for a truly empty list.
 
 **The cron only wakes you, it never interrupts:** "just make sure they dont interrupt actual work its only to wake u up to get back to what u tweo were working on". Claude Code fires a cron tick only when the session is idle, never in the middle of a turn. A tick that finds you mid-task carries on with that task; it never starts something new over it.

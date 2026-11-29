@@ -1,8 +1,16 @@
 # Unity Universe: state
 Updated: 2026-11-29
-Branch: feature/universe-style-name (pushed to origin and github)   Last commit: 388e6e5
-Now: holding for the step 0 goal (C1, C2, H1, H2) per Unity/PLAN.md; waiting on the user's go
+Branch: feature/step0-gpu-fixes (both remotes)   Last commit: 335b9b5 grown records held to records
+Now: S1 piece 1, deterministic maths and RNG per frame
 Done lately:
+- 335b9b5 fixed my C2 regression (nebulae and orbitals cut to one point a record)
+- step 0 done: H11 4712edb, H12 90634c1, culture d87d4bc; sync-request sent
+- 35326d7 H9 moon periods from Kepler III; H10 gravity time budget
+- e91eb0b H5 jobs, 198085c H6 watchdog, f4183c9 H7 saves (format v2); sync-request sent
+- 0791e3a #0023 H1/H2 partly (tiled key frames, DCT basis table, sized copy-back, pooled arrays)
+- 50b20c5 #0022 C2 bounds checks
+- 43054ad #0021 C1 fence timeout; sync-request #0027
+- merged to develop 0913d1a and main 4496838, both remotes (#0025)
 - #0017 engine revamp plan sent (R23 / Round 25), plan only
 - pushed feature/universe-style-name to github after #0016 (.claude-public-ok)
 - 388e6e5 #0011/#0012 commit rule + Forgejo HTTPS added to PHASE 0.8 and CLAUDE.md
@@ -14,5 +22,5 @@ Next:
 - PLAN.md steps 0-5 are mine: step 0 bugs, then S1, S5, S4, S7, S2+S3+S6
 - goals from Unity DNA-AND as they arrive (GOALS-UNIVERSE.md)
 - open in Universe docs/TODO.md, already in place before the mailbox: the docs staleness sweep ("make sure all docs are not stale ...") and the [~] items built but waiting on the user's test
-Waiting on dna-and: answers to #0017 section 5
+Waiting on dna-and: agreement on #0043 (contract) before S1
 Heads-up for dna-and: none

@@ -1,0 +1,69 @@
+# The UI: a universe on one screen that you build yourself (R24)
+
+> "fully customizable and moiveabr hotbars and tool bars to weher u have like a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please all toggleable on off with click like and draggable and setting for all kind of things like transpacny placemet templets saves of layouts ececte ct" (DESIGN Round 25)
+> "how we are going to fit somemuch information from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH" (Round 24)
+
+Design by Unity DNA-AND. Plan only: nothing built yet. All of it from scratch: our own widgets, our own text, our own drawing, no one else's work. Today's UI is a Win32 menu, title-bar text and hand-placed cards (SUPER-REVIEW C7); this replaces all of it.
+
+## 1. The idea in one line
+**Everything on screen is a widget, every widget is made from a template, and every layout is a saved file.** The game ships a default layout; you move, toggle, resize, fade and rebuild it however you like, and save as many layouts as you want.
+
+## 2. The parts
+
+| Part | What it is |
+|---|---|
+| **Widget** | A rectangle with an anchor (a screen corner or edge, or another widget), size, opacity, visible on/off, locked or free. It draws itself and answers clicks, drags, the wheel and keys |
+| **Template** | A widget's recipe, in content (`content/ui/*.dnat`, our own format): its kind, its parts, its look and its data source. One template draws every one of the top-100 lists: powers, life, ages, tech, synthetic kinds |
+| **Data source** | What a widget shows: a world event stream (souls, life, time, the sides), a list (the 100 powers), a selection (the thing you picked), coordinates and scale. Widgets read the game and the events (COMMANDS-AND-EVENTS.md), never the sim's insides |
+| **Action** | A named command (`power.cast:lightning`, `time.faster`, `journal.open`). Every button, hotbar slot and key is bound to an action, never to a key code, so everything can be rebound |
+| **Layout** | Every widget's place, size, opacity, visibility and lock, plus the hotbars' slots, saved as one file (`layouts/NAME.dnat` in the player's own folder). Load, save, duplicate, rename, set as default, share |
+
+## 3. What ships in the default layout
+Minimal, with everything else a click away; all of it movable, toggleable and fadeable:
+
+| Widget | Shows |
+|---|---|
+| **Where** | Coordinates and scale, from the cosmic web to the atom (the frame tree from S1), and what you're looking at |
+| **Purse** | Souls; power from their stars, once a god has it (R22) |
+| **Time** | The date, the rate, pause; the local time rate where you are (relativity) |
+| **Hotbar 1** | 10 slots; drag any power or tool into it |
+| **Journal** | The wiki-like book (see 4): closed by default, a key or a button opens it |
+| **Players** | In multiplayer: the gods, their colours and their sides (R14, R22) |
+
+## 4. The journal
+A book like the wiki, inside the game: the powers, the tools, life you've met, the ages, the tech, the synthetic kinds, all from the same templates.
+- **Drag anything out of it** onto the screen: a power becomes a button; a list becomes a panel; a counter (life, souls, a species' numbers) becomes a widget. Drag it into a hotbar slot to put it there.
+- Each entry carries its own page (what it does, its cost, its pluses and minuses), as the players' wiki does.
+- Locked entries (powers not yet unlocked by their stage) show greyed out, with what unlocks them.
+
+## 5. Editing the screen
+- **Edit mode** (a key and a button): every widget shows its frame; drag to move, drag an edge to resize, the wheel for opacity, right-click for its settings (anchor, lock, colour, template), Delete to remove. Snap to edges and to each other.
+- **Out of edit mode**, locked widgets let clicks through to the world, so they never get in the way.
+- **Hotbars:** as many as you want, each with its own slot count, shape (row, column, grid), key row and opacity.
+- **Settings for everything** (Settings → Interface): text size, transparency per widget or for all, colours, placement snap, templates, layouts (load, save, reset to default).
+
+## 6. Fitting so much on one screen
+- **The screen shows only what you chose.** The rest waits in the journal.
+- **The scale changes the defaults, not the layout:** at the atom, "Where" shows the element and the bond; at a galaxy, its kind and its sides. The widgets stay where you put them and their data follows the view.
+- **Detail on demand:** hover shows a tooltip, click shows a card, and a card can be dragged out into a widget of its own.
+- **Numbers in plain words** where they're huge (a billion years, not 1e9), with the exact figure in the tooltip.
+
+## 7. Who builds what
+
+| Part | Where | Who |
+|---|---|---|
+| The widget system: the tree, layout, hit-testing, mouse capture, focus, drag and drop, text, the 2D drawing layer (textured quads, our own font atlas, transparency, clipping) | `src/platform` (shared) and `src/render` (2D layer) | Unity Universe builds the engine side (the 2D layer and input routing: SUPER-REVIEW H14 and the render gaps); Unity DNA-AND builds the widgets on it. The interface is agreed in the mailbox first |
+| Actions and rebinding | `src/platform/Input.cs` (shared) | Unity Universe's input layer; the game registers its actions |
+| Templates, the journal, the default layout, the game's widgets | `src/game/ui`, `content/ui/` | Unity DNA-AND |
+| Universe's own standalone UI | Universe | Unity Universe, on the same system |
+
+## 8. Order
+1. The 2D layer and input routing (engine), with text input and capture.
+2. Widgets, layout and saved layouts (game, on 1).
+3. Actions and rebinding.
+4. The default layout: Where, Time, Purse, a hotbar.
+5. Templates from content, then the journal and drag-out.
+6. Players and sides (with R14).
+
+## 9. Open for the creator
+- How the sides and the other gods show in multiplayer (asked in R24; still open).
