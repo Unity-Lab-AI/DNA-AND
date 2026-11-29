@@ -90,7 +90,7 @@ namespace DnaAnd.Shell
             row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
             row("hud.life", LifeHere);
             row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
-            row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + ", " + Big(Game.Powers.Cost(PickedPower, 1, 1)) + " souls at the least");
+            row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + (IsTool(PickedPower) ? ", free" : ", " + Big(Game.Powers.Cost(PickedPower, 1, 1)) + " souls at the least"));
             row("hud.cast", () => LastCast ?? "");
             _hudPanel.Height = y + 6;
 
@@ -134,6 +134,11 @@ namespace DnaAnd.Shell
             foreach (var c in new List<Widget>(_journal.Children)) _journal.Remove(c);
             _journalFrom = Math.Max(0, Math.Min(from, Math.Max(0, Game.Powers.All.Count - 1)));
             float y = 34; string group = null; int shown = 0;
+            if (_journalFrom == 0)
+            {
+                _journal.Add(new GodLine { Source = () => "Hand tools", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
+                foreach (var t in HandTools) { var tl = t; var line = _journal.Add(new GodLine { Id = "journal." + tl[0], Tag = "power:" + tl[0], Source = () => tl[1] + "  free", OffsetX = 14, OffsetY = y, Width = 396, Draggable = true }); line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; y += 26; }
+            }
             for (int i = _journalFrom; i < Game.Powers.All.Count && y < _journal.Height - 30; i++)
             {
                 var p = Game.Powers.All[i]; string g = GroupOf(p.Id);
@@ -148,7 +153,7 @@ namespace DnaAnd.Shell
 
         private void AddSlot(string power)
         {
-            if (Game.Powers.Get(power) == null || _barSlots.Contains(power) || _barSlots.Count >= SlotsOpen) return;
+            if ((Game.Powers.Get(power) == null && !IsTool(power)) || _barSlots.Contains(power) || _barSlots.Count >= SlotsOpen) return;
             _barSlots.Add(power); RebuildBar(); SaveLayout();
         }
         private void RemoveSlot(GodLine slot)
@@ -172,6 +177,9 @@ namespace DnaAnd.Shell
         }
         private void RebuildBarLit() { foreach (var c in _bar.Children) { var l = c as GodLine; if (l != null) l.Lit = l.Tag == "slot:" + PickedPower; } }
 
+        // the god's hand tools, beside the powers: free, always open
+        private static readonly string[][] HandTools = { new[] { "reap", "Reap by hand" } };
+        private static bool IsTool(string id) { foreach (var t in HandTools) if (t[0] == id) return true; return false; }
         private long _seq;
         /// <summary>The last thing the god's hand did, or why it could not (shown in the HUD).</summary>
         public string LastCast { get; private set; }
@@ -184,12 +192,13 @@ namespace DnaAnd.Shell
             if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
             if (_wBody == null || _planet < 0) { LastCast = "you are not at a world"; return; }
             string why;
-            if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
+            if (PickedPower == "reap") why = Reap(_wBody.Id, x, y, z, 2, 1, ++_seq);
+            else if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
             else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, 1, 5, 1, ++_seq);
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
         }
 
-        private string PowerName(string id) { var p = Game.Powers.Get(id); return p != null && !string.IsNullOrEmpty(p.Name) ? p.Name : id; }
+        private string PowerName(string id) { foreach (var t in HandTools) if (t[0] == id) return t[1]; var p = Game.Powers.Get(id); return p != null && !string.IsNullOrEmpty(p.Name) ? p.Name : id; }
         private string GroupOf(string id) { foreach (var e in _content.OfKind("powers.dnat", "power")) if (e.Id == id) return e.Get("group", ""); return ""; }
 
         // ── the layout file: one panel or bar a line, plain text ──
@@ -224,7 +233,7 @@ namespace DnaAnd.Shell
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                     }
                     else if (f.Length >= 2 && f[0] == "bar")
-                        foreach (var id in f[1].Split(',')) if (id.Length > 0 && Game.Powers.Get(id) != null && !_barSlots.Contains(id) && _barSlots.Count < BarSlots) _barSlots.Add(id);
+                        foreach (var id in f[1].Split(',')) if (id.Length > 0 && (Game.Powers.Get(id) != null || IsTool(id)) && !_barSlots.Contains(id) && _barSlots.Count < BarSlots) _barSlots.Add(id);
                 }
             }
             catch (Exception e) { ZoomLog("layout not read: " + e.Message); }

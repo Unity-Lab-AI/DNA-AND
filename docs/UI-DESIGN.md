@@ -81,7 +81,7 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 - **Toggles** (top right): HUD, Journal, Toolbar, Settings, each on or off.
 - **Upgrades as the god advances** (by stage, never a clock): the instruments' level is 1 + stage / 10; the toolbar opens 3 slots at the start and one more every 10 stages (all 10 by stage 70), locked slots showing the stage that opens them; the HUD says the level and when more open.
 - **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout.
-- **The journal:** every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
+- **The journal:** hand tools first (Reap by hand: free, always open), then every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
 - **The toolbar:** ten slots, built by dragging powers out of the journal onto it; a slot clicked picks that power (lit), a slot dragged back to the journal goes.
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
 
