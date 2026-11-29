@@ -282,3 +282,334 @@ real: yes
 age: 87
 says: machines that talk as people do
 
+# ── More languages and writing, from alarm calls to the stars ──
+
+@writing alarm-calls
+name: Alarm calls
+real: yes
+age: 1
+says: cries that warn of danger
+
+@writing song
+name: Song
+real: yes
+age: 3
+says: voices joined in tune
+
+@writing drum-talk
+name: Drum talk
+real: yes
+age: 8
+says: messages beaten on drums
+
+@writing whistled-speech
+name: Whistled speech
+real: yes
+age: 8
+says: words whistled across valleys
+
+@writing smoke-signals
+name: Smoke signals
+real: yes
+age: 8
+says: messages sent by smoke
+
+@writing cave-painting
+name: Cave painting
+real: yes
+age: 3
+says: pictures on stone walls
+
+@writing body-marking
+name: Body marking
+real: yes
+age: 4
+says: paint and scars that say who you are
+
+@writing oral-epic
+name: Oral epic
+real: yes
+age: 8
+says: long stories kept by memory
+
+@writing place-names
+name: Place names
+real: yes
+age: 4
+says: every place given its name
+
+@writing kinship-terms
+name: Kinship words
+real: yes
+age: 4
+says: words for every kind of family
+
+@writing counting-words
+name: Counting words
+real: yes
+age: 8
+says: names for numbers
+
+@writing trade-jargon
+name: Trade talk
+real: yes
+age: 14
+says: words shared by traders
+
+@writing notched-sticks
+name: Message sticks
+real: yes
+age: 8
+says: notches carried as messages
+
+@writing seals-and-stamps
+name: Seals
+real: yes
+age: 23
+says: marks that prove who sent a thing
+
+@writing ledgers
+name: Ledgers
+real: yes
+age: 23
+says: records of what is owed
+
+@writing law-codes
+name: Law codes
+real: yes
+age: 23
+says: laws written for all to see
+
+@writing clay-tablets
+name: Clay tablets
+real: yes
+age: 23
+says: writing pressed into clay
+
+@writing wax-tablets
+name: Wax tablets
+real: yes
+age: 35
+says: writing that can be wiped
+
+@writing ink
+name: Ink
+real: yes
+age: 26
+says: colour that stays on a page
+
+@writing calligraphy
+name: Calligraphy
+real: yes
+age: 35
+says: writing as art
+
+@writing libraries
+name: Libraries
+real: yes
+age: 35
+says: halls full of books
+
+@writing translation
+name: Translation
+real: yes
+age: 35
+says: one tongue turned into another
+
+@writing grammar-books
+name: Grammar books
+real: yes
+age: 36
+says: rules of a language written down
+
+@writing punctuation
+name: Punctuation
+real: yes
+age: 36
+says: marks that shape a sentence
+
+@writing postal-service
+name: Post
+real: yes
+age: 36
+says: letters carried across a land
+
+@writing newspapers
+name: Newspapers
+real: yes
+age: 50
+says: news printed daily
+
+@writing semaphore
+name: Semaphore
+real: yes
+age: 54
+says: messages by flags and arms
+
+@writing telephone
+name: Telephone
+real: yes
+age: 58
+says: voices carried by wire
+
+@writing photography
+name: Photography
+real: yes
+age: 54
+says: light caught on a plate
+
+@writing film
+name: Film
+real: yes
+age: 58
+says: moving pictures
+
+@writing television
+name: Television
+real: yes
+age: 61
+says: pictures sent through the air
+
+@writing email
+name: Electronic mail
+real: yes
+age: 76
+says: letters sent in an instant
+
+@writing the-web
+name: The web
+real: yes
+age: 76
+says: every page linked to every other
+
+@writing text-messaging
+name: Text messages
+real: yes
+age: 76
+says: short notes from pocket to pocket
+
+@writing voice-assistants
+name: Voice assistants
+real: yes
+age: 76
+says: machines that answer when spoken to
+
+@writing programming-languages
+name: Programming languages
+real: yes
+age: 61
+says: tongues for talking to machines
+
+@writing universal-translator
+name: Universal translator
+real: no
+age: 80
+says: every tongue understood at once
+
+@writing thought-to-text
+name: Thought to text
+real: no
+age: 83
+says: writing by thinking
+
+@writing shared-dreaming
+name: Shared dreaming
+real: no
+age: 93
+says: speaking inside a shared dream
+
+@writing species-signs
+name: Signs between kinds
+real: no
+age: 87
+says: a language shared with other thinking kinds
+
+@writing light-lag-letters
+name: Light-lag letters
+real: no
+age: 87
+says: letters that take years to cross space
+
+@writing machine-protocol
+name: Machine protocol
+real: no
+age: 87
+says: the tongue machines speak to machines
+
+@writing mind-link
+name: Mind link
+real: no
+age: 93
+says: thoughts passed straight between minds
+
+@writing memory-sharing
+name: Memory sharing
+real: no
+age: 93
+says: one mind's memory given to another
+
+@writing galactic-tongue
+name: Galactic tongue
+real: no
+age: 99
+says: one language across a galaxy
+
+@writing prayer
+name: Prayer
+real: yes
+age: 8
+says: words spoken to a god
+
+@writing god-signs
+name: God signs
+real: no
+age: 99
+says: the marks a god leaves for its people
+
+@writing last-words
+name: Last words
+real: no
+age: 99
+says: what a people leave behind them
+
+@writing star-carving
+name: Star carving
+real: no
+age: 99
+says: a message written in the stars themselves
+
+@writing silence
+name: Silence
+real: no
+age: 99
+says: when every voice has gone quiet
+
+@writing the-names-of-gods
+name: The names of gods
+real: yes
+age: 11
+says: the names a people give their gods
+
+@writing oaths
+name: Oaths
+real: yes
+age: 14
+says: words that bind
+
+@writing riddles
+name: Riddles
+real: yes
+age: 14
+says: words that hide their meaning
+
+@writing poetry
+name: Poetry
+real: yes
+age: 23
+says: words shaped by sound
+
+@writing songbooks
+name: Songbooks
+real: yes
+age: 36
+says: songs written down
