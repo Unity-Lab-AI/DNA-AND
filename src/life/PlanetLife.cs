@@ -415,11 +415,11 @@ namespace DnaAnd.Sim
         public static void LoadTech(ContentLibrary content)
         {
             var ids = new List<string>(); var gs = new List<string>();
-            foreach (var e in content.OfKind("synthetic-tech.dnat", "synthetic-tech")) { ids.Add(e.Id); gs.Add(e.Get("group", "")); if (ids.Count == 64) break; }
+            foreach (var e in content.OfKind("synthetic-tech.dnat", "synthetic-tech")) { ids.Add(e.Id); gs.Add(e.Get("group", "")); if (ids.Count == 128) break; }
             Tech = ids.ToArray(); TechGroup = gs.ToArray();
         }
-        private static bool Has(Genome g, int k) { return k < 32 ? (g.ModsA & (1 << k)) != 0 : (g.ModsB & (1 << (k - 32))) != 0; }
-        private static Genome Give(Genome g, int k) { if (k < 32) g.ModsA |= 1 << k; else g.ModsB |= 1 << (k - 32); return g; }
+        private static bool Has(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: return (g.ModsA & b) != 0; case 1: return (g.ModsB & b) != 0; case 2: return (g.ModsC & b) != 0; default: return (g.ModsD & b) != 0; } }
+        private static Genome Give(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: g.ModsA |= b; break; case 1: g.ModsB |= b; break; case 2: g.ModsC |= b; break; default: g.ModsD |= b; break; } return g; }
         private static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
 
         // a machine kind upgrades by its own growth: one module each time its numbers double past ten crowds (advancement, not a clock),
@@ -472,7 +472,7 @@ namespace DnaAnd.Sim
                 double mine = cell[sp.Id] * (1 + Modules(sp.G, null)), theirs = cell[id] * (1 + Modules(other.G, null));
                 if (mine >= 3 * theirs)
                 {
-                    var g = sp.G; g.ModsA |= other.G.ModsA; g.ModsB |= other.G.ModsB; g.Hostile = (g.Hostile + other.G.Hostile) / 2; sp.G = g;
+                    var g = sp.G; g.ModsA |= other.G.ModsA; g.ModsB |= other.G.ModsB; g.ModsC |= other.G.ModsC; g.ModsD |= other.G.ModsD; g.Hostile = (g.Hostile + other.G.Hostile) / 2; sp.G = g;
                     cell[sp.Id] = Math.Min(Room, cell[sp.Id] + cell[id]); cell.Remove(id);
                     if (Events != null && _took.Add(((long)sp.Id << 32) | (uint)id)) Events.Emit(EventTick, "synthetic.assimilated", WorldValue.OfId(Frame), WorldValue.Of((long)sp.Id), WorldValue.Of((long)id));
                 }

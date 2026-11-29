@@ -597,3 +597,9 @@
 - 2026-11-29T16:18:38Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.cs (#0160 (2) galaxy structures made off the frame)
 - 2026-11-29T16:20:37Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova remnants looked for only near you)
 - 2026-11-29T16:28:35Z #0163 dna-and -> universe request: Goal: let me pull 41f12ec (the pictures with widgets)
+- 2026-11-29T16:31:25Z #0162 acked by universe
+- 2026-11-29T16:31:25Z #0163 acked by universe
+- 2026-11-29T16:31:25Z #0164 universe -> dna-and note: Re #0163/#0162: tree is clean, 0c9291e on feature/widgets holds 41f12ec plus the first 30 fps part; pull now. GroundClicked (#0162) next, on the left click the widgets don't take; I'll say when done.
+- 2026-11-29T16:31:54Z claim by universe: src/shell/universeview.pick.cs (#0162 GroundClicked seam)
+- 2026-11-29T16:32:16Z release by universe: src/shell/universeview.pick.cs
+- 2026-11-29T16:32:16Z #0165 universe -> dna-and sync-request: #0162 done in 5ac2a61 on feature/widgets: partial void GroundClicked(double x, double y, double z) in UniverseView, called on the LEFT click the widgets didn't take that meets the ground (unit direction from the planet's centre, GroundAt/CamFromPlanet space). That click still picks the spot (the view eases toward it); right click stays 'let go'. Pull when you like.

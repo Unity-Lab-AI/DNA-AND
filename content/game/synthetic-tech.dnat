@@ -1,5 +1,5 @@
 # DNA-AND content · the 100 synthetic tech lines (the machines' own tech, apart from life's; conquest gives them by what was conquered)
-# Seeds for synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md). None of this is real yet: every entry is real: no.
+# Synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md): 100 tech lines in five groups, the modules a machine kind holds (up to 128). None of this is real: every entry is real: no.
 # The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
 
 # ── Body ──
@@ -262,3 +262,372 @@ real: no
 group: Against life
 says: remakes a world for machines, or for life
 
+# ── Body (more) ──
+
+@synthetic-tech heat-shielding
+name: Heat shielding
+real: no
+group: Body
+says: bears great heat
+
+@synthetic-tech cold-hardening
+name: Cold hardening
+real: no
+group: Body
+says: works in deep cold
+
+@synthetic-tech radiation-hardening
+name: Radiation hardening
+real: no
+group: Body
+says: bears hard radiation
+
+@synthetic-tech vacuum-seals
+name: Vacuum seals
+real: no
+group: Body
+says: works in empty space
+
+@synthetic-tech pressure-hull
+name: Pressure hull
+real: no
+group: Body
+says: works deep under seas and in thick air
+
+@synthetic-tech giant-frames
+name: Giant frames
+real: no
+group: Body
+says: bodies the size of mountains
+
+@synthetic-tech wings-and-jets
+name: Wings and jets
+real: no
+group: Body
+says: flies in air
+
+@synthetic-tech swim-drives
+name: Swim drives
+real: no
+group: Body
+says: moves through water
+
+@synthetic-tech burrowing-drills
+name: Burrowing drills
+real: no
+group: Body
+says: moves through rock
+
+@synthetic-tech spare-parts-store
+name: Spare parts store
+real: no
+group: Body
+says: carries its own repairs
+
+@synthetic-tech shell-layers
+name: Shell layers
+real: no
+group: Body
+says: armour over armour
+
+# ── Mind (more) ──
+
+@synthetic-tech hive-link
+name: Hive link
+real: no
+group: Mind
+says: its parts think as one
+
+@synthetic-tech swarm-mind
+name: Swarm mind
+real: no
+group: Mind
+says: many small minds acting together
+
+@synthetic-tech learning-loops
+name: Learning loops
+real: no
+group: Mind
+says: learns from every mistake
+
+@synthetic-tech long-memory
+name: Long memory
+real: no
+group: Mind
+says: forgets nothing
+
+@synthetic-tech prediction-engine
+name: Prediction engine
+real: no
+group: Mind
+says: foresees what life will do
+
+@synthetic-tech language-model
+name: Language model
+real: no
+group: Mind
+says: speaks the tongues of life
+
+@synthetic-tech deception
+name: Deception
+real: no
+group: Mind
+says: hides what it means
+
+@synthetic-tech empathy-module
+name: Empathy module
+real: no
+group: Mind
+says: feels what life feels
+
+@synthetic-tech strategy-core
+name: Strategy core
+real: no
+group: Mind
+says: plans wars and peace
+
+@synthetic-tech curiosity-drive
+name: Curiosity drive
+real: no
+group: Mind
+says: seeks what it does not know
+
+@synthetic-tech self-reflection
+name: Self-reflection
+real: no
+group: Mind
+says: thinks about its own thinking
+
+@synthetic-tech dream-sandbox
+name: Dream sandbox
+real: no
+group: Mind
+says: tests worlds inside itself
+
+# ── Power (more) ──
+
+@synthetic-tech fission-pile
+name: Fission pile
+real: no
+group: Power
+says: power from splitting heavy atoms
+
+@synthetic-tech geothermal-taps
+name: Geothermal taps
+real: no
+group: Power
+says: power from a world's inner heat
+
+@synthetic-tech tidal-mills
+name: Tidal mills
+real: no
+group: Power
+says: power from the tides
+
+@synthetic-tech wind-arrays
+name: Wind arrays
+real: no
+group: Power
+says: power from the air
+
+@synthetic-tech antimatter-trap
+name: Antimatter trap
+real: no
+group: Power
+says: power stored in antimatter
+
+@synthetic-tech black-hole-tap
+name: Black hole tap
+real: no
+group: Power
+says: power from a black hole's spin
+
+@synthetic-tech star-lifting
+name: Star lifting
+real: no
+group: Power
+says: draws matter off a star
+
+@synthetic-tech battery-lattice
+name: Battery lattice
+real: no
+group: Power
+says: stores power for the dark
+
+@synthetic-tech power-beaming
+name: Power beaming
+real: no
+group: Power
+says: sends power across space
+
+@synthetic-tech vacuum-energy-probe
+name: Vacuum energy probe
+real: no
+group: Power
+says: reaches for the energy of empty space
+
+@synthetic-tech biomass-burners
+name: Biomass burners
+real: no
+group: Power
+says: burns living matter for power
+
+# ── Spread (more) ──
+
+@synthetic-tech seed-ships
+name: Seed ships
+real: no
+group: Spread
+says: sends copies to other worlds
+
+@synthetic-tech von-neumann-probes
+name: Self-copying probes
+real: no
+group: Spread
+says: probes that build more probes
+
+@synthetic-tech orbital-rings
+name: Orbital rings
+real: no
+group: Spread
+says: builds rings round worlds
+
+@synthetic-tech space-elevators
+name: Space elevators
+real: no
+group: Spread
+says: climbs from ground to orbit cheaply
+
+@synthetic-tech mass-drivers
+name: Mass drivers
+real: no
+group: Spread
+says: throws matter into space
+
+@synthetic-tech light-sails
+name: Light sails
+real: no
+group: Spread
+says: sails on starlight
+
+@synthetic-tech warp-research
+name: Warp research
+real: no
+group: Spread
+says: seeks faster travel
+
+@synthetic-tech asteroid-harvesters
+name: Asteroid harvesters
+real: no
+group: Spread
+says: mines the small bodies
+
+@synthetic-tech planet-crackers
+name: Planet crackers
+real: no
+group: Spread
+says: takes whole worlds apart
+
+@synthetic-tech matrioshka-shells
+name: Nested shells
+real: no
+group: Spread
+says: shells round a star, one inside another
+
+@synthetic-tech galactic-web
+name: Galactic web
+real: no
+group: Spread
+says: links its kinds across a galaxy
+
+# ── Against life (more) ──
+
+@synthetic-tech hunter-drones
+name: Hunter drones
+real: no
+group: Against life
+says: tracks and kills living things
+
+@synthetic-tech bio-scanners
+name: Bio scanners
+real: no
+group: Against life
+says: finds life wherever it hides
+
+@synthetic-tech nerve-jammers
+name: Nerve jammers
+real: no
+group: Against life
+says: scrambles living nerves
+
+@synthetic-tech grey-goo
+name: Grey goo
+real: no
+group: Against life
+says: turns matter into more of itself
+
+@synthetic-tech sterilisers
+name: Sterilisers
+real: no
+group: Against life
+says: wipes microbes off whole regions
+
+@synthetic-tech assimilation-tendrils
+name: Assimilation tendrils
+real: no
+group: Against life
+says: takes living bodies in
+
+@synthetic-tech mind-hijack
+name: Mind hijack
+real: no
+group: Against life
+says: takes over living minds
+
+@synthetic-tech crop-blight-makers
+name: Crop blight makers
+real: no
+group: Against life
+says: kills what life eats
+
+@synthetic-tech orbital-strikes
+name: Orbital strikes
+real: no
+group: Against life
+says: drops matter on life from orbit
+
+@synthetic-tech ozone-strippers
+name: Ozone strippers
+real: no
+group: Against life
+says: lets the star burn life
+
+@synthetic-tech god-dampers
+name: God dampers
+real: no
+group: Against life
+says: turns the gods' powers aside
+
+@synthetic-tech soul-sinks
+name: Soul sinks
+real: no
+group: Against life
+says: makes deaths feed no god
+
+@synthetic-tech quantum-sensors
+name: Quantum sensors
+real: no
+group: Mind
+says: senses the smallest change
+
+@synthetic-tech solar-farms-in-orbit
+name: Solar farms in orbit
+real: no
+group: Power
+says: catches starlight before air dims it
+
+@synthetic-tech comet-riders
+name: Comet riders
+real: no
+group: Spread
+says: rides comets between worlds
