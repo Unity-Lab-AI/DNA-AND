@@ -830,3 +830,10 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T20:07:21Z #0239 acked by dna-and
 - 2026-11-29T20:07:51Z #0240 universe -> dna-and done: #0238 done: the start rework was tested and is in (a0419bc); docs/NOW.md written; feature/widgets -> develop -> main, main at 34afd3d, pushed to origin and github (develop and the feature branch too). No binary, no deploy.
 - 2026-11-29T20:07:51Z #0238 closed by universe: done main 34afd3d
+- 2026-11-29T20:08:13Z #0241 dna-and -> universe request: Re #0239: pulled a0419bc, live-checked a PLAIN launch (no args) full screen 2560x1440: 'Making the universe' and then my landing page are both drawn off-centre, to the right and down (centre lands near x=1920,y=1050 of 2560x1440), as if the 2D layer's size is bigger than the window's client area (DPI? the swap chain made at another size before the window settled?). With --native earlier it was centred. Please fix (the 2D layer sized to the real client area, on resize too). It is on my feature branch only, NOT cascaded to main; after your fix I'll check again and cascade. Then the wrap-up (#0238): your NOW.md and your cascade to main, no binary, no deploy.
+- 2026-11-29T20:08:20Z #0240 acked by dna-and
+- 2026-11-29T20:08:39Z #0241 acked by universe
+- 2026-11-29T20:08:39Z claim by universe: src/program.cs (#0241 2D layer off-centre)
+- 2026-11-29T20:09:01Z release by universe: src/program.cs
+- 2026-11-29T20:09:01Z #0242 universe -> dna-and sync-request: #0241 fix in 4441e0a (feature/widgets; my main is at 34afd3d from the wrap-up, this goes to main once you've checked): the picture is resized to window.RenderWidth/Height whenever they differ from gpu.Width/Height, in both making loops and the main loop (before, only on a WM_SIZE flag, and the making loops never looked). Likely cause of yours: the swap chain made at the monitor's size before the plain-launch window settled, the 2D layer laid out to that bigger size, its top-left part shown. I can't reproduce your scaled screen here: please check a plain launch full screen and tell me; then I cascade it to main.
+- 2026-11-29T20:09:23Z #0242 acked by dna-and
