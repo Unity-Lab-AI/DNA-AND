@@ -286,3 +286,144 @@ name: World grinder
 real: no
 age: 98
 says: a Dyson-powered machine that eats whole worlds (the Dark Harvest)
+
+# ── More weapons ──
+
+@weapon bola
+name: Bola
+real: yes
+age: 8
+says: weighted cords thrown to tangle legs
+
+@weapon atlatl-dart
+name: Atlatl dart
+real: yes
+age: 8
+says: a long dart thrown with a spear-thrower
+
+@weapon blowgun
+name: Blowgun
+real: yes
+age: 10
+says: a tube that shoots a poisoned dart
+
+@weapon war-club
+name: War club
+real: yes
+age: 16
+says: a heavy club studded with stone or teeth
+
+@weapon mace
+name: Mace
+real: yes
+age: 25
+says: a metal head on a handle, made to crush armour
+
+@weapon battle-axe
+name: Battle axe
+real: yes
+age: 25
+says: an axe made for war
+
+@weapon helmet
+name: Helmet
+real: yes
+age: 25
+says: a metal cap for the head
+
+@weapon halberd
+name: Halberd
+real: yes
+age: 44
+says: an axe and spike on a long pole
+
+@weapon war-elephant
+name: War elephant
+real: yes
+age: 36
+says: an elephant armoured and driven into battle
+
+@weapon greek-fire
+name: Greek fire
+real: yes
+age: 43
+says: a burning liquid that water cannot put out
+
+@weapon castle-wall
+name: Castle wall
+real: yes
+age: 44
+says: stone walls and towers against siege
+
+@weapon matchlock-gun
+name: Matchlock gun
+real: yes
+age: 48
+says: a gun fired by a burning cord
+
+@weapon flintlock-gun
+name: Flintlock gun
+real: yes
+age: 58
+says: a gun fired by a spark from flint
+
+@weapon bayonet
+name: Bayonet
+real: yes
+age: 58
+says: a blade fixed to a gun
+
+@weapon revolver
+name: Revolver
+real: yes
+age: 63
+says: a pistol with a turning cylinder of shots
+
+@weapon torpedo
+name: Torpedo
+real: yes
+age: 66
+says: a self-moving explosive under water
+
+@weapon land-mine
+name: Land mine
+real: yes
+age: 76
+says: an explosive hidden in the ground
+
+@weapon flamethrower
+name: Flamethrower
+real: yes
+age: 76
+says: a gun that throws fire
+
+@weapon aircraft-carrier
+name: Aircraft carrier
+real: yes
+age: 76
+says: a ship that carries warplanes
+
+@weapon radar
+name: Radar
+real: yes
+age: 76
+says: seeing the enemy by radio echoes
+
+@weapon assault-rifle
+name: Assault rifle
+real: yes
+age: 79
+says: a rifle that fires in bursts
+
+@weapon laser-weapon
+name: Laser weapon
+real: yes
+age: 86
+says: a beam of light that burns
+
+@weapon railgun
+name: Railgun
+real: no
+age: 89
+says: a magnetic gun that fires at great speed
+
