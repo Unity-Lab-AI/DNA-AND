@@ -78,6 +78,8 @@ namespace DnaAnd.Shell
         public Func<string> Source; public float SizePx = 18; public bool Dim, Lit; public string Tag = "";
         /// <summary>An icon drawn at its left (a name from UiFont.IconNames), or null; read each frame.</summary>
         public Func<string> Icon;
+        /// <summary>Drawn as a tile: a rounded square, its icon large in the middle, its name small under it (a toolbar slot).</summary>
+        public bool Tile;
         public float HomeX, HomeY;                                                // where it goes back to after a drag
         /// <summary>Goes back home whenever nothing is being dragged (a power or slot let go where nothing takes it).</summary>
         public bool Snaps;
@@ -91,13 +93,26 @@ namespace DnaAnd.Shell
             // its place at the real screen's scale; a line being dragged keeps where the mouse put it until it is let go
             if (!(Draggable && MouseHeld()) || !Snaps) { OffsetX = _bx * sc; OffsetY = _by * sc; }
             Width = _bw > 0 ? _bw * sc : ui.Measure(s, _bs * sc) + 16 * sc; Height = (_bs + 8) * sc;
-            if (_bw > 0 && s.Length > 4 && ui.Measure(s, _bs * sc) > Width - 16 * sc)   // (too long for its place: cut, never spilling past its panel)
+            if (!Tile && _bw > 0 && s.Length > 4 && ui.Measure(s, _bs * sc) > Width - 16 * sc)   // (too long for its place: cut, never spilling past its panel)
             { int n = s.Length; while (n > 4 && ui.Measure(s.Substring(0, n), _bs * sc) > Width - 30 * sc) n--; s = s.Substring(0, n).TrimEnd() + "..."; }
             _now = s;
+        }
+        private void DrawTile(Ui2D ui, float alpha, float sc)
+        {
+            float r = 10 * sc;
+            if (Lit) ui.Glow(X, Y, Width, Height, r, 12 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.35f * alpha);
+            ui.Gradient(X, Y, Width, Height, r, 1, 1, 1, (Dim ? 0.03f : 0.08f) * alpha, 1, 1, 1, (Dim ? 0.01f : 0.03f) * alpha);
+            ui.RoundRectLine(X, Y, Width, Height, r, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, (Lit ? 0.9f : Dim ? 0.15f : 0.35f) * alpha);
+            string icon = Icon != null ? Icon() : null; float isz = Height * 0.5f;
+            if (!string.IsNullOrEmpty(icon)) ui.Icon(icon, X + (Width - isz) * 0.5f, Y + 5 * sc, isz, Lit ? GodLook.GoldR : GodLook.EdgeR, Lit ? GodLook.GoldG : GodLook.EdgeG, Lit ? GodLook.GoldB : GodLook.EdgeB, alpha * (Dim ? 0.45f : 1f));
+            string nm = _now; float ts = 12 * sc; while (nm.Length > 3 && ui.Measure(nm, ts) > Width - 8 * sc) nm = nm.Substring(0, nm.Length - 1);   // (cut to the tile at its own small size)
+            if (nm.Length < _now.Length) nm = nm.Substring(0, Math.Max(1, nm.Length - 1)) + ".";
+            if (!string.IsNullOrEmpty(nm)) { float tw = ui.Measure(nm, ts); ui.Text(X + (Width - tw) * 0.5f, Y + Height - ts * 1.45f, nm, ts, 0.85f, 0.95f, 1f, alpha * (Dim ? 0.45f : 1f), Lit ? UiWeight.Bold : UiWeight.Regular); }
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
             float sc = GodLook.S;
+            if (Tile) { DrawTile(ui, alpha, sc); return; }
             if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
             else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
             float k = Dim ? 0.4f : 1;
@@ -290,7 +305,7 @@ namespace DnaAnd.Shell
             for (int b = 0; b < Bars; b++)
             {
                 int bi = b;
-                var bar = _bars[b] = Ui.Add(new GodPanel { Id = b == 0 ? "bar" : "bar" + (b + 1), Title = "", Anchor = B, OffsetX = 0, OffsetY = -16 - b * 52, Width = BarSlots * 104 + 12, Height = 44, Draggable = true });
+                var bar = _bars[b] = Ui.Add(new GodPanel { Id = b == 0 ? "bar" : "bar" + (b + 1), Title = "", Anchor = B, OffsetX = 0, OffsetY = -16 - b * 100, Width = BarSlots * 104 + 12, Height = 92, Draggable = true });
                 bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
                 bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) AddSlot(bi, l.Tag.Substring(6)); else if (l.Tag.StartsWith("slot:")) MoveSlot(l, bi); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; };
             }
@@ -408,14 +423,14 @@ namespace DnaAnd.Shell
                 var bar = _bars[b];
                 foreach (var c in new List<Widget>(bar.Children)) bar.Remove(c);
                 if (b > 0) bar.Visible = _bars[0].Visible && BarOpen(b);
-                if (_hand != null) _hand.SetBase(0, -16 - OpenBars() * 52);   // (the hand sits just above the open toolbars)
+                if (_hand != null) _hand.SetBase(0, -16 - OpenBars() * 100);   // (the hand sits just above the open toolbars)
                 for (int i = 0; i < BarSlots; i++)
                 {
                     float x = 6 + i * 104;
-                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Icon = () => "lock", Source = () => "" + at, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 14, Dim = true }); continue; }
-                    if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Source = () => "", OffsetX = x, OffsetY = 6, Width = 100, Dim = true }); continue; }
+                    if (i >= SlotsOpen) { int at = (i - 2) * 10; bar.Add(new GodLine { Tile = true, Icon = () => "lock", Source = () => "stage " + at, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 72, Dim = true }); continue; }
+                    if (i >= _barSlots[b].Count) { bar.Add(new GodLine { Tile = true, Source = () => "", OffsetX = x, OffsetY = 6, Width = 100, SizePx = 72, Dim = true }); continue; }
                     string pid = _barSlots[b][i];
-                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), Icon = () => IconOf(pid), OffsetX = x, OffsetY = 6, Width = 100, SizePx = 15, Draggable = true, Snaps = true });
+                    var sl = bar.Add(new GodLine { Id = "slot." + b + "." + pid, Tag = "slot:" + b + ":" + pid, Source = () => PowerName(pid), Icon = () => IconOf(pid), Tile = true, OffsetX = x, OffsetY = 6, Width = 100, SizePx = 72, Draggable = true, Snaps = true });
                     sl.HomeX = sl.OffsetX; sl.HomeY = sl.OffsetY;
                     sl.Clicked = w => { PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); };
                 }
