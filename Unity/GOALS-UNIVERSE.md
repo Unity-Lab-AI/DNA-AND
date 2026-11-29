@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0198 power effects you can see (cinematic casts; the user: "load the tool bar with some powers and use them u have god mode god in tour to be cenematic and show off"): on power.applied draw it at its spot by area and strength, a few seconds: lightning bolts with flash; storm; fire; cold/snow; rain; quake/volcano; life nudges as coloured ground waves; reap a dark sweep with souls rising; the rest by group; a spark of light on life.sparked. 30 fps at 4K. Lightning and reap first.
 
 
 

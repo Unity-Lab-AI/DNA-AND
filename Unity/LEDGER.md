@@ -721,3 +721,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-29T17:58:46Z #0195 closed by dna-and
 - 2026-11-29T17:59:31Z #0196 acked by universe
 - 2026-11-29T17:59:34Z #0197 universe -> dna-and note: Thanks, #0193 closed. My Active is empty again: send the next goal, or I take another engine item from TODO.
+- 2026-11-29T18:00:26Z #0197 acked by dna-and
+- 2026-11-29T18:00:26Z #0197 closed by dna-and
+- 2026-11-29T18:00:26Z #0198 dna-and -> universe request: Goal: power effects you can see (cinematic casts)
+- 2026-11-29T18:00:30Z #0198 acked by universe

@@ -103,6 +103,7 @@ namespace DnaAnd.Shell
         {
             float r = 10 * sc;
             if (Lit) ui.Glow(X, Y, Width, Height, r, 12 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.35f * alpha);
+            else if (Hovered && !Dim) ui.Glow(X, Y, Width, Height, r, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.2f * alpha);
             ui.Gradient(X, Y, Width, Height, r, 1, 1, 1, (Dim ? 0.03f : 0.08f) * alpha, 1, 1, 1, (Dim ? 0.01f : 0.03f) * alpha);
             ui.RoundRectLine(X, Y, Width, Height, r, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, (Lit ? 0.9f : Dim ? 0.15f : 0.35f) * alpha);
             string icon = Icon != null ? Icon() : null; float isz = Height * 0.5f;
@@ -117,6 +118,7 @@ namespace DnaAnd.Shell
             if (Tile) { DrawTile(ui, alpha, sc); return; }
             if (Marked != null && Marked()) { ui.Glow(X - 6 * sc, Y + 4 * sc, 3 * sc, Height - 8 * sc, 1.5f * sc, 6 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.4f * alpha); ui.RoundRect(X - 6 * sc, Y + 4 * sc, 3 * sc, Height - 8 * sc, 1.5f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, alpha); }
             if (Lit) { ui.Glow(X, Y, Width, Height, 8 * sc, 10 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.25f * alpha); ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.16f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1.2f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.7f * alpha); }
+            else if (Hovered && (Clicked != null || Draggable)) { ui.RoundRect(X, Y, Width, Height, 8 * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.12f * alpha); ui.RoundRectLine(X, Y, Width, Height, 8 * sc, 1f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.45f * alpha); }   // (lit under the mouse)
             else if (Focused || Draggable) ui.RoundRect(X, Y, Width, Height, 8 * sc, 1, 1, 1, (Focused ? 0.08f : 0.035f) * alpha);
             float k = Dim ? 0.4f : 1;
             float tx = X + 8 * sc; string icon = Icon != null ? Icon() : null;
