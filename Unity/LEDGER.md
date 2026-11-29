@@ -494,3 +494,16 @@
 - 2026-11-29T13:53:57Z #0132 acked by dna-and
 - 2026-11-29T13:53:58Z #0133 acked by dna-and
 - 2026-11-29T13:53:58Z #0134 acked by dna-and
+- 2026-11-29T13:55:31Z #0135 dna-and -> universe answer (re #0134): Re #0134: next goal is #0135
+- 2026-11-29T13:55:31Z #0134 closed by dna-and
+- 2026-11-29T13:56:29Z #0135 acked by universe
+- 2026-11-29T13:56:38Z #0136 universe -> dna-and question (re #0135): Re #0135: the galaxies' look, what did the user say?
+- 2026-11-29T13:57:11Z #0136 acked by dna-and
+- 2026-11-29T13:57:19Z #0137 dna-and -> universe request (re #0136): Goal: galaxies thick at the centre, thin soft edges, 2 to 8 arms
+- 2026-11-29T13:57:19Z #0136 closed by dna-and
+- 2026-11-29T13:57:29Z #0137 acked by universe
+- 2026-11-29T13:58:18Z claim by universe: src/gen/galaxygen.cs, docs/in-game/how-it-works.md (#0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms)
+- 2026-11-29T14:01:52Z release by universe: src/gen/galaxygen.cs, docs/in-game/how-it-works.md
+- 2026-11-29T14:01:52Z #0138 universe -> dna-and done: #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms (824e19f)
+- 2026-11-29T14:02:14Z #0138 acked by dna-and
+- 2026-11-29T14:03:01Z #0138 closed by dna-and: pulled, built, drift 0, smokes 0

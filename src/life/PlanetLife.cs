@@ -110,17 +110,17 @@ namespace DnaAnd.Sim
             bool free = Sparks == 0;
             if (!free && Souls < LightningCost) return "not enough souls: lightning costs " + LightningCost + ", you have " + Souls.ToString("0.0");
             int i = RegionAt(x, y, z);
-            if (_wet[i] < 0.2 || _warm[i] < 0.05) { if (!free) Souls -= LightningCost; return "the lightning struck, but this spot is too dry or too frozen for the first cells"; }
             if (!free) Souls -= LightningCost;
             Spark(x, y, z);
-            return free ? "life has begun here (the first spark is free)" : "life has begun here (" + LightningCost + " souls)";
+            string kind = ChemNames[ChemFor(i)];
+            return (free ? "life has begun here (the first spark is free)" : "life has begun here (" + LightningCost + " souls)") + ": " + kind;
         }
 
         public bool Spark(double x, double y, double z)
         {
             int i = RegionAt(x, y, z);
-            if (_wet[i] < 0.2 || _warm[i] < 0.05) return false;           // too dry or too frozen for the first cells
-            var g = new Genome { Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)_warm[i],
+            // no spot is too dry or too cold for every kind of life: the first cells take the chemistry the spot allows (DESIGN 776)
+            var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)_warm[i],
                 Surface = _rng.Below(64), Shape = 0, R = _rng.Range(0.3f, 1f), G = _rng.Range(0.3f, 1f), B = _rng.Range(0.3f, 1f) };
             int id = _nextId++;
             All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years });
@@ -151,16 +151,31 @@ namespace DnaAnd.Sim
             return (w.Grazed * g.Photo + w.Hunted * (1 - g.Photo) * (1 - g.Hunt * 0.5)) * guard;
         }
 
+        /// <summary>The kinds of life by what they are made of (Genome.Chem).</summary>
+        public static readonly string[] ChemNames = { "carbon life in water", "a cold life of ammonia and methane seas", "a life of rock and heat" };
+        // the chemistry a spot allows its first cells: water and carbon where it is wet and mild, a cold chemistry where it is frozen,
+        // rock and heat where it is dry
+        private int ChemFor(int i) { return _wet[i] < 0.2 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
+        // a region's nutrients for a chemistry: carbon life's own (Nutrients), the cold kind's from cold seas, the rock kind's from dry warm ground
+        private double ChemNutrients(int i, int chem)
+        {
+            if (chem == 1) return Math.Max(0.05, Math.Min(1, 0.2 + _wet[i] * 0.5 + (1 - _warm[i]) * 0.4));
+            if (chem == 2) return Math.Max(0.05, Math.Min(1, 0.2 + (1 - _wet[i]) * 0.5 + _warm[i] * 0.4));
+            return Nutrients(i);
+        }
+
         private double Fit(Genome g, int i, Web w)
         {
+            // other chemistries take the region's crowding as carbon life does, from their own nutrients
+            if (g.Chem != 0) { double own = Nutrients(i); w.Nutrients = own > 0 ? w.Nutrients / own * ChemNutrients(i, g.Chem) : ChemNutrients(i, g.Chem); }
             double warmth = Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0;   // the region's own temperature, from the weather
             double heat = 1 - Math.Abs(warmth - g.Warm) * 2.2;
             // food: light and nutrients for plant-like life, plant-like life for grazers, other animals for hunters
             double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey;
             double wet = Weather != null && _wet[i] < 0.6 ? Math.Min(1, _wet[i] * Weather.Rain[i]) : _wet[i];   // on land, rain decides how wet it is
-            double water = 0.3 + g.Coat * 0.7 + (0.7 - g.Coat * 0.7) * wet;   // the wetter the region, the less a tough coat is needed              // dry land needs a tough coat
+            double water = g.Chem == 2 ? 1 : 0.3 + g.Coat * 0.7 + (0.7 - g.Coat * 0.7) * wet;   // (rock-and-heat life needs no water)   // the wetter the region, the less a tough coat is needed              // dry land needs a tough coat
             double shield = 1 - Radiation * 0.7 * (1 - _wet[i]);                     // without a magnetic shield, life on dry land is burned by the star
-            double ice = Weather != null ? 1 - Weather.Ice[i] * (_wet[i] > 0.6 ? 0.4 : 0.85) : 1;          // ice: hard on land, sea life lives on under it
+            double ice = Weather != null && g.Chem != 1 ? 1 - Weather.Ice[i] * (_wet[i] > 0.6 ? 0.4 : 0.85) : 1;   // (the cold kind lives in the ice)          // ice: hard on land, sea life lives on under it
             double breath = g.Stage >= 3 ? Math.Min(1, 0.05 + Oxygen / 0.02) : 1;      // animals with nerves and more need oxygen in the air
             return Math.Max(0, heat) * food * water * shield * breath * ice;
         }
