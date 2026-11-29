@@ -1,0 +1,254 @@
+# DNA-AND content · foods and farming (how a people feeds itself; the plants themselves are content/life/plants.dnat) (list 72)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of food and agriculture (foraging to the green revolution and after).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Gathering and hunting ──
+
+@food foraging
+name: Foraging
+real: yes
+age: 1
+says: gathering what grows wild
+
+@food scavenging
+name: Scavenging
+real: yes
+age: 1
+says: eating what predators leave
+
+@food hunting
+name: Hunting
+real: yes
+age: 8
+says: killing game for meat
+
+@food fishing
+name: Fishing
+real: yes
+age: 10
+says: taking fish with spears, hooks and nets
+
+@food shellfish-gathering
+name: Shellfish gathering
+real: yes
+age: 4
+says: picking clams and mussels at low tide
+
+@food cooking
+name: Cooking
+real: yes
+age: 3
+says: food made safer and easier to eat by fire
+
+@food smoking-and-drying
+name: Smoking and drying
+real: yes
+age: 4
+says: meat and fish kept for lean times
+
+# ── The first farms ──
+
+@food seed-planting
+name: Seed planting
+real: yes
+age: 14
+says: saving and sowing the best seeds
+
+@food slash-and-burn
+name: Slash and burn
+real: yes
+age: 14
+says: forest burned to clear a field
+
+@food herding
+name: Herding
+real: yes
+age: 15
+says: flocks led to fresh grass
+
+@food milking
+name: Milking
+real: yes
+age: 15
+says: milk taken from tame animals
+
+@food bread
+name: Bread
+real: yes
+age: 14
+says: ground grain baked
+
+@food brewing
+name: Brewing
+real: yes
+age: 17
+says: grain and fruit fermented into drink
+
+@food storage-pits-and-granaries
+name: Storage pits and granaries
+real: yes
+age: 14
+says: grain kept through the year
+
+@food irrigation
+name: Irrigation
+real: yes
+age: 19
+says: river water led to the fields
+
+@food terracing
+name: Terracing
+real: yes
+age: 23
+says: steep hills cut into flat fields
+
+@food rice-paddies
+name: Rice paddies
+real: yes
+age: 19
+says: flooded fields for rice
+
+@food cheese
+name: Cheese
+real: yes
+age: 17
+says: milk kept for months as cheese
+
+# ── Kingdoms to the middle ages ──
+
+@food the-plough
+name: The plough
+real: yes
+age: 22
+says: animals turn the soil
+
+@food crop-rotation
+name: Crop rotation
+real: yes
+age: 43
+says: fields rested and changed so the soil lasts
+
+@food orchards
+name: Orchards
+real: yes
+age: 26
+says: fruit trees planted and tended
+
+@food salting
+name: Salting
+real: yes
+age: 26
+says: meat and fish preserved in salt
+
+@food spice-trade
+name: Spice trade
+real: yes
+age: 37
+says: flavour carried across the world
+
+@food beekeeping
+name: Beekeeping
+real: yes
+age: 16
+says: honey taken from kept hives
+
+@food fish-farming
+name: Fish farming
+real: yes
+age: 19
+says: fish raised in ponds
+
+@food market-gardens
+name: Market gardens
+real: yes
+age: 50
+says: vegetables grown to sell in town
+
+# ── Industry and after ──
+
+@food new-world-crops
+name: New World crops
+real: yes
+age: 54
+says: maize, potatoes and beans spread to every continent
+
+@food seed-drill
+name: Seed drill
+real: yes
+age: 60
+says: seed sown in rows by machine
+
+@food canning
+name: Canning
+real: yes
+age: 62
+says: food sealed in tins for years
+
+@food refrigeration
+name: Refrigeration
+real: yes
+age: 72
+says: food kept cold by machine
+
+@food tractor
+name: Tractor
+real: yes
+age: 75
+says: engines in place of oxen
+
+@food chemical-fertiliser
+name: Chemical fertiliser
+real: yes
+age: 75
+says: nitrogen made from the air feeds the fields
+
+@food pesticides
+name: Pesticides
+real: yes
+age: 76
+says: poisons that kill pests
+
+@food the-green-revolution
+name: The green revolution
+real: yes
+age: 80
+says: new grain that feeds billions
+
+@food factory-farming
+name: Factory farming
+real: yes
+age: 79
+says: animals raised by the million indoors
+
+@food engineered-crops
+name: Engineered crops
+real: yes
+age: 85
+says: crops given new genes
+
+@food vertical-farms
+name: Vertical farms
+real: yes
+age: 86
+says: crops stacked indoors under lamps
+
+@food grown-meat
+name: Grown meat
+real: yes
+age: 88
+says: meat grown from cells, not animals
+
+@food food-printer
+name: Food printer
+real: no
+age: 90
+says: meals built from raw stock by machine
+
+@food space-farms
+name: Space farms
+real: no
+age: 92
+says: crops grown on moons and stations
+

@@ -3,6 +3,7 @@ Updated: 2026-11-29
 
 ## Active (top first)
 
+
 ## Waiting (never counts as work)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
@@ -12,6 +13,12 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0096 (a), decided by Unity DNA-AND: star deaths heard by ... DONE: 98acd14.
+- #0084 S5 piece 4: the glow chain from the physics: starbur... DONE: 59f713e 0ea8b22 bbc25af (4K 2.6-3.9 ms GPU). S5 done.
+- #0084 S5 piece 3: the HDR target (a float render target, no 8-bit cl... DONE: 27a6431.
+- #0084 S5 piece 2: stars on the world tick: a star frame burning by i... DONE: 6d05e81 (far-star events question to her; PlanetAir goes with S7).
+- #0085 Life moves: wrap Program.cs's uses of PlanetView, MicrobeView, StyleView... DONE: 7c9ec5c (stand-ins; both builds checked).
+- #0084 S5 piece 1: the star model in core/gen: a star's mass, core make-up (H, He, C/O) a... DONE: f2813c8 (checked: the Sun L 1.00 R 1.0 at 4.6 Gyr; lifetimes; ends by mass).
 - #0034 The review's medium items in my code: PlanetAir.cs:51 star brightness to NaN at ~16 Gyr and the Sun's formula for every star; SpaceGen.cs:446 the Oort cloud scaling with brightness; PlanetTerrain.cs:670 a new Rng per height sample; PlanetLife.cs:224,277 the spread continue skipping speciation and extinct species deleted (lineage lost). DONE: 2438c06 77977f5 79f1d8e (PlanetLife lineage handed to Unity DNA-AND).
 - #0078 power.cast registered + GameState beside the world (#if !UNIVERSE) DONE: 273437f.
 - #0076 S1 7c step 3: the universe path plus ElementView (the periodic table) into the scene stack; PlanetView, DeepView, samples stay behind the old if-chain (b). DONE: 7365bd1. S1 done on my side (#0079).

@@ -193,23 +193,23 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 67 | Buildings | 🟨 partly: `content/game/buildings.dnat` (65 seeds, the windbreak to the Dyson sphere) |
 | 68 | Megastructures (up to the Dyson sphere) | ✅ `content/space-tech.dnat` |
 | 69 | Spacecraft | ✅ `content/space-tech.dnat` |
-| 70 | Energy sources | 🟨 partly: `content/space-tech.dnat`, `content/resource-fields.dnat` |
-| 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/cities.dnat` |
-| 72 | Foods and farming | 🟨 partly: `content/life/plants.dnat` |
+| 70 | Energy sources | 🟨 partly: `content/game/energy.dnat` (28, muscle to black hole engines), `content/space-tech.dnat`, `content/resource-fields.dnat` |
+| 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/game/materials.dnat` (31, stone to smart matter), `content/cities.dnat` |
+| 72 | Foods and farming | 🟨 partly: `content/game/foods.dnat` (40, foraging to space farms), `content/life/plants.dnat` |
 | 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (52 seeds, the dog to engineered crops) |
-| 74 | Governments and politics | 🟨 partly: `content/game/society.dnat` (20, how they are ruled) |
-| 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) |
-| 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (36 seeds) |
+| 74 | Governments and politics | 🟨 partly: `content/game/society.dnat` (20, how they are ruled) and `content/game/governments.dnat` (21 more): 41 |
+| 75 | Religions and beliefs | 🟨 partly: `content/game/society.dnat` (20, what they believe) and `content/game/religions.dnat` (27 more): 47 |
+| 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (56 seeds) |
 | 77 | Arts | 🟨 partly: `content/game/arts.dnat` (40 seeds) |
-| 78 | Languages and writing | 🟨 partly: `content/game/languages.dnat` (30 seeds) |
+| 78 | Languages and writing | 🟨 partly: `content/game/languages.dnat` (45 seeds) |
 | 79 | Jobs and roles | 🟨 partly: `content/game/jobs.dnat` (49 seeds) |
-| 80 | Economies and trade | 🟨 partly: `content/game/society.dnat` (20, how they trade) |
-| 81 | Wars and conflict types | 🟨 partly: `content/game/wars.dnat` (35 seeds) |
+| 80 | Economies and trade | 🟨 partly: `content/game/society.dnat` (20, how they trade) and `content/game/economies.dnat` (21 more): 41 |
+| 81 | Wars and conflict types | 🟨 partly: `content/game/wars.dnat` (51 seeds) |
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
 | 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (46 seeds) |
 | 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (52 seeds) |
-| 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (29 seeds) |
-| 86 | Transport | 🟨 partly: `content/space-tech.dnat` |
+| 85 | Medicines | 🟨 partly: `content/game/medicines.dnat` (49 seeds) |
+| 86 | Transport | 🟨 partly: `content/game/transport.dnat` (42 on the world, walking to fusion drives), and `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
 | 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
@@ -221,8 +221,8 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 95 | Achievements | 🟨 partly: `content/game/achievements.dnat` (30) |
 | 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
 | 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |
-| 98 | Sounds of nature | 🟨 partly: `content/game/sounds.dnat` (30 seeds) |
-| 99 | Colors and patterns of life | 🟨 partly: `content/game/patterns.dnat` (24 seeds) |
+| 98 | Sounds of nature | 🟨 partly: `content/game/sounds.dnat` (42 seeds) |
+| 99 | Colors and patterns of life | 🟨 partly: `content/game/patterns.dnat` (40 seeds) |
 | 100 | Genebank genome kinds | 🟨 partly: `content/game/genebank-kinds.dnat` (19) |
 
 ## Extra 100-lists (round 7)

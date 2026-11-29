@@ -154,3 +154,117 @@ real: yes
 stage: by its life
 says: a gleam like metal
 
+# ── More colour and pattern ──
+
+@pattern banded-legs
+name: Banded legs
+real: yes
+group: More colour and pattern
+stage: by its life
+says: rings of colour on the limbs
+
+@pattern saddle-patch
+name: Saddle patch
+real: yes
+group: More colour and pattern
+stage: by its life
+says: a dark patch across the back
+
+@pattern face-mask
+name: Face mask
+real: yes
+group: More colour and pattern
+stage: by its life
+says: a dark band across the eyes
+
+@pattern rosettes
+name: Rosettes
+real: yes
+group: More colour and pattern
+stage: by its life
+says: rings of spots, broken edges round a paler centre
+
+@pattern marbling
+name: Marbling
+real: yes
+group: More colour and pattern
+stage: by its life
+says: swirled veins of colour
+
+@pattern speckles
+name: Speckles
+real: yes
+group: More colour and pattern
+stage: by its life
+says: fine dots over the whole body
+
+@pattern chevrons
+name: Chevrons
+real: yes
+group: More colour and pattern
+stage: by its life
+says: V-shaped bands down the body
+
+@pattern ocelli
+name: Ocelli
+real: yes
+group: More colour and pattern
+stage: by its life
+says: eye-shaped rings in a row
+
+@pattern two-tone
+name: Two-tone
+real: yes
+group: More colour and pattern
+stage: by its life
+says: one colour above, one below, sharp-edged
+
+@pattern melanism
+name: Melanism
+real: yes
+group: More colour and pattern
+stage: by its life
+says: an all-dark form of a pale kind
+
+@pattern albinism
+name: Albinism
+real: yes
+group: More colour and pattern
+stage: by its life
+says: no colour at all: white skin, pink eyes
+
+@pattern structural-blue
+name: Structural blue
+real: yes
+group: More colour and pattern
+stage: by its life
+says: blue made by the skin's structure, not a pigment
+
+@pattern breeding-colours
+name: Breeding colours
+real: yes
+group: More colour and pattern
+stage: by its life
+says: bright colours only in the mating season
+
+@pattern juvenile-spots
+name: Juvenile spots
+real: yes
+group: More colour and pattern
+stage: by its life
+says: spots worn by the young, lost as they grow
+
+@pattern bioluminescent-spots
+name: Bioluminescent spots
+real: yes
+group: More colour and pattern
+stage: by its life
+says: rows of lights along the body
+
+@pattern mud-and-algae-coat
+name: Mud and algae coat
+real: yes
+group: More colour and pattern
+stage: by its life
+says: colour borrowed from what grows on the body
+

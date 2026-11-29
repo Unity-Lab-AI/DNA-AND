@@ -1,0 +1,270 @@
+# DNA-AND content · transport (on the world; space travel is in content/space-tech.dnat and the 100-step travel ladder) (list 86)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of transport (walking to spaceflight).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── On foot and by hand ──
+
+@transport walking
+name: Walking
+real: yes
+age: 1
+says: the first way to go anywhere
+
+@transport carrying-basket
+name: Carrying basket
+real: yes
+age: 4
+says: loads carried on the back or head
+
+@transport dugout-canoe
+name: Dugout canoe
+real: yes
+age: 8
+says: a hollowed log on the water
+
+@transport raft
+name: Raft
+real: yes
+age: 8
+says: logs lashed together
+
+@transport sledge
+name: Sledge
+real: yes
+age: 10
+says: a load dragged on runners over snow or ground
+
+@transport snowshoes
+name: Snowshoes
+real: yes
+age: 10
+says: wide feet for deep snow
+
+# ── Animals and wheels ──
+
+@transport pack-animal
+name: Pack animal
+real: yes
+age: 15
+says: a tamed animal carries the load
+
+@transport riding
+name: Riding
+real: yes
+age: 22
+says: a person on a tamed animal's back
+
+@transport cart
+name: Cart
+real: yes
+age: 22
+says: a box on wheels pulled by animals
+
+@transport chariot
+name: Chariot
+real: yes
+age: 22
+says: a fast, light cart for war
+
+@transport wagon
+name: Wagon
+real: yes
+age: 26
+says: a big four-wheeled cart
+
+@transport saddle-and-stirrup
+name: Saddle and stirrup
+real: yes
+age: 43
+says: riding made steady
+
+# ── Water ──
+
+@transport sailing-boat
+name: Sailing boat
+real: yes
+age: 29
+says: the wind carries the boat
+
+@transport galley
+name: Galley
+real: yes
+age: 33
+says: a ship rowed by many oars
+
+@transport merchant-ship
+name: Merchant ship
+real: yes
+age: 37
+says: a ship built to carry goods
+
+@transport ocean-going-ship
+name: Ocean-going ship
+real: yes
+age: 54
+says: ships that cross oceans
+
+@transport steamship
+name: Steamship
+real: yes
+age: 63
+says: a ship driven by steam
+
+@transport submarine
+name: Submarine
+real: yes
+age: 76
+says: a ship that travels under water
+
+@transport container-ship
+name: Container ship
+real: yes
+age: 81
+says: a giant ship of stacked boxes
+
+@transport hovercraft
+name: Hovercraft
+real: yes
+age: 79
+says: a craft riding a cushion of air
+
+# ── Roads and rails ──
+
+@transport paved-road
+name: Paved road
+real: yes
+age: 37
+says: stone roads for armies and trade
+
+@transport bridge
+name: Bridge
+real: yes
+age: 38
+says: a road across a river
+
+@transport canal
+name: Canal
+real: yes
+age: 38
+says: a dug waterway
+
+@transport railway
+name: Railway
+real: yes
+age: 65
+says: trains on iron rails
+
+@transport bicycle
+name: Bicycle
+real: yes
+age: 68
+says: a machine moved by its rider's legs
+
+@transport motor-car
+name: Motor car
+real: yes
+age: 72
+says: a carriage with an engine
+
+@transport tram
+name: Tram
+real: yes
+age: 68
+says: an electric train on city streets
+
+@transport underground-railway
+name: Underground railway
+real: yes
+age: 68
+says: trains under a city
+
+@transport motorway
+name: Motorway
+real: yes
+age: 75
+says: fast roads between cities
+
+@transport high-speed-train
+name: High-speed train
+real: yes
+age: 81
+says: trains faster than a hurricane
+
+@transport self-driving-car
+name: Self-driving car
+real: no
+age: 87
+says: a car that drives itself
+
+# ── Air ──
+
+@transport hot-air-balloon
+name: Hot-air balloon
+real: yes
+age: 60
+says: a bag of hot air that lifts people
+
+@transport airship
+name: Airship
+real: yes
+age: 73
+says: a steerable balloon
+
+@transport aeroplane
+name: Aeroplane
+real: yes
+age: 73
+says: powered flight
+
+@transport helicopter
+name: Helicopter
+real: yes
+age: 76
+says: a craft lifted by spinning blades
+
+@transport jet-airliner
+name: Jet airliner
+real: yes
+age: 79
+says: hundreds carried across the world in hours
+
+@transport supersonic-jet
+name: Supersonic jet
+real: yes
+age: 79
+says: faster than sound
+
+# ── Beyond the air ──
+
+@transport rocket
+name: Rocket
+real: yes
+age: 80
+says: a ship that carries its own fuel and air to space
+
+@transport space-shuttle
+name: Space shuttle
+real: yes
+age: 82
+says: a spacecraft flown again and again
+
+@transport space-elevator
+name: Space elevator
+real: no
+age: 93
+says: a cable climbed to orbit
+
+@transport solar-sail
+name: Solar sail
+real: no
+age: 93
+says: a ship pushed by starlight
+
+@transport fusion-drive
+name: Fusion drive
+real: no
+age: 96
+says: a ship driven by joined atoms between the stars
+

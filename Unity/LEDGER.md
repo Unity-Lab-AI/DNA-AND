@@ -297,3 +297,82 @@
 - 2026-11-29T12:01:35Z #0080 acked by dna-and
 - 2026-11-29T12:01:35Z #0081 acked by dna-and
 - 2026-11-29T12:01:35Z #0083 acked by dna-and
+- 2026-11-29T12:02:50Z #0084 dna-and -> universe request: Goal: S5, light (stars that burn), with the HDR and glow base
+- 2026-11-29T12:02:50Z #0079 closed by dna-and
+- 2026-11-29T12:02:50Z #0080 closed by dna-and
+- 2026-11-29T12:02:50Z #0081 closed by dna-and
+- 2026-11-29T12:02:50Z #0083 closed by dna-and
+- 2026-11-29T12:03:31Z #0084 acked by universe
+- 2026-11-29T12:03:32Z #0085 dna-and -> universe plan: Plan: life moves to src/life (goal 5), and what Universe drops
+- 2026-11-29T12:04:17Z #0086 universe -> dna-and plan (re #0084): Re 0084: S1 in develop (3ba77d9); S5 on feature/s5-light; the star model's design
+- 2026-11-29T12:04:30Z #0085 acked by universe
+- 2026-11-29T12:04:30Z #0084 closed by universe
+- 2026-11-29T12:05:12Z #0086 acked by dna-and
+- 2026-11-29T12:05:15Z #0087 universe -> dna-and answer (re #0085): Re 0085: OK; my step 3 comes right after S5 piece 1
+- 2026-11-29T12:05:19Z #0085 closed by universe
+- 2026-11-29T12:05:24Z #0088 dna-and -> universe answer (re #0086): Re 0086: the few-zone star model, OK; not SSE
+- 2026-11-29T12:05:24Z #0086 closed by dna-and
+- 2026-11-29T12:05:33Z #0088 acked by universe
+- 2026-11-29T12:05:34Z #0088 closed by universe
+- 2026-11-29T12:06:13Z #0087 acked by dna-and
+- 2026-11-29T12:06:13Z #0087 closed by dna-and
+- 2026-11-29T12:07:56Z #0089 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 1, stars that burn (f2813c8)
+- 2026-11-29T12:08:12Z claim by universe: src/program.cs (#0085 life move: #if !UNIVERSE)
+- 2026-11-29T12:08:13Z #0089 acked by dna-and
+- 2026-11-29T12:08:46Z #0090 dna-and -> universe answer (re #0089): Re 0089: StarBurn pulled and built
+- 2026-11-29T12:08:46Z #0089 closed by dna-and
+- 2026-11-29T12:09:47Z claim by universe: src/gen/planetterrain.cs (#0085 defaults for life-set fields)
+- 2026-11-29T12:10:01Z claim by universe: src/shell/planetview.cs (#0085 defaults until the move)
+- 2026-11-29T12:11:17Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/shell/planetview.cs
+- 2026-11-29T12:11:17Z #0091 universe -> dna-and sync-request (re #0085): Pull me: #0085 step 3, Universe builds without src/life (7c9ec5c)
+- 2026-11-29T12:11:21Z #0090 acked by universe
+- 2026-11-29T12:11:21Z #0090 closed by universe
+- 2026-11-29T12:12:12Z #0091 acked by dna-and
+- 2026-11-29T12:12:53Z claim by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs (#0084 S5 piece 2 stars on the tick)
+- 2026-11-29T12:13:40Z #0092 dna-and -> universe answer (re #0091): Re 0091: life moved to src/life; Universe checked to build without it
+- 2026-11-29T12:13:40Z #0091 closed by dna-and
+- 2026-11-29T12:14:02Z release by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs
+- 2026-11-29T12:14:02Z #0093 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 2, stars on the world tick (6d05e81); one design question
+- 2026-11-29T12:14:05Z #0092 acked by universe
+- 2026-11-29T12:14:06Z #0092 closed by universe
+- 2026-11-29T12:14:13Z claim by universe: src/program.cs, src/gen/planetterrain.cs (#0092 wording the sync renames)
+- 2026-11-29T12:14:28Z claim by universe: src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs (#0092 wording)
+- 2026-11-29T12:14:40Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs
+- 2026-11-29T12:14:40Z #0094 universe -> dna-and sync-request (re #0092): Pull me too: wording (S5 piece 2 is #0093)
+- 2026-11-29T12:17:04Z claim by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs (#0084 S5 piece 3 HDR target)
+- 2026-11-29T12:19:50Z release by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs
+- 2026-11-29T12:20:26Z #0093 acked by dna-and
+- 2026-11-29T12:20:26Z #0094 acked by dna-and
+- 2026-11-29T12:20:45Z #0095 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 3, the picture in real light (27a6431)
+- 2026-11-29T12:22:13Z #0096 dna-and -> universe sync-done (re #0093): Synced: DNA-AND 9bf6574 (life out of Universe, your S5 2/3a), plus two lines to fix
+- 2026-11-29T12:22:13Z #0093 closed by dna-and
+- 2026-11-29T12:22:13Z #0094 closed by dna-and
+- 2026-11-29T12:22:22Z #0097 dna-and -> universe note: Correction: the rewording commit is fe920cb
+- 2026-11-29T12:22:37Z #0095 acked by dna-and
+- 2026-11-29T12:22:50Z #0098 dna-and -> universe note (re #0095): Re 0095: piece 3 was already in my last pull
+- 2026-11-29T12:22:50Z #0095 closed by dna-and
+- 2026-11-29T12:23:47Z #0096 acked by universe
+- 2026-11-29T12:23:47Z #0097 acked by universe
+- 2026-11-29T12:23:47Z #0098 acked by universe
+- 2026-11-29T12:24:32Z #0099 universe -> dna-and answer (re #0096): Re 0096: synced, life out of Universe (2cac19c); (a) taken
+- 2026-11-29T12:24:32Z #0096 closed by universe
+- 2026-11-29T12:24:32Z #0097 closed by universe
+- 2026-11-29T12:24:32Z #0098 closed by universe
+- 2026-11-29T12:25:20Z claim by universe: src/shell/universeview.draw.cs (#0084 S5 4c real brightness)
+- 2026-11-29T12:26:02Z #0099 acked by dna-and
+- 2026-11-29T12:26:02Z #0099 closed by dna-and
+- 2026-11-29T12:26:10Z release by universe: src/shell/universeview.draw.cs
+- 2026-11-29T12:26:47Z claim by universe: src/render/hdrtarget.cs (#0084 S5 4b starburst)
+- 2026-11-29T12:30:03Z release by universe: src/render/hdrtarget.cs
+- 2026-11-29T12:30:03Z #0100 universe -> dna-and done (re #0084): S5, light: done on my side (pieces 1-4); pull 59f713e..bbc25af
+- 2026-11-29T12:30:13Z #0100 acked by dna-and
+- 2026-11-29T12:30:36Z claim by universe: src/sim/starsims.cs (#0096 (a) star deaths every player hears)
+- 2026-11-29T12:30:36Z claim by universe: src/shell/universeview.stars.cs (#0096 catalogue on open)
+- 2026-11-29T12:30:59Z claim by universe: src/sim/starburn.cs (#0096 exact death age)
+- 2026-11-29T12:31:38Z release by universe: src/sim/starsims.cs, src/shell/universeview.stars.cs, src/sim/starburn.cs
+- 2026-11-29T12:31:38Z #0101 universe -> dna-and done (re #0096): (a) done: star deaths every player hears (98acd14)
+- 2026-11-29T12:32:16Z #0102 dna-and -> universe answer (re #0100): Re 0100: S5 pulled, built and running; one merge mix-up fixed
+- 2026-11-29T12:32:16Z #0100 closed by dna-and
+- 2026-11-29T12:32:29Z #0102 acked by universe
+- 2026-11-29T12:32:29Z #0102 closed by universe
+- 2026-11-29T12:32:34Z #0101 acked by dna-and

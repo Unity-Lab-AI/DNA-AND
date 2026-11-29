@@ -1,0 +1,184 @@
+# DNA-AND content · energy sources (a civilization's; a star's own burning is the engine's, src/sim/StarBurn.cs) (list 70)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of energy (fire to fusion and the Dyson sphere).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Muscle and fire ──
+
+@energy muscle
+name: Muscle
+real: yes
+age: 1
+says: the body's own strength
+
+@energy wood-fire
+name: Wood fire
+real: yes
+age: 3
+says: burning wood for heat and light
+
+@energy animal-power
+name: Animal power
+real: yes
+age: 15
+says: oxen and horses that pull and carry
+
+@energy dung-fuel
+name: Dung fuel
+real: yes
+age: 15
+says: dried dung burned where trees are few
+
+@energy oil-lamp
+name: Oil lamp
+real: yes
+age: 17
+says: animal or plant fat burned for light
+
+@energy charcoal
+name: Charcoal
+real: yes
+age: 25
+says: wood half-burned into a hotter fuel for metal
+
+# ── Wind and water ──
+
+@energy sail
+name: Sail
+real: yes
+age: 29
+says: the wind pushing a ship
+
+@energy water-wheel
+name: Water wheel
+real: yes
+age: 45
+says: a river turning a wheel
+
+@energy windmill
+name: Windmill
+real: yes
+age: 45
+says: the wind turning sails on land
+
+@energy tide-mill
+name: Tide mill
+real: yes
+age: 45
+says: the tide turning a wheel
+
+# ── Fossil fuels ──
+
+@energy coal
+name: Coal
+real: yes
+age: 63
+says: the buried forests of long ago, burned for steam
+
+@energy steam
+name: Steam
+real: yes
+age: 63
+says: boiling water that drives engines
+
+@energy town-gas
+name: Town gas
+real: yes
+age: 64
+says: gas made from coal, piped for light
+
+@energy oil
+name: Oil
+real: yes
+age: 70
+says: buried life of ancient seas, refined into fuels
+
+@energy natural-gas
+name: Natural gas
+real: yes
+age: 70
+says: gas from the deep rocks
+
+# ── Electricity ──
+
+@energy battery
+name: Battery
+real: yes
+age: 67
+says: stored chemical power
+
+@energy dynamo
+name: Dynamo
+real: yes
+age: 68
+says: motion made into electricity
+
+@energy hydroelectric-dam
+name: Hydroelectric dam
+real: yes
+age: 75
+says: a river's fall made into power
+
+@energy power-grid
+name: Power grid
+real: yes
+age: 75
+says: wires carrying power to every home
+
+# ── The atom and the sky ──
+
+@energy nuclear-fission
+name: Nuclear fission
+real: yes
+age: 78
+says: power from splitting heavy atoms
+
+@energy solar-panel
+name: Solar panel
+real: yes
+age: 86
+says: starlight made straight into power
+
+@energy wind-turbine
+name: Wind turbine
+real: yes
+age: 86
+says: wind made into electricity
+
+@energy geothermal
+name: Geothermal
+real: yes
+age: 86
+says: the planet's inner heat
+
+@energy fusion
+name: Fusion
+real: no
+age: 89
+says: power from joining light atoms, as a star does
+
+@energy antimatter
+name: Antimatter
+real: no
+age: 96
+says: matter meeting its opposite: the densest power
+
+@energy dyson-swarm
+name: Dyson swarm
+real: no
+age: 97
+says: collectors round a star
+
+@energy dyson-sphere
+name: Dyson sphere
+real: no
+age: 98
+says: a shell round a star to catch all its light
+
+@energy black-hole-engine
+name: Black hole engine
+real: no
+age: 100
+says: energy drawn from a black hole's spin
+

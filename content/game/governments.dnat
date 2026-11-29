@@ -1,0 +1,140 @@
+# DNA-AND content · governments and politics (beside the 20 ways of rule in society.dnat) (list 74)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of political forms (bands to modern states, and the forms that may come).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Rule by few or one ──
+
+@government divine-kingship
+name: Divine kingship
+real: yes
+age: 26
+says: the king is himself a god
+
+@government despotism
+name: Despotism
+real: yes
+age: 26
+says: one ruler with no limit on power
+
+@government tyranny
+name: Tyranny
+real: yes
+age: 35
+says: one seizes power outside the law
+
+@government absolute-monarchy
+name: Absolute monarchy
+real: yes
+age: 54
+says: a king with no law above him
+
+@government military-junta
+name: Military junta
+real: yes
+age: 61
+says: officers rule after a coup
+
+@government totalitarian-state
+name: Totalitarian state
+real: yes
+age: 76
+says: the state controls every part of life
+
+@government plutocracy
+name: Plutocracy
+real: yes
+age: 59
+says: rule by the wealthiest
+
+# ── Rule by many ──
+
+@government council-of-elders
+name: Council of elders
+real: yes
+age: 12
+says: the old decide together
+
+@government assembly
+name: Assembly
+real: yes
+age: 35
+says: the citizens gather and vote
+
+@government constitutional-monarchy
+name: Constitutional monarchy
+real: yes
+age: 61
+says: a crown bound by a written law
+
+@government parliamentary-democracy
+name: Parliamentary democracy
+real: yes
+age: 61
+says: the people elect a parliament, which picks the leader
+
+@government presidential-republic
+name: Presidential republic
+real: yes
+age: 61
+says: the people elect a leader apart from the lawmakers
+
+@government liquid-democracy
+name: Liquid democracy
+real: no
+age: 83
+says: each citizen votes or hands their vote to another, on the network
+
+# ── Rule over many lands ──
+
+@government tribute-empire
+name: Tribute empire
+real: yes
+age: 36
+says: conquered peoples rule themselves and pay
+
+@government colonial-empire
+name: Colonial empire
+real: yes
+age: 58
+says: a home state rules lands far over the sea
+
+@government commonwealth
+name: Commonwealth
+real: yes
+age: 76
+says: former colonies joined by choice
+
+@government world-government
+name: World government
+real: no
+age: 83
+says: one government over a whole world
+
+@government interplanetary-union
+name: Interplanetary union
+real: no
+age: 93
+says: worlds of one system under one law
+
+@government galactic-council
+name: Galactic council
+real: no
+age: 99
+says: peoples of a galaxy meet and decide
+
+# ── Rule by other means ──
+
+@government anarchy
+name: Anarchy
+real: yes
+age: 61
+says: no state at all, by choice or collapse
+
+@government machine-rule
+name: Machine rule
+real: no
+age: 87
+says: a thinking machine governs (R22)
+
