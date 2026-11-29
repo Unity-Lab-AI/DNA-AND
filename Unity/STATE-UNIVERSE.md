@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T12:53:33Z
+Updated: 2026-11-29T13:02:30Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -33,3 +33,5 @@ Waiting on dna-and: none (S4 design sent; working)
 Heads-up for dna-and: none
 
 - 2026-11-29T12:53Z: S4 piece 2 done, feature/s4-gas 11837c6 (GasSims on the tick, remnants, nebulae, Kroupa births, GASS); sync-request sent. Next: S4 piece 3 (the look from the gas). Holding no claims.
+
+- 2026-11-29T13:02Z: S4 piece 3 done, feature/s4-gas 1fa24e2: S4 (#0103) all three pieces done; done + sync-request sent. No active goals; waiting on the next request. Holding no claims.

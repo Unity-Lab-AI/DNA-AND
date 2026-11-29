@@ -324,16 +324,19 @@ namespace DnaAnd.Sim
         }
 
         /// <summary>A disaster for the whole world (a great impact): every region loses this share of its life.</summary>
-        public void GlobalKill(double share)
+        public void GlobalKill(double share) { GlobalKill(share, true); }
+        /// <summary>As GlobalKill; <paramref name="spareDeepMicrobes"/> false: nothing is spared (the planet's own star exploding).</summary>
+        public void GlobalKill(double share, bool spareDeepMicrobes)
         {
             for (int k = 0; k < _cells.Length; k++)
             {
                 // microbes deep in the rock and at sea-floor vents ride out even the worst: a few of each stay alive
-                var cell = _cells[k]; var ids = new List<int>(cell.Keys);
+                var cell = _cells[k]; var ids = Sorted(cell);
                 foreach (int id in ids)
                 {
-                    double n = cell[id] * (1 - share);
-                    if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(cell[id], 0.1));
+                    double was = cell[id], n = was * (1 - share);
+                    if (spareDeepMicrobes && All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));
+                    Died(id, was - Math.Max(0, n < 0.05 ? 0 : n));
                     if (n < 0.05) cell.Remove(id); else cell[id] = n;
                 }
             }
@@ -341,13 +344,33 @@ namespace DnaAnd.Sim
 
         private void Kill(int i, double share)
         {
-            var cell = _cells[i]; var ids = new List<int>(cell.Keys);
+            var cell = _cells[i]; var ids = Sorted(cell);
             foreach (int id in ids)
             {
-                double n = cell[id] * (1 - share);
-                if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(cell[id], 0.1));   // microbes deep in the rock and at vents ride it out
+                double was = cell[id], n = was * (1 - share);
+                if (All[id].G.Stage <= 1) n = Math.Max(n, Math.Min(was, 0.1));   // microbes deep in the rock and at vents ride it out
+                Died(id, was - (n < 0.05 ? 0 : n));
                 if (n < 0.05) cell.Remove(id); else cell[id] = n;
             }
+        }
+
+        // the life a disaster kills, told to the game as natural death (crowds rounded to whole deaths of a crowd each)
+        private void Died(int species, double crowds)
+        {
+            if (Events == null || crowds <= 0) return;
+            long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
+            if (n > 0) Events.Count(EventTick, "death", n, WorldValue.OfId(Frame), WorldValue.Of((long)species), WorldValue.Of("disaster"));
+        }
+
+        /// <summary>The system this planet's star is: when it dies the planet's life dies with it.</summary>
+        public ulong SystemFrame { get; set; }
+        /// <summary>Hears the world: its star's death (star.died or supernova on this planet's System frame) ends almost all its life
+        /// (the deep microbes may ride out a white dwarf's slow end, never a supernova). Natural death, so it pays the god.</summary>
+        // (heard as the tick ends, so its deaths are counted on the next tick: the one the world opens next)
+        public void HearStar(WorldEvents events)
+        {
+            events.Hear("supernova", e => { if (e.Args.Length > 0 && e.Args[0].Kind == WorldValue.Kinds.Id && e.Args[0].Id == SystemFrame) { EventTick = e.Tick + 1; GlobalKill(1.0, false); } });
+            events.Hear("star.died", e => { if (e.Args.Length > 0 && e.Args[0].Kind == WorldValue.Kinds.Id && e.Args[0].Id == SystemFrame) { EventTick = e.Tick + 1; GlobalKill(0.999); } });
         }
 
         private int Neighbour(int i) { return Near[i][_rng.Below(6)]; }

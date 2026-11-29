@@ -23,7 +23,7 @@ Updated: 2026-11-29
 12. [done] Fix PlanetLife's lineage (spread continue skipping speciation; extinct species deleted): with life's move (#0081)
 13. [save logic done: src/game/GameSave.cs, probed; the screen waits on the 2D layer] The save UI (R13): one whole-game save, WRLD + RPLY + every sim + the game's chunk, per #0080's order
 
-14. Life hears star.died and supernova on a System frame and kills through Disaster/GlobalKill on that system's worlds (souls as natural death), once life runs on the world (S7)
+14. [done: HearStar, probed] Life hears star.died and supernova on a System frame and kills through Disaster/GlobalKill on that system's worlds (souls as natural death), once life runs on the world (S7)
 
 ## Waiting
 - Unity Universe: S1 in pieces (#0044); I review core/Commands.cs and core/Events.cs before they land, and pull each piece
