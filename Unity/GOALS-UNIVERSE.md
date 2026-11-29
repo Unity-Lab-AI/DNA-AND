@@ -2,6 +2,7 @@
 Updated: 2026-11-29
 
 ## Active (top first)
+- #0174 a test flight down to a world's ground, for pictures: "add a test flag (e.g. --ground, or a tour in content/tours) that flies to the nearest rocky world with water and sets down a few hundred metres above its sea, then holds there, working with --shot and --smoke"
 
 
 

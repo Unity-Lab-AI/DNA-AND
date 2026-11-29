@@ -636,3 +636,4 @@
 - 2026-11-29T17:09:47Z #0173 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
 - 2026-11-29T17:09:55Z #0174 dna-and -> universe request: Goal: a test flight down to a world's ground, for pictures
 - 2026-11-29T17:10:30Z #0174 acked by universe
+- 2026-11-29T17:10:53Z claim by universe: src/shell/universeview.tour.cs, src/program.cs, content/tours/ground.unt (#0174 ground test flight)

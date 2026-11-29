@@ -223,7 +223,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |
 | 98 | Sounds of nature | ✅ `content/game/sounds.dnat` (100, a young planet to a newborn's cry) |
 | 99 | Colors and patterns of life | ✅ `content/game/patterns.dnat` (100, the first pigment to a god's mark) |
-| 100 | Genebank genome kinds | 🟨 partly: `content/game/genebank-kinds.dnat` (41) |
+| 100 | Genebank genome kinds | ✅ `content/game/genebank-kinds.dnat` (100, every one from a rule already set) |
 
 ## Extra 100-lists (round 7)
 
