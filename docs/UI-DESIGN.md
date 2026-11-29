@@ -81,7 +81,8 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 - **Toggles** (top right): HUD, Journal, Toolbars, Settings, Wiki, each on or off.
 - **The wiki:** a power or tool clicked in the journal opens its page beside it: name, group, tier and cost, the stage that opens it, what it says, its good and its bad (plus, minus) and what it does to life, all from its own content.
 - **Upgrades as the god advances** (by stage, never a clock): the instruments' level is 1 + stage / 10; the toolbar opens 3 slots at the start and one more every 10 stages (all 10 by stage 70), locked slots showing the stage that opens them; the HUD says the level and when more open.
-- **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout.
+- **Settings:** each panel's see-through amount, 20% to 100% in steps of 10, kept in the layout; and Reset the layout, every panel back where it began.
+- **A god on the machines' side** sees the machine god powers at the top of the journal, with their cost in power from their stars; dragged to a toolbar and cast like any power (machine.cast).
 - **The journal:** a filter at its top (show the powers not yet open, or only the open ones, kept in the layout), hand tools first (Reap by hand: free, always open), then every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
 - **The toolbars:** three, the first open from the start, a second at stage 30, a third at stage 60, each ten slots, built by dragging powers out of the journal onto them (a slot dragged to another bar moves there); a slot clicked picks that power (lit), a slot dragged back to the journal goes.
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
