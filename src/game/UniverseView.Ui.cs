@@ -86,6 +86,7 @@ namespace DnaAnd.Shell
             row("hud.life", LifeHere);
             row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
             row("hud.picked", () => PickedPower == null ? "Power: none picked (drag one from the journal to a toolbar)" : "Power: " + PowerName(PickedPower) + ", " + Big(Game.Powers.Cost(PickedPower, 1, 1)) + " souls at the least");
+            row("hud.cast", () => LastCast ?? "");
             _hudPanel.Height = y + 6;
 
             // the toggles: one button for each panel, top right
@@ -152,6 +153,23 @@ namespace DnaAnd.Shell
             RebuildBarLit();
         }
         private void RebuildBarLit() { foreach (var c in _bar.Children) { var l = c as GodLine; if (l != null) l.Lit = l.Tag == "slot:" + PickedPower; } }
+
+        private long _seq;
+        /// <summary>The last thing the god's hand did, or why it could not (shown in the HUD).</summary>
+        public string LastCast { get; private set; }
+
+        /// <summary>The god's hand on the ground of the world you are at, at a unit direction from its centre: the power picked on the
+        /// toolbar, cast there. Lightning and the spark of life start life (the first spark free); every other power is checked, paid
+        /// and handed to the world (power.cast), its life nudges acting at that spot.</summary>
+        public void CastAt(double x, double y, double z)
+        {
+            if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
+            if (_wBody == null || _planet < 0) { LastCast = "you are not at a world"; return; }
+            string why;
+            if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
+            else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, 1, 5, 1, ++_seq);
+            LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
+        }
 
         private string PowerName(string id) { var p = Game.Powers.Get(id); return p != null && !string.IsNullOrEmpty(p.Name) ? p.Name : id; }
         private string GroupOf(string id) { foreach (var e in _content.OfKind("powers.dnat", "power")) if (e.Id == id) return e.Get("group", ""); return ""; }

@@ -591,3 +591,5 @@
 - 2026-11-29T16:14:37Z release by universe: src/program.cs, src/shell/universeview.cs, src/render/gpu.cs
 - 2026-11-29T16:14:37Z #0161 universe -> dna-and sync-request: #0160 (1): --shot shows the 2D layer (41f12ec)
 - 2026-11-29T16:15:44Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova history over frames)
+- 2026-11-29T16:16:33Z #0161 acked by dna-and
+- 2026-11-29T16:17:15Z #0162 dna-and -> universe request: Goal: GroundClicked seam for the god's hand
