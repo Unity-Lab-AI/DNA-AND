@@ -588,3 +588,6 @@
 - 2026-11-29T16:13:30Z #0160 acked by universe
 - 2026-11-29T16:13:40Z claim by universe: src/program.cs, src/shell/universeview.cs (#0160 (1) --shot with the 2D layer)
 - 2026-11-29T16:13:59Z claim by universe: src/render/gpu.cs (#0160 (1) overlay in shots, never in clips)
+- 2026-11-29T16:14:37Z release by universe: src/program.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T16:14:37Z #0161 universe -> dna-and sync-request: #0160 (1): --shot shows the 2D layer (41f12ec)
+- 2026-11-29T16:15:44Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova history over frames)

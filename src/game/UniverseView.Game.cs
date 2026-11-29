@@ -23,7 +23,7 @@ namespace DnaAnd.Shell
             Life.Hook(f => { var b = World.Get(f); return b != null && b.Parent != null ? b.Parent.Id : 0UL; },
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
-            AddHud();
+            AddGameUi();
             Life.HearPowers(World.Events, _content);
             PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
             if (!World.Commands.Knows("player.side")) World.Commands.Register("player.side", (c, ev) => { Game.SetSide((int)c.Args[1].L); ev.Emit(c.Tick, "player.sided", WorldValue.Of(c.Args[0].L), WorldValue.Of(c.Args[1].L)); return null; }, WorldValue.Kinds.Long, WorldValue.Kinds.Long);
@@ -111,19 +111,6 @@ namespace DnaAnd.Shell
             life.MachineNudge(c.Args[2].D, c.Args[3].D, c.Args[4].D, (int)Math.Max(1, Math.Min(8, c.Args[5].L)), fx.Key, fx.Value);
             events.Emit(c.Tick, "machine.applied", WorldValue.Of(c.Args[0].S), WorldValue.OfId(c.Args[1].Id));
             return null;
-        }
-
-        // the HUD (docs/UI-DESIGN.md: Where, Time, Purse), top left on the view's widget root, read live each frame; widgets the
-        // player will move, hide and save into a layout once the layout files come
-        private void AddHud()
-        {
-            Func<string, Func<string>, DnaAnd.Platform.TextWidget> row = null; float y = 24;
-            row = (id, src) => { var t = new DnaAnd.Platform.TextWidget { Id = id, Anchor = DnaAnd.Platform.Anchor.TopLeft, OffsetX = 24, OffsetY = y, Source = src, SizePx = 22, BackA = 0.45f, Pad = 6 }; y += 34; Ui.Add(t); return t; };
-            row("hud.where", () => "Where: " + Title);
-            row("hud.time", () => "Time: " + Big(World.Years) + " years");
-            row("hud.purse", () => Game.Side == 1 ? "Power from their stars: " + Big(Game.StarPower) : "Souls: " + Big(Game.Souls.Purse));
-            row("hud.life", LifeHere);
-            row("hud.stage", () => { var s = Game.Milestones.StageInfo(Game.StageReached); return "Stage " + Game.StageReached + (s != null ? ": " + s.Name : ""); });
         }
 
         // big numbers as the incremental game shows them: whole below a million, then millions, billions, trillions...

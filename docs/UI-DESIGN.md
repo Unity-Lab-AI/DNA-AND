@@ -71,3 +71,16 @@ A book like the wiki, inside the game: the powers, the tools, life you've met, t
 ## The HUD (built 2026-11-29)
 
 `src/game/UniverseView.Game.cs` adds the first game widgets to the view's widget root (Unity Universe's 2D layer and widgets, #0148), top left, read live each frame: **Where** (the view's title), **Time** (the world's years), **Souls** (or Power from their stars for a god on the machines' side), **Life here** (from the world's own life at the spot under you: how many kinds, the most advanced stage, what they are mostly made of, and any machine kinds; "none yet" with the free first spark when nothing lives on that world), **Stage** (the furthest stage reached and its name). Big numbers read as the incremental game shows them: whole below a million, then millions, billions, trillions. Not yet seen on screen: `--shot` pictures leave the 2D layer out.
+
+## The god's screen, first piece (built 2026-11-29)
+
+The creator's words: "you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully". Built in `src/game/UniverseView.Ui.cs` on Unity Universe's widgets:
+
+- **The look:** deep glass panels with a cyan edge and brighter corners, gold titles (GodLook, GodPanel, GodLine).
+- **The HUD** in its own panel: Where, Time, Souls (or power from their stars), Life here, Stage, and the power picked.
+- **Toggles** (top right): HUD, Journal, Toolbar, each on or off.
+- **The journal:** every power by its group, its tier, and the stage that opens it (dim until then); the wheel turns its pages.
+- **The toolbar:** ten slots, built by dragging powers out of the journal onto it; a slot clicked picks that power (lit), a slot dragged back to the journal goes.
+- **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
+
+Next: casting the picked power on the spot clicked in the world; more bars; settings per widget (size, transparency); upgrades of the screen as the god advances; templates and layouts as content.
