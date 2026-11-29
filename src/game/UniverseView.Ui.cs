@@ -272,7 +272,7 @@ namespace DnaAnd.Shell
                 case 2:                                                                           // a power dragged onto the toolbar, picked
                 {
                     string pw = ShowPowers[_showPower++ % ShowPowers.Length];
-                    if (Game.Powers.Get(pw) != null) { if (_barSlots[0].Count >= SlotsOpen) _barSlots[0].RemoveAt(_barSlots[0].Count - 1); if (!_barSlots[0].Contains(pw)) _barSlots[0].Add(pw); PickedPower = pw; RebuildBar(); }
+                    if (Game.Powers.Get(pw) != null) { while (_barSlots[0].Count > SlotsOpen) _barSlots[0].RemoveAt(_barSlots[0].Count - 1); if (!_barSlots[0].Contains(pw)) { if (_barSlots[0].Count >= SlotsOpen) _barSlots[0][SlotsOpen - 1] = pw; else _barSlots[0].Add(pw); } PickedPower = pw; RebuildBar(); }   // (into the last open slot, where it is seen)
                     break;
                 }
                 case 3: ShowWiki(PickedPower ?? "lightning"); break;                               // its wiki page
@@ -344,7 +344,7 @@ namespace DnaAnd.Shell
 
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
-            _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) ? "   free" : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
+            _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) || Game.Free ? "   free" + (Game.Free && !IsTool(PickedPower) ? " (god mode)" : "") : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
             _hand.Add(new GodLine { Id = "hand.cast", Source = CastLine, OffsetX = 10, OffsetY = 34, Width = 560, SizePx = 14, Dim = true });
             Action<float, Func<string>, Action, Action> knob = (x, src, less, more) =>
             {
