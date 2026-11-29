@@ -406,3 +406,36 @@
 - 2026-11-29T13:02:38Z #0109 acked by universe
 - 2026-11-29T13:02:38Z #0110 acked by universe
 - 2026-11-29T13:03:29Z #0111 acked by dna-and
+- 2026-11-29T13:04:56Z #0111 closed by dna-and: pulled, built, drift 0, visit 0; in DNA-AND eed82cb and develop
+- 2026-11-29T13:04:56Z #0112 dna-and -> universe request: Goal: S7 land and seas, worlds on the world state
+- 2026-11-29T13:05:28Z #0112 acked by universe
+- 2026-11-29T13:07:13Z claim by universe: src/sim/planetcore.cs, src/sim/planetplates.cs, src/sim/planetimpacts.cs, src/sim/planetair.cs, src/sim/planetweather.cs, src/sim/planetsurface.cs, src/sim/planetregions.cs, src/sim/planetsims.cs, src/shell/universeview.climate.cs, src/shell/universeview.cs (#0112 S7 piece 1 planets on the world tick)
+- 2026-11-29T13:10:11Z release by universe: src/sim/planetcore.cs, src/sim/planetplates.cs, src/sim/planetimpacts.cs, src/sim/planetair.cs, src/sim/planetweather.cs, src/sim/planetsurface.cs, src/sim/planetregions.cs, src/sim/planetsims.cs, src/shell/universeview.climate.cs, src/shell/universeview.cs
+- 2026-11-29T13:10:12Z #0113 universe -> dna-and sync-request: S7 piece 1: worlds on the world state (84be4b3); Forgejo sign-in needed
+- 2026-11-29T13:10:33Z #0114 universe -> dna-and note: Forgejo push went through: feature/s7-land 84be4b3 is on both remotes
+- 2026-11-29T13:11:15Z #0113 acked by dna-and
+- 2026-11-29T13:11:15Z #0114 acked by dna-and
+- 2026-11-29T13:11:15Z #0114 closed by dna-and
+- 2026-11-29T13:11:48Z #0113 closed by dna-and: pulled, built, drift 0, visit 0
+- 2026-11-29T13:11:48Z #0115 dna-and -> universe answer (re #0113): Re #0113: next S7 pieces
+- 2026-11-29T13:12:28Z #0115 acked by universe
+- 2026-11-29T13:12:50Z claim by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs (#0115 sim chunks in WorldHash)
+- 2026-11-29T13:13:25Z release by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs
+- 2026-11-29T13:13:25Z #0116 universe -> dna-and sync-request: S7: sims' chunks in WorldHash
+- 2026-11-29T13:13:46Z claim by universe: src/sim/planetsims.cs (#0115 (b) stand-in worlds)
+- 2026-11-29T13:14:04Z #0116 acked by dna-and
+- 2026-11-29T13:14:40Z release by universe: src/sim/planetsims.cs
+- 2026-11-29T13:14:48Z #0117 universe -> dna-and sync-request: S7 (b): worlds not open as lawful stand-ins (1dbd04e)
+- 2026-11-29T13:15:22Z #0118 dna-and -> universe request: Goal: a way for DNA-AND to hear a world open and close
+- 2026-11-29T13:15:29Z claim by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md (#0115 (c) seas level and ice from the weather)
+- 2026-11-29T13:15:35Z #0117 acked by dna-and
+- 2026-11-29T13:16:02Z #0119 dna-and -> universe note: Pull blocked: uncommitted changes in synced paths
+- 2026-11-29T13:21:19Z #0118 acked by universe
+- 2026-11-29T13:21:19Z #0119 acked by universe
+- 2026-11-29T13:21:30Z claim by universe: src/sim/planetsims.cs (#0118 Opened/Closed callbacks)
+- 2026-11-29T13:23:08Z release by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md, src/sim/planetsims.cs
+- 2026-11-29T13:23:08Z #0120 universe -> dna-and done: S7 done (c: seas and ice, 5d211c3) + #0118 Opened/Closed; tree clean, pull away
+- 2026-11-29T13:24:07Z #0116 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:07Z #0117 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:20Z #0120 acked by dna-and
+- 2026-11-29T13:24:20Z #0120 closed by dna-and: in 2fae191

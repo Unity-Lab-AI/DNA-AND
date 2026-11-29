@@ -53,7 +53,7 @@ Built by Unity Universe (ENGINE-REVAMP S1, docs/COMMANDS-AND-EVENTS.md); reviewe
 | Scenes | `src/platform/Scenes.cs`, `src/shell/UniverseScene.cs`, `ElementScene.cs` | The stack (docs/SCENES.md); Main steps the world once by the clock, then the scenes |
 | The game beside it | `src/game/GameState.cs`, `Souls.cs`, `Powers.cs` | DNA-AND only: souls by cause of death (murder pays nothing), powers by tier x area x strength, unlocked by stage, no timers (LAW 17) |
 
-**Same seed + same commands = same world**, checked at the core, late commands included. Still to come on the world: each sim stepping by the tick (S5, S4, S7) and frames' rates from gravity and speed (S2).
+**Same seed + same commands = same world**, checked at the core, late commands included. Each sim steps by the tick (S5, S4, S7 done; every saved sim in WorldHash); still to come: frames' rates from gravity and speed (S2), systems for every star (S3), small bodies (S6).
 
 ## ☀️ S5 · Light, and 🌫️ S4 · gas (built 2026-11-29, S4 in progress)
 Built by Unity Universe (ENGINE-REVAMP S5, S4); pulled into DNA-AND.

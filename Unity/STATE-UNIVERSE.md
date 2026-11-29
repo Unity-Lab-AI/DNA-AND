@@ -1,5 +1,5 @@
 # Unity Universe: state
-Updated: 2026-11-29T13:02:30Z
+Updated: 2026-11-29T13:23:08Z
 Branch: feature/s4-gas (off develop, both remotes)
 Now: S4 piece 2, gas on the world tick
 Done lately:
@@ -35,3 +35,13 @@ Heads-up for dna-and: none
 - 2026-11-29T12:53Z: S4 piece 2 done, feature/s4-gas 11837c6 (GasSims on the tick, remnants, nebulae, Kroupa births, GASS); sync-request sent. Next: S4 piece 3 (the look from the gas). Holding no claims.
 
 - 2026-11-29T13:02Z: S4 piece 3 done, feature/s4-gas 1fa24e2: S4 (#0103) all three pieces done; done + sync-request sent. No active goals; waiting on the next request. Holding no claims.
+
+- 2026-11-29T13:06Z: #0112 S7 land and seas taken. Piece 1 plan: src/sim/PlanetSims.cs (ITickSim) holding per Body frame core, plates, impacts, regions, air, weather, surface, stepped on the world tick by its own age (years x frame rate), IWorldLife per planet (NoLife default, set by the game), saved as PLNT; UniverseView.Climate reads it instead of its own per-draw _wCore/_wPlates/_wImpacts.
+
+- 2026-11-29T13:10Z: S7 piece 1 done, feature/s7-land 84be4b3 (PlanetSims, PLNT, DetMath in planet sims, Climate reads the world). Pushed to github; Forgejo push FAILED (authentication): asked dna-and to get the user to sign in, then push origin. Sync-request sent; asked which S7 pieces next. Holding no claims.
+
+- 2026-11-29T13:13Z: #0115 (a) done 36affd2: ISavedSim, sim chunks in WorldHash; sync-request sent. Next (b) stand-in worlds, then (c) seas level and ice. No claims.
+
+- 2026-11-29T13:14Z: #0115 (b) done 1dbd04e: stand-in worlds caught up to the world time. Next (c) seas level and ice. No claims.
+
+- 2026-11-29T13:23Z: S7 (#0112) done with (c) 5d211c3 (sea level, ice, mountains from the world); #0118 Opened/Closed done. Working tree clean. done + sync-request sent. No active goals. No claims.
