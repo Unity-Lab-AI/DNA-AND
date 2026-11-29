@@ -41,6 +41,10 @@ namespace DnaAnd.Shell
         public Action Moved;
         // its place and size at a 1080-high screen (the layout keeps these), scaled to the real screen each frame
         public float BaseX, BaseY, BaseW, BaseH; private bool _based;
+        /// <summary>How far it slides in from when it opens (pixels at 1080 high): the drawer from the right, the menu from above.</summary>
+        public float SlideX, SlideY;
+        private float _shown = 1; private bool _wasVisible = true;
+        private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew(); private double _last;
         public void SetBase(float x, float y) { Based(); BaseX = x; BaseY = y; }
         private void Based() { if (_based) return; _based = true; BaseX = OffsetX; BaseY = OffsetY; BaseW = Width; BaseH = Height; }
         internal override void DragBy(float dx, float dy) { Based(); BaseX += dx / GodLook.S; BaseY += dy / GodLook.S; base.DragBy(dx, dy); if (Moved != null) Moved(); }
@@ -49,6 +53,11 @@ namespace DnaAnd.Shell
             Based();
             if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(3f, Parent.Height / 1080f));
             float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc; Width = BaseW * sc; Height = BaseH * sc;
+            // opening eases it in (DESIGN 779: nothing jumps)
+            double now = Clock.Elapsed.TotalSeconds, dt = Math.Min(0.1, now - _last); _last = now;
+            if (Visible && !_wasVisible) _shown = 0; _wasVisible = Visible;
+            if (Visible && _shown < 1) _shown = Ease.Toward(_shown, 1, 5f, dt);
+            float e = 1 - Ease.Out(_shown); OffsetX += SlideX * sc * e; OffsetY += SlideY * sc * e;
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
@@ -195,7 +204,7 @@ namespace DnaAnd.Shell
             // ── the menu: one button, everything else inside it ──
             var menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
             var menuLabel = menuButton.Add(new GodLine { Source = () => _menu != null && _menu.Visible ? "CLOSE" : "MENU", OffsetX = 10, OffsetY = 10, Width = 150, SizePx = 22 });
-            _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false });
+            _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
             Action<string, Func<string>, Action> item = (id, label, act) => { var l = _menu.Add(new GodLine { Id = "menu." + id, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
@@ -210,16 +219,16 @@ namespace DnaAnd.Shell
             _menu.Height = my + 40;
 
             // ── the drawer (right): the journal, the codex or the settings, one at a time; the wiki beside it ──
-            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false });
+            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
-            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false });
+            _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false, SlideX = 80 });
             for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
             BuildJournal(0);
-            _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false });
+            _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 4 * 32, Draggable = true, Visible = false });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 4 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
