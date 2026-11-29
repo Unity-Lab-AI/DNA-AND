@@ -100,3 +100,16 @@ Every list of the game's content in the god's screen (the creator: "all the old 
 ## Life seen on the ground
 
 `src/game/UniverseView.LifeDraw.cs` (the body of Unity Universe's DrawLife seam): 24 spots round each region of the world you are at, their heights looked up 300 a frame and kept; microbes as faint haze in their family colour, plants at the ground, animals above it and wandering, machine kinds in steel blue; a species takes more spots the more of it there is. Not yet seen in a picture (needs a living world under the camera).
+
+## The look (DESIGN 779), for when the new 2D layer lands
+
+"and wtf is up with this ui its all 1990s bullshit thats not hightech ... dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game". The god's instruments, built on Unity Universe's new Ui2D (#0179: our own signed-distance font, rounded shapes, gradients, glow, frost, easing):
+
+- **Panels:** frosted glass (Frost, blur 8, tint deep blue-black at 55%), a 14 px corner radius, a vertical gradient from 8% lighter at the top, a 1 px cyan edge at 35% (RoundRectLine), a soft cyan Glow at 20% on the panel that has the mouse, a black drop shadow 6 px down at 40%.
+- **Type:** our font, Regular for values, Light for secondary lines, Bold for titles; titles 15 px tracked out (+1.5) in gold, values 20 px white, secondary 15 px at 60% white. Numbers tabular.
+- **The strip:** no box, one long frosted bar with rounded ends; souls as the biggest number with a small glowing soul mark; stage as a ring meter (Ring, the stage's share of 100) with its name beside it; time and where in Light under it.
+- **The menu:** a round button (Circle and Ring) with a glyph, opening a column of rows that slide and fade in (Ease.Out over 0.18 s); the open item marked by a thin cyan bar at its left.
+- **The drawer:** slides in from the right (Ease.Out 0.22 s), a header with its title and a close mark; rows that light softly under the mouse; group headings small, gold and tracked out.
+- **Toolbars:** round-cornered slots with an icon area and the power's name under it, a glow ring on the picked slot, locked slots dimmed with a small lock and the stage that opens them.
+- **The hand:** the picked power large on the left; area and strength as two segmented meters (ten segments each) set by clicking a segment or the wheel; the cost in gold; the last cast fades after a few seconds.
+- **Motion:** everything that appears eases in; nothing jumps; nothing blinks.

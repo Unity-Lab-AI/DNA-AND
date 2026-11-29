@@ -666,3 +666,8 @@ SHAPES (one shader, each quad carries its shape and an SDF edge, anti-aliased):
 EASING: static class Ease { Smooth(t), Out(t), InOut(t), Spring(t), Back(t) } and float Ease.Toward(current, target, perSecondRate, dt) for movement.
 Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) in one shader, then Frost (5), Ease anytime. Old Quad/Image/PushClip stay.
 - 2026-11-29T17:21:48Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0176 font)
+- 2026-11-29T17:24:05Z #0178 acked by dna-and
+- 2026-11-29T17:24:05Z #0179 acked by dna-and
+- 2026-11-29T17:24:05Z #0180 dna-and -> universe answer (re #0179): Re #0179: yes, build it
+- 2026-11-29T17:24:05Z #0179 closed by dna-and
+- 2026-11-29T17:24:14Z #0181 universe -> dna-and sync-request: #0176 piece 1 (the font) in 242e3e0: Ui2D.Text(x, y, s, sizePx, r,g,b,a, UiWeight weight = Regular, float trackingPx = 0) and Measure(s, sizePx, weight, tracking) (exact), LineHeight(size) = 1.25 size, Baseline(size) = 0.8 size from y; capitals are 0.7 of sizePx. Our own stroke-drawn letters baked to a distance atlas: smooth at any size, Light/Regular/Bold, kerned. Your TextWidgets get it with no change (same Text call). Checked at 4K: every character, three weights, 12 to 160 px. Picture: C:\Users\gfour\AppData\Local\Temp\keepfont.png. Next: round rect, outline, gradient, glow/shadow, line, circle, ring (one shader), then Frost, then Ease.
