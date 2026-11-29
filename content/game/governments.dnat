@@ -1,0 +1,617 @@
+# DNA-AND content · governments and politics (beside the 20 ways of rule in society.dnat) (list 74)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of political forms (bands to modern states, and the forms that may come).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Rule by few or one ──
+
+@government divine-kingship
+name: Divine kingship
+real: yes
+age: 26
+says: the king is himself a god
+
+@government despotism
+name: Despotism
+real: yes
+age: 26
+says: one ruler with no limit on power
+
+@government tyranny
+name: Tyranny
+real: yes
+age: 35
+says: one seizes power outside the law
+
+@government absolute-monarchy
+name: Absolute monarchy
+real: yes
+age: 54
+says: a king with no law above him
+
+@government military-junta
+name: Military junta
+real: yes
+age: 61
+says: officers rule after a coup
+
+@government totalitarian-state
+name: Totalitarian state
+real: yes
+age: 76
+says: the state controls every part of life
+
+@government plutocracy
+name: Plutocracy
+real: yes
+age: 59
+says: rule by the wealthiest
+
+# ── Rule by many ──
+
+@government council-of-elders
+name: Council of elders
+real: yes
+age: 12
+says: the old decide together
+
+@government assembly
+name: Assembly
+real: yes
+age: 35
+says: the citizens gather and vote
+
+@government constitutional-monarchy
+name: Constitutional monarchy
+real: yes
+age: 61
+says: a crown bound by a written law
+
+@government parliamentary-democracy
+name: Parliamentary democracy
+real: yes
+age: 61
+says: the people elect a parliament, which picks the leader
+
+@government presidential-republic
+name: Presidential republic
+real: yes
+age: 61
+says: the people elect a leader apart from the lawmakers
+
+@government liquid-democracy
+name: Liquid democracy
+real: no
+age: 83
+says: each citizen votes or hands their vote to another, on the network
+
+# ── Rule over many lands ──
+
+@government tribute-empire
+name: Tribute empire
+real: yes
+age: 36
+says: conquered peoples rule themselves and pay
+
+@government colonial-empire
+name: Colonial empire
+real: yes
+age: 58
+says: a home state rules lands far over the sea
+
+@government commonwealth
+name: Commonwealth
+real: yes
+age: 76
+says: former colonies joined by choice
+
+@government world-government
+name: World government
+real: no
+age: 83
+says: one government over a whole world
+
+@government interplanetary-union
+name: Interplanetary union
+real: no
+age: 93
+says: worlds of one system under one law
+
+@government galactic-council
+name: Galactic council
+real: no
+age: 99
+says: peoples of a galaxy meet and decide
+
+# ── Rule by other means ──
+
+@government anarchy
+name: Anarchy
+real: yes
+age: 61
+says: no state at all, by choice or collapse
+
+@government machine-rule
+name: Machine rule
+real: no
+age: 87
+says: a thinking machine governs (R22)
+
+# ── More governments ──
+
+@government big-man-rule
+name: Big-man rule
+real: yes
+age: 16
+says: a leader followed for his gifts and feasts, not his birth
+
+@government gerontocracy
+name: Gerontocracy
+real: yes
+age: 12
+says: the oldest rule
+
+@government matriarchy
+name: Matriarchy
+real: yes
+age: 12
+says: women lead the kin
+
+@government warrior-aristocracy
+name: Warrior aristocracy
+real: yes
+age: 26
+says: the best fighters rule
+
+@government priest-kings
+name: Priest-kings
+real: yes
+age: 23
+says: one ruler is both priest and king
+
+@government satrapy
+name: Satrapy
+real: yes
+age: 36
+says: an empire's provinces under governors
+
+@government republic-of-merchants
+name: Republic of merchants
+real: yes
+age: 50
+says: trading families run the city
+
+@government elective-council
+name: Elective council
+real: yes
+age: 50
+says: a council chosen by the guilds
+
+@government enlightened-despotism
+name: Enlightened despotism
+real: yes
+age: 60
+says: a king who rules by reason, alone
+
+@government one-party-state
+name: One-party state
+real: yes
+age: 76
+says: one party holds all power
+
+@government puppet-state
+name: Puppet state
+real: yes
+age: 76
+says: a country ruled from another
+
+@government failed-state
+name: Failed state
+real: yes
+age: 80
+says: no government holds the land
+
+@government protectorate
+name: Protectorate
+real: yes
+age: 58
+says: a land guarded and ruled by a stronger one
+
+@government direct-digital-democracy
+name: Direct digital democracy
+real: no
+age: 87
+says: every citizen votes on every law, on the network
+
+@government ai-advised-council
+name: AI-advised council
+real: no
+age: 87
+says: leaders who govern with a thinking machine's counsel
+
+# ── More governments, from the first bands to the stars ──
+
+@government chiefdom
+name: Chiefdom
+real: yes
+age: 12
+says: one chief leads a few villages
+
+@government band-consensus
+name: Band consensus
+real: yes
+age: 12
+says: the whole band talks until all agree
+
+@government clan-rule
+name: Clan rule
+real: yes
+age: 12
+says: the eldest of each clan decide together
+
+@government shaman-rule
+name: Shaman rule
+real: yes
+age: 16
+says: those who speak to spirits lead
+
+@government city-state
+name: City-state
+real: yes
+age: 23
+says: one city rules itself and its fields
+
+@government temple-state
+name: Temple state
+real: yes
+age: 23
+says: the temple owns the land and rules it
+
+@government hereditary-monarchy
+name: Hereditary monarchy
+real: yes
+age: 26
+says: the crown passes from parent to child
+
+@government elective-monarchy
+name: Elective monarchy
+real: yes
+age: 26
+says: the nobles choose the next king
+
+@government oligarchy
+name: Oligarchy
+real: yes
+age: 26
+says: a few rich families rule
+
+@government aristocracy
+name: Aristocracy
+real: yes
+age: 26
+says: the high-born rule
+
+@government feudalism
+name: Feudalism
+real: yes
+age: 35
+says: land given for loyalty, down a ladder of lords
+
+@government manorial-rule
+name: Manorial rule
+real: yes
+age: 35
+says: each lord rules the people of his land
+
+@government caliphate
+name: Caliphate
+real: yes
+age: 35
+says: one ruler leads both faith and state
+
+@government theocracy
+name: Theocracy
+real: yes
+age: 35
+says: the priests rule in the gods' name
+
+@government tribal-confederation
+name: Tribal confederation
+real: yes
+age: 23
+says: tribes join for war and trade
+
+@government nomad-horde
+name: Nomad horde
+real: yes
+age: 26
+says: a moving people led by a great chief
+
+@government shogunate
+name: Military regency
+real: yes
+age: 36
+says: a general rules in the monarch's name
+
+@government mandate-rule
+name: Mandate rule
+real: yes
+age: 36
+says: rulers hold power while heaven favours them
+
+@government regency
+name: Regency
+real: yes
+age: 36
+says: someone rules for a child heir
+
+@government meritocracy
+name: Meritocracy
+real: yes
+age: 50
+says: the most able rule
+
+@government technocracy
+name: Technocracy
+real: yes
+age: 61
+says: experts and engineers rule
+
+@government stratocracy
+name: Stratocracy
+real: yes
+age: 50
+says: the army is the state
+
+@government kleptocracy
+name: Kleptocracy
+real: yes
+age: 58
+says: rulers steal from those they rule
+
+@government corporatocracy
+name: Corporatocracy
+real: yes
+age: 61
+says: companies rule in all but name
+
+@government federation
+name: Federation
+real: yes
+age: 54
+says: states share power with a centre
+
+@government confederation
+name: Confederation
+real: yes
+age: 54
+says: states keep most power, the centre little
+
+@government unitary-state
+name: Unitary state
+real: yes
+age: 54
+says: one centre rules every part
+
+@government direct-democracy
+name: Direct democracy
+real: yes
+age: 36
+says: every citizen votes on every law
+
+@government representative-democracy
+name: Representative democracy
+real: yes
+age: 58
+says: citizens choose who makes the laws
+
+@government social-democracy
+name: Social democracy
+real: yes
+age: 61
+says: a vote with care for all
+
+@government soviet-councils
+name: Workers' councils
+real: yes
+age: 61
+says: councils of workers rule
+
+@government syndicalism
+name: Syndicalism
+real: yes
+age: 61
+says: unions run the land
+
+@government communal-rule
+name: Communal rule
+real: yes
+age: 61
+says: all things owned and ruled in common
+
+@government libertarian-minimal
+name: Minimal state
+real: yes
+age: 61
+says: the state does as little as it can
+
+@government dictatorship
+name: Dictatorship
+real: yes
+age: 59
+says: one ruler, no limits
+
+@government police-state
+name: Police state
+real: yes
+age: 61
+says: rule by watching and fear
+
+@government dual-monarchy
+name: Dual monarchy
+real: yes
+age: 54
+says: two realms under one crown
+
+@government mandate-territory
+name: Mandate territory
+real: yes
+age: 60
+says: a land run for another until it can run itself
+
+@government occupation
+name: Occupation
+real: yes
+age: 60
+says: a land ruled by a foreign army
+
+@government provisional-government
+name: Provisional government
+real: yes
+age: 60
+says: ruling only until a new order is set
+
+@government sortition
+name: Sortition
+real: yes
+age: 23
+says: leaders chosen by lot
+
+@government noocracy
+name: Noocracy
+real: no
+age: 87
+says: the wise rule
+
+@government algorithmic-governance
+name: Algorithmic governance
+real: no
+age: 83
+says: laws written and run by programs
+
+@government planetary-democracy
+name: Planetary democracy
+real: no
+age: 80
+says: a whole world votes as one
+
+@government orbital-habitat-council
+name: Orbital habitat council
+real: no
+age: 83
+says: each habitat rules itself and talks to the others
+
+@government corporate-colony
+name: Corporate colony
+real: no
+age: 83
+says: a colony run by the company that built it
+
+@government stellar-empire
+name: Stellar empire
+real: no
+age: 87
+says: one throne over many stars
+
+@government hive-consensus
+name: Hive consensus
+real: no
+age: 87
+says: many minds joined into one will
+
+@government uplifted-council
+name: Uplifted council
+real: no
+age: 87
+says: every thinking kind on a world has a seat
+
+@government post-scarcity-commons
+name: Post-scarcity commons
+real: no
+age: 87
+says: nothing to fight over, so few laws
+
+@government transhuman-assembly
+name: Transhuman assembly
+real: no
+age: 93
+says: the changed and the unchanged rule together
+
+@government digital-afterlife-senate
+name: Digital afterlife senate
+real: no
+age: 93
+says: the uploaded dead keep their votes
+
+@government machine-steward
+name: Machine steward
+real: no
+age: 93
+says: a machine mind tends the people for them
+
+@government cyborg-dominion
+name: Cyborg dominion
+real: no
+age: 93
+says: the joined rule the unjoined
+
+@government galactic-federation
+name: Galactic federation
+real: no
+age: 99
+says: worlds of many stars share one law
+
+@government seed-ship-captaincy
+name: Seed ship captaincy
+real: no
+age: 87
+says: the captain rules the long voyage
+
+@government gene-caste-state
+name: Gene caste state
+real: no
+age: 87
+says: birth by design sets your place
+
+@government dream-state
+name: Dream state
+real: no
+age: 99
+says: rule from inside a shared dream
+
+@government god-tended-flock
+name: God-tended flock
+real: no
+age: 87
+says: a people who live by their god's signs
+
+@government godless-republic
+name: Godless republic
+real: no
+age: 87
+says: a people who have cast their god out
+
+@government machine-protectorate
+name: Machine protectorate
+real: no
+age: 93
+says: life kept safe and small by machines
+
+@government remnant-government
+name: Remnant government
+real: no
+age: 93
+says: the last of a fallen people, still ruling
+
+@government wandering-ark
+name: Wandering ark
+real: no
+age: 99
+says: a whole people living on one ship
+
+@government star-commune
+name: Star commune
+real: no
+age: 99
+says: a star's every world shares all

@@ -1,0 +1,619 @@
+# DNA-AND content · energy sources (a civilization's; a star's own burning is the engine's, src/sim/StarBurn.cs) (list 70)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of energy (fire to fusion and the Dyson sphere).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Muscle and fire ──
+
+@energy muscle
+name: Muscle
+real: yes
+age: 1
+says: the body's own strength
+
+@energy wood-fire
+name: Wood fire
+real: yes
+age: 3
+says: burning wood for heat and light
+
+@energy animal-power
+name: Animal power
+real: yes
+age: 15
+says: oxen and horses that pull and carry
+
+@energy dung-fuel
+name: Dung fuel
+real: yes
+age: 15
+says: dried dung burned where trees are few
+
+@energy oil-lamp
+name: Oil lamp
+real: yes
+age: 17
+says: animal or plant fat burned for light
+
+@energy charcoal
+name: Charcoal
+real: yes
+age: 25
+says: wood half-burned into a hotter fuel for metal
+
+# ── Wind and water ──
+
+@energy sail
+name: Sail
+real: yes
+age: 29
+says: the wind pushing a ship
+
+@energy water-wheel
+name: Water wheel
+real: yes
+age: 45
+says: a river turning a wheel
+
+@energy windmill
+name: Windmill
+real: yes
+age: 45
+says: the wind turning sails on land
+
+@energy tide-mill
+name: Tide mill
+real: yes
+age: 45
+says: the tide turning a wheel
+
+# ── Fossil fuels ──
+
+@energy coal
+name: Coal
+real: yes
+age: 63
+says: the buried forests of long ago, burned for steam
+
+@energy steam
+name: Steam
+real: yes
+age: 63
+says: boiling water that drives engines
+
+@energy town-gas
+name: Town gas
+real: yes
+age: 64
+says: gas made from coal, piped for light
+
+@energy oil
+name: Oil
+real: yes
+age: 70
+says: buried life of ancient seas, refined into fuels
+
+@energy natural-gas
+name: Natural gas
+real: yes
+age: 70
+says: gas from the deep rocks
+
+# ── Electricity ──
+
+@energy battery
+name: Battery
+real: yes
+age: 67
+says: stored chemical power
+
+@energy dynamo
+name: Dynamo
+real: yes
+age: 68
+says: motion made into electricity
+
+@energy hydroelectric-dam
+name: Hydroelectric dam
+real: yes
+age: 75
+says: a river's fall made into power
+
+@energy power-grid
+name: Power grid
+real: yes
+age: 75
+says: wires carrying power to every home
+
+# ── The atom and the sky ──
+
+@energy nuclear-fission
+name: Nuclear fission
+real: yes
+age: 78
+says: power from splitting heavy atoms
+
+@energy solar-panel
+name: Solar panel
+real: yes
+age: 86
+says: starlight made straight into power
+
+@energy wind-turbine
+name: Wind turbine
+real: yes
+age: 86
+says: wind made into electricity
+
+@energy geothermal
+name: Geothermal
+real: yes
+age: 86
+says: the planet's inner heat
+
+@energy fusion
+name: Fusion
+real: no
+age: 89
+says: power from joining light atoms, as a star does
+
+@energy antimatter
+name: Antimatter
+real: no
+age: 96
+says: matter meeting its opposite: the densest power
+
+@energy dyson-swarm
+name: Dyson swarm
+real: no
+age: 97
+says: collectors round a star
+
+@energy dyson-sphere
+name: Dyson sphere
+real: no
+age: 98
+says: a shell round a star to catch all its light
+
+@energy black-hole-engine
+name: Black hole engine
+real: no
+age: 100
+says: energy drawn from a black hole's spin
+
+# ── More energy sources ──
+
+@energy peat
+name: Peat
+real: yes
+age: 16
+says: dug bog turned to fuel
+
+@energy whale-oil
+name: Whale oil
+real: yes
+age: 54
+says: oil from hunted whales for lamps
+
+@energy gunpowder-as-power
+name: Gunpowder as power
+real: yes
+age: 48
+says: burning powder that drives a shot
+
+@energy kerosene
+name: Kerosene
+real: yes
+age: 70
+says: lamp oil refined from crude
+
+@energy diesel
+name: Diesel
+real: yes
+age: 72
+says: a heavy fuel burned by compression
+
+@energy petrol
+name: Petrol
+real: yes
+age: 72
+says: a light fuel for engines
+
+@energy tidal-power
+name: Tidal power
+real: yes
+age: 86
+says: the tide turning turbines
+
+@energy wave-power
+name: Wave power
+real: yes
+age: 86
+says: the sea's swell made into electricity
+
+@energy biofuel
+name: Biofuel
+real: yes
+age: 86
+says: fuel grown from plants
+
+@energy hydrogen-fuel
+name: Hydrogen fuel
+real: yes
+age: 86
+says: the lightest fuel, burned clean
+
+@energy thorium-reactor
+name: Thorium reactor
+real: yes
+age: 86
+says: a reactor run on thorium
+
+@energy space-solar
+name: Space solar
+real: no
+age: 93
+says: starlight collected in orbit and beamed down
+
+@energy helium-3-fusion
+name: Helium-3 fusion
+real: no
+age: 95
+says: fusion fuel mined from moons
+
+@energy zero-point-energy
+name: Zero-point energy
+real: no
+age: 99
+says: energy from empty space itself
+
+# ── More energy, from body heat to the stars ──
+
+@energy sunlight-drying
+name: Sunlight drying
+real: yes
+age: 3
+says: the sun dries food and clay
+
+@energy body-heat
+name: Body heat
+real: yes
+age: 1
+says: warmth shared in the cold
+
+@energy fat-lamp
+name: Fat lamp
+real: yes
+age: 4
+says: animal fat burned for light
+
+@energy reed-torch
+name: Reed torch
+real: yes
+age: 4
+says: bundled reeds burned to see
+
+@energy ox-plough
+name: Ox plough
+real: yes
+age: 14
+says: oxen pull the plough
+
+@energy horse-power
+name: Horse power
+real: yes
+age: 23
+says: horses carry and pull
+
+@energy slave-power
+name: Forced labour
+real: yes
+age: 23
+says: the strength of people made to work
+
+@energy treadmill
+name: Treadwheel
+real: yes
+age: 35
+says: people or beasts walk a wheel round
+
+@energy beeswax-candle
+name: Beeswax candle
+real: yes
+age: 35
+says: wax burned for steady light
+
+@energy tallow-candle
+name: Tallow candle
+real: yes
+age: 35
+says: fat candles for the poor
+
+@energy bellows-furnace
+name: Bellows furnace
+real: yes
+age: 26
+says: air blown on fire for metal
+
+@energy blast-furnace
+name: Blast furnace
+real: yes
+age: 50
+says: great fires that melt iron
+
+@energy horizontal-windmill
+name: Horizontal windmill
+real: yes
+age: 35
+says: sails that turn flat to the wind
+
+@energy ship-sail-power
+name: Ocean sailing
+real: yes
+age: 36
+says: wind carries ships across oceans
+
+@energy clockwork
+name: Clockwork
+real: yes
+age: 50
+says: stored power in a wound spring
+
+@energy gas-lighting
+name: Gas lighting
+real: yes
+age: 54
+says: street lamps fed by pipes
+
+@energy steam-turbine
+name: Steam turbine
+real: yes
+age: 59
+says: steam spins blades for power
+
+@energy electric-light
+name: Electric light
+real: yes
+age: 54
+says: light from wire
+
+@energy alternating-current
+name: Alternating current
+real: yes
+age: 58
+says: power sent far over wires
+
+@energy internal-combustion
+name: Internal combustion
+real: yes
+age: 58
+says: fuel burned inside an engine
+
+@energy jet-engine
+name: Jet engine
+real: yes
+age: 59
+says: burning air pushes craft
+
+@energy rocket-fuel
+name: Rocket fuel
+real: yes
+age: 61
+says: fuel that carries itself and its air
+
+@energy nuclear-submarine-reactor
+name: Ship reactor
+real: yes
+age: 61
+says: a small reactor driving a ship
+
+@energy solar-thermal
+name: Solar thermal
+real: yes
+age: 76
+says: mirrors focus sunlight into heat
+
+@energy offshore-wind
+name: Offshore wind
+real: yes
+age: 76
+says: turbines in the sea
+
+@energy pumped-storage
+name: Pumped storage
+real: yes
+age: 61
+says: water pumped uphill to store power
+
+@energy lithium-battery
+name: Lithium battery
+real: yes
+age: 76
+says: light batteries that hold much
+
+@energy grid-storage
+name: Grid storage
+real: yes
+age: 76
+says: great banks of batteries
+
+@energy smart-grid
+name: Smart grid
+real: yes
+age: 76
+says: a grid that thinks
+
+@energy heat-pump
+name: Heat pump
+real: yes
+age: 61
+says: heat moved instead of made
+
+@energy biogas
+name: Biogas
+real: yes
+age: 61
+says: gas from rotting waste
+
+@energy ocean-thermal
+name: Ocean thermal
+real: yes
+age: 76
+says: power from warm and cold sea water
+
+@energy salinity-gradient
+name: Salinity power
+real: no
+age: 80
+says: power where rivers meet the sea
+
+@energy small-modular-reactor
+name: Small reactor
+real: no
+age: 80
+says: reactors built in factories
+
+@energy breeder-reactor
+name: Breeder reactor
+real: yes
+age: 61
+says: a reactor that makes more fuel
+
+@energy molten-salt-reactor
+name: Molten salt reactor
+real: no
+age: 80
+says: fuel melted in salt
+
+@energy fusion-tokamak
+name: Fusion ring
+real: no
+age: 83
+says: fusion held in a magnetic ring
+
+@energy inertial-fusion
+name: Laser fusion
+real: no
+age: 83
+says: fusion lit by lasers
+
+@energy beamed-power
+name: Beamed power
+real: no
+age: 83
+says: power sent by beam from orbit
+
+@energy orbital-mirror
+name: Orbital mirror
+real: no
+age: 83
+says: mirrors that light the night side
+
+@energy lunar-solar
+name: Lunar solar
+real: no
+age: 83
+says: collectors on a moon
+
+@energy solar-sail-power
+name: Solar sail
+real: no
+age: 83
+says: sails pushed by starlight
+
+@energy magnetic-sail
+name: Magnetic sail
+real: no
+age: 87
+says: sails pushed by a star's wind
+
+@energy fission-fragment-drive
+name: Fission fragment drive
+real: no
+age: 87
+says: split atoms push a ship
+
+@energy fusion-drive
+name: Fusion drive
+real: no
+age: 87
+says: fusion pushes a ship
+
+@energy antimatter-drive
+name: Antimatter drive
+real: no
+age: 93
+says: matter meets antimatter to push a ship
+
+@energy star-lifting-power
+name: Star lifting
+real: no
+age: 93
+says: matter and power drawn off a star
+
+@energy neutron-star-tap
+name: Neutron star tap
+real: no
+age: 93
+says: power from a dead star's spin
+
+@energy quasar-harvest
+name: Quasar harvest
+real: no
+age: 99
+says: power from a galaxy's heart
+
+@energy vacuum-decay-engine
+name: Vacuum engine
+real: no
+age: 99
+says: power from space itself
+
+@energy dark-matter-reactor
+name: Dark matter reactor
+real: no
+age: 99
+says: power from the unseen matter
+
+@energy planetary-core-tap
+name: Core tap
+real: no
+age: 87
+says: heat drawn from a world's core
+
+@energy gas-giant-scoop
+name: Gas giant scoop
+real: no
+age: 87
+says: fuel skimmed from a giant
+
+@energy ice-moon-fuel
+name: Ice moon fuel
+real: no
+age: 83
+says: water split into fuel on a moon
+
+@energy bio-luminescence
+name: Living light
+real: no
+age: 87
+says: light grown from living things
+
+@energy photosynthetic-cells
+name: Grown solar
+real: no
+age: 87
+says: power grown like leaves
+
+@energy soul-power
+name: Soul power
+real: no
+age: 99
+says: what a god holds, spent as power
+
+@energy compressed-air
+name: Compressed air
+real: yes
+age: 58
+says: power stored in squeezed air

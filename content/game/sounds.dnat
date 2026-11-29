@@ -1,0 +1,627 @@
+# DNA-AND content · sounds of nature (list 98)
+# Real seeds, each tied to the stage of life that brings it (content/game/stages.dnat, by number; "by its life" when it comes with the life that makes it).
+# researched: natural acoustics and bioacoustics (the young planet to living worlds).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The young planet ──
+
+@sound volcano-roar
+name: Volcano roar
+real: yes
+stage: 1
+says: the deep roar and blast of an eruption
+
+@sound lava-hiss
+name: Lava hiss
+real: yes
+stage: 1
+says: molten rock meeting water
+
+@sound thunder
+name: Thunder
+real: yes
+stage: 1
+says: the crack and roll of lightning
+
+@sound rain
+name: Rain
+real: yes
+stage: 2
+says: rain on rock and water
+
+@sound surf
+name: Surf
+real: yes
+stage: 2
+says: waves breaking on a shore
+
+@sound wind
+name: Wind
+real: yes
+stage: 1
+says: air moving over land
+
+@sound earthquake-rumble
+name: Earthquake rumble
+real: yes
+stage: 1
+says: the ground groaning as rock slips
+
+@sound hot-spring
+name: Hot spring
+real: yes
+stage: 2
+says: bubbling water and steam
+
+@sound avalanche
+name: Avalanche
+real: yes
+stage: 1
+says: snow and rock pouring down a slope
+
+@sound ice-crack
+name: Ice crack
+real: yes
+stage: 1
+says: a frozen lake or glacier splitting
+
+@sound meteor-boom
+name: Meteor boom
+real: yes
+stage: 1
+says: a falling rock breaking the sound barrier
+
+# ── Water and weather ──
+
+@sound river
+name: River
+real: yes
+stage: 2
+says: running water over stones
+
+@sound waterfall
+name: Waterfall
+real: yes
+stage: 2
+says: a river falling
+
+@sound hail
+name: Hail
+real: yes
+stage: 2
+says: ice striking the ground
+
+@sound blizzard
+name: Blizzard
+real: yes
+stage: 2
+says: a howling storm of snow
+
+@sound hurricane
+name: Hurricane
+real: yes
+stage: 2
+says: a great storm's roar
+
+@sound dripping-cave
+name: Dripping cave
+real: yes
+stage: 2
+says: water falling in the dark
+
+# ── Living worlds ──
+
+@sound birdsong
+name: Birdsong
+real: yes
+stage: by its life
+says: birds calling for mates and land
+
+@sound frog-chorus
+name: Frog chorus
+real: yes
+stage: by its life
+says: frogs calling at night
+
+@sound insect-drone
+name: Insect drone
+real: yes
+stage: by its life
+says: the hum of wings and the chirp of crickets
+
+@sound whale-song
+name: Whale song
+real: yes
+stage: by its life
+says: long calls carried across the sea
+
+@sound wolf-howl
+name: Wolf howl
+real: yes
+stage: by its life
+says: a pack calling to itself
+
+@sound lion-roar
+name: Lion roar
+real: yes
+stage: by its life
+says: a predator claiming its land
+
+@sound bat-clicks
+name: Bat clicks
+real: yes
+stage: by its life
+says: echoes used to see in the dark
+
+@sound snapping-shrimp
+name: Snapping shrimp
+real: yes
+stage: by its life
+says: the crackle of a reef
+
+@sound bee-swarm
+name: Bee swarm
+real: yes
+stage: by its life
+says: a hive on the move
+
+@sound elephant-rumble
+name: Elephant rumble
+real: yes
+stage: by its life
+says: calls too deep to hear
+
+@sound leaves-rustling
+name: Leaves rustling
+real: yes
+stage: by its life
+says: wind through a forest
+
+@sound herd-hooves
+name: Herd hooves
+real: yes
+stage: by its life
+says: a herd running
+
+@sound dawn-chorus
+name: Dawn chorus
+real: yes
+stage: by its life
+says: the forest waking
+
+# ── More sounds of living worlds ──
+
+@sound cicada-drone
+name: Cicada drone
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the high whine of a summer day
+
+@sound woodpecker-drumming
+name: Woodpecker drumming
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: beak hammering on wood
+
+@sound hippo-grunts
+name: Hippo grunts
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: deep calls across a river
+
+@sound seal-barks
+name: Seal barks
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: calls on a crowded beach
+
+@sound crane-calls
+name: Crane calls
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the trumpet of a flock overhead
+
+@sound mosquito-whine
+name: Mosquito whine
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: wings beating near the ear
+
+@sound grazing-herd
+name: Grazing herd
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the tearing of grass and low calls
+
+@sound termite-mound
+name: Termite mound
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: the faint tick of a city of insects
+
+@sound coral-reef-at-night
+name: Coral reef at night
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: clicks and crackles in the dark water
+
+@sound elephant-trumpet
+name: Elephant trumpet
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: a loud call of alarm or greeting
+
+@sound ape-pant-hoots
+name: Ape pant-hoots
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: rising calls through a forest
+
+@sound bird-alarm-call
+name: Bird alarm call
+real: yes
+group: More sounds of living worlds
+stage: by its life
+says: a sharp note: a predator is near
+
+# ── More sounds, from geysers to a newborn's cry ──
+
+@sound geyser-blast
+name: Geyser blast
+real: yes
+stage: 1
+says: water and steam bursting from the ground
+
+@sound mud-pot-bubble
+name: Mud pot bubbling
+real: yes
+stage: 1
+says: boiling mud popping
+
+@sound rockfall
+name: Rockfall
+real: yes
+stage: 1
+says: stones crashing down a slope
+
+@sound dune-song
+name: Singing dunes
+real: yes
+stage: 1
+says: sand humming as it slides
+
+@sound glacier-calving
+name: Glacier calving
+real: yes
+stage: 1
+says: ice walls falling into the sea
+
+@sound sea-ice-groan
+name: Sea ice groaning
+real: yes
+stage: 1
+says: pack ice grinding
+
+@sound tsunami-roar
+name: Tsunami roar
+real: yes
+stage: 1
+says: a wall of sea coming ashore
+
+@sound sandstorm
+name: Sandstorm
+real: yes
+stage: 1
+says: the hiss of blowing sand
+
+@sound dust-devil
+name: Dust devil
+real: yes
+stage: 1
+says: a whirl of dust and air
+
+@sound sleet
+name: Sleet
+real: yes
+stage: 1
+says: half-frozen rain on the ground
+
+@sound drizzle
+name: Drizzle
+real: yes
+stage: 1
+says: soft rain on leaves
+
+@sound puddle-drops
+name: Drops in a puddle
+real: yes
+stage: 1
+says: single drops into still water
+
+@sound creek-babble
+name: Creek babbling
+real: yes
+stage: 1
+says: a shallow stream over stones
+
+@sound rapids
+name: Rapids
+real: yes
+stage: 1
+says: white water over rocks
+
+@sound tide-pools
+name: Tide pools
+real: yes
+stage: 1
+says: water draining among rocks
+
+@sound ice-under-feet
+name: Snow underfoot
+real: yes
+stage: by its life
+says: snow crunching under a step
+
+@sound wind-in-grass
+name: Wind in the grass
+real: yes
+stage: by its life
+says: a meadow bending in the wind
+
+@sound creaking-trees
+name: Creaking trees
+real: yes
+stage: by its life
+says: old trunks swaying
+
+@sound falling-tree
+name: A tree falling
+real: yes
+stage: by its life
+says: a great trunk crashing down
+
+@sound bamboo-knock
+name: Hollow stems knocking
+real: yes
+stage: by its life
+says: tall hollow plants knocking together
+
+@sound seed-pods-popping
+name: Seed pods bursting
+real: yes
+stage: by its life
+says: pods snapping open in the heat
+
+@sound fire-crackle
+name: Wildfire crackle
+real: yes
+stage: by its life
+says: a fire running through dry growth
+
+@sound peat-bog-bubble
+name: Bog bubbling
+real: yes
+stage: by its life
+says: gas rising through a bog
+
+@sound cricket-chirp
+name: Cricket chirping
+real: yes
+stage: by its life
+says: insects calling at dusk
+
+@sound grasshopper-click
+name: Grasshopper clicking
+real: yes
+stage: by its life
+says: wings clicking in flight
+
+@sound fly-buzz
+name: Fly buzzing
+real: yes
+stage: by its life
+says: a fly at the window
+
+@sound beetle-flight
+name: Beetle in flight
+real: yes
+stage: by its life
+says: a heavy beetle humming past
+
+@sound owl-hoot
+name: Owl hooting
+real: yes
+stage: by its life
+says: a hunter calling in the dark
+
+@sound loon-call
+name: Diver's call
+real: yes
+stage: by its life
+says: a lonely call across a lake
+
+@sound gull-cries
+name: Gulls crying
+real: yes
+stage: by its life
+says: sea birds over the shore
+
+@sound geese-honking
+name: Geese honking
+real: yes
+stage: by its life
+says: a flock passing overhead
+
+@sound parrot-squawk
+name: Parrots squawking
+real: yes
+stage: by its life
+says: bright birds in the trees
+
+@sound hummingbird-wings
+name: Humming wings
+real: yes
+stage: by its life
+says: tiny wings beating fast
+
+@sound dove-coo
+name: Dove cooing
+real: yes
+stage: by its life
+says: soft calls in the morning
+
+@sound frog-croak
+name: Frog croaking
+real: yes
+stage: by its life
+says: one frog by the water
+
+@sound toad-trill
+name: Toad trilling
+real: yes
+stage: by its life
+says: a long trill at night
+
+@sound snake-rattle
+name: Snake rattle
+real: yes
+stage: by its life
+says: a warning shaken
+
+@sound hiss
+name: Hissing
+real: yes
+stage: by its life
+says: a warning hissed
+
+@sound bear-growl
+name: Bear growl
+real: yes
+stage: by its life
+says: a big animal warning
+
+@sound deer-bellow
+name: Stag bellowing
+real: yes
+stage: by its life
+says: males calling in the rut
+
+@sound horse-whinny
+name: Whinnying
+real: yes
+stage: by its life
+says: a horse calling to its herd
+
+@sound goat-bleat
+name: Bleating
+real: yes
+stage: by its life
+says: young calling for their mothers
+
+@sound cattle-lowing
+name: Lowing
+real: yes
+stage: by its life
+says: cattle calling across a field
+
+@sound pig-grunt
+name: Grunting
+real: yes
+stage: by its life
+says: snouts in the earth
+
+@sound monkey-chatter
+name: Monkey chatter
+real: yes
+stage: by its life
+says: a troop talking in the trees
+
+@sound dolphin-whistle
+name: Dolphin whistles
+real: yes
+stage: by its life
+says: calls through the sea
+
+@sound fish-drumming
+name: Fish drumming
+real: yes
+stage: by its life
+says: fish calling under water
+
+@sound crab-scuttle
+name: Crabs scuttling
+real: yes
+stage: by its life
+says: claws on rock
+
+@sound purr
+name: Purring
+real: yes
+stage: by its life
+says: a content animal
+
+@sound heartbeat
+name: Heartbeat
+real: yes
+stage: by its life
+says: a living heart, close up
+
+@sound breath
+name: Breathing
+real: yes
+stage: by its life
+says: a body at rest
+
+@sound newborn-cry
+name: A newborn crying
+real: yes
+stage: by its life
+says: the first sound of a new life
+
+@sound laughter
+name: Laughter
+real: yes
+stage: by its life
+says: a thinking kind amused
+
+@sound lullaby
+name: Lullaby
+real: yes
+stage: by its life
+says: a song to send the young to sleep
+
+@sound silence-of-a-dead-world
+name: A dead world's silence
+real: yes
+stage: 1
+says: nothing at all
+
+@sound night-forest
+name: A forest at night
+real: yes
+stage: by its life
+says: a thousand small calls in the dark
+
+@sound mud-flats
+name: Mud flats ticking
+real: yes
+stage: by its life
+says: tiny creatures in the mud at low tide
+
+@sound stone-grinding-ice
+name: Ice grinding stone
+real: yes
+stage: 1
+says: a glacier dragging rock beneath it

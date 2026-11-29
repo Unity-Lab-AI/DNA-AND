@@ -1,0 +1,376 @@
+# DNA-AND content · arts (list 77)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of art, music, dance and story (the Palaeolithic to the digital).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The first arts ──
+
+@art body-paint
+name: Body paint
+real: yes
+age: 5
+says: ochre on the skin, for rites and for show
+
+@art bead-jewellery
+name: Bead jewellery
+real: yes
+age: 6
+says: shells and teeth strung to wear
+
+@art song
+name: Song
+real: yes
+age: 5
+says: the voice made into music
+
+@art dance
+name: Dance
+real: yes
+age: 5
+says: moving together to a beat, for joy and for the spirits
+
+@art storytelling
+name: Storytelling
+real: yes
+age: 5
+says: the tribe's history and gods told by the fire
+
+@art cave-painting
+name: Cave painting
+real: yes
+age: 9
+says: animals and hands painted deep in the rock
+
+@art carved-figure
+name: Carved figure
+real: yes
+age: 9
+says: small figures of people and animals in ivory and stone
+
+@art bone-flute
+name: Bone flute
+real: yes
+age: 9
+says: the first instrument: holes in a hollow bone
+
+@art drum
+name: Drum
+real: yes
+age: 11
+says: a skin stretched over a frame, struck for rhythm
+
+@art rock-engraving
+name: Rock engraving
+real: yes
+age: 9
+says: lines cut into open rock faces
+
+# ── Villages to kingdoms ──
+
+@art painted-pottery
+name: Painted pottery
+real: yes
+age: 17
+says: patterns and scenes on fired clay
+
+@art woven-pattern
+name: Woven pattern
+real: yes
+age: 18
+says: designs worked into cloth
+
+@art mural
+name: Mural
+real: yes
+age: 23
+says: paintings on the walls of temples and homes
+
+@art relief-carving
+name: Relief carving
+real: yes
+age: 26
+says: scenes cut into stone walls
+
+@art epic-poem
+name: Epic poem
+real: yes
+age: 24
+says: long tales of heroes, written down
+
+@art lyre-and-harp
+name: Lyre and harp
+real: yes
+age: 26
+says: strings plucked for music at court
+
+@art monumental-statue
+name: Monumental statue
+real: yes
+age: 31
+says: gods and kings in stone, larger than life
+
+@art mosaic
+name: Mosaic
+real: yes
+age: 33
+says: pictures made of small coloured stones
+
+# ── The classical world to the middle ages ──
+
+@art drama
+name: Drama
+real: yes
+age: 35
+says: plays of tragedy and comedy before a crowd
+
+@art sculpture-in-the-round
+name: Sculpture in the round
+real: yes
+age: 35
+says: bodies carved true to life
+
+@art calligraphy
+name: Calligraphy
+real: yes
+age: 42
+says: writing made into art
+
+@art illuminated-manuscript
+name: Illuminated manuscript
+real: yes
+age: 43
+says: books painted with gold and colour
+
+@art stained-glass
+name: Stained glass
+real: yes
+age: 46
+says: pictures of coloured glass in church windows
+
+@art written-music
+name: Written music
+real: yes
+age: 46
+says: notes set down so music can be played again
+
+@art tapestry
+name: Tapestry
+real: yes
+age: 44
+says: great woven pictures for halls
+
+# ── Rebirth to the modern ──
+
+@art oil-painting
+name: Oil painting
+real: yes
+age: 53
+says: slow-drying colour for depth and light
+
+@art perspective
+name: Perspective
+real: yes
+age: 53
+says: drawing space as the eye sees it
+
+@art printed-book
+name: Printed book
+real: yes
+age: 52
+says: stories and pictures for many readers
+
+@art opera
+name: Opera
+real: yes
+age: 57
+says: drama sung with an orchestra
+
+@art the-novel
+name: The novel
+real: yes
+age: 60
+says: a long story in prose
+
+@art symphony
+name: Symphony
+real: yes
+age: 60
+says: music for a full orchestra
+
+@art photography
+name: Photography
+real: yes
+age: 67
+says: a picture made by light itself
+
+@art recorded-sound
+name: Recorded sound
+real: yes
+age: 71
+says: music kept and played back
+
+@art film
+name: Film
+real: yes
+age: 74
+says: moving pictures, then with sound
+
+@art radio-drama
+name: Radio drama
+real: yes
+age: 74
+says: stories told over the air
+
+@art television
+name: Television
+real: yes
+age: 79
+says: pictures and sound sent into every home
+
+@art electronic-music
+name: Electronic music
+real: yes
+age: 79
+says: music made by machines
+
+@art video-game
+name: Video game
+real: yes
+age: 79
+says: a world to play inside
+
+@art digital-art
+name: Digital art
+real: yes
+age: 83
+says: pictures and worlds made on the network
+
+@art art-by-thinking-machines
+name: Art by thinking machines
+real: yes
+age: 87
+says: works made by machines that think
+
+# ── More arts ──
+
+@art chant
+name: Chant
+real: yes
+age: 5
+says: words sung together in rhythm
+
+@art mask
+name: Mask
+real: yes
+age: 11
+says: a carved face worn for rites and plays
+
+@art basketry
+name: Basketry
+real: yes
+age: 14
+says: patterns woven in reeds
+
+@art figurine
+name: Figurine
+real: yes
+age: 9
+says: small shaped figures of clay or stone
+
+@art jewellery
+name: Jewellery
+real: yes
+age: 25
+says: metal and stones worked to be worn
+
+@art puppetry
+name: Puppetry
+real: yes
+age: 35
+says: figures moved to tell stories
+
+@art fresco
+name: Fresco
+real: yes
+age: 33
+says: paint laid into wet plaster
+
+@art lyric-poetry
+name: Lyric poetry
+real: yes
+age: 35
+says: short poems of feeling, sung or spoken
+
+@art bronze-casting
+name: Bronze casting
+real: yes
+age: 25
+says: figures cast in metal
+
+@art woodcut-print
+name: Woodcut print
+real: yes
+age: 52
+says: pictures printed from carved wood
+
+@art engraving
+name: Engraving
+real: yes
+age: 52
+says: lines cut into metal and printed
+
+@art ballet
+name: Ballet
+real: yes
+age: 57
+says: dance told as a story with music
+
+@art landscape-painting
+name: Landscape painting
+real: yes
+age: 53
+says: the land itself as the subject
+
+@art satire
+name: Satire
+real: yes
+age: 35
+says: mocking the powerful to make them seen
+
+@art comic-strips
+name: Comic strips
+real: yes
+age: 74
+says: stories told in drawn panels
+
+@art animation
+name: Animation
+real: yes
+age: 74
+says: drawings made to move
+
+@art jazz-and-blues
+name: Jazz and blues
+real: yes
+age: 74
+says: music of improvisation and feeling
+
+@art rock-and-pop-music
+name: Rock and pop music
+real: yes
+age: 79
+says: loud music for the young and the many
+
+@art architecture-as-art
+name: Architecture as art
+real: yes
+age: 31
+says: buildings made to move the heart
+
+@art holographic-art
+name: Holographic art
+real: no
+age: 88
+says: pictures in light you can walk round
+

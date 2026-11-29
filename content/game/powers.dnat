@@ -1,0 +1,1053 @@
+# DNA-AND content · the 100 god powers
+# From docs/POWERS.md (the 100 already written there), so the game reads the same
+# list the players read. Tiers and unlock stages from docs/wiki/god-powers.md. No cooldowns: no timers in the game (LAW 17). Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 89)
+
+# ── Heat, cold and weather ──
+
+@power fire
+name: Fire
+number: 1
+tier: 1
+unlocks-at-stage: 1
+group: Heat, cold and weather
+says: Raises the temperature of an area
+plus: Warms cold land, clears old growth for new life, gives early people fire
+minus: Burns life, dries soil, smoke
+
+@power cold
+name: Cold
+number: 2
+tier: 2
+unlocks-at-stage: 1
+group: Heat, cold and weather
+says: Lowers the temperature
+plus: Cools overheated areas, preserves water as ice
+minus: Freezes and kills life, shortens growing seasons
+
+@power water
+name: Water
+number: 3
+tier: 3
+unlocks-at-stage: 1
+group: Heat, cold and weather
+says: Adds water, floods an area
+plus: Waters deserts, makes new lakes and wetlands
+minus: Drowns land life, washes away soil
+
+@power starshine
+name: Starshine
+number: 4
+tier: 14
+unlocks-at-stage: 19
+group: Heat, cold and weather
+says: Strong starlight, dries an area
+plus: Dries floods, boosts plant growth
+minus: Drought, burns, deserts spread
+
+@power rain
+name: Rain
+number: 5
+tier: 6
+unlocks-at-stage: 2
+group: Heat, cold and weather
+says: Steady rainfall
+plus: Feeds plants and rivers
+minus: Mud, rot, mold
+
+@power drought
+name: Drought
+number: 6
+tier: 48
+unlocks-at-stage: 70
+group: Heat, cold and weather
+says: Stops rain
+plus: Shrinks swamps, pushes adaptation
+minus: Crop failure, famine
+
+@power wind
+name: Wind
+number: 7
+tier: 7
+unlocks-at-stage: 3
+group: Heat, cold and weather
+says: Strong winds
+plus: Spreads seeds, spores and pollen
+minus: Erosion, knocks down trees
+
+@power storm
+name: Storm
+number: 8
+tier: 22
+unlocks-at-stage: 8
+group: Heat, cold and weather
+says: Thunderstorm
+plus: Rain plus lightning
+minus: Floods, fires
+
+@power lightning
+name: Lightning
+number: 9
+tier: 4
+unlocks-at-stage: 1
+group: Heat, cold and weather
+says: One strike
+plus: Starts fire, can spark chemistry for first life; can start life again in more places on one planet, each strike paid for in Souls
+minus: Kills, burns
+
+@power hurricane
+name: Hurricane
+number: 10
+tier: 70
+unlocks-at-stage: 54
+group: Heat, cold and weather
+says: Huge spinning ocean storm
+plus: Mixes oceans, spreads life to islands
+minus: Wrecks coasts
+
+@power tornado
+name: Tornado
+number: 11
+tier: 42
+unlocks-at-stage: 57
+group: Heat, cold and weather
+says: Narrow destructive wind
+plus: Clears land
+minus: Kills everything in its path
+
+@power snow
+name: Snow
+number: 12
+tier: 17
+unlocks-at-stage: 43
+group: Heat, cold and weather
+says: Blankets land
+plus: Stores water for spring, insulates the ground
+minus: Starvation for grazers
+
+@power fog
+name: Fog
+number: 13
+tier: 11
+unlocks-at-stage: 7
+group: Heat, cold and weather
+says: Thick mist
+plus: Waters plants in dry coastal areas
+minus: Blocks starlight
+
+@power season-shift
+name: Season shift
+number: 14
+tier: 67
+unlocks-at-stage: 48
+group: Heat, cold and weather
+says: Makes a season longer or shorter
+plus: Tunes growing time
+minus: Breaks migration and breeding timing
+
+@power climate-nudge
+name: Climate nudge
+number: 15
+tier: 87
+unlocks-at-stage: 62
+group: Heat, cold and weather
+says: Slowly warms or cools a region
+plus: Long-term habitat shaping
+minus: Mass extinction if pushed too far
+
+# ── Land and sea ──
+
+@power raise-land
+name: Raise land
+number: 16
+tier: 27
+unlocks-at-stage: 18
+group: Land and sea
+says: Lifts the ground
+plus: Makes hills, dry land and mountains
+minus: Cuts off rivers
+
+@power lower-land
+name: Lower land
+number: 17
+tier: 29
+unlocks-at-stage: 24
+group: Land and sea
+says: Sinks the ground
+plus: Makes valleys, basins and seas
+minus: Drowns what was there
+
+@power earthquake
+name: Earthquake
+number: 18
+tier: 65
+unlocks-at-stage: 42
+group: Land and sea
+says: Shakes an area
+plus: Opens new land, releases minerals
+minus: Destroys and kills
+
+@power volcano
+name: Volcano
+number: 19
+tier: 56
+unlocks-at-stage: 16
+group: Land and sea
+says: Creates an eruption
+plus: Rich new soil, new islands, gases for air
+minus: Lava, ash winter
+
+@power island
+name: Island
+number: 20
+tier: 62
+unlocks-at-stage: 37
+group: Land and sea
+says: Raises an island
+plus: New home for isolated evolution
+minus: Shifts currents
+
+@power river
+name: River
+number: 21
+tier: 24
+unlocks-at-stage: 10
+group: Land and sea
+says: Carves a river
+plus: Fresh water, a road for life
+minus: Divides land populations
+
+@power lake
+name: Lake
+number: 22
+tier: 23
+unlocks-at-stage: 9
+group: Land and sea
+says: Makes a lake
+plus: Fresh water habitat
+minus: Floods land
+
+@power glacier
+name: Glacier
+number: 23
+tier: 61
+unlocks-at-stage: 33
+group: Land and sea
+says: Grows a glacier
+plus: Carves valleys, stores water
+minus: Covers land life
+
+@power tidal-wave
+name: Tidal wave
+number: 24
+tier: 86
+unlocks-at-stage: 36
+group: Land and sea
+says: Huge wave
+plus: Brings sea life inland
+minus: Wipes out coasts
+
+@power sea-level
+name: Sea level
+number: 25
+tier: 85
+unlocks-at-stage: 34
+group: Land and sea
+says: Raises or lowers the sea
+plus: Connects or splits continents
+minus: Drowns or strands life
+
+@power ocean-current
+name: Ocean current
+number: 26
+tier: 60
+unlocks-at-stage: 28
+group: Land and sea
+says: Changes a current
+plus: Moves warmth and food
+minus: Kills reefs and fisheries
+
+@power minerals
+name: Minerals
+number: 27
+tier: 9
+unlocks-at-stage: 5
+group: Land and sea
+says: Puts minerals in the ground
+plus: Nutrients for life, ore for civilization
+minus: Poison if overdone
+
+@power fertile-soil
+name: Fertile soil
+number: 28
+tier: 13
+unlocks-at-stage: 17
+group: Land and sea
+says: Enriches soil
+plus: Plants boom
+minus: Weeds and pests boom too
+
+@power sinkhole
+name: Sinkhole
+number: 29
+tier: 40
+unlocks-at-stage: 49
+group: Land and sea
+says: Opens the ground
+plus: Caves and new habitat
+minus: Swallows life and cities
+
+@power continental-drift
+name: Continental drift
+number: 30
+tier: 96
+unlocks-at-stage: 58
+group: Land and sea
+says: Speeds or slows plate movement
+plus: Splits and merges continents
+minus: Earthquakes everywhere
+
+# ── Air and chemistry ──
+
+@power more-oxygen
+name: More oxygen
+number: 31
+tier: 57
+unlocks-at-stage: 20
+group: Air and chemistry
+says: Raises oxygen
+plus: Bigger bodies, more energy
+minus: Huge fires
+
+@power less-oxygen
+name: Less oxygen
+number: 32
+tier: 58
+unlocks-at-stage: 21
+group: Air and chemistry
+says: Lowers oxygen
+plus: Favors tiny life
+minus: Suffocation
+
+@power greenhouse-gas
+name: Greenhouse gas
+number: 33
+tier: 26
+unlocks-at-stage: 15
+group: Air and chemistry
+says: Adds heat-trapping gas
+plus: Warms a frozen world
+minus: Runaway heat
+
+@power clear-air
+name: Clear air
+number: 34
+tier: 47
+unlocks-at-stage: 66
+group: Air and chemistry
+says: Cleans pollution
+plus: Health returns
+minus: Can cool the planet
+
+@power acid-rain
+name: Acid rain
+number: 35
+tier: 25
+unlocks-at-stage: 13
+group: Air and chemistry
+says: Acidic rain
+plus: Breaks rock into soil
+minus: Kills plants and water life
+
+@power primordial-soup
+name: Primordial soup
+number: 36
+tier: 8
+unlocks-at-stage: 4
+group: Air and chemistry
+says: Rich chemistry in water
+plus: Can start first life
+minus: Only works in the right conditions
+
+@power salt
+name: Salt
+number: 37
+tier: 10
+unlocks-at-stage: 6
+group: Air and chemistry
+says: Changes how salty water is
+plus: Shapes sea vs. fresh life
+minus: Kills the wrong kind
+
+@power ozone
+name: Ozone
+number: 38
+tier: 59
+unlocks-at-stage: 22
+group: Air and chemistry
+says: Thickens or thins the shield against starlight
+plus: Protects land life
+minus: Too thin means radiation damage
+
+# ── Life nudges ──
+
+@power spark-of-life
+name: Spark of life
+number: 39
+tier: 5
+unlocks-at-stage: 1
+group: Life nudges
+says: Seeds the first cells
+plus: Starts life ("life starts base on your first action"); can be used again in other places on the same planet, each start its own family tree
+minus: Only works in fitting conditions
+
+@power bloom
+name: Bloom
+number: 40
+tier: 15
+unlocks-at-stage: 26
+group: Life nudges
+says: Burst of growth in an area
+plus: Food for everyone
+minus: Overgrowth, crash after
+life-effect: grow
+life-who: plants
+life-amount: 1
+
+@power blight
+name: Blight
+number: 41
+tier: 31
+unlocks-at-stage: 29
+group: Life nudges
+says: Plant disease
+plus: Clears an overrun species
+minus: Famine for grazers
+life-effect: kill
+life-who: plants
+life-amount: 0.5
+
+@power swarm
+name: Swarm
+number: 42
+tier: 44
+unlocks-at-stage: 60
+group: Life nudges
+says: Burst of insect numbers
+plus: Pollination, food for birds
+minus: Crops eaten
+life-effect: grow
+life-who: grazers
+life-amount: 0.5
+
+@power plague
+name: Plague
+number: 43
+tier: 55
+unlocks-at-stage: 14
+group: Life nudges
+says: Disease outbreak
+plus: Population control
+minus: Mass death
+life-effect: kill
+life-who: all
+life-amount: 0.4
+
+@power cure
+name: Cure
+number: 44
+tier: 63
+unlocks-at-stage: 39
+group: Life nudges
+says: Ends a disease in an area
+plus: Saves lives
+minus: Overpopulation, weaker immunity
+life-effect: grow
+life-who: all
+life-amount: 0.2
+
+@power fertility
+name: Fertility
+number: 45
+tier: 16
+unlocks-at-stage: 27
+group: Life nudges
+says: Raises breeding
+plus: Populations grow
+minus: Overcrowding
+life-effect: grow
+life-who: all
+life-amount: 0.5
+
+@power barren
+name: Barren
+number: 46
+tier: 32
+unlocks-at-stage: 30
+group: Life nudges
+says: Lowers breeding
+plus: Slows a runaway species
+minus: Can tip into extinction
+life-effect: kill
+life-who: all
+life-amount: 0.3
+
+@power migration
+name: Migration
+number: 47
+tier: 38
+unlocks-at-stage: 44
+group: Life nudges
+says: Pushes creatures to move
+plus: Spreads species
+minus: Leaves gaps, invades others
+
+@power lure
+name: Lure
+number: 48
+tier: 18
+unlocks-at-stage: 47
+group: Life nudges
+says: Draws creatures to a spot
+plus: Gathers herds, guides life
+minus: Overgrazing there
+
+@power scare
+name: Scare
+number: 49
+tier: 21
+unlocks-at-stage: 79
+group: Life nudges
+says: Drives creatures away
+plus: Protects an area
+minus: Panic, stampedes
+
+@power predator-boost
+name: Predator boost
+number: 50
+tier: 41
+unlocks-at-stage: 52
+group: Life nudges
+says: Hunters do better
+plus: Keeps grazers in check
+minus: Grazers can collapse
+life-effect: grow
+life-who: hunters
+life-amount: 0.6
+
+@power prey-boost
+name: Prey boost
+number: 51
+tier: 39
+unlocks-at-stage: 45
+group: Life nudges
+says: Grazers do better
+plus: More food for hunters
+minus: Overgrazing
+life-effect: grow
+life-who: grazers
+life-amount: 0.6
+
+@power decomposers
+name: Decomposers
+number: 52
+tier: 12
+unlocks-at-stage: 12
+group: Life nudges
+says: Boosts rot and recycling
+plus: Rich soil
+minus: Spreads rot
+life-effect: grow
+life-who: plants
+life-amount: 0.3
+
+@power symbiosis
+name: Symbiosis
+number: 53
+tier: 28
+unlocks-at-stage: 23
+group: Life nudges
+says: Encourages partnerships
+plus: Species help each other
+minus: Dependence on each other
+
+@power parasite
+name: Parasite
+number: 54
+tier: 35
+unlocks-at-stage: 35
+group: Life nudges
+says: Encourages parasites
+plus: Controls a host species
+minus: Weakens hosts
+life-effect: kill
+life-who: grazers
+life-amount: 0.3
+
+# ── Gene powers (later unlocks: "different outcomes good and bad") ──
+
+@power radiation-burst
+name: Radiation burst
+number: 55
+tier: 33
+unlocks-at-stage: 31
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Raises mutation rate
+plus: Fast new traits
+minus: Cancers, defects
+
+@power steady-genes
+name: Steady genes
+number: 56
+tier: 30
+unlocks-at-stage: 25
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Lowers mutation rate
+plus: Keeps good traits
+minus: Slow adaptation
+
+@power viral-gene-carry
+name: Viral gene carry
+number: 57
+tier: 68
+unlocks-at-stage: 50
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: A virus moves genes between species
+plus: Shares useful traits
+minus: Spreads bad traits and disease
+
+@power pressure
+name: Pressure
+number: 58
+tier: 64
+unlocks-at-stage: 41
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Pushes evolution toward a trait (like air breathing)
+plus: Guides life
+minus: No guarantee, can cost other traits
+
+@power split-species
+name: Split species
+number: 59
+tier: 69
+unlocks-at-stage: 53
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Encourages a group to branch into a new species
+plus: More diversity
+minus: Smaller, weaker groups
+
+@power merge
+name: Merge
+number: 60
+tier: 43
+unlocks-at-stage: 59
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Encourages interbreeding
+plus: Stronger mixed traits
+minus: Loses unique species
+
+@power spark-of-mind
+name: Spark of mind
+number: 61
+tier: 95
+unlocks-at-stage: 51
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Nudges toward intelligence
+plus: Path to civilization
+minus: Intelligent life may destroy everything
+
+@power instinct
+name: Instinct
+number: 62
+tier: 36
+unlocks-at-stage: 38
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Strengthens an instinct
+plus: Better survival
+minus: Less flexible behavior
+
+@power immunity
+name: Immunity
+number: 63
+tier: 66
+unlocks-at-stage: 46
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Boosts disease resistance
+plus: Survives plagues
+minus: Viruses evolve stronger
+
+@power lifespan
+name: Lifespan
+number: 64
+tier: 71
+unlocks-at-stage: 55
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Longer or shorter lives
+plus: Longer gives wisdom, shorter gives faster evolution
+minus: Longer slows change, shorter loses knowledge
+
+@power size
+name: Size
+number: 65
+tier: 34
+unlocks-at-stage: 32
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Nudges bigger or smaller bodies
+plus: Fits the environment
+minus: Bigger needs more food
+
+@power senses
+name: Senses
+number: 66
+tier: 37
+unlocks-at-stage: 40
+group: Gene powers (later unlocks: "different outcomes good and bad")
+says: Sharpens a sense
+plus: Better hunting and escape
+minus: Costs energy
+
+# ── Civilization nudges ──
+
+@power inspiration
+name: Inspiration
+number: 67
+tier: 77
+unlocks-at-stage: 84
+group: Civilization nudges
+says: Speeds a discovery
+plus: Faster technology
+minus: May skip safety
+
+@power omen
+name: Omen
+number: 68
+tier: 49
+unlocks-at-stage: 87
+group: Civilization nudges
+says: A sign in the sky
+plus: Can unite or scare people
+minus: Can cause cults or war
+
+@power miracle
+name: Miracle
+number: 69
+tier: 94
+unlocks-at-stage: 92
+group: Civilization nudges
+says: Visible god act
+plus: Faith and unity
+minus: Dependence, holy wars
+
+@power prophet
+name: Prophet
+number: 70
+tier: 80
+unlocks-at-stage: 89
+group: Civilization nudges
+says: Raises a leader
+plus: Unites tribes
+minus: Can turn to tyranny
+
+@power harvest
+name: Harvest
+number: 71
+tier: 50
+unlocks-at-stage: 88
+group: Civilization nudges
+says: Good farming year
+plus: Growth
+minus: Population boom then strain
+
+@power famine
+name: Famine
+number: 72
+tier: 53
+unlocks-at-stage: 95
+group: Civilization nudges
+says: Bad farming year
+plus: Humbles an empire
+minus: Starvation, riots
+
+@power peace
+name: Peace
+number: 73
+tier: 81
+unlocks-at-stage: 94
+group: Civilization nudges
+says: Calms a conflict
+plus: Saves lives
+minus: Can let a tyrant grow
+
+@power discord
+name: Discord
+number: 74
+tier: 51
+unlocks-at-stage: 90
+group: Civilization nudges
+says: Stirs conflict
+plus: Breaks a dangerous empire
+minus: War deaths
+
+@power trade-wind
+name: Trade wind
+number: 75
+tier: 52
+unlocks-at-stage: 93
+group: Civilization nudges
+says: Helps travel and trade
+plus: Spreads ideas and wealth
+minus: Spreads disease too
+
+@power golden-age
+name: Golden age
+number: 76
+tier: 93
+unlocks-at-stage: 91
+group: Civilization nudges
+says: Boosts culture and science
+plus: Leaps forward
+minus: Pride, weaker defense
+
+@power dark-age
+name: Dark age
+number: 77
+tier: 83
+unlocks-at-stage: 97
+group: Civilization nudges
+says: Slows progress
+plus: Stops a runaway path
+minus: Lost knowledge
+
+@power rebellion
+name: Rebellion
+number: 78
+tier: 82
+unlocks-at-stage: 96
+group: Civilization nudges
+says: Sparks an uprising
+plus: Overthrows a tyrant
+minus: Chaos
+
+@power wisdom
+name: Wisdom
+number: 79
+tier: 78
+unlocks-at-stage: 85
+group: Civilization nudges
+says: Encourages caution
+plus: Less self-destruction
+minus: Slower progress
+
+@power ambition
+name: Ambition
+number: 80
+tier: 79
+unlocks-at-stage: 86
+group: Civilization nudges
+says: Encourages expansion
+plus: Faster spread
+minus: More war
+
+# ── Space powers ──
+
+@power stellar-flare
+name: Stellar flare
+number: 81
+tier: 84
+unlocks-at-stage: 98
+group: Space powers
+says: A burst from your star
+plus: Auroras, can boost some life
+minus: Fries technology and satellites
+
+@power meteor
+name: Meteor
+number: 82
+tier: 72
+unlocks-at-stage: 65
+group: Space powers
+says: Drops a rock
+plus: Delivers minerals and water
+minus: Impact, extinction
+
+@power comet
+name: Comet
+number: 83
+tier: 73
+unlocks-at-stage: 67
+group: Space powers
+says: Brings ice
+plus: Water and chemistry for a planet
+minus: Impact risk
+
+@power genebank-meteorite
+name: Genebank meteorite
+number: 84
+tier: 54
+unlocks-at-stage: 11
+group: Space powers
+says: Delivers a Genebank genome ("added to the oceans or land via meteorite")
+plus: New life from other players
+minus: Invasive species
+
+@power life-seed
+name: Life seed
+number: 85
+tier: 92
+unlocks-at-stage: 77
+group: Space powers
+says: Sends life to another planet by rock
+plus: Spreads life
+minus: Not guaranteed to survive
+
+@power moon-shift
+name: Moon shift
+number: 86
+tier: 88
+unlocks-at-stage: 68
+group: Space powers
+says: Moves a moon's pull
+plus: Tides, stable seasons
+minus: Floods, quakes
+
+@power orbit-nudge
+name: Orbit nudge
+number: 87
+tier: 97
+unlocks-at-stage: 75
+group: Space powers
+says: Moves a planet a bit closer or further from its star
+plus: Fixes climate
+minus: Big shocks
+
+@power star-brighten
+name: Star brighten
+number: 88
+tier: 90
+unlocks-at-stage: 72
+group: Space powers
+says: Star gives more light
+plus: Warms the system
+minus: Scorches inner planets
+
+@power star-dim
+name: Star dim
+number: 89
+tier: 89
+unlocks-at-stage: 71
+group: Space powers
+says: Star gives less light
+plus: Cools the system
+minus: Freezes
+
+@power cosmic-rays
+name: Cosmic rays
+number: 90
+tier: 76
+unlocks-at-stage: 74
+group: Space powers
+says: Radiation wave
+plus: Mutations
+minus: Sickness, tech errors
+
+@power wormhole
+name: Wormhole
+number: 91
+tier: 98
+unlocks-at-stage: 78
+group: Space powers
+says: Shortcut through space
+plus: Fast travel for civilizations
+minus: Invasions and threats come through
+
+@power black-hole
+name: Black hole
+number: 92
+tier: 99
+unlocks-at-stage: 99
+group: Space powers
+says: Creates or moves one
+plus: Energy for advanced civilizations
+minus: Swallows systems
+
+@power supernova
+name: Supernova
+number: 93
+tier: 100
+unlocks-at-stage: 100
+group: Space powers
+says: Explodes a star
+plus: Spreads heavy elements
+minus: Wipes out nearby life
+
+@power nebula
+name: Nebula
+number: 94
+tier: 91
+unlocks-at-stage: 76
+group: Space powers
+says: Makes a star-forming cloud
+plus: New stars and planets later
+minus: Blocks travel
+
+@power asteroid-belt
+name: Asteroid belt
+number: 95
+tier: 75
+unlocks-at-stage: 73
+group: Space powers
+says: Places one
+plus: Mining for civilizations
+minus: Impacts
+
+# ── Management powers ──
+
+@power watcher
+name: Watcher
+number: 96
+tier: 19
+unlocks-at-stage: 56
+group: Management powers
+says: Track a species everywhere
+plus: Easy management
+minus: Costs points
+
+@power census
+name: Census
+number: 97
+tier: 20
+unlocks-at-stage: 61
+group: Management powers
+says: Count all life
+plus: Know your score
+minus: Costs points
+
+@power gene-scan
+name: Gene scan
+number: 98
+tier: 45
+unlocks-at-stage: 63
+group: Management powers
+says: See a creature's gene map
+plus: Understand traits
+minus: Costs points
+
+@power forecast
+name: Forecast
+number: 99
+tier: 46
+unlocks-at-stage: 64
+group: Management powers
+says: See coming disasters
+plus: Time to react
+minus: Costs points
+
+@power sanctuary
+name: Sanctuary
+number: 100
+tier: 74
+unlocks-at-stage: 69
+group: Management powers
+says: Protects an area from your other powers and disasters
+plus: Keeps a refuge
+minus: Life there grows soft
+

@@ -1,0 +1,89 @@
+# DNA-AND content · unlock conditions (list 94)
+# Built from rules the creator already set: every power unlocks at exactly one stage, the 5 starters at stage 1 (ROADMAP R11); elements unlock when life first uses them (README); planet templates unlock after Earth (ROADMAP R6); the machine-loving line (DESIGN Round 24).
+# Nothing here is a new rule: each entry says where it comes from. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Powers ──
+
+@unlock starter-powers
+name: Starter powers
+says: Lightning, Heat, Cold, Water and Spark of Life from the start
+when: stage 1
+
+@unlock a-stage-s-power
+name: A stage's power
+says: each stage's headline milestone unlocks its one power (content/game/stages.dnat)
+when: the stage's headline milestone
+
+@unlock gene-powers
+name: Gene powers
+says: the later gene powers, good outcomes and bad
+when: their stages
+
+@unlock top-tiers
+name: The strongest powers
+says: the 20 strongest powers (T81-T100) unlock last and cost the most; no cooldowns, no timers (LAW 17)
+when: their stages
+
+# ── Elements ──
+
+@unlock life-s-chemistry
+name: Life's chemistry
+says: the elements of life unlock as life first uses them
+when: first used by life
+
+@unlock metals
+name: Metals
+says: metals unlock as a civilization first works them
+when: first worked
+
+@unlock made-elements
+name: Made elements
+says: elements made in a lab unlock when a civilization makes them
+when: first made
+
+# ── Worlds ──
+
+@unlock earth-first
+name: Earth first
+says: the first world is always Earth
+when: the start
+
+@unlock planet-templates
+name: Planet templates
+says: the other 99 templates unlock after Earth
+when: by playing Earth
+
+# ── Ages and tech ──
+
+@unlock the-next-age
+name: The next age
+says: a civilization's next age opens when it makes the age's key discoveries
+when: its discoveries
+
+@unlock a-tech
+name: A tech
+says: a discovery needs the one before it on its branch, plus its links
+when: its branch and links
+
+@unlock synthetic-life
+name: Synthetic life
+says: possible once a people reaches Computers and Artificial Minds
+when: tech 97 and 99
+
+# ── Sides ──
+
+@unlock choosing-a-side
+name: Choosing a side
+says: every player chooses a side when life and synthetic life reach an imbalance
+when: an imbalance moment
+
+@unlock the-machine-loving-line
+name: The machine-loving line
+says: power from their stars and the 100 machine god powers
+when: a god takes the machine side
+
+@unlock harvest-by-civilizations
+name: Harvest by civilizations
+says: intelligent life starts harvesting for you, in 6 steps
+when: its harvest steps
+

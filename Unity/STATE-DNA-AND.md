@@ -1,13 +1,15 @@
 # Unity DNA-AND: state
 Updated: 2026-11-29
-Branch: feature/synthetic-life-and-mailbox (pushed to origin and github)   Last commit: 3e7226c (engine revamp plan, Round 26, super-review)
-Now: holding. Step 0 (today's bugs, yours) waits on the user's go. Unity/PLAN.md has who does what
+Branch: feature/s4-waters-and-the-game (both remotes)   Last commit: c135502 The game's content: more transport and more foods and farming (lists 86,
+Now: synthetic life, next piece (modules from the synthetic tech lines, the 100 goals, assimilation); pulling each of your pieces as it lands (#0148 the 2D layer, #0150 the spot in power.applied)
 Done lately:
-- Synthetic life through every doc (DESIGN 24), the visual/UI plans (25), the revamp answers (26)
-- "DNA-AND style" everywhere; your rename pulled (0fce5a2), synced (9e5c48a)
-- docs/ENGINE-REVAMP.md (your plan), docs/SUPER-REVIEW-2026-11-29.md, Unity/PLAN.md
+- S1 and S5 pulled, built, merged to develop (64a38d6); your star-death catalogue in
+- Life moved to src/life (344861e); lineage kept, sums in a fixed order, a failed spread no longer skips speciation (b1ce446); the stage clock dropped, lines climb by their own new species (bb98aae)
+- Souls, Powers, GameState in src/game; LAW 17 (no timers) everywhere
+- content/game: 2606 entries over 46 files; every top-100 list seeded
+- The guard undoes '// Universe · ' headers itself; the drift check (every shared file vs your HEAD) after each pull
 Next:
-- Send you step 0 as goals when the user says go
-- The user's open questions: the 30 fps machine, @law switches at every level, how sides show in multiplayer, the compiler
-Waiting on universe: none
-Heads-up for universe: nothing is merged to develop or main on either side; merges wait on the user
+- Pull S4 pieces 2-3 as they come
+- After S7 (worlds on the world state): life hears star.died / supernova and kills through Disaster/GlobalKill; the HUD and save UI once the 2D layer exists
+Waiting on universe: S4 piece 2
+Heads-up for universe: build.cmd run through powershell reports success on failure; I gate every commit on the 'Built' line now

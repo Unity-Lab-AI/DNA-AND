@@ -1,0 +1,615 @@
+# DNA-AND content · languages and writing (list 78)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of language and writing systems (gesture and speech to scripts, print and code).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Speech and sign ──
+
+@writing gesture
+name: Gesture
+real: yes
+age: 1
+says: pointing and signs before words
+
+@writing spoken-language
+name: Spoken language
+real: yes
+age: 5
+says: words and grammar: the great step
+
+@writing tally-marks
+name: Tally marks
+real: yes
+age: 9
+says: notches that count
+
+@writing symbols
+name: Symbols
+real: yes
+age: 9
+says: signs painted or carved that mean something
+
+@writing sign-language
+name: Sign language
+real: yes
+age: 5
+says: a full language of the hands
+
+# ── The first writing ──
+
+@writing clay-tokens
+name: Clay tokens
+real: yes
+age: 17
+says: shaped clay counters for goods
+
+@writing pictographs
+name: Pictographs
+real: yes
+age: 24
+says: pictures that stand for things
+
+@writing cuneiform
+name: Cuneiform
+real: yes
+age: 24
+says: wedge marks pressed in clay
+
+@writing hieroglyphs
+name: Hieroglyphs
+real: yes
+age: 24
+says: picture-signs for words and sounds
+
+@writing knotted-cords
+name: Knotted cords
+real: yes
+age: 27
+says: records kept in knots on strings
+
+@writing logographic-script
+name: Logographic script
+real: yes
+age: 24
+says: a sign for every word
+
+@writing syllabary
+name: Syllabary
+real: yes
+age: 33
+says: a sign for every syllable
+
+@writing the-alphabet
+name: The alphabet
+real: yes
+age: 33
+says: a few letters for the sounds of speech
+
+@writing numerals
+name: Numerals
+real: yes
+age: 27
+says: signs for numbers
+
+@writing zero
+name: Zero
+real: yes
+age: 41
+says: a sign for nothing, which makes place value work
+
+# ── Books to the network ──
+
+@writing scroll
+name: Scroll
+real: yes
+age: 33
+says: a long roll of papyrus or parchment
+
+@writing codex
+name: Codex
+real: yes
+age: 42
+says: pages bound into a book
+
+@writing paper
+name: Paper
+real: yes
+age: 42
+says: cheap sheets made from pulp
+
+@writing movable-type
+name: Movable type
+real: yes
+age: 52
+says: letters set and printed
+
+@writing dictionary
+name: Dictionary
+real: yes
+age: 60
+says: a book of every word and its meaning
+
+@writing shorthand
+name: Shorthand
+real: yes
+age: 61
+says: fast writing for speech
+
+@writing telegraph-code
+name: Telegraph code
+real: yes
+age: 67
+says: letters as pulses on a wire
+
+@writing braille
+name: Braille
+real: yes
+age: 61
+says: writing read by touch
+
+@writing typewriter
+name: Typewriter
+real: yes
+age: 68
+says: a machine that prints letters as you type
+
+@writing radio
+name: Radio
+real: yes
+age: 74
+says: speech carried through the air
+
+@writing computer-code
+name: Computer code
+real: yes
+age: 79
+says: a language for machines
+
+@writing hypertext
+name: Hypertext
+real: yes
+age: 83
+says: writing joined by links across the network
+
+@writing machine-translation
+name: Machine translation
+real: yes
+age: 87
+says: machines that turn one language into another
+
+@writing genetic-code-writing
+name: Genetic code writing
+real: yes
+age: 85
+says: messages stored in DNA itself
+
+@writing interstellar-message
+name: Interstellar message
+real: no
+age: 96
+says: signals made to be read by minds of other worlds
+
+# ── More speech and writing ──
+
+@writing proto-language
+name: Proto-language
+real: yes
+age: 5
+says: the first words, before grammar
+
+@writing pidgin
+name: Pidgin
+real: yes
+age: 37
+says: a simple tongue made for trade between peoples
+
+@writing creole
+name: Creole
+real: yes
+age: 58
+says: a pidgin that children grow into a full language
+
+@writing dialects
+name: Dialects
+real: yes
+age: 23
+says: one language drifting apart by place
+
+@writing lingua-franca
+name: Lingua franca
+real: yes
+age: 36
+says: one language for many peoples
+
+@writing rune-stones
+name: Rune stones
+real: yes
+age: 43
+says: letters cut into stone
+
+@writing seal-script
+name: Seal script
+real: yes
+age: 26
+says: marks pressed by a carved seal
+
+@writing musical-notation
+name: Musical notation
+real: yes
+age: 46
+says: music written down
+
+@writing maps
+name: Maps
+real: yes
+age: 28
+says: the land drawn
+
+@writing encyclopedia
+name: Encyclopedia
+real: yes
+age: 60
+says: all knowledge gathered in one work
+
+@writing cipher
+name: Cipher
+real: yes
+age: 36
+says: writing hidden by a secret key
+
+@writing morse-code
+name: Morse code
+real: yes
+age: 67
+says: letters as long and short pulses
+
+@writing phonograph
+name: Phonograph
+real: yes
+age: 71
+says: the voice itself recorded
+
+@writing emoji-and-icons
+name: Emoji and icons
+real: yes
+age: 83
+says: small pictures that stand for words
+
+@writing machine-speech
+name: Machine speech
+real: yes
+age: 87
+says: machines that talk as people do
+
+# ── More languages and writing, from alarm calls to the stars ──
+
+@writing alarm-calls
+name: Alarm calls
+real: yes
+age: 1
+says: cries that warn of danger
+
+@writing song
+name: Song
+real: yes
+age: 3
+says: voices joined in tune
+
+@writing drum-talk
+name: Drum talk
+real: yes
+age: 8
+says: messages beaten on drums
+
+@writing whistled-speech
+name: Whistled speech
+real: yes
+age: 8
+says: words whistled across valleys
+
+@writing smoke-signals
+name: Smoke signals
+real: yes
+age: 8
+says: messages sent by smoke
+
+@writing cave-painting
+name: Cave painting
+real: yes
+age: 3
+says: pictures on stone walls
+
+@writing body-marking
+name: Body marking
+real: yes
+age: 4
+says: paint and scars that say who you are
+
+@writing oral-epic
+name: Oral epic
+real: yes
+age: 8
+says: long stories kept by memory
+
+@writing place-names
+name: Place names
+real: yes
+age: 4
+says: every place given its name
+
+@writing kinship-terms
+name: Kinship words
+real: yes
+age: 4
+says: words for every kind of family
+
+@writing counting-words
+name: Counting words
+real: yes
+age: 8
+says: names for numbers
+
+@writing trade-jargon
+name: Trade talk
+real: yes
+age: 14
+says: words shared by traders
+
+@writing notched-sticks
+name: Message sticks
+real: yes
+age: 8
+says: notches carried as messages
+
+@writing seals-and-stamps
+name: Seals
+real: yes
+age: 23
+says: marks that prove who sent a thing
+
+@writing ledgers
+name: Ledgers
+real: yes
+age: 23
+says: records of what is owed
+
+@writing law-codes
+name: Law codes
+real: yes
+age: 23
+says: laws written for all to see
+
+@writing clay-tablets
+name: Clay tablets
+real: yes
+age: 23
+says: writing pressed into clay
+
+@writing wax-tablets
+name: Wax tablets
+real: yes
+age: 35
+says: writing that can be wiped
+
+@writing ink
+name: Ink
+real: yes
+age: 26
+says: colour that stays on a page
+
+@writing calligraphy
+name: Calligraphy
+real: yes
+age: 35
+says: writing as art
+
+@writing libraries
+name: Libraries
+real: yes
+age: 35
+says: halls full of books
+
+@writing translation
+name: Translation
+real: yes
+age: 35
+says: one tongue turned into another
+
+@writing grammar-books
+name: Grammar books
+real: yes
+age: 36
+says: rules of a language written down
+
+@writing punctuation
+name: Punctuation
+real: yes
+age: 36
+says: marks that shape a sentence
+
+@writing postal-service
+name: Post
+real: yes
+age: 36
+says: letters carried across a land
+
+@writing newspapers
+name: Newspapers
+real: yes
+age: 50
+says: news printed daily
+
+@writing semaphore
+name: Semaphore
+real: yes
+age: 54
+says: messages by flags and arms
+
+@writing telephone
+name: Telephone
+real: yes
+age: 58
+says: voices carried by wire
+
+@writing photography
+name: Photography
+real: yes
+age: 54
+says: light caught on a plate
+
+@writing film
+name: Film
+real: yes
+age: 58
+says: moving pictures
+
+@writing television
+name: Television
+real: yes
+age: 61
+says: pictures sent through the air
+
+@writing email
+name: Electronic mail
+real: yes
+age: 76
+says: letters sent in an instant
+
+@writing the-web
+name: The web
+real: yes
+age: 76
+says: every page linked to every other
+
+@writing text-messaging
+name: Text messages
+real: yes
+age: 76
+says: short notes from pocket to pocket
+
+@writing voice-assistants
+name: Voice assistants
+real: yes
+age: 76
+says: machines that answer when spoken to
+
+@writing programming-languages
+name: Programming languages
+real: yes
+age: 61
+says: tongues for talking to machines
+
+@writing universal-translator
+name: Universal translator
+real: no
+age: 80
+says: every tongue understood at once
+
+@writing thought-to-text
+name: Thought to text
+real: no
+age: 83
+says: writing by thinking
+
+@writing shared-dreaming
+name: Shared dreaming
+real: no
+age: 93
+says: speaking inside a shared dream
+
+@writing species-signs
+name: Signs between kinds
+real: no
+age: 87
+says: a language shared with other thinking kinds
+
+@writing light-lag-letters
+name: Light-lag letters
+real: no
+age: 87
+says: letters that take years to cross space
+
+@writing machine-protocol
+name: Machine protocol
+real: no
+age: 87
+says: the tongue machines speak to machines
+
+@writing mind-link
+name: Mind link
+real: no
+age: 93
+says: thoughts passed straight between minds
+
+@writing memory-sharing
+name: Memory sharing
+real: no
+age: 93
+says: one mind's memory given to another
+
+@writing galactic-tongue
+name: Galactic tongue
+real: no
+age: 99
+says: one language across a galaxy
+
+@writing prayer
+name: Prayer
+real: yes
+age: 8
+says: words spoken to a god
+
+@writing god-signs
+name: God signs
+real: no
+age: 99
+says: the marks a god leaves for its people
+
+@writing last-words
+name: Last words
+real: no
+age: 99
+says: what a people leave behind them
+
+@writing star-carving
+name: Star carving
+real: no
+age: 99
+says: a message written in the stars themselves
+
+@writing silence
+name: Silence
+real: no
+age: 99
+says: when every voice has gone quiet
+
+@writing the-names-of-gods
+name: The names of gods
+real: yes
+age: 11
+says: the names a people give their gods
+
+@writing oaths
+name: Oaths
+real: yes
+age: 14
+says: words that bind
+
+@writing riddles
+name: Riddles
+real: yes
+age: 14
+says: words that hide their meaning
+
+@writing poetry
+name: Poetry
+real: yes
+age: 23
+says: words shaped by sound
+
+@writing songbooks
+name: Songbooks
+real: yes
+age: 36
+says: songs written down

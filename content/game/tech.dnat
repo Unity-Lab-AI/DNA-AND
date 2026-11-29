@@ -1,0 +1,624 @@
+# DNA-AND content · the 100 tech branches
+# From the players' wiki, docs/wiki/tech-tree.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 64)
+
+# ── Tools and Building ──
+
+@tech stone-tools
+name: Stone Tools
+number: 1
+group: Tools and Building
+says: Sharp edges for cutting and scraping
+
+@tech woodworking
+name: Woodworking
+number: 2
+group: Tools and Building
+says: Shelters, handles, rafts
+
+@tech masonry
+name: Masonry
+number: 3
+group: Tools and Building
+says: Stone walls and lasting buildings
+
+@tech architecture
+name: Architecture
+number: 4
+group: Tools and Building
+says: Temples, arches, domes
+
+@tech engineering
+name: Engineering
+number: 5
+group: Tools and Building
+says: Bridges, aqueducts, cranes
+
+@tech machines
+name: Machines
+number: 6
+group: Tools and Building
+says: Gears, levers and mills
+
+@tech heavy-construction
+name: Heavy Construction
+number: 7
+group: Tools and Building
+says: Skyscrapers, dams, tunnels
+
+@tech robotics
+name: Robotics
+number: 8
+group: Tools and Building
+says: Machines that build machines
+
+@tech nanofabrication
+name: Nanofabrication
+number: 9
+group: Tools and Building
+says: Building atom by atom
+
+@tech megastructures
+name: Megastructures
+number: 10
+group: Tools and Building
+says: Space elevators, ringworlds, Dyson shells
+
+# ── Energy ──
+
+@tech fire
+name: Fire
+number: 11
+group: Energy
+says: Heat, light, cooking
+
+@tech muscle-power
+name: Muscle Power
+number: 12
+group: Energy
+says: Work animals and teams
+
+@tech wind-and-water-power
+name: Wind and Water Power
+number: 13
+group: Energy
+says: Sails, windmills, waterwheels
+
+@tech coal-and-steam
+name: Coal and Steam
+number: 14
+group: Energy
+says: The first engines
+
+@tech oil-and-gas
+name: Oil and Gas
+number: 15
+group: Energy
+says: Fuel for engines and plastics
+
+@tech electricity
+name: Electricity
+number: 16
+group: Energy
+says: Power down a wire
+
+@tech nuclear-fission
+name: Nuclear Fission
+number: 17
+group: Energy
+says: Energy from splitting atoms
+
+@tech fusion
+name: Fusion
+number: 18
+group: Energy
+says: Energy from joining atoms
+
+@tech starlight-collection
+name: Starlight Collection
+number: 19
+group: Energy
+says: Huge collectors in orbit
+
+@tech dyson-energy
+name: Dyson Energy
+number: 20
+group: Energy
+says: A star's entire output
+
+# ── Materials ──
+
+@tech stone-and-clay
+name: Stone and Clay
+number: 21
+group: Materials
+says: The first materials
+
+@tech pottery
+name: Pottery
+number: 22
+group: Materials
+says: Storage, cooking, trade
+
+@tech copper-and-bronze
+name: Copper and Bronze
+number: 23
+group: Materials
+says: The first metals
+
+@tech iron-and-steel
+name: Iron and Steel
+number: 24
+group: Materials
+says: Strong, cheap metal
+
+@tech glass
+name: Glass
+number: 25
+group: Materials
+says: Windows, lenses, bottles
+
+@tech chemistry
+name: Chemistry
+number: 26
+group: Materials
+says: Mixing new substances
+
+@tech plastics
+name: Plastics
+number: 27
+group: Materials
+says: Cheap materials that can be shaped into anything
+
+@tech alloys-and-composites
+name: Alloys and Composites
+number: 28
+group: Materials
+says: Lighter, stronger materials
+
+@tech nanomaterials
+name: Nanomaterials
+number: 29
+group: Materials
+says: Materials designed atom by atom
+
+@tech exotic-matter
+name: Exotic Matter
+number: 30
+group: Materials
+says: Matter that bends physics
+
+# ── Medicine ──
+
+@tech herbs
+name: Herbs
+number: 31
+group: Medicine
+says: Plant cures
+
+@tech surgery
+name: Surgery
+number: 32
+group: Medicine
+says: Setting bones, closing wounds
+
+@tech hygiene
+name: Hygiene
+number: 33
+group: Medicine
+says: Clean water, fewer plagues
+
+@tech vaccines
+name: Vaccines
+number: 34
+group: Medicine
+says: Immunity on purpose
+
+@tech antibiotics
+name: Antibiotics
+number: 35
+group: Medicine
+says: Killing bacteria inside the body
+
+@tech anatomy-and-imaging
+name: Anatomy and Imaging
+number: 36
+group: Medicine
+says: Seeing inside the body
+
+@tech genetic-medicine
+name: Genetic Medicine
+number: 37
+group: Medicine
+says: Reading DNA to treat disease
+
+@tech gene-therapy
+name: Gene Therapy
+number: 38
+group: Medicine
+says: Rewriting faulty genes
+
+@tech life-extension
+name: Life Extension
+number: 39
+group: Medicine
+says: Pushing back old age
+
+@tech body-redesign
+name: Body Redesign
+number: 40
+group: Medicine
+says: Bodies built to order
+
+# ── War ──
+
+@tech spears-and-clubs
+name: Spears and Clubs
+number: 41
+group: War
+says: The first weapons
+
+@tech bows
+name: Bows
+number: 42
+group: War
+says: Killing from a distance
+
+@tech armor
+name: Armor
+number: 43
+group: War
+says: Shields, mail and plate
+
+@tech cavalry
+name: Cavalry
+number: 44
+group: War
+says: Riding into battle
+
+@tech fortification
+name: Fortification
+number: 45
+group: War
+says: Walls, castles, sieges
+
+@tech gunpowder
+name: Gunpowder
+number: 46
+group: War
+says: Guns and cannons
+
+@tech mechanized-war
+name: Mechanized War
+number: 47
+group: War
+says: Tanks, machine guns, warships
+
+@tech air-and-missile-war
+name: Air and Missile War
+number: 48
+group: War
+says: Bombers and rockets
+
+@tech weapons-of-mass-death
+name: Weapons of Mass Death
+number: 49
+group: War
+says: Nuclear, chemical and biological weapons
+
+@tech interstellar-war
+name: Interstellar War
+number: 50
+group: War
+says: Fleets between the stars
+
+# ── Travel and Space ──
+
+@tech walking-routes
+name: Walking Routes
+number: 51
+group: Travel and Space
+says: Paths and trails
+
+@tech boats
+name: Boats
+number: 52
+group: Travel and Space
+says: Crossing rivers and coasts
+
+@tech wheels-and-roads
+name: Wheels and Roads
+number: 53
+group: Travel and Space
+says: Carts and highways
+
+@tech sailing-ships
+name: Sailing Ships
+number: 54
+group: Travel and Space
+says: Crossing oceans
+
+@tech railways
+name: Railways
+number: 55
+group: Travel and Space
+says: Steam on rails
+
+@tech engines-and-cars
+name: Engines and Cars
+number: 56
+group: Travel and Space
+says: Personal travel
+
+@tech flight
+name: Flight
+number: 57
+group: Travel and Space
+says: Planes and airships
+
+@tech rockets
+name: Rockets
+number: 58
+group: Travel and Space
+says: Reaching orbit
+
+@tech starships
+name: Starships
+number: 59
+group: Travel and Space
+says: Travel between stars
+
+@tech intergalactic-travel
+name: Intergalactic Travel
+number: 60
+group: Travel and Space
+says: Crossing between galaxies
+
+# ── Life and Harvest ──
+
+@tech gathering
+name: Gathering
+number: 61
+group: Life and Harvest
+says: Living off wild food
+
+@tech herding
+name: Herding
+number: 62
+group: Life and Harvest
+says: Owning animals
+
+@tech farming
+name: Farming
+number: 63
+group: Life and Harvest
+says: Owning plants
+
+@tech irrigation
+name: Irrigation
+number: 64
+group: Life and Harvest
+says: Moving water to the crops
+
+@tech selective-breeding
+name: Selective Breeding
+number: 65
+group: Life and Harvest
+says: Choosing which animals and plants breed
+
+@tech industrial-farming
+name: Industrial Farming
+number: 66
+group: Life and Harvest
+says: Life farmed at huge scale
+
+@tech fishing-fleets
+name: Fishing Fleets
+number: 67
+group: Life and Harvest
+says: Emptying the seas
+
+@tech genetic-engineering
+name: Genetic Engineering
+number: 68
+group: Life and Harvest
+says: Designing life
+
+@tech terraforming
+name: Terraforming
+number: 69
+group: Life and Harvest
+says: Reshaping whole planets for life
+
+@tech galactic-harvest
+name: Galactic Harvest
+number: 70
+group: Life and Harvest
+says: Using up whole worlds
+
+# ── Culture and Politics ──
+
+@tech language
+name: Language
+number: 71
+group: Culture and Politics
+says: Sharing ideas
+
+@tech belief
+name: Belief
+number: 72
+group: Culture and Politics
+says: Gods, spirits and rituals
+
+@tech law
+name: Law
+number: 73
+group: Culture and Politics
+says: Rules and punishment
+
+@tech kingship
+name: Kingship
+number: 74
+group: Culture and Politics
+says: Rulers and crowns
+
+@tech records
+name: Records
+number: 75
+group: Culture and Politics
+says: Taxes, history, contracts
+
+@tech philosophy
+name: Philosophy
+number: 76
+group: Culture and Politics
+says: Thinking about thinking
+
+@tech rights-and-democracy
+name: Rights and Democracy
+number: 77
+group: Culture and Politics
+says: Rule by the people
+
+@tech ideologies
+name: Ideologies
+number: 78
+group: Culture and Politics
+says: Movements that move nations
+
+@tech world-government
+name: World Government
+number: 79
+group: Culture and Politics
+says: One rule for a whole planet
+
+@tech galactic-empire
+name: Galactic Empire
+number: 80
+group: Culture and Politics
+says: One rule across the stars
+
+# ── Science ──
+
+@tech counting
+name: Counting
+number: 81
+group: Science
+says: Numbers and tallies
+
+@tech astronomy
+name: Astronomy
+number: 82
+group: Science
+says: Reading the sky
+
+@tech mathematics
+name: Mathematics
+number: 83
+group: Science
+says: Geometry, algebra, proof
+
+@tech natural-philosophy
+name: Natural Philosophy
+number: 84
+group: Science
+says: Asking why things happen
+
+@tech physics
+name: Physics
+number: 85
+group: Science
+says: Forces, motion, light
+
+@tech biology
+name: Biology
+number: 86
+group: Science
+says: How life works, and evolution
+
+@tech atomic-theory
+name: Atomic Theory
+number: 87
+group: Science
+says: What everything is made of
+
+@tech relativity-and-quantum
+name: Relativity and Quantum
+number: 88
+group: Science
+says: Space, time and the very small
+
+@tech cosmology
+name: Cosmology
+number: 89
+group: Science
+says: How the universe began
+
+@tech unified-physics
+name: Unified Physics
+number: 90
+group: Science
+says: One theory of everything
+
+# ── Information ──
+
+@tech signals
+name: Signals
+number: 91
+group: Information
+says: Drums, smoke, fire beacons
+
+@tech symbols
+name: Symbols
+number: 92
+group: Information
+says: Marks that carry meaning
+
+@tech printing
+name: Printing
+number: 93
+group: Information
+says: Books for everyone
+
+@tech couriers
+name: Couriers
+number: 94
+group: Information
+says: Post and messengers
+
+@tech telegraph
+name: Telegraph
+number: 95
+group: Information
+says: Messages down a wire
+
+@tech radio-and-screens
+name: Radio and Screens
+number: 96
+group: Information
+says: Voices and pictures through the air
+
+@tech computers
+name: Computers
+number: 97
+group: Information
+says: Thinking machines
+
+@tech networks
+name: Networks
+number: 98
+group: Information
+says: The whole planet connected
+
+@tech artificial-minds
+name: Artificial Minds
+number: 99
+group: Information
+says: Machines that think for themselves
+
+@tech galactic-network
+name: Galactic Network
+number: 100
+group: Information
+says: Instant contact across a galaxy
+

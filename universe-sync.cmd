@@ -15,6 +15,13 @@ if exist "%U%\content" rmdir /s /q "%U%\content"
 if exist "%U%\installer" rmdir /s /q "%U%\installer"
 xcopy /e /i /q /y "%~dp0src" "%U%\src" > nul
 xcopy /e /i /q /y "%~dp0content" "%U%\content" > nul
+rem the game's own content (ages, civilizations, gods) is DNA-AND's, never the universe's: a universe devoid of life
+if exist "%U%\content\game" rmdir /s /q "%U%\content\game"
+rem and the game's own code (souls, powers, players) likewise
+if exist "%U%\src\game" rmdir /s /q "%U%\src\game"
+rem and life, code and content: Universe is a universe devoid of life (its sims use the seam, src/sim/IWorldLife.cs, with NoLife)
+if exist "%U%\src\life" rmdir /s /q "%U%\src\life"
+if exist "%U%\content\life" rmdir /s /q "%U%\content\life"
 xcopy /e /i /q /y "%~dp0installer" "%U%\installer" > nul
 rem the Uni Vs Matics reference (the equations and the builders the .c97 clip is ported from) travels with the program's source
 if exist "%U%\reference" rmdir /s /q "%U%\reference"

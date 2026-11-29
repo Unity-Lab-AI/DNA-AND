@@ -1,0 +1,822 @@
+# DNA-AND content · the 100 stages of life
+# From docs/wiki/stages-of-life.md (the 100 already written there). Each stage's headline milestone completes it
+# and unlocks its power (DESIGN round 11). Spec: docs/CONTENT-FORMAT.md
+
+# ── The Young Planet ──
+
+@stage cooling-crust
+name: Cooling Crust
+number: 1
+era: The Young Planet
+says: The molten surface hardens into rock
+headline: First solid crust forms
+unlocks: Fire (1), Cold (2), Water (3), Lightning (9), Spark of Life (39)
+
+@stage first-oceans
+name: First Oceans
+number: 2
+era: The Young Planet
+says: Steam rains down for ages and fills the basins
+headline: Oceans cover the low ground
+unlocks: Rain (5)
+
+@stage early-air
+name: Early Air
+number: 3
+era: The Young Planet
+says: Volcanoes breathe out a thick, oxygen-free sky
+headline: Stable atmosphere
+unlocks: Wind (7)
+
+@stage simple-organic-molecules
+name: Simple Organic Molecules
+number: 4
+era: The Young Planet
+says: Lightning and heat cook carbon chemistry
+headline: First organics in the sea
+unlocks: Primordial Soup (36)
+
+@stage amino-acids
+name: Amino Acids
+number: 5
+era: The Young Planet
+says: The building blocks of proteins form
+headline: Amino acids pile up
+unlocks: Minerals (27)
+
+@stage nucleotides
+name: Nucleotides
+number: 6
+era: The Young Planet
+says: The letters of the genetic code appear
+headline: A, C, G, U bases form
+unlocks: Salt (37)
+
+@stage fat-bubbles
+name: Fat Bubbles
+number: 7
+era: The Young Planet
+says: Oily molecules curl into tiny hollow spheres
+headline: First membranes
+unlocks: Fog (13)
+
+@stage rna-world
+name: RNA World
+number: 8
+era: The Young Planet
+says: Strands of RNA store information and do chemistry
+headline: RNA that speeds reactions
+unlocks: Storm (8)
+
+@stage self-copying-molecules
+name: Self-Copying Molecules
+number: 9
+era: The Young Planet
+says: A molecule starts making copies of itself
+headline: First copying
+unlocks: Lake (22)
+
+@stage protocells
+name: Protocells
+number: 10
+era: The Young Planet
+says: Copying chemistry gets wrapped in a bubble
+headline: First protocell
+unlocks: River (21)
+
+# ── First Cells ──
+
+@stage the-first-common-ancestor
+name: The First Common Ancestor
+number: 11
+era: First Cells
+says: One cell line becomes the root of all life
+headline: First true cell
+unlocks: Genebank Meteorite (84)
+
+@stage bacteria
+name: Bacteria
+number: 12
+era: First Cells
+says: Simple cells spread through the seas
+headline: Bacteria in every ocean
+unlocks: Decomposers (52)
+
+@stage archaea
+name: Archaea
+number: 13
+era: First Cells
+says: A second branch of cells, built for extremes
+headline: Life at vents and hot springs
+unlocks: Acid Rain (35)
+
+@stage viruses
+name: Viruses
+number: 14
+era: First Cells
+says: Gene-carrying hijackers appear
+headline: First virus outbreak
+unlocks: Plague (43)
+
+@stage fermentation
+name: Fermentation
+number: 15
+era: First Cells
+says: Cells learn to eat sugar without oxygen
+headline: First energy from food
+unlocks: Greenhouse Gas (33)
+
+@stage vent-feeders
+name: Vent Feeders
+number: 16
+era: First Cells
+says: Cells live off chemicals from deep vents
+headline: Chemical food chains
+unlocks: Volcano (19)
+
+@stage microbial-mats
+name: Microbial Mats
+number: 17
+era: First Cells
+says: Cells stack into slimy carpets
+headline: First mats
+unlocks: Fertile Soil (28)
+
+@stage stromatolites
+name: Stromatolites
+number: 18
+era: First Cells
+says: Mats build rock towers in the shallows
+headline: First living reefs
+unlocks: Raise Land (16)
+
+@stage early-photosynthesis
+name: Early Photosynthesis
+number: 19
+era: First Cells
+says: Cells catch starlight, no oxygen made yet
+headline: First starlight eaters
+unlocks: Starshine (4)
+
+@stage oxygen-makers
+name: Oxygen Makers
+number: 20
+era: First Cells
+says: Blue-green bacteria split water and give off oxygen
+headline: Oxygen enters the sea
+unlocks: More Oxygen (31)
+
+@stage great-oxidation
+name: Great Oxidation
+number: 21
+era: First Cells
+says: Oxygen floods the air, poisoning old life
+headline: Oxygen in the atmosphere
+unlocks: Less Oxygen (32)
+
+@stage ozone-shield
+name: Ozone Shield
+number: 22
+era: First Cells
+says: Oxygen high up blocks the harshest starlight
+headline: Ozone layer forms
+unlocks: Ozone (38)
+
+# ── Complex Cells ──
+
+@stage swallowed-partners
+name: Swallowed Partners
+number: 23
+era: Complex Cells
+says: A cell swallows a bacterium that becomes its power plant
+headline: First mitochondria
+unlocks: Symbiosis (53)
+
+@stage complex-cells
+name: Complex Cells
+number: 24
+era: Complex Cells
+says: Big cells with inner parts appear
+headline: First complex cell
+unlocks: Lower Land (17)
+
+@stage the-nucleus
+name: The Nucleus
+number: 25
+era: Complex Cells
+says: DNA gets its own walled room
+headline: First nucleus
+unlocks: Steady Genes (56)
+
+@stage chloroplasts
+name: Chloroplasts
+number: 26
+era: Complex Cells
+says: A second swallowed partner brings starlight power
+headline: First plant-type cell
+unlocks: Bloom (40)
+
+@stage sexual-reproduction
+name: Sexual Reproduction
+number: 27
+era: Complex Cells
+says: Two parents mix their genes
+headline: First mixed offspring
+unlocks: Fertility (45)
+
+@stage algae
+name: Algae
+number: 28
+era: Complex Cells
+says: Starlight-eating complex cells spread across the seas
+headline: Algae blooms
+unlocks: Ocean Current (26)
+
+@stage fungi
+name: Fungi
+number: 29
+era: Complex Cells
+says: Rot-eaters with threads appear
+headline: First fungi
+unlocks: Blight (41)
+
+@stage colonies
+name: Colonies
+number: 30
+era: Complex Cells
+says: Cells stick together and share the work
+headline: First colony
+unlocks: Barren (46)
+
+@stage many-celled-life
+name: Many-Celled Life
+number: 31
+era: Complex Cells
+says: One body, many cells
+headline: First multicellular body
+unlocks: Radiation Burst (55)
+
+@stage cell-jobs
+name: Cell Jobs
+number: 32
+era: Complex Cells
+says: Cells split into skin, gut and other roles
+headline: First specialized cells
+unlocks: Size (65)
+
+# ── Life in the Seas ──
+
+@stage snowball-survivors
+name: Snowball Survivors
+number: 33
+era: Life in the Seas
+says: Life outlasts a planet frozen pole to pole
+headline: Life survives a global freeze
+unlocks: Glacier (23)
+
+@stage sponges
+name: Sponges
+number: 34
+era: Life in the Seas
+says: The first simple animals filter the water
+headline: First animal
+unlocks: Sea Level (25)
+
+@stage soft-bodies
+name: Soft Bodies
+number: 35
+era: Life in the Seas
+says: Flat, squishy creatures cover the seafloor
+headline: First soft-bodied animals
+unlocks: Parasite (54)
+
+@stage jellies
+name: Jellies
+number: 36
+era: Life in the Seas
+says: Drifting hunters with stinging cells
+headline: First stingers
+unlocks: Tidal Wave (24)
+
+@stage left-and-right
+name: Left and Right
+number: 37
+era: Life in the Seas
+says: Bodies with a front, back and two sides
+headline: First two-sided body
+unlocks: Island (20)
+
+@stage nerves
+name: Nerves
+number: 38
+era: Life in the Seas
+says: Cells send signals through the body
+headline: First nervous system
+unlocks: Instinct (62)
+
+@stage the-gut
+name: The Gut
+number: 39
+era: Life in the Seas
+says: A tube from mouth to tail
+headline: First gut
+unlocks: Cure (44)
+
+@stage eyes
+name: Eyes
+number: 40
+era: Life in the Seas
+says: Light-sensing spots become true eyes
+headline: First eye
+unlocks: Senses (66)
+
+@stage the-cambrian-explosion
+name: The Cambrian Explosion
+number: 41
+era: Life in the Seas
+says: Animal body plans burst in every direction
+headline: Dozens of new body plans
+unlocks: Pressure (58)
+
+@stage shells-and-skeletons
+name: Shells and Skeletons
+number: 42
+era: Life in the Seas
+says: Hard parts for armor and support
+headline: First hard parts
+unlocks: Earthquake (18)
+
+@stage jointed-legs
+name: Jointed Legs
+number: 43
+era: Life in the Seas
+says: Arthropods walk the seafloor
+headline: First arthropods
+unlocks: Snow (12)
+
+@stage trilobites
+name: Trilobites
+number: 44
+era: Life in the Seas
+says: Armored crawlers rule the seas
+headline: Trilobites spread worldwide
+unlocks: Migration (47)
+
+@stage mollusks
+name: Mollusks
+number: 45
+era: Life in the Seas
+says: Snails, clams and early squid
+headline: First mollusks
+unlocks: Prey Boost (51)
+
+@stage backbone-beginnings
+name: Backbone Beginnings
+number: 46
+era: Life in the Seas
+says: A stiff rod down the back
+headline: First chordate
+unlocks: Immunity (63)
+
+@stage jawless-fish
+name: Jawless Fish
+number: 47
+era: Life in the Seas
+says: The first fish suck food from the mud
+headline: First fish
+unlocks: Lure (48)
+
+# ── Life Reaches Land ──
+
+@stage mosses
+name: Mosses
+number: 48
+era: Life Reaches Land
+says: Tiny plants creep onto bare rock
+headline: First land plant
+unlocks: Season Shift (14)
+
+@stage root-partners
+name: Root Partners
+number: 49
+era: Life Reaches Land
+says: Fungi and plants trade food underground
+headline: First root partnership
+unlocks: Sinkhole (29)
+
+@stage plumbing-plants
+name: Plumbing Plants
+number: 50
+era: Life Reaches Land
+says: Plants grow tubes to carry water up
+headline: First vascular plant
+unlocks: Viral Gene Carry (57)
+
+@stage land-crawlers
+name: Land Crawlers
+number: 51
+era: Life Reaches Land
+says: Arthropods follow the plants ashore
+headline: First land animal
+unlocks: Spark of Mind (61)
+
+@stage jaws
+name: Jaws
+number: 52
+era: Life Reaches Land
+says: Fish grow jaws and bite
+headline: First jaws
+unlocks: Predator Boost (50)
+
+@stage bony-fish
+name: Bony Fish
+number: 53
+era: Life Reaches Land
+says: Fish build skeletons of bone
+headline: First bony fish
+unlocks: Split Species (59)
+
+@stage fleshy-fins
+name: Fleshy Fins
+number: 54
+era: Life Reaches Land
+says: Fish with limb-like fins
+headline: First lobe-fins
+unlocks: Hurricane (10)
+
+@stage lungs
+name: Lungs
+number: 55
+era: Life Reaches Land
+says: Breathing air instead of water
+headline: First air breathers
+unlocks: Lifespan (64)
+
+@stage seeds
+name: Seeds
+number: 56
+era: Life Reaches Land
+says: Plants pack babies in tough cases
+headline: First seed
+unlocks: Watcher (96)
+
+@stage forests
+name: Forests
+number: 57
+era: Life Reaches Land
+says: Trees rise and cover the continents
+headline: First forest
+unlocks: Tornado (11)
+
+@stage four-legs
+name: Four Legs
+number: 58
+era: Life Reaches Land
+says: Fish become walkers
+headline: First four-legged walker
+unlocks: Continental Drift (30)
+
+@stage amphibians
+name: Amphibians
+number: 59
+era: Life Reaches Land
+says: Life between water and land
+headline: First amphibian
+unlocks: Merge (60)
+
+@stage insects
+name: Insects
+number: 60
+era: Life Reaches Land
+says: Six legs, huge numbers
+headline: First insects
+unlocks: Swarm (42)
+
+@stage insect-flight
+name: Insect Flight
+number: 61
+era: Life Reaches Land
+says: The first wings in the history of life
+headline: First flying animal
+unlocks: Census (97)
+
+# ── The Age of Reptiles ──
+
+@stage land-eggs
+name: Land Eggs
+number: 62
+era: The Age of Reptiles
+says: Eggs with shells that don't dry out
+headline: First land egg
+unlocks: Climate Nudge (15)
+
+@stage reptiles
+name: Reptiles
+number: 63
+era: The Age of Reptiles
+says: Scaly animals spread far from water
+headline: First reptile
+unlocks: Gene Scan (98)
+
+@stage mammal-ancestors
+name: Mammal Ancestors
+number: 64
+era: The Age of Reptiles
+says: Sail-backed reptiles with mammal-like teeth
+headline: First synapsid
+unlocks: Forecast (99)
+
+@stage the-great-dying
+name: The Great Dying
+number: 65
+era: The Age of Reptiles
+says: Most life is wiped out. Survivors inherit the world
+headline: Life survives mass extinction
+unlocks: Meteor (82)
+
+@stage dinosaurs
+name: Dinosaurs
+number: 66
+era: The Age of Reptiles
+says: Giants take over the land
+headline: First dinosaur
+unlocks: Clear Air (34)
+
+@stage flying-reptiles
+name: Flying Reptiles
+number: 67
+era: The Age of Reptiles
+says: Pterosaurs take to the sky
+headline: First flying vertebrate
+unlocks: Comet (83)
+
+@stage sea-reptiles
+name: Sea Reptiles
+number: 68
+era: The Age of Reptiles
+says: Reptiles return to the oceans
+headline: First marine reptile
+unlocks: Moon Shift (86)
+
+@stage first-mammals
+name: First Mammals
+number: 69
+era: The Age of Reptiles
+says: Small, furry, warm-blooded and hiding at night
+headline: First mammal
+unlocks: Sanctuary (100)
+
+@stage feathers
+name: Feathers
+number: 70
+era: The Age of Reptiles
+says: Fluff for warmth, then for flight
+headline: First feathers
+unlocks: Drought (6)
+
+@stage birds
+name: Birds
+number: 71
+era: The Age of Reptiles
+says: Feathered dinosaurs fly
+headline: First bird
+unlocks: Star Dim (89)
+
+@stage flowers
+name: Flowers
+number: 72
+era: The Age of Reptiles
+says: Plants with blossoms and fruit
+headline: First flower
+unlocks: Star Brighten (88)
+
+@stage pollinators
+name: Pollinators
+number: 73
+era: The Age of Reptiles
+says: Insects and flowers team up
+headline: First pollination
+unlocks: Asteroid Belt (95)
+
+@stage insect-societies
+name: Insect Societies
+number: 74
+era: The Age of Reptiles
+says: Ants, bees and termites build colonies
+headline: First insect society
+unlocks: Cosmic Rays (90)
+
+@stage the-big-impact
+name: The Big Impact
+number: 75
+era: The Age of Reptiles
+says: A rock from space ends the dinosaurs
+headline: Life survives an impact
+unlocks: Orbit Nudge (87)
+
+# ── The Age of Mammals ──
+
+@stage mammals-everywhere
+name: Mammals Everywhere
+number: 76
+era: The Age of Mammals
+says: Mammals fill the empty world
+headline: Mammals on every continent
+unlocks: Nebula (94)
+
+@stage womb-babies
+name: Womb Babies
+number: 77
+era: The Age of Mammals
+says: Young grow inside the mother
+headline: First placental mammal
+unlocks: Life Seed (85)
+
+@stage whales
+name: Whales
+number: 78
+era: The Age of Mammals
+says: Land mammals go back to sea
+headline: First whale
+unlocks: Wormhole (91)
+
+@stage grasslands
+name: Grasslands
+number: 79
+era: The Age of Mammals
+says: Grass spreads across dry plains
+headline: First grassland
+unlocks: Scare (49)
+
+@stage herds
+name: Herds
+number: 80
+era: The Age of Mammals
+says: Big grazers roam in herds
+headline: First grazing herd
+unlocks: —
+
+@stage primates
+name: Primates
+number: 81
+era: The Age of Mammals
+says: Tree-climbers with grasping hands
+headline: First primate
+unlocks: —
+
+@stage monkeys
+name: Monkeys
+number: 82
+era: The Age of Mammals
+says: Clever, social tree dwellers
+headline: First monkey
+unlocks: —
+
+@stage apes
+name: Apes
+number: 83
+era: The Age of Mammals
+says: Big, tailless, smart
+headline: First ape
+unlocks: —
+
+@stage walking-upright
+name: Walking Upright
+number: 84
+era: The Age of Mammals
+says: Standing on two legs frees the hands
+headline: First upright walker
+unlocks: Inspiration (67)
+
+@stage big-brains
+name: Big Brains
+number: 85
+era: The Age of Mammals
+says: Brains grow fast
+headline: Brain size passes the threshold
+unlocks: Wisdom (79)
+
+# ── The Thinking Ones ──
+
+@stage stone-tools
+name: Stone Tools
+number: 86
+era: The Thinking Ones
+says: Rocks get chipped into blades
+headline: First tool made
+unlocks: Ambition (80)
+
+@stage fire
+name: Fire
+number: 87
+era: The Thinking Ones
+says: Fire is kept and controlled
+headline: First campfire
+unlocks: Omen (68)
+
+@stage cooking
+name: Cooking
+number: 88
+era: The Thinking Ones
+says: Cooked food feeds bigger brains
+headline: First cooked meal
+unlocks: Harvest (71)
+
+@stage language
+name: Language
+number: 89
+era: The Thinking Ones
+says: Sounds become words
+headline: First words
+unlocks: Prophet (70)
+
+@stage group-hunts
+name: Group Hunts
+number: 90
+era: The Thinking Ones
+says: Teams take down big prey
+headline: First group hunt
+unlocks: Discord (74)
+
+@stage art-and-symbols
+name: Art and Symbols
+number: 91
+era: The Thinking Ones
+says: Paint, carvings and beads
+headline: First art
+unlocks: Golden Age (76)
+
+@stage belief
+name: Belief
+number: 92
+era: The Thinking Ones
+says: Burials and the first ideas of gods
+headline: First burial
+unlocks: Miracle (69)
+
+@stage wanderers
+name: Wanderers
+number: 93
+era: The Thinking Ones
+says: People spread across the continents
+headline: Every continent settled
+unlocks: Trade Wind (75)
+
+@stage tribes
+name: Tribes
+number: 94
+era: The Thinking Ones
+says: Bands grow into tribes with leaders
+headline: First tribe
+unlocks: Peace (73)
+
+# ── Civilization to the Stars ──
+
+@stage farming
+name: Farming
+number: 95
+era: Civilization to the Stars
+says: Seeds get planted on purpose
+headline: First farm
+unlocks: Famine (72)
+
+@stage cities
+name: Cities
+number: 96
+era: Civilization to the Stars
+says: Thousands live in one place
+headline: First city
+unlocks: Rebellion (78)
+
+@stage writing
+name: Writing
+number: 97
+era: Civilization to the Stars
+says: Words become marks that last
+headline: First writing
+unlocks: Dark Age (77)
+
+@stage industry
+name: Industry
+number: 98
+era: Civilization to the Stars
+says: Machines and engines
+headline: First factory
+unlocks: Stellar Flare (81)
+
+@stage spaceflight
+name: Spaceflight
+number: 99
+era: Civilization to the Stars
+says: A machine reaches orbit
+headline: First orbit
+unlocks: Black Hole (92)
+
+@stage spacefarers
+name: Spacefarers
+number: 100
+era: Civilization to the Stars
+says: The species lives on another world
+headline: First off-world colony
+unlocks: Supernova (93)
+

@@ -1,0 +1,94 @@
+// DNA-AND · game · life seen on the ground: the body of Unity Universe's DrawLife seam. Each region of the world you are at gets a
+// fixed set of spots near its middle, their ground heights looked up a few hundred a frame and kept (a height costs the terrain's
+// noise); then every frame the species living in each region are drawn on its spots: microbes as faint haze in their family's
+// colour, plants as small dots at the ground, animals a little above it and wandering, machine kinds in steel blue. The more there
+// are, the more spots a species takes. Nothing here changes the world: it is only seen.
+using System;
+using System.Collections.Generic;
+using DnaAnd.Core;
+using DnaAnd.Sim;
+
+namespace DnaAnd.Shell
+{
+    internal sealed partial class UniverseView
+    {
+        private const int SpotsPerRegion = 24;
+        // a test run that sets down on a world (--ground, or --spark) starts its life at once, the free first spark, in its warmest wet region
+        private static readonly bool AutoSpark = Array.IndexOf(Environment.GetCommandLineArgs(), "--ground") >= 0 || Array.IndexOf(Environment.GetCommandLineArgs(), "--spark") >= 0;
+        private ulong _sparkedFor;
+        private ulong _spotsFor; private double[] _spotX, _spotY, _spotZ, _spotKm; private int _spotsDone;
+
+        // the show: in god mode the god casts the toolbar's powers in turn at the spot in view, a few seconds apart (a show run's
+        // pacing for the camera, not a clock in the game), lightning first so there is life to work on
+        private double _showNext; private int _showSlot;
+        private void GodShow(Frame world, PlanetLife life, double time)
+        {
+            if (time < _showNext) return; _showNext = time + 5;
+            if (life.Sparks == 0) { PickedPower = "lightning"; }
+            else { var slots = BarSlotsFor(0); if (slots.Count == 0) return; PickedPower = slots[_showSlot++ % slots.Count]; }
+            double x, y, z; CamFromPlanet(out x, out y, out z); double r = Math.Sqrt(x * x + y * y + z * z); if (r <= 0) return;
+            _area = 4; _strength = 8; CastAt(x / r, y / r, z / r);
+        }
+
+        partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time)
+        {
+            if (world == null || Life == null) return;
+            var life = Life.Get(world.Id); if (life == null) return;
+            if (ShowGod) GodShow(world, life, time);   // (first: on a lifeless world its lightning is what starts life)
+            if (life.Sparks == 0)
+            {
+                if (AutoSpark && _sparkedFor != world.Id)
+                {
+                    _sparkedFor = world.Id; int best = 0; double score = -1;
+                    for (int i = 0; i < PlanetLife.Regions; i++) { double sc = life.RegionSea(i) * life.RegionWarmth(i); if (sc > score) { score = sc; best = i; } }
+                    double bx, by, bz; life.RegionCentre(best, out bx, out by, out bz); LastCast = Spark(world.Id, bx, by, bz, 1, ++_seq) ?? "life started (a test run)";
+                }
+                return;
+            }
+            int n = PlanetLife.Regions * SpotsPerRegion;
+            if (_spotsFor != world.Id || _spotX == null)
+            {
+                // a new world: its spots, a little round each region's middle, fixed by its frame so they stay put
+                _spotsFor = world.Id; _spotX = new double[n]; _spotY = new double[n]; _spotZ = new double[n]; _spotKm = new double[n]; _spotsDone = 0;
+                var rng = new Rng(world.Id ^ 0x5B07UL);
+                for (int i = 0; i < PlanetLife.Regions; i++)
+                {
+                    double cx, cy, cz; life.RegionCentre(i, out cx, out cy, out cz);
+                    for (int k = 0; k < SpotsPerRegion; k++)
+                    {
+                        double x = cx + (rng.NextDouble() - 0.5) * 0.22, y = cy + (rng.NextDouble() - 0.5) * 0.22, z = cz + (rng.NextDouble() - 0.5) * 0.22, l = Math.Sqrt(x * x + y * y + z * z);
+                        int j = i * SpotsPerRegion + k; _spotX[j] = x / l; _spotY[j] = y / l; _spotZ[j] = z / l;
+                    }
+                }
+            }
+            // the ground's height under the spots, a few hundred a frame (each costs the terrain's noise), kept for this world
+            for (int b = 0; b < 300 && _spotsDone < n; b++, _spotsDone++) _spotKm[_spotsDone] = ground.SurfaceKm(_spotX[_spotsDone], _spotY[_spotsDone], _spotZ[_spotsDone]);
+
+            double r = ground.RadiusKm;
+            for (int i = 0; i < PlanetLife.Regions; i++)
+            {
+                int first = i * SpotsPerRegion; if (first + SpotsPerRegion > _spotsDone) break;   // (its heights not looked up yet)
+                double cx, cy, cz; life.RegionCentre(i, out cx, out cy, out cz);
+                var here = life.At(cx, cy, cz); if (here.Count == 0) continue;
+                here.Sort((a, c) => c.Value.CompareTo(a.Value));
+                int used = 0;
+                for (int s = 0; s < here.Count && s < 6 && used < SpotsPerRegion; s++)
+                {
+                    var sp = here[s].Key; var g = sp.G; double crowds = here[s].Value;
+                    int take = Math.Min(SpotsPerRegion - used, Math.Max(1, (int)Math.Round(Math.Log(crowds + 1, 2) * 2)));
+                    for (int k = 0; k < take; k++, used++)
+                    {
+                        int j = first + used; double km = _spotKm[j], x = _spotX[j], y = _spotY[j], z = _spotZ[j];
+                        if (g.Synth == 1) { dots.Add(x * (km + 0.003), y * (km + 0.003), z * (km + 0.003), 0.004, 0.55f, 0.75f, 0.95f, 0.6f); continue; }
+                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, g.R, g.G, g.B, 0.05f); continue; }   // microbes: a faint tint, never a ball
+                        bool animal = g.Photo <= 0.5f && g.Stage >= 3;
+                        double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
+                        double t = time * (0.3 + g.Speed) + j * 1.7;
+                        double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
+                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), g.R * 0.8f, g.G * 0.8f, g.B * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
+                    }
+                }
+            }
+        }
+    }
+}

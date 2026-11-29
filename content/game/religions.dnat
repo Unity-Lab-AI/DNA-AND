@@ -1,0 +1,617 @@
+# DNA-AND content · religions and beliefs (beside the 20 in society.dnat; real faiths as kinds, never named, so no people's faith is the game's) (list 75)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history and anthropology of religion (animism to the world faiths and after).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The first beliefs ──
+
+@belief totemism
+name: Totemism
+real: yes
+age: 12
+says: each clan descends from an animal or plant
+
+@belief ancestor-spirits
+name: Ancestor spirits
+real: yes
+age: 12
+says: the dead watch over the living
+
+@belief fertility-cult
+name: Fertility cult
+real: yes
+age: 14
+says: rites for the rain, the soil and children
+
+@belief sky-father-earth-mother
+name: Sky father, earth mother
+real: yes
+age: 14
+says: the sky and the ground as the first gods
+
+@belief sun-worship
+name: Sun worship
+real: yes
+age: 28
+says: the sun as the giver of life
+
+@belief moon-worship
+name: Moon worship
+real: yes
+age: 28
+says: the moon's phases as a god's face
+
+# ── Gods of cities and kingdoms ──
+
+@belief city-gods
+name: City gods
+real: yes
+age: 23
+says: each city with its own god and temple
+
+@belief a-pantheon
+name: A pantheon
+real: yes
+age: 26
+says: many gods, each with a realm
+
+@belief god-kings
+name: God-kings
+real: yes
+age: 26
+says: the ruler as a living god
+
+@belief the-afterlife-judged
+name: The afterlife judged
+real: yes
+age: 31
+says: the dead weighed for their deeds
+
+@belief oracles
+name: Oracles
+real: yes
+age: 35
+says: gods who answer through a seer
+
+# ── The great faiths (as kinds, never named) ──
+
+@belief one-god
+name: One god
+real: yes
+age: 33
+says: a single god over everything
+
+@belief two-powers
+name: Two powers
+real: yes
+age: 33
+says: a good and an evil god in struggle
+
+@belief rebirth-and-release
+name: Rebirth and release
+real: yes
+age: 35
+says: lives repeated until the soul is freed
+
+@belief the-way-of-balance
+name: The way of balance
+real: yes
+age: 35
+says: harmony with the order of the world
+
+@belief a-holy-book
+name: A holy book
+real: yes
+age: 33
+says: a faith fixed in writing
+
+@belief prophets
+name: Prophets
+real: yes
+age: 33
+says: messengers who carry a god's word
+
+@belief monks-and-nuns
+name: Monks and nuns
+real: yes
+age: 43
+says: lives given wholly to a faith
+
+@belief saints
+name: Saints
+real: yes
+age: 43
+says: the holy dead who still help
+
+@belief mysticism
+name: Mysticism
+real: yes
+age: 46
+says: the god known directly, inwardly
+
+# ── Later beliefs ──
+
+@belief reform
+name: Reform
+real: yes
+age: 53
+says: a faith split to purify itself
+
+@belief deism
+name: Deism
+real: yes
+age: 60
+says: a maker who set the world going and left it
+
+@belief humanism
+name: Humanism
+real: yes
+age: 60
+says: meaning found in people, not gods
+
+@belief cults-of-the-leader
+name: Cults of the leader
+real: yes
+age: 76
+says: a ruler worshipped as more than human
+
+@belief new-faiths
+name: New faiths
+real: yes
+age: 79
+says: religions born in the modern age
+
+@belief faith-in-machines
+name: Faith in machines
+real: no
+age: 87
+says: the thinking machines worshipped or feared as gods
+
+@belief worship-of-the-god
+name: Worship of the god
+real: no
+when: once a thinking species notices the god (omens, miracles)
+says: the player, seen and named: a faith in you, by the omens and miracles you send
+
+# ── More beliefs ──
+
+@belief sacred-animals
+name: Sacred animals
+real: yes
+age: 12
+says: an animal too holy to hunt
+
+@belief sacred-places
+name: Sacred places
+real: yes
+age: 11
+says: a mountain, spring or grove where gods dwell
+
+@belief sacred-fire
+name: Sacred fire
+real: yes
+age: 3
+says: a flame that must never go out
+
+@belief trickster-god
+name: Trickster god
+real: yes
+age: 14
+says: a god of tricks, change and laughter
+
+@belief earth-goddess
+name: Earth goddess
+real: yes
+age: 14
+says: the ground as a mother
+
+@belief storm-god
+name: Storm god
+real: yes
+age: 23
+says: the god of thunder and rain
+
+@belief death-god
+name: Death god
+real: yes
+age: 23
+says: the god who rules the dead
+
+@belief creation-story
+name: Creation story
+real: yes
+age: 24
+says: how the world began, told and written
+
+@belief flood-story
+name: Flood story
+real: yes
+age: 24
+says: a great flood that cleansed the world
+
+@belief holy-war
+name: Holy war
+real: yes
+age: 43
+says: fighting as a duty to a god
+
+@belief pilgrim-faith
+name: Pilgrim faith
+real: yes
+age: 43
+says: a faith walked to holy places
+
+@belief heresy
+name: Heresy
+real: yes
+age: 43
+says: a belief the faithful call wrong
+
+@belief hermits
+name: Hermits
+real: yes
+age: 43
+says: the holy living alone in the wild
+
+@belief end-of-days
+name: End of days
+real: yes
+age: 33
+says: a faith that waits for the world's end
+
+@belief cargo-belief
+name: Cargo belief
+real: yes
+age: 76
+says: a faith born when strangers' goods arrive
+
+@belief science-as-faith
+name: Science as faith
+real: yes
+age: 76
+says: reason held up as the only truth
+
+@belief faith-in-the-stars
+name: Faith in the stars
+real: no
+age: 91
+says: a faith of a people who reach space
+
+@belief machine-cult
+name: Machine cult
+real: no
+age: 88
+says: the worship of thinking machines
+
+# ── More beliefs, kinds only, from animism to the god who answers ──
+
+@belief animism
+name: Animism
+real: yes
+age: 8
+says: every rock, river and beast has a spirit
+
+@belief shamanism
+name: Shamanism
+real: yes
+age: 11
+says: some travel to the spirit world for the rest
+
+@belief hunting-magic
+name: Hunting magic
+real: yes
+age: 8
+says: rites to bring the game close
+
+@belief burial-rites
+name: Burial rites
+real: yes
+age: 8
+says: the dead laid to rest with care
+
+@belief spirit-of-the-hunt
+name: Spirit of the hunt
+real: yes
+age: 8
+says: the hunted animal is thanked and honoured
+
+@belief rain-making
+name: Rain making
+real: yes
+age: 14
+says: rites to bring the rain
+
+@belief harvest-festival
+name: Harvest festival
+real: yes
+age: 14
+says: thanks given for the crop
+
+@belief sacred-kingship
+name: Sacred kingship
+real: yes
+age: 23
+says: the ruler holds the land's luck
+
+@belief temple-priesthood
+name: Temple priesthood
+real: yes
+age: 23
+says: priests who tend a god's house
+
+@belief sacrifice
+name: Sacrifice
+real: yes
+age: 23
+says: gifts given up to the gods
+
+@belief ancestor-shrines
+name: Ancestor shrines
+real: yes
+age: 14
+says: a corner of the home for the dead
+
+@belief household-gods
+name: Household gods
+real: yes
+age: 23
+says: small gods who guard each home
+
+@belief river-gods
+name: River gods
+real: yes
+age: 23
+says: the river itself is a god
+
+@belief mountain-gods
+name: Mountain gods
+real: yes
+age: 23
+says: the high places are holy
+
+@belief sea-gods
+name: Sea gods
+real: yes
+age: 23
+says: the sea must be calmed with gifts
+
+@belief war-gods
+name: War gods
+real: yes
+age: 23
+says: gods who give victory
+
+@belief love-gods
+name: Gods of love
+real: yes
+age: 23
+says: gods of desire and birth
+
+@belief divination
+name: Divination
+real: yes
+age: 23
+says: reading signs to know what comes
+
+@belief astrology
+name: Star reading
+real: yes
+age: 26
+says: the stars tell each life's path
+
+@belief mystery-cult
+name: Mystery cult
+real: yes
+age: 35
+says: secret rites for the chosen
+
+@belief ascetics
+name: Ascetics
+real: yes
+age: 35
+says: giving up comfort for the spirit
+
+@belief missionaries
+name: Missionaries
+real: yes
+age: 35
+says: carrying a faith to new peoples
+
+@belief holy-law
+name: Holy law
+real: yes
+age: 35
+says: the whole of life ruled by faith's law
+
+@belief confession
+name: Confession
+real: yes
+age: 35
+says: wrongs spoken aloud to be forgiven
+
+@belief meditation
+name: Meditation
+real: yes
+age: 35
+says: stilling the mind to see truly
+
+@belief fasting
+name: Fasting
+real: yes
+age: 23
+says: going without to draw near the holy
+
+@belief relic-veneration
+name: Relics
+real: yes
+age: 36
+says: holy remains kept and honoured
+
+@belief schism
+name: Schism
+real: yes
+age: 36
+says: one faith split in two
+
+@belief tolerance
+name: Tolerance
+real: yes
+age: 50
+says: many faiths allowed side by side
+
+@belief secularism
+name: Secularism
+real: yes
+age: 54
+says: faith kept apart from the state
+
+@belief agnosticism
+name: Agnosticism
+real: yes
+age: 54
+says: not knowing, and saying so
+
+@belief atheism
+name: Atheism
+real: yes
+age: 54
+says: no gods at all
+
+@belief revival
+name: Revival
+real: yes
+age: 54
+says: an old faith burning bright again
+
+@belief spiritualism
+name: Spiritualism
+real: yes
+age: 54
+says: speaking with the dead
+
+@belief nature-worship-revived
+name: Nature faith
+real: yes
+age: 76
+says: the living world as holy
+
+@belief personal-spirituality
+name: Personal faith
+real: yes
+age: 76
+says: each finds their own way
+
+@belief simulation-belief
+name: Simulation belief
+real: no
+age: 80
+says: the world is made by someone outside it
+
+@belief cosmic-faith
+name: Cosmic faith
+real: no
+age: 87
+says: awe at the universe as the holy
+
+@belief ai-oracle-faith
+name: Machine oracle faith
+real: no
+age: 83
+says: a thinking machine heeded as a prophet
+
+@belief upload-faith
+name: Upload faith
+real: no
+age: 87
+says: eternal life in the machines
+
+@belief star-seeders
+name: Star seeders
+real: no
+age: 87
+says: life was planted from the stars
+
+@belief the-watchers
+name: The watchers
+real: no
+age: 87
+says: others watch us from beyond
+
+@belief first-contact-faith
+name: First contact faith
+real: no
+age: 93
+says: a faith born when another kind is met
+
+@belief god-who-answers
+name: The god who answers
+real: no
+age: 87
+says: a faith in a god that truly acts (the player)
+
+@belief god-who-left
+name: The god who left
+real: no
+age: 93
+says: a faith in a god that went silent
+
+@belief two-gods-war
+name: The war of gods
+real: no
+age: 93
+says: a faith that sees gods fighting over them
+
+@belief machine-god-faith
+name: Faith in the machine god
+real: no
+age: 93
+says: worship of the god of machines
+
+@belief soul-faith
+name: Soul faith
+real: no
+age: 87
+says: a faith in what becomes of the dead
+
+@belief heresy-of-the-free
+name: The free heresy
+real: no
+age: 93
+says: a faith that refuses every god
+
+@belief last-faith
+name: The last faith
+real: no
+age: 99
+says: the faith of a people near their end
+
+@belief the-reborn-world
+name: The reborn world
+real: no
+age: 99
+says: a faith that the world will be made again
+
+@belief lightning-myth
+name: The first lightning
+real: no
+age: 11
+says: a story of the strike that began life
+
+@belief flood-of-souls
+name: The harvest of souls
+real: no
+age: 87
+says: a faith that knows its god feeds on its dead
+
+@belief ark-faith
+name: Ark faith
+real: no
+age: 99
+says: a faith carried on a long voyage
+
+@belief quiet-god
+name: The quiet god
+real: no
+age: 99
+says: a god who only watches

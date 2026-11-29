@@ -1,0 +1,354 @@
+# DNA-AND content · cultures and customs (list 76)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: anthropology of customs across human cultures (rites of passage, kinship, food, hospitality, mourning).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Life and death ──
+
+@custom burial
+name: Burial
+real: yes
+age: 11
+says: the dead laid in the earth with care
+
+@custom grave-goods
+name: Grave goods
+real: yes
+age: 11
+says: tools and treasures buried with the dead
+
+@custom cremation
+name: Cremation
+real: yes
+age: 23
+says: the dead burned and their ashes kept
+
+@custom mourning
+name: Mourning
+real: yes
+age: 11
+says: a time of grief, dress and silence for the dead
+
+@custom ancestor-worship
+name: Ancestor worship
+real: yes
+age: 12
+says: the dead honoured and asked for help
+
+@custom naming
+name: Naming
+real: yes
+age: 5
+says: a child given a name and a place in the band
+
+@custom coming-of-age
+name: Coming of age
+real: yes
+age: 11
+says: a rite that makes a child an adult
+
+@custom marriage
+name: Marriage
+real: yes
+age: 12
+says: two joined before the group
+
+@custom dowry
+name: Dowry
+real: yes
+age: 26
+says: goods given with a bride
+
+@custom bride-price
+name: Bride price
+real: yes
+age: 15
+says: goods given for a bride
+
+# ── Food and feasts ──
+
+@custom shared-meal
+name: Shared meal
+real: yes
+age: 4
+says: food eaten together round the hearth
+
+@custom feast
+name: Feast
+real: yes
+age: 16
+says: a great meal for a harvest or a victory
+
+@custom food-taboo
+name: Food taboo
+real: yes
+age: 11
+says: a food no one may eat
+
+@custom fasting
+name: Fasting
+real: yes
+age: 23
+says: going without food for a god or a cause
+
+@custom harvest-festival
+name: Harvest festival
+real: yes
+age: 14
+says: thanks for the year's food
+
+@custom hospitality
+name: Hospitality
+real: yes
+age: 16
+says: a guest fed and kept safe
+
+# ── The body and dress ──
+
+@custom body-paint
+name: Body paint
+real: yes
+age: 5
+says: colour on the skin for rites
+
+@custom tattoo
+name: Tattoo
+real: yes
+age: 9
+says: marks put into the skin for good
+
+@custom scarification
+name: Scarification
+real: yes
+age: 11
+says: patterns cut into the skin
+
+@custom piercing
+name: Piercing
+real: yes
+age: 9
+says: rings and plugs worn through the body
+
+@custom head-covering
+name: Head covering
+real: yes
+age: 23
+says: hair hidden or crowned by custom
+
+@custom mourning-dress
+name: Mourning dress
+real: yes
+age: 26
+says: clothes worn to show grief
+
+# ── Order and respect ──
+
+@custom gift-giving
+name: Gift giving
+real: yes
+age: 12
+says: gifts that bind people together
+
+@custom bowing
+name: Bowing
+real: yes
+age: 26
+says: lowering the body before the great
+
+@custom handshake
+name: Handshake
+real: yes
+age: 35
+says: an open hand that holds no weapon
+
+@custom elders-first
+name: Elders first
+real: yes
+age: 12
+says: the old speak and eat first
+
+@custom vengeance
+name: Vengeance
+real: yes
+age: 12
+says: a wrong repaid by the family
+
+@custom blood-money
+name: Blood money
+real: yes
+age: 30
+says: payment for a death instead of revenge
+
+@custom oath
+name: Oath
+real: yes
+age: 26
+says: a promise sworn before the gods
+
+@custom pilgrimage
+name: Pilgrimage
+real: yes
+age: 43
+says: a journey to a holy place
+
+# ── Days and seasons ──
+
+@custom solstice-rite
+name: Solstice rite
+real: yes
+age: 28
+says: the turning of the sun marked
+
+@custom new-year
+name: New year
+real: yes
+age: 28
+says: the year's start celebrated
+
+@custom day-of-rest
+name: Day of rest
+real: yes
+age: 33
+says: one day in seven for no work
+
+@custom games
+name: Games
+real: yes
+age: 35
+says: contests of strength and skill for the gods and the crowd
+
+@custom carnival
+name: Carnival
+real: yes
+age: 43
+says: a time when the rules turn upside down
+
+@custom birthday
+name: Birthday
+real: yes
+age: 60
+says: the day of birth remembered
+
+# ── More customs ──
+
+@custom wake
+name: Wake
+real: yes
+age: 11
+says: the dead watched over through a night
+
+@custom bride-s-procession
+name: Bride's procession
+real: yes
+age: 23
+says: the bride carried or led to her new home
+
+@custom fosterage
+name: Fosterage
+real: yes
+age: 43
+says: children raised in another family to bind the two
+
+@custom adoption-rite
+name: Adoption rite
+real: yes
+age: 26
+says: a child taken into a family before witnesses
+
+@custom initiation-into-a-society
+name: Initiation into a society
+real: yes
+age: 26
+says: a secret rite that makes a member
+
+@custom bathing-customs
+name: Bathing customs
+real: yes
+age: 38
+says: bathing together as a social rite
+
+@custom tea-ceremony
+name: Tea ceremony
+real: yes
+age: 46
+says: a drink served with exact grace
+
+@custom toasting
+name: Toasting
+real: yes
+age: 35
+says: drinking together to someone's health
+
+@custom funeral-feast
+name: Funeral feast
+real: yes
+age: 12
+says: the living eat together for the dead
+
+@custom ancestor-altar
+name: Ancestor altar
+real: yes
+age: 26
+says: a shrine in the home for the family's dead
+
+@custom divination
+name: Divination
+real: yes
+age: 23
+says: reading the future in bones, stars or entrails
+
+@custom taboo-of-names
+name: Taboo of names
+real: yes
+age: 12
+says: the dead's names never spoken
+
+@custom potlatch
+name: Potlatch
+real: yes
+age: 20
+says: a great feast where wealth is given away
+
+@custom head-hunting
+name: Head-hunting
+real: yes
+age: 16
+says: taking enemies' heads as trophies
+
+@custom dance-of-the-seasons
+name: Dance of the seasons
+real: yes
+age: 14
+says: dances that mark the turning year
+
+@custom storytelling-night
+name: Storytelling night
+real: yes
+age: 5
+says: tales told by the fire on long nights
+
+@custom wedding-ring
+name: Wedding ring
+real: yes
+age: 33
+says: a ring worn for a marriage
+
+@custom courtship-gifts
+name: Courtship gifts
+real: yes
+age: 16
+says: gifts that ask for a partner
+
+@custom greeting-by-kiss
+name: Greeting by kiss
+real: yes
+age: 33
+says: a kiss on the cheek in greeting
+
+@custom shoes-off-indoors
+name: Shoes off indoors
+real: yes
+age: 26
+says: the street left at the door
+

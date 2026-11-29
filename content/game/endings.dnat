@@ -1,0 +1,505 @@
+# DNA-AND content · 100 ways civilizations end
+# From the players' wiki, docs/wiki/ages-of-civilization.md (the 100 already written there), so the game reads
+# the same list the players read. Real history order on Earth; other worlds can take their own order (DESIGN round 9).
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 82)
+
+@ending war
+name: War
+number: 1
+says: Two powers fight until neither is left
+
+@ending nuclear-war
+name: Nuclear war
+number: 2
+says: An afternoon of bombs ends everything
+
+@ending nuclear-winter
+name: Nuclear winter
+number: 3
+says: The smoke blocks starlight for years
+
+@ending engineered-plague
+name: Engineered plague
+number: 4
+says: A disease they built escapes
+
+@ending natural-plague
+name: Natural plague
+number: 5
+says: A plague they couldn't stop
+
+@ending chemical-war
+name: Chemical war
+number: 6
+says: Poison gas over the cities
+
+@ending gene-weapon
+name: Gene weapon
+number: 7
+says: A weapon that targets their own DNA
+
+@ending lab-leak
+name: Lab leak
+number: 8
+says: An experiment gets out
+
+@ending rogue-machines
+name: Rogue machines
+number: 9
+says: Their thinking machines turn on them
+
+@ending robot-war
+name: Robot war
+number: 10
+says: Machine armies fight without them
+
+@ending grey-goo
+name: Grey goo
+number: 11
+says: Tiny machines eat everything
+
+@ending runaway-warming
+name: Runaway warming
+number: 12
+says: They burn too much for too long
+
+@ending engineered-cooling
+name: Engineered cooling
+number: 13
+says: A fix for warming freezes the world
+
+@ending poisoned-air
+name: Poisoned air
+number: 14
+says: Smog and fumes become unbreathable
+
+@ending poisoned-water
+name: Poisoned water
+number: 15
+says: Every river and well is ruined
+
+@ending famine
+name: Famine
+number: 16
+says: Too many mouths, too little land
+
+@ending empty-seas
+name: Empty seas
+number: 17
+says: Fished until nothing is left
+
+@ending deforestation
+name: Deforestation
+number: 18
+says: Every forest cut down
+
+@ending spreading-deserts
+name: Spreading deserts
+number: 19
+says: Overused land turns to dust
+
+@ending pollinator-collapse
+name: Pollinator collapse
+number: 20
+says: No pollinators, no crops
+
+@ending invasive-species
+name: Invasive species
+number: 21
+says: Something they moved wipes out their food
+
+@ending ruined-soil
+name: Ruined soil
+number: 22
+says: Salt and erosion kill the farmland
+
+@ending waste
+name: Waste
+number: 23
+says: Buried in their own garbage
+
+@ending reactor-disaster
+name: Reactor disaster
+number: 24
+says: A meltdown poisons the land
+
+@ending energy-collapse
+name: Energy collapse
+number: 25
+says: The power runs out
+
+@ending fuel-runs-out
+name: Fuel runs out
+number: 26
+says: No more oil, and no plan
+
+@ending resources-run-out
+name: Resources run out
+number: 27
+says: Every mine played out
+
+@ending economic-collapse
+name: Economic collapse
+number: 28
+says: Money stops meaning anything
+
+@ending debt-collapse
+name: Debt collapse
+number: 29
+says: Owing more than exists
+
+@ending civil-war
+name: Civil war
+number: 30
+says: They split and fight themselves
+
+@ending tyrant
+name: Tyrant
+number: 31
+says: One ruler destroys their own people
+
+@ending genocide
+name: Genocide
+number: 32
+says: One group wipes out another, then collapses
+
+@ending revolution-gone-wrong
+name: Revolution gone wrong
+number: 33
+says: The fight never stops
+
+@ending isolation
+name: Isolation
+number: 34
+says: Cut off from the world, they wither
+
+@ending lost-knowledge
+name: Lost knowledge
+number: 35
+says: They forget how their own machines work
+
+@ending burned-libraries
+name: Burned libraries
+number: 36
+says: Knowledge destroyed on purpose
+
+@ending denial
+name: Denial
+number: 37
+says: They ignore every warning
+
+@ending holy-war
+name: Holy war
+number: 38
+says: Belief against belief, to the last
+
+@ending death-cult
+name: Death cult
+number: 39
+says: A belief that welcomes the end
+
+@ending mass-delusion
+name: Mass delusion
+number: 40
+says: They believe a lie to the end
+
+@ending addiction
+name: Addiction
+number: 41
+says: A pleasure that eats the population
+
+@ending falling-births
+name: Falling births
+number: 42
+says: Too few children, and they fade away
+
+@ending ageing-out
+name: Ageing out
+number: 43
+says: Everyone too old to carry on
+
+@ending too-many-people
+name: Too many people
+number: 44
+says: They outgrow everything
+
+@ending overcrowding
+name: Overcrowding
+number: 45
+says: Packed cities breed plague and riot
+
+@ending genetic-decline
+name: Genetic decline
+number: 46
+says: Inbreeding and weakness
+
+@ending designer-babies-gone-wrong
+name: Designer babies gone wrong
+number: 47
+says: Engineered generations that can't survive
+
+@ending lost-immunity
+name: Lost immunity
+number: 48
+says: A sheltered population falls to one bug
+
+@ending antibiotic-failure
+name: Antibiotic failure
+number: 49
+says: Every drug stops working
+
+@ending livestock-plague
+name: Livestock plague
+number: 50
+says: A disease jumps from their herds
+
+@ending ignored-volcano
+name: Ignored volcano
+number: 51
+says: They built on it anyway
+
+@ending rising-seas
+name: Rising seas
+number: 52
+says: Coastal cities drown
+
+@ending undefended-impact
+name: Undefended impact
+number: 53
+says: They saw it coming and did nothing
+
+@ending orbit-debris
+name: Orbit debris
+number: 54
+says: Space junk traps them on their world
+
+@ending failed-escape
+name: Failed escape
+number: 55
+says: They bet everything on leaving and lost
+
+@ending colony-war
+name: Colony war
+number: 56
+says: Their colonies turn on home
+
+@ending dead-colonies
+name: Dead colonies
+number: 57
+says: They spread too thin and starve
+
+@ending first-contact
+name: First contact
+number: 58
+says: They meet another species, badly
+
+@ending black-hole-experiment
+name: Black hole experiment
+number: 59
+says: Physics they shouldn't have touched
+
+@ending particle-accident
+name: Particle accident
+number: 60
+says: A collider experiment gone wrong
+
+@ending star-tampering
+name: Star tampering
+number: 61
+says: They meddle with their star
+
+@ending dyson-collapse
+name: Dyson collapse
+number: 62
+says: The sphere fails and the system burns
+
+@ending weapon-of-the-stars
+name: Weapon of the stars
+number: 63
+says: A starship drive used as a weapon
+
+@ending wormhole-disaster
+name: Wormhole disaster
+number: 64
+says: Something comes through
+
+@ending simulation-trap
+name: Simulation trap
+number: 65
+says: They retreat into fake worlds and stop living
+
+@ending hive-takeover
+name: Hive takeover
+number: 66
+says: A hive mind swallows them
+
+@ending mind-control-tech
+name: Mind-control tech
+number: 67
+says: Free will ends
+
+@ending surveillance-state
+name: Surveillance state
+number: 68
+says: Total control kills every idea
+
+@ending endless-arms-race
+name: Endless arms race
+number: 69
+says: Everything spent on weapons
+
+@ending terror
+name: Terror
+number: 70
+says: One group with a bomb
+
+@ending sabotage
+name: Sabotage
+number: 71
+says: Rivals ruin their systems
+
+@ending network-collapse
+name: Network collapse
+number: 72
+says: Everything was online, then nothing was
+
+@ending computer-plague
+name: Computer plague
+number: 73
+says: A digital virus wrecks the machines they depend on
+
+@ending market-crash
+name: Market crash
+number: 74
+says: Their world economy freezes
+
+@ending lost-purpose
+name: Lost purpose
+number: 75
+says: They simply stop trying
+
+@ending broken-politics
+name: Broken politics
+number: 76
+says: Nobody can agree on anything, ever
+
+@ending walls-everywhere
+name: Walls everywhere
+number: 77
+says: Every group shuts itself off
+
+@ending rebellion-of-the-slaves
+name: Rebellion of the slaves
+number: 78
+says: The species they ruled rises up
+
+@ending overthrown-by-another-species
+name: Overthrown by another species
+number: 79
+says: A rival species takes over
+
+@ending out-competed
+name: Out-competed
+number: 80
+says: Another species simply grows faster
+
+@ending parasite-species
+name: Parasite species
+number: 81
+says: Something lives inside them and wins
+
+@ending fungal-takeover
+name: Fungal takeover
+number: 82
+says: A fungus spreads through crops and bodies
+
+@ending swarm
+name: Swarm
+number: 83
+says: A swarm species eats their world
+
+@ending hybrid-replacement
+name: Hybrid replacement
+number: 84
+says: Their engineered children replace them
+
+@ending upload
+name: Upload
+number: 85
+says: They leave their bodies behind for machines
+
+@ending comfort
+name: Comfort
+number: 86
+says: Everything is done for them, and they forget how to live
+
+@ending planet-stripped
+name: Planet stripped
+number: 87
+says: Nothing left to use
+
+@ending star-stripped
+name: Star stripped
+number: 88
+says: Their own star harvested to death
+
+@ending galaxy-used-up
+name: Galaxy used up
+number: 89
+says: Spread until every resource is gone
+
+@ending lost-in-space
+name: Lost in space
+number: 90
+says: Fleets that never come home
+
+@ending time-experiment
+name: Time experiment
+number: 91
+says: They break cause and effect
+
+@ending cold-sleep-failure
+name: Cold sleep failure
+number: 92
+says: The sleeping colonists never wake
+
+@ending megastructure-failure
+name: Megastructure failure
+number: 93
+says: A space elevator or ring falls
+
+@ending law-of-the-machines
+name: Law of the machines
+number: 94
+says: Machines follow the rules too well
+
+@ending merging-minds
+name: Merging minds
+number: 95
+says: Every individual dissolves into one
+
+@ending stagnation
+name: Stagnation
+number: 96
+says: Nothing changes for too long
+
+@ending repeated-collapse
+name: Repeated collapse
+number: 97
+says: They rise and fall until they can't rise
+
+@ending they-saw-you
+name: They saw you
+number: 98
+says: They learn of their god and despair
+
+@ending holy-war-over-you
+name: Holy war over you
+number: 99
+says: Rival faiths fight over which god is real
+
+@ending intergalactic-war
+name: Intergalactic war
+number: 100
+says: Wiped out by a rival from another galaxy
+

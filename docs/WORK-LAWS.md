@@ -92,6 +92,11 @@ Before writing content or docs for any topic, **research it** so nothing is left
 4. Note the sources at the top of the internal content file (`# researched: …`). Never in public docs (LAW 15).
 5. If research can't settle a fact, leave it out, or mark it `real: hypothetical` when science itself is unsure.
 
+### LAW 17 · No timers in the game
+> "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers"
+
+Nothing in the game makes the player wait out a clock: **no cooldowns, no build timers, no countdowns, no "come back later".** Everything opens by **advancing** (stages, milestones, ages, discoveries, unlocks), one step after another, never by time passing. A strong power is held back by its late unlock and its cost, never by a recharge. (Not timers on the player, so they stay: the world's own clock, time speed, autosave, the watchdog and the clip encoder.)
+
 ---
 
 ## ✅ Before writing any code

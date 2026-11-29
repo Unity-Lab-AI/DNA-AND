@@ -1,0 +1,465 @@
+# DNA-AND content · Genebank genome kinds (list 100)
+# Built from rules the creator already set: genomes are shared and arrive by meteorite from the first-life stage on (ROADMAP R10, docs/wiki/leaderboard-and-genebank.md), and can take over as invasive species.
+# Nothing here is a new rule: each entry says where it comes from. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── By kind of life ──
+
+@genebank virus-genome
+name: Virus genome
+says: a virus's short code
+
+@genebank bacterium-genome
+name: Bacterium genome
+says: a single cell without a nucleus
+
+@genebank archaeon-genome
+name: Archaeon genome
+says: an ancient single cell
+
+@genebank protist-genome
+name: Protist genome
+says: a single cell with a nucleus
+
+@genebank fungus-genome
+name: Fungus genome
+says: moulds and mushrooms
+
+@genebank plant-genome
+name: Plant genome
+says: land and water plants
+
+@genebank animal-genome
+name: Animal genome
+says: a many-celled animal
+
+@genebank thinking-species-genome
+name: Thinking species genome
+says: a species that reached intelligence
+
+# ── By how it was made ──
+
+@genebank wild-genome
+name: Wild genome
+says: evolved on its own
+
+@genebank tamed-genome
+name: Tamed genome
+says: bred by a civilization
+
+@genebank engineered-genome
+name: Engineered genome
+says: rewritten by a civilization's gene tools
+
+@genebank god-touched-genome
+name: God-touched genome
+says: shaped by your gene powers
+
+@genebank extinct-genome
+name: Extinct genome
+says: kept from a species that died out
+
+# ── By where it lived ──
+
+@genebank ocean-genome
+name: Ocean genome
+says: from life in the seas
+
+@genebank land-genome
+name: Land genome
+says: from life on land
+
+@genebank extremophile-genome
+name: Extremophile genome
+says: from life at the edge: heat, cold, acid, dark
+
+@genebank space-hardy-genome
+name: Space-hardy genome
+says: from life that survives a meteorite's journey
+
+# ── Shared ──
+
+@genebank genome-of-the-week
+name: Genome of the Week
+says: the week's chosen shared genome (docs/wiki/leaderboard-and-genebank.md)
+
+@genebank top-player-s-genome
+name: Top player's genome
+says: a genome from a top player's galaxy
+
+# ── More: By what it survived ──
+
+@genebank mass-extinction-survivor
+name: Mass-extinction survivor
+real: no
+group: By what it survived
+says: a line that came through a great dying
+
+@genebank ice-age-genome
+name: Ice-age genome
+real: no
+group: By what it survived
+says: life shaped by a frozen world
+
+@genebank hothouse-genome
+name: Hothouse genome
+real: no
+group: By what it survived
+says: life shaped by a hot, wet world
+
+@genebank impact-survivor
+name: Impact survivor
+real: no
+group: By what it survived
+says: life that lived through a great impact
+
+@genebank supernova-scarred
+name: Supernova-scarred
+real: no
+group: By what it survived
+says: life from a world a supernova touched
+
+# ── More: By what it does ──
+
+@genebank light-eater
+name: Light-eater
+real: no
+group: By what it does
+says: it lives on light
+
+@genebank grazer
+name: Grazer
+real: no
+group: By what it does
+says: it eats what grows
+
+@genebank hunter
+name: Hunter
+real: no
+group: By what it does
+says: it hunts
+
+@genebank poisoner
+name: Poisoner
+real: no
+group: By what it does
+says: it makes toxins
+
+@genebank swarm-former
+name: Swarm former
+real: no
+group: By what it does
+says: its kind moves as a crowd
+
+@genebank hive-genome
+name: Hive genome
+real: no
+group: By what it does
+says: a hive's shared code
+
+@genebank flyer
+name: Flyer
+real: no
+group: By what it does
+says: it flies
+
+@genebank burrower
+name: Burrower
+real: no
+group: By what it does
+says: it lives underground
+
+# ── More: By where it came from ──
+
+@genebank meteorite-seed
+name: Meteorite seed
+real: no
+group: By where it came from
+says: arrived on a falling rock
+
+@genebank ice-moon-genome
+name: Ice-moon genome
+real: no
+group: By where it came from
+says: from under the ice of a moon
+
+@genebank ocean-world-genome
+name: Ocean-world genome
+real: no
+group: By where it came from
+says: from a world of only water
+
+@genebank desert-world-genome
+name: Desert-world genome
+real: no
+group: By where it came from
+says: from a dry world
+
+@genebank twin-sun-genome
+name: Twin-sun genome
+real: no
+group: By where it came from
+says: from a world with two suns
+
+# ── More: Rare ──
+
+@genebank living-fossil
+name: Living fossil
+real: no
+group: Rare
+says: a line almost unchanged for ages
+
+@genebank hybrid
+name: Hybrid
+real: no
+group: Rare
+says: two species joined
+
+@genebank first-of-its-stage
+name: First of its stage
+real: no
+group: Rare
+says: the first line to reach a new stage on its world
+
+@genebank last-of-its-kind
+name: Last of its kind
+real: no
+group: Rare
+says: the final genome of a species that died out
+
+# ── More: from the rules built since (each says where it comes from) ──
+
+@genebank carbon-water-genome
+name: Carbon and water genome
+says: carbon life in water (DESIGN 776)
+
+@genebank cold-genome
+name: Cold genome
+says: a life of ammonia and methane seas (DESIGN 776)
+
+@genebank rock-heat-genome
+name: Rock and heat genome
+says: a life of rock and heat (DESIGN 776)
+
+@genebank replicator-genome
+name: Replicator genome
+says: life's first step, the self-copying molecules (stage 9)
+
+@genebank first-ancestor-genome
+name: First ancestor genome
+says: the first common ancestor (stage 11)
+
+@genebank many-celled-genome
+name: Many-celled genome
+says: many-celled life (stage 31)
+
+@genebank nerve-genome
+name: Nerve genome
+says: the first nerves (stage 38)
+
+@genebank brain-genome
+name: Brain genome
+says: the first brains (stage 46)
+
+@genebank big-brain-genome
+name: Big-brain genome
+says: big-brained life (stage 85)
+
+@genebank speaking-genome
+name: Speaking genome
+says: life with language (stage 89)
+
+@genebank reaped-survivor
+name: Survivor of the reaping
+says: a line that lived through a god's reaping (harvest.reap)
+
+@genebank plague-survivor
+name: Plague survivor
+says: a line that lived through a plague (the life nudges)
+
+@genebank bloom-born
+name: Bloom-born
+says: a line grown by a bloom (the life nudges)
+
+@genebank blight-survivor
+name: Blight survivor
+says: a plant line that lived through a blight (the life nudges)
+
+@genebank fertile-line
+name: Fertile line
+says: a line grown by fertility (the life nudges)
+
+@genebank barren-survivor
+name: Barren survivor
+says: a line that lived through barrenness (the life nudges)
+
+@genebank parasite-host
+name: Parasite host
+says: a line that carried a parasite (the life nudges)
+
+@genebank predator-boosted
+name: Boosted hunter
+says: a hunter line grown by the god (the life nudges)
+
+@genebank prey-boosted
+name: Boosted prey
+says: a grazer line grown by the god (the life nudges)
+
+@genebank lightning-born
+name: Lightning-born
+says: the first life of a world, from the god's lightning (life.spark)
+
+@genebank second-spark
+name: Second spark
+says: life from a second strike on the same world (life.spark)
+
+@genebank star-death-survivor
+name: Star death survivor
+says: a line that outlived its star's slow end (star.died)
+
+@genebank strike-survivor
+name: Strike survivor
+says: a line that lived through a great impact (planet.impact)
+
+@genebank quake-survivor
+name: Quake survivor
+says: a line that lived through a great quake (planet.quake)
+
+@genebank ice-line-dweller
+name: Ice line dweller
+says: a line that lives where the ice begins (the weather)
+
+@genebank upwelling-feeder
+name: Upwelling feeder
+says: a sea line fed by rising cold water (the weather)
+
+@genebank river-mud-dweller
+name: River mud dweller
+says: a line of the river mouths (the surface)
+
+@genebank deep-soil-genome
+name: Deep soil genome
+says: a line of thick soils (the surface)
+
+@genebank machine-hunted
+name: Machine-hunted
+says: a line that lived among hostile machines (synthetic life)
+
+@genebank cyborg-genome
+name: Cyborg genome
+says: living parts taken into a machine kind (synthetic.cyborg)
+
+@genebank machine-makers
+name: Machine makers
+says: the line that made a machine kind (synthetic.made)
+
+@genebank held-world-genome
+name: Held world genome
+says: a line from a world the machines hold
+
+@genebank coated
+name: Tough coat
+says: a genome with a hard coat (Genome.Coat)
+
+@genebank toxic
+name: Toxin maker
+says: a genome that makes poison (Genome.Toxin)
+
+@genebank defended
+name: Defended
+says: a genome with a strong defence (Genome.Defence)
+
+@genebank swift
+name: Swift
+says: a fast genome (Genome.Speed)
+
+@genebank armoured
+name: Armoured
+says: a genome with plates and spikes (Genome.Armour)
+
+@genebank winged
+name: Winged
+says: a genome with wings (Genome.Wings)
+
+@genebank finned
+name: Finned
+says: a genome with fins (Genome.Fins)
+
+@genebank many-legged
+name: Many-legged
+says: a genome with many pairs of legs (Genome.Legs)
+
+@genebank long-necked
+name: Long-necked
+says: a genome with a long neck (Genome.Neck)
+
+@genebank many-eyed
+name: Many-eyed
+says: a genome with many eyes (Genome.Eyes)
+
+@genebank upright
+name: Upright
+says: a genome that stands on its back legs (Genome.Upright)
+
+@genebank branching
+name: Branching
+says: a branching plant genome (Genome.Branch)
+
+@genebank tiny
+name: Tiny
+says: the smallest of its kind (Genome.Size)
+
+@genebank giant
+name: Giant
+says: the largest of its kind (Genome.Size)
+
+@genebank warm-lover
+name: Warm-lover
+says: a genome that likes it hot (Genome.Warm)
+
+@genebank cold-lover
+name: Cold-lover
+says: a genome that likes it cold (Genome.Warm)
+
+@genebank ball-shaped
+name: Round cell
+says: a round cell (Genome.Shape)
+
+@genebank rod-shaped
+name: Rod cell
+says: a rod-shaped cell (Genome.Shape)
+
+@genebank spiral-shaped
+name: Spiral cell
+says: a spiral cell (Genome.Shape)
+
+@genebank family-red
+name: Red family
+says: a line whose family colour runs red (Genome R)
+
+@genebank family-green
+name: Green family
+says: a line whose family colour runs green (Genome G)
+
+@genebank family-blue
+name: Blue family
+says: a line whose family colour runs blue (Genome B)
+
+@genebank long-line
+name: Long line
+says: a line many species long (the lineage)
+
+@genebank first-climber
+name: First climber
+says: the first of a world to climb a stage (stage.reached)
+
+@genebank every-region-genome
+name: Everywhere genome
+says: a line that reached all 100 regions
+
+@genebank lone-region
+name: One-region genome
+says: a line that never left its first region
+
+@genebank genome-of-a-god
+name: God's favourite
+says: the line its god cast most powers on

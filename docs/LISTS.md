@@ -158,7 +158,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat` |
 | 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat` |
 | 34 | Diseases | 🟨 partly: `content/life/viruses.dnat` |
-| 35 | Genes and what they do | ⬜ not seeded yet |
+| 35 | Genes and what they do | 🟨 partly: `content/game/genes.dnat` (66 real genes, each with the trait it builds; moves to content/life with life) |
 | 36 | Mutation types | 🟨 partly: `content/life/viruses.dnat` |
 | 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat` |
 | 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | 🟨 partly: `content/life/bacteria.dnat` |
@@ -185,45 +185,45 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 59 | Galaxy types | ✅ `content/galaxies.dnat` |
 | 60 | Space dangers (radiation, flares, black holes) | ✅ `content/black-holes.dnat`, `content/physics.dnat` |
 | 61 | Space phenomena (nebulas, pulsars) | ✅ `content/nebulas.dnat`, `content/black-holes.dnat` |
-| 62 | Planet templates to unlock after Earth | ⬜ not seeded yet |
-| 63 | Ages of history (stone, bronze, industrial, space…) | ⬜ not seeded yet |
-| 64 | Technologies | 🟨 partly: `content/space-tech.dnat` |
-| 65 | Tools | ⬜ not seeded yet |
-| 66 | Weapons | ⬜ not seeded yet |
-| 67 | Buildings | ⬜ not seeded yet |
+| 62 | Planet templates to unlock after Earth | ✅ `content/game/planet-templates.dnat` (all 100) |
+| 63 | Ages of history (stone, bronze, industrial, space…) | ✅ `content/game/ages.dnat` (all 100) |
+| 64 | Technologies | ✅ `content/game/tech.dnat` (the 100 branches), plus `content/space-tech.dnat` |
+| 65 | Tools | 🟨 partly: `content/game/tools.dnat` (72 real seeds, Stone Age to atom by atom) |
+| 66 | Weapons | 🟨 partly: `content/game/weapons.dnat` (68 real and coming seeds, stone to world grinders) |
+| 67 | Buildings | 🟨 partly: `content/game/buildings.dnat` (88 seeds, the windbreak to the Dyson sphere) |
 | 68 | Megastructures (up to the Dyson sphere) | ✅ `content/space-tech.dnat` |
 | 69 | Spacecraft | ✅ `content/space-tech.dnat` |
-| 70 | Energy sources | 🟨 partly: `content/space-tech.dnat`, `content/resource-fields.dnat` |
-| 71 | Materials (metals, plastics, alloys) | 🟨 partly: `content/cities.dnat` |
-| 72 | Foods and farming | 🟨 partly: `content/life/plants.dnat` |
-| 73 | Domesticated plants and animals | ⬜ not seeded yet |
-| 74 | Governments and politics | ⬜ not seeded yet |
-| 75 | Religions and beliefs | ⬜ not seeded yet |
-| 76 | Cultures and customs | ⬜ not seeded yet |
-| 77 | Arts | ⬜ not seeded yet |
-| 78 | Languages and writing | ⬜ not seeded yet |
-| 79 | Jobs and roles | ⬜ not seeded yet |
-| 80 | Economies and trade | ⬜ not seeded yet |
-| 81 | Wars and conflict types | ⬜ not seeded yet |
-| 82 | Ways civilizations destroy themselves | ⬜ not seeded yet |
-| 83 | Scientific discoveries | ⬜ not seeded yet |
-| 84 | Inventions | ⬜ not seeded yet |
-| 85 | Medicines | ⬜ not seeded yet |
-| 86 | Transport | 🟨 partly: `content/space-tech.dnat` |
+| 70 | Energy sources | ✅ `content/game/energy.dnat` (100, body heat to the stars), `content/space-tech.dnat`, `content/resource-fields.dnat` |
+| 71 | Materials (metals, plastics, alloys) | ✅ `content/game/materials.dnat` (100, flint to the stars), `content/cities.dnat` |
+| 72 | Foods and farming | ✅ `content/game/foods.dnat` (100, foraging to the stars), `content/life/plants.dnat` |
+| 73 | Domesticated plants and animals | 🟨 partly: `content/game/domesticated.dnat` (76 seeds, the dog to engineered crops) |
+| 74 | Governments and politics | ✅ `content/game/governments.dnat` (100, from the first bands to the stars), with `content/game/society.dnat` (20, how they are ruled) |
+| 75 | Religions and beliefs | ✅ `content/game/religions.dnat` (100 kinds of belief, never a real faith by name), with `content/game/society.dnat` (20, what they believe) |
+| 76 | Cultures and customs | 🟨 partly: `content/game/customs.dnat` (56 seeds) |
+| 77 | Arts | 🟨 partly: `content/game/arts.dnat` (60 seeds) |
+| 78 | Languages and writing | ✅ `content/game/languages.dnat` (100, alarm calls to the stars) |
+| 79 | Jobs and roles | 🟨 partly: `content/game/jobs.dnat` (72 seeds) |
+| 80 | Economies and trade | ✅ `content/game/economies.dnat` (100, from foraging to the stars), with `content/game/society.dnat` (20, how they trade) |
+| 81 | Wars and conflict types | ✅ `content/game/wars.dnat` (100, hunting grounds to the gods) |
+| 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
+| 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (73 seeds) |
+| 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (78 seeds) |
+| 85 | Medicines | ✅ `content/game/medicines.dnat` (100, healing clay to the stars) |
+| 86 | Transport | 🟨 partly: `content/game/transport.dnat` (56 on the world, walking to fusion drives), and `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
-| 89 | God powers (see `docs/POWERS.md`) | ⬜ not seeded yet |
-| 90 | Milestones for every stage of life | ⬜ not seeded yet |
-| 91 | Leaderboard score types | ⬜ not seeded yet |
+| 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
+| 90 | Milestones for every stage of life | 🟨 partly: `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`) |
+| 91 | Leaderboard score types | 🟨 partly: `content/game/score-types.dnat` (14, from the rules already set) |
 | 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
 | 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
-| 94 | Unlock conditions | ⬜ not seeded yet |
-| 95 | Achievements | ⬜ not seeded yet |
-| 96 | Wiki topics | ⬜ not seeded yet |
-| 97 | Camera views and zoom levels | ⬜ not seeded yet |
-| 98 | Sounds of nature | ⬜ not seeded yet |
-| 99 | Colors and patterns of life | ⬜ not seeded yet |
-| 100 | Genebank genome kinds | ⬜ not seeded yet |
+| 94 | Unlock conditions | 🟨 partly: `content/game/unlocks.dnat` (15, from the rules already set) |
+| 95 | Achievements | ✅ `content/game/achievements.dnat` (100, every one from a rule already set) |
+| 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
+| 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |
+| 98 | Sounds of nature | ✅ `content/game/sounds.dnat` (100, a young planet to a newborn's cry) |
+| 99 | Colors and patterns of life | ✅ `content/game/patterns.dnat` (100, the first pigment to a god's mark) |
+| 100 | Genebank genome kinds | ✅ `content/game/genebank-kinds.dnat` (100, every one from a rule already set) |
 
 ## Extra 100-lists (round 7)
 
@@ -243,14 +243,14 @@ On top of the 100 categories, these also get a top 100 each: "every thing blows 
 | 100 ages, 100 ways civilizations end | `docs/wiki/ages-of-civilization.md` |
 | 100 tech branches, 100 harvest steps | `docs/wiki/tech-tree.md` |
 | 100 kinds of society | `docs/wiki/society.md` |
-| 100 nudges | `docs/wiki/nudges.md` |
-| 100 Dark Harvest methods | `docs/wiki/dark-harvest.md` |
+| 100 nudges | `docs/wiki/nudges.md`, content `content/game/nudges.dnat` |
+| 100 Dark Harvest methods | `docs/wiki/dark-harvest.md`, content `content/game/dark-harvest.dnat` |
 | 100 powers, 100 tiers, 100 unlock points | `docs/wiki/god-powers.md` |
-| 100 soul sources | `docs/wiki/souls-and-harvesting.md` |
+| 100 soul sources | `docs/wiki/souls-and-harvesting.md`, content `content/game/soul-sources.dnat` |
 | 100 grouping steps, 100 ways species mix | `docs/wiki/groups-and-flocking.md` |
 | 100 planet templates | `docs/wiki/planets-and-templates.md` |
 | 100 space objects, 100-cell world matrix, 100-step travel ladder, 100 space resources, 100 kinds of colony | `docs/wiki/space-and-dyson-spheres.md` |
-| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md` |
+| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md`; seeds in `content/game/synthetic-kinds.dnat` (52), `machine-goals.dnat` (40), `machine-powers.dnat` (32), `synthetic-tech.dnat` (40) |
 | 100 glossary terms | `docs/wiki/glossary.md` |
 | 100 FAQ questions | `docs/wiki/faq.md` |
 

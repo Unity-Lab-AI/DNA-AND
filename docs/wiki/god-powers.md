@@ -62,11 +62,10 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 |---|---|
 | **Tier** | **T1 to T100**: every power ranked from weakest (T1) to strongest (T100). A higher tier costs more souls |
 | **Unlocks** | The [stage of life](stages-of-life.md "100 stages, chemistry to the stars") where it opens. Each power unlocks at exactly one stage |
-| ⏳ | Has a cooldown (tiers T81–T100) |
 
 💸 **What you actually pay** = tier × how big an area you hit × how strong you make it. A gentle rain on one valley is cheap; a planet-wide storm is not.
 
-⏳ **Cooldowns:** the 20 strongest powers (T81–T100) need time to recharge after each use. Everything below T81 has no cooldown, so souls are the only limit.
+⏳ **No cooldowns:** there are no timers anywhere in the game. The strongest powers (T81–T100) unlock last and cost the most, so your souls and your world's advancement are the only limits.
 
 🔓 **100 unlock points:** the 100 [stages of life](stages-of-life.md). The 4 starters (Fire, Cold, Water and Lightning) are yours at stage 1, on the dead planet. Every other power opens at its own stage.
 

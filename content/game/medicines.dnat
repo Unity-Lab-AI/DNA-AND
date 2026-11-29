@@ -1,0 +1,615 @@
+# DNA-AND content · medicines (list 85)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of medicine (folk remedies to gene therapy).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Folk and ancient ──
+
+@medicine willow-bark
+name: Willow bark
+real: yes
+age: 11
+says: chewed for pain and fever
+
+@medicine honey-on-wounds
+name: Honey on wounds
+real: yes
+age: 16
+says: keeps a wound from rotting
+
+@medicine herbal-remedies
+name: Herbal remedies
+real: yes
+age: 11
+says: plants known to ease sickness
+
+@medicine splints
+name: Splints
+real: yes
+age: 11
+says: a broken bone held straight to heal
+
+@medicine trepanning
+name: Trepanning
+real: yes
+age: 16
+says: a hole cut in the skull to let out pain or spirits
+
+@medicine opium
+name: Opium
+real: yes
+age: 23
+says: the poppy's sap for pain and sleep
+
+@medicine surgery
+name: Surgery
+real: yes
+age: 40
+says: the body opened to mend it
+
+@medicine quarantine
+name: Quarantine
+real: yes
+age: 49
+says: the sick kept apart to stop a plague
+
+# ── Science comes to medicine ──
+
+@medicine inoculation
+name: Inoculation
+real: yes
+age: 60
+says: a little of the disease to guard against it
+
+@medicine vaccination
+name: Vaccination
+real: yes
+age: 62
+says: a mild disease that guards against a deadly one
+
+@medicine anaesthesia
+name: Anaesthesia
+real: yes
+age: 69
+says: sleep through surgery
+
+@medicine antiseptics
+name: Antiseptics
+real: yes
+age: 69
+says: killing germs on wounds and hands
+
+@medicine clean-water
+name: Clean water
+real: yes
+age: 69
+says: sewers and pure water stop disease
+
+@medicine aspirin
+name: Aspirin
+real: yes
+age: 72
+says: willow's medicine, made pure
+
+@medicine x-rays
+name: X-rays
+real: yes
+age: 72
+says: seeing inside the body
+
+@medicine blood-transfusion
+name: Blood transfusion
+real: yes
+age: 73
+says: blood given from one to another
+
+@medicine insulin
+name: Insulin
+real: yes
+age: 74
+says: keeps the diabetic alive
+
+@medicine antibiotics
+name: Antibiotics
+real: yes
+age: 77
+says: drugs that kill bacteria
+
+# ── Modern ──
+
+@medicine polio-vaccine
+name: Polio vaccine
+real: yes
+age: 79
+says: ends a crippling plague
+
+@medicine organ-transplant
+name: Organ transplant
+real: yes
+age: 79
+says: a new heart, kidney or liver
+
+@medicine chemotherapy
+name: Chemotherapy
+real: yes
+age: 79
+says: drugs that kill cancer
+
+@medicine birth-control-pill
+name: Birth control pill
+real: yes
+age: 79
+says: chooses when to have children
+
+@medicine antivirals
+name: Antivirals
+real: yes
+age: 83
+says: drugs that stop viruses
+
+@medicine body-scanners
+name: Body scanners
+real: yes
+age: 83
+says: pictures of the inside in slices
+
+@medicine gene-therapy
+name: Gene therapy
+real: yes
+age: 85
+says: broken genes mended
+
+@medicine engineered-vaccines
+name: Engineered vaccines
+real: yes
+age: 85
+says: vaccines written from a virus's code
+
+@medicine grown-organs
+name: Grown organs
+real: no
+age: 88
+says: new organs grown from the patient's own cells
+
+@medicine nanomedicine
+name: Nanomedicine
+real: no
+age: 90
+says: tiny machines that heal inside the body
+
+@medicine ageing-halted
+name: Ageing halted
+real: no
+age: 90
+says: the body kept young
+
+# ── More remedies and practice ──
+
+@medicine bone-setting
+name: Bone setting
+real: yes
+age: 11
+says: a broken limb pulled straight and bound
+
+@medicine poultices
+name: Poultices
+real: yes
+age: 11
+says: crushed herbs laid on a wound
+
+@medicine cauterising
+name: Cauterising
+real: yes
+age: 32
+says: a wound sealed with hot iron
+
+@medicine dentistry
+name: Dentistry
+real: yes
+age: 31
+says: teeth drilled, pulled and filled
+
+@medicine midwifery
+name: Midwifery
+real: yes
+age: 12
+says: help at a birth
+
+@medicine quinine
+name: Quinine
+real: yes
+age: 58
+says: tree bark against malaria
+
+@medicine smallpox-variolation
+name: Smallpox variolation
+real: yes
+age: 58
+says: a mild case given on purpose to guard against a deadly one
+
+@medicine microscopy-of-disease
+name: Microscopy of disease
+real: yes
+age: 69
+says: germs seen under the lens
+
+@medicine pasteurisation
+name: Pasteurisation
+real: yes
+age: 69
+says: milk heated to kill germs
+
+@medicine rabies-vaccine
+name: Rabies vaccine
+real: yes
+age: 69
+says: a vaccine against a bite's madness
+
+@medicine sulfa-drugs
+name: Sulfa drugs
+real: yes
+age: 77
+says: the first drugs that kill bacteria inside the body
+
+@medicine radiation-therapy
+name: Radiation therapy
+real: yes
+age: 78
+says: rays that burn out a tumour
+
+@medicine heart-lung-machine
+name: Heart-lung machine
+real: yes
+age: 79
+says: a machine that breathes and pumps during surgery
+
+@medicine pacemaker
+name: Pacemaker
+real: yes
+age: 79
+says: a device that keeps the heart's beat
+
+@medicine kidney-dialysis
+name: Kidney dialysis
+real: yes
+age: 79
+says: a machine that cleans the blood
+
+@medicine statins
+name: Statins
+real: yes
+age: 83
+says: drugs that lower the blood's fat
+
+@medicine in-vitro-fertilisation
+name: In vitro fertilisation
+real: yes
+age: 83
+says: a child begun outside the body
+
+@medicine keyhole-surgery
+name: Keyhole surgery
+real: yes
+age: 83
+says: surgery through tiny cuts
+
+@medicine prosthetic-limbs
+name: Prosthetic limbs
+real: yes
+age: 83
+says: made arms and legs that move by nerve signals
+
+@medicine brain-implant
+name: Brain implant
+real: no
+age: 88
+says: a device that talks with the brain
+
+# ── More medicines, from healing clay to the stars ──
+
+@medicine clay-eating
+name: Healing clay
+real: yes
+age: 8
+says: clay eaten to settle the gut
+
+@medicine wound-binding
+name: Wound binding
+real: yes
+age: 8
+says: cloth and moss pressed on cuts
+
+@medicine sweat-lodge
+name: Sweat lodge
+real: yes
+age: 12
+says: heat to drive out sickness
+
+@medicine bloodletting
+name: Bloodletting
+real: yes
+age: 23
+says: bleeding the sick, more harm than help
+
+@medicine garlic-remedy
+name: Garlic
+real: yes
+age: 14
+says: eaten against sickness
+
+@medicine aloe
+name: Aloe
+real: yes
+age: 14
+says: sap for burns
+
+@medicine wine-for-wounds
+name: Wine on wounds
+real: yes
+age: 23
+says: washing cuts with wine
+
+@medicine mould-poultice
+name: Mould poultice
+real: yes
+age: 23
+says: mouldy bread on wounds
+
+@medicine acupuncture
+name: Acupuncture
+real: yes
+age: 35
+says: needles at chosen points
+
+@medicine massage
+name: Massage
+real: yes
+age: 14
+says: kneading for ache and healing
+
+@medicine herbals-books
+name: Herbal books
+real: yes
+age: 35
+says: remedies written down
+
+@medicine hospitals
+name: Hospitals
+real: yes
+age: 35
+says: houses for the sick
+
+@medicine eyeglasses
+name: Eyeglasses
+real: yes
+age: 36
+says: lenses for weak eyes
+
+@medicine caesarean-section
+name: Caesarean birth
+real: yes
+age: 36
+says: a child born by cutting
+
+@medicine scurvy-citrus
+name: Citrus against scurvy
+real: yes
+age: 50
+says: fruit on long voyages
+
+@medicine digitalis
+name: Foxglove drug
+real: yes
+age: 50
+says: a plant for the failing heart
+
+@medicine stethoscope
+name: Stethoscope
+real: yes
+age: 54
+says: listening to the body
+
+@medicine germ-theory
+name: Germ theory
+real: yes
+age: 54
+says: sickness from things too small to see
+
+@medicine nursing-care
+name: Trained nursing
+real: yes
+age: 54
+says: care as a skill
+
+@medicine handwashing
+name: Handwashing
+real: yes
+age: 54
+says: clean hands save the sick
+
+@medicine cholera-sanitation
+name: Sewers
+real: yes
+age: 54
+says: waste carried away from water
+
+@medicine diphtheria-antitoxin
+name: Antitoxin
+real: yes
+age: 58
+says: blood that fights a poison
+
+@medicine vitamins
+name: Vitamins
+real: yes
+age: 58
+says: what food must hold
+
+@medicine ecg
+name: Heart tracing
+real: yes
+age: 58
+says: the heart's beat drawn on paper
+
+@medicine penicillin
+name: Penicillin
+real: yes
+age: 59
+says: the first great antibiotic
+
+@medicine cortisone
+name: Cortisone
+real: yes
+age: 59
+says: a drug that calms swelling
+
+@medicine ultrasound
+name: Ultrasound
+real: yes
+age: 61
+says: seeing inside by sound
+
+@medicine heart-surgery
+name: Open-heart surgery
+real: yes
+age: 61
+says: mending the heart itself
+
+@medicine cancer-screening
+name: Cancer screening
+real: yes
+age: 61
+says: finding sickness early
+
+@medicine antiretrovirals
+name: Antiretrovirals
+real: yes
+age: 76
+says: drugs that hold a virus back
+
+@medicine laser-eye-surgery
+name: Laser eye surgery
+real: yes
+age: 76
+says: light that reshapes the eye
+
+@medicine robotic-surgery
+name: Robotic surgery
+real: yes
+age: 76
+says: machines guided by surgeons
+
+@medicine mrna-vaccines
+name: Message vaccines
+real: yes
+age: 76
+says: vaccines that teach the body to make its own
+
+@medicine immunotherapy
+name: Immunotherapy
+real: yes
+age: 76
+says: the body's defences turned on cancer
+
+@medicine gene-editing
+name: Gene editing
+real: yes
+age: 76
+says: genes cut and changed
+
+@medicine stem-cell-therapy
+name: Stem cell therapy
+real: yes
+age: 76
+says: cells that become what is needed
+
+@medicine cloned-organs
+name: Cloned organs
+real: no
+age: 80
+says: organs grown from one's own cells
+
+@medicine bionic-eyes
+name: Bionic eyes
+real: no
+age: 80
+says: eyes made by machine
+
+@medicine neural-repair
+name: Nerve repair
+real: no
+age: 83
+says: mending the spine and brain
+
+@medicine plague-shield
+name: Plague shield
+real: no
+age: 83
+says: a vaccine made in days for any sickness
+
+@medicine microbe-gardens
+name: Gut gardens
+real: no
+age: 83
+says: the body's microbes tended like a garden
+
+@medicine suspended-animation
+name: Long sleep
+real: no
+age: 87
+says: the body slowed for long voyages
+
+@medicine radiation-shielding-drugs
+name: Radiation drugs
+real: no
+age: 83
+says: drugs that guard against space's burn
+
+@medicine low-gravity-medicine
+name: Low-gravity medicine
+real: no
+age: 83
+says: keeping bones whole away from home
+
+@medicine memory-medicine
+name: Memory medicine
+real: no
+age: 87
+says: mending a mind that forgets
+
+@medicine mind-backup
+name: Mind backup
+real: no
+age: 93
+says: a mind copied against death
+
+@medicine body-printing
+name: Body printing
+real: no
+age: 93
+says: new bodies printed whole
+
+@medicine species-cures
+name: Cross-species cures
+real: no
+age: 93
+says: medicine for every thinking kind
+
+@medicine xenobiology-medicine
+name: Alien medicine
+real: no
+age: 93
+says: healing for life from other worlds
+
+@medicine death-reversal
+name: Death reversal
+real: no
+age: 99
+says: the newly dead brought back
+
+@medicine god-touch
+name: God's touch
+real: no
+age: 99
+says: a cure from a god's own hand

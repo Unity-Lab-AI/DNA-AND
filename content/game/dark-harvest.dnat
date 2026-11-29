@@ -1,0 +1,824 @@
+# DNA-AND content · the 100 Dark Harvest methods (the machine-loving god's path, DESIGN Round 24)
+# From docs/wiki/dark-harvest.md (the 100 already written there), so the game reads the same
+# list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (Dark Harvest)
+
+# ── Madness and beasts ──
+
+@harvest driven-mad-animals
+name: Driven-mad animals
+number: 1
+group: Madness and beasts
+says: Rabid packs and maddened herds tear through villages
+appears: Age 8 · Lab leak
+pushed-by: Plague (43), Scare (49)
+
+@harvest stampedes
+name: Stampedes
+number: 2
+group: Madness and beasts
+says: Herds driven over cliffs and into camps
+appears: Age 10 · Robot war
+pushed-by: Scare (49), Migration (47)
+
+@harvest man-eaters
+name: Man-eaters
+number: 3
+group: Madness and beasts
+says: Hunters taught to prefer the taste of people
+appears: Age 13 · Engineered cooling
+pushed-by: Predator Boost (50), Lure (48)
+
+@harvest blood-sports
+name: Blood sports
+number: 4
+group: Madness and beasts
+says: Animals made to fight to the death for crowds
+appears: Age 37 · Denial
+pushed-by: Ambition (80), Harvest (71)
+
+@harvest arena-beasts
+name: Arena beasts
+number: 5
+group: Madness and beasts
+says: Thousands of animals slaughtered in arenas
+appears: Age 36 · Burned libraries
+pushed-by: Ambition (80), Miracle (69)
+
+@harvest hunting-for-sport
+name: Hunting for sport
+number: 6
+group: Madness and beasts
+says: Whole species shot for trophies
+appears: Age 58 · First contact
+pushed-by: Ambition (80), Migration (47)
+
+@harvest poisoned-waterholes
+name: Poisoned waterholes
+number: 7
+group: Madness and beasts
+says: Every animal that drinks, dies
+appears: Age 22 · Ruined soil
+pushed-by: Acid Rain (35), Drought (6)
+
+@harvest burning-habitats
+name: Burning habitats
+number: 8
+group: Madness and beasts
+says: Forests set on fire to drive out game
+appears: Age 3 · Nuclear winter
+pushed-by: Fire (1), Wind (7)
+
+@harvest mass-culls
+name: Mass culls
+number: 9
+group: Madness and beasts
+says: Millions of animals killed at once
+appears: Age 64 · Wormhole disaster
+pushed-by: Famine (72), Plague (43)
+
+@harvest attack-animal-breeding
+name: Attack-animal breeding
+number: 10
+group: Madness and beasts
+says: Animals bred only to kill
+appears: Age 39 · Death cult
+pushed-by: Fertility (45), Instinct (62)
+
+# ── Disease ──
+
+@harvest plagues-made-to-kill-better
+name: Plagues made to kill better
+number: 11
+group: Disease
+says: Labs tune diseases to spread faster and kill more
+appears: Age 85 · Upload
+pushed-by: Viral Gene Carry (57), Radiation Burst (55)
+
+@harvest disease-as-a-weapon
+name: Disease as a weapon
+number: 12
+group: Disease
+says: Sick bodies and blankets sent to the enemy
+appears: Age 54 · Orbit debris
+pushed-by: Plague (43), Discord (74)
+
+@harvest crop-blights
+name: Crop blights
+number: 13
+group: Disease
+says: Diseases sent against an enemy's fields
+appears: Age 64 · Wormhole disaster
+pushed-by: Blight (41), Discord (74)
+
+@harvest livestock-plagues
+name: Livestock plagues
+number: 14
+group: Disease
+says: Herds wiped out, then the people who need them
+appears: Age 15 · Poisoned water
+pushed-by: Plague (43), Famine (72)
+
+@harvest plague-ships
+name: Plague ships
+number: 15
+group: Disease
+says: Ships that carry disease from port to port
+appears: Age 54 · Orbit debris
+pushed-by: Trade Wind (75), Plague (43)
+
+@harvest dirty-water
+name: Dirty water
+number: 16
+group: Disease
+says: Cities grow faster than their sewers
+appears: Age 23 · Waste
+pushed-by: Water (3), Plague (43)
+
+@harvest banned-medicine
+name: Banned medicine
+number: 17
+group: Disease
+says: Cures outlawed by their rulers
+appears: Age 43 · Ageing out
+pushed-by: Dark Age (77), Prophet (70)
+
+@harvest plague-camps
+name: Plague camps
+number: 18
+group: Disease
+says: The sick locked away to die
+appears: Age 49 · Antibiotic failure
+pushed-by: Plague (43), Ambition (80)
+
+@harvest letting-it-spread
+name: Letting it spread
+number: 19
+group: Disease
+says: Rulers who let an epidemic run
+appears: Age 49 · Antibiotic failure
+pushed-by: Plague (43), Dark Age (77)
+
+@harvest mind-rot-diseases
+name: Mind-rot diseases
+number: 20
+group: Disease
+says: Diseases that change behavior before they kill
+appears: Age 87 · Planet stripped
+pushed-by: Viral Gene Carry (57), Pressure (58)
+
+# ── War ──
+
+@harvest total-war
+name: Total war
+number: 21
+group: War
+says: Every person and factory turned to fighting
+appears: Age 76 · Broken politics
+pushed-by: Discord (74), Ambition (80)
+
+@harvest starvation-sieges
+name: Starvation sieges
+number: 22
+group: War
+says: Cities starved until they open the gates
+appears: Age 30 · Civil war
+pushed-by: Famine (72), Discord (74)
+
+@harvest scorched-earth
+name: Scorched earth
+number: 23
+group: War
+says: Burning everything an enemy could use
+appears: Age 36 · Burned libraries
+pushed-by: Fire (1), Discord (74)
+
+@harvest massacres
+name: Massacres
+number: 24
+group: War
+says: Whole towns killed
+appears: Age 26 · Fuel runs out
+pushed-by: Discord (74), Ambition (80)
+
+@harvest child-soldiers
+name: Child soldiers
+number: 25
+group: War
+says: Children sent to fight
+appears: Age 39 · Death cult
+pushed-by: Ambition (80), Famine (72)
+
+@harvest mercenary-wars
+name: Mercenary wars
+number: 26
+group: War
+says: Killing for pay
+appears: Age 43 · Ageing out
+pushed-by: Discord (74), Trade Wind (75)
+
+@harvest endless-border-wars
+name: Endless border wars
+number: 27
+group: War
+says: Fighting that never stops
+appears: Age 20 · Pollinator collapse
+pushed-by: Discord (74), Rebellion (78)
+
+@harvest gladiator-games
+name: Gladiator games
+number: 28
+group: War
+says: Prisoners fight to the death for crowds
+appears: Age 36 · Burned libraries
+pushed-by: Ambition (80), Miracle (69)
+
+@harvest war-crimes
+name: War crimes
+number: 29
+group: War
+says: No rules left in battle
+appears: Age 76 · Broken politics
+pushed-by: Discord (74), Dark Age (77)
+
+@harvest doomsday-weapons
+name: Doomsday weapons
+number: 30
+group: War
+says: Weapons that can end the world
+appears: Age 78 · Rebellion of the slaves
+pushed-by: Ambition (80), Discord (74)
+
+# ── Politics and law ──
+
+@harvest birth-laws
+name: Birth laws
+number: 31
+group: Politics and law
+says: Abortion and birth control outlawed, so more births, more mouths and more souls
+appears: Age 60 · Particle accident
+pushed-by: Prophet (70), Omen (68)
+
+@harvest breeding-laws
+name: Breeding laws
+number: 32
+group: Politics and law
+says: The state decides who may have children
+appears: Age 76 · Broken politics
+pushed-by: Ambition (80), Prophet (70)
+
+@harvest death-penalty-laws
+name: Death-penalty laws
+number: 33
+group: Politics and law
+says: More crimes punished by death
+appears: Age 30 · Civil war
+pushed-by: Prophet (70), Ambition (80)
+
+@harvest legal-slavery
+name: Legal slavery
+number: 34
+group: Politics and law
+says: Owning people made legal
+appears: Age 26 · Fuel runs out
+pushed-by: Ambition (80), Trade Wind (75)
+
+@harvest legal-blood-feuds
+name: Legal blood feuds
+number: 35
+group: Politics and law
+says: Revenge killing made legal
+appears: Age 20 · Pollinator collapse
+pushed-by: Discord (74), Prophet (70)
+
+@harvest legal-duels
+name: Legal duels
+number: 36
+group: Politics and law
+says: Settling disputes by killing
+appears: Age 44 · Too many people
+pushed-by: Ambition (80), Discord (74)
+
+@harvest no-safety-laws
+name: No safety laws
+number: 37
+group: Politics and law
+says: Workers left to die in factories and mines
+appears: Age 64 · Wormhole disaster
+pushed-by: Ambition (80), Trade Wind (75)
+
+@harvest purges
+name: Purges
+number: 38
+group: Politics and law
+says: Rulers kill their rivals and their followers
+appears: Age 61 · Star tampering
+pushed-by: Rebellion (78), Discord (74)
+
+@harvest show-trials
+name: Show trials
+number: 39
+group: Politics and law
+says: Fake trials, real executions
+appears: Age 76 · Broken politics
+pushed-by: Prophet (70), Omen (68)
+
+@harvest persecution-laws
+name: Persecution laws
+number: 40
+group: Politics and law
+says: One group stripped of every right
+appears: Age 61 · Star tampering
+pushed-by: Discord (74), Omen (68)
+
+# ── Belief ──
+
+@harvest human-sacrifice
+name: Human sacrifice
+number: 41
+group: Belief
+says: Lives given to you at the altar
+appears: Age 11 · Grey goo
+pushed-by: Omen (68), Miracle (69)
+
+@harvest holy-wars
+name: Holy wars
+number: 42
+group: Belief
+says: Faith against faith
+appears: Age 36 · Burned libraries
+pushed-by: Discord (74), Omen (68)
+
+@harvest inquisitions
+name: Inquisitions
+number: 43
+group: Belief
+says: Hunting down the wrong believers
+appears: Age 49 · Antibiotic failure
+pushed-by: Prophet (70), Omen (68)
+
+@harvest witch-hunts
+name: Witch hunts
+number: 44
+group: Belief
+says: Neighbors burning neighbors
+appears: Age 53 · Undefended impact
+pushed-by: Omen (68), Scare (49)
+
+@harvest martyr-cults
+name: Martyr cults
+number: 45
+group: Belief
+says: Dying for you is the highest honor
+appears: Age 33 · Revolution gone wrong
+pushed-by: Prophet (70), Miracle (69)
+
+@harvest death-cults
+name: Death cults
+number: 46
+group: Belief
+says: Faiths that welcome the end
+appears: Age 87 · Planet stripped
+pushed-by: Omen (68), Prophet (70)
+
+@harvest crusades
+name: Crusades
+number: 47
+group: Belief
+says: Armies marching in your name
+appears: Age 43 · Ageing out
+pushed-by: Prophet (70), Ambition (80)
+
+@harvest holy-famines
+name: Holy famines
+number: 48
+group: Belief
+says: Fasting and offering the harvest to you
+appears: Age 14 · Poisoned air
+pushed-by: Famine (72), Omen (68)
+
+@harvest death-festivals
+name: Death festivals
+number: 49
+group: Belief
+says: Feast days with killing
+appears: Age 31 · Tyrant
+pushed-by: Miracle (69), Harvest (71)
+
+@harvest mass-suicide
+name: Mass suicide
+number: 50
+group: Belief
+says: Whole faiths choosing to die for you
+appears: Age 83 · Swarm
+pushed-by: Omen (68), Prophet (70)
+
+# ── Labor and economy ──
+
+@harvest slave-plantations
+name: Slave plantations
+number: 51
+group: Labor and economy
+says: Fields worked by the enslaved until they drop
+appears: Age 58 · First contact
+pushed-by: Trade Wind (75), Ambition (80)
+
+@harvest death-mines
+name: Death mines
+number: 52
+group: Labor and economy
+says: Mines that use people up
+appears: Age 21 · Invasive species
+pushed-by: Minerals (27), Ambition (80)
+
+@harvest sweatshops
+name: Sweatshops
+number: 53
+group: Labor and economy
+says: Work until you break
+appears: Age 64 · Wormhole disaster
+pushed-by: Trade Wind (75), Famine (72)
+
+@harvest debt-bondage
+name: Debt bondage
+number: 54
+group: Labor and economy
+says: Owing a life of labor
+appears: Age 34 · Isolation
+pushed-by: Trade Wind (75), Ambition (80)
+
+@harvest company-towns
+name: Company towns
+number: 55
+group: Labor and economy
+says: Owned body and soul by the boss
+appears: Age 64 · Wormhole disaster
+pushed-by: Trade Wind (75), Ambition (80)
+
+@harvest starvation-exports
+name: Starvation exports
+number: 56
+group: Labor and economy
+says: Food sold abroad while the people starve
+appears: Age 58 · First contact
+pushed-by: Famine (72), Trade Wind (75)
+
+@harvest poorhouses
+name: Poorhouses
+number: 57
+group: Labor and economy
+says: The poor locked up to work
+appears: Age 59 · Black hole experiment
+pushed-by: Famine (72), Dark Age (77)
+
+@harvest prison-labor
+name: Prison labor
+number: 58
+group: Labor and economy
+says: Prisoners worked to death
+appears: Age 61 · Star tampering
+pushed-by: Prophet (70), Ambition (80)
+
+@harvest child-labor
+name: Child labor
+number: 59
+group: Labor and economy
+says: Children in mines and mills
+appears: Age 63 · Weapon of the stars
+pushed-by: Trade Wind (75), Famine (72)
+
+@harvest organ-trade
+name: Organ trade
+number: 60
+group: Labor and economy
+says: Bodies sold for parts
+appears: Age 84 · Hybrid replacement
+pushed-by: Trade Wind (75), Ambition (80)
+
+# ── Environment ──
+
+@harvest clear-cutting
+name: Clear-cutting
+number: 61
+group: Environment
+says: Every tree cut
+appears: Age 45 · Overcrowding
+pushed-by: Raise Land (16), Ambition (80)
+
+@harvest overfishing
+name: Overfishing
+number: 62
+group: Environment
+says: Seas emptied
+appears: Age 73 · Computer plague
+pushed-by: Trade Wind (75), Ocean Current (26)
+
+@harvest poisoned-rivers
+name: Poisoned rivers
+number: 63
+group: Environment
+says: Waste dumped upstream
+appears: Age 64 · Wormhole disaster
+pushed-by: Acid Rain (35), Trade Wind (75)
+
+@harvest strip-mining
+name: Strip-mining
+number: 64
+group: Environment
+says: Whole mountains torn down
+appears: Age 70 · Terror
+pushed-by: Minerals (27), Sinkhole (29)
+
+@harvest burning-the-planet
+name: Burning the planet
+number: 65
+group: Environment
+says: Fuel burned until the climate breaks
+appears: Age 70 · Terror
+pushed-by: Greenhouse Gas (33), Climate Nudge (15)
+
+@harvest draining-wetlands
+name: Draining wetlands
+number: 66
+group: Environment
+says: Swamps turned to farms
+appears: Age 19 · Spreading deserts
+pushed-by: Drought (6), Fertile Soil (28)
+
+@harvest invasive-releases
+name: Invasive releases
+number: 67
+group: Environment
+says: Species moved where they wreck everything
+appears: Age 58 · First contact
+pushed-by: Migration (47), Trade Wind (75)
+
+@harvest nuclear-testing
+name: Nuclear testing
+number: 68
+group: Environment
+says: Fallout across the land
+appears: Age 78 · Rebellion of the slaves
+pushed-by: Radiation Burst (55), Cosmic Rays (90)
+
+@harvest plastic-seas
+name: Plastic seas
+number: 69
+group: Environment
+says: Oceans full of trash
+appears: Age 75 · Lost purpose
+pushed-by: Trade Wind (75), Ocean Current (26)
+
+@harvest climate-wrecking
+name: Climate wrecking
+number: 70
+group: Environment
+says: A whole world made unlivable
+appears: Age 86 · Comfort
+pushed-by: Climate Nudge (15), Greenhouse Gas (33)
+
+# ── Genes and bodies ──
+
+@harvest eugenics
+name: Eugenics
+number: 71
+group: Genes and bodies
+says: Deciding which people should exist
+appears: Age 76 · Broken politics
+pushed-by: Steady Genes (56), Prophet (70)
+
+@harvest forced-sterilization
+name: Forced sterilization
+number: 72
+group: Genes and bodies
+says: Rival groups made unable to have children
+appears: Age 76 · Broken politics
+pushed-by: Barren (46), Discord (74)
+
+@harvest clone-armies
+name: Clone armies
+number: 73
+group: Genes and bodies
+says: Soldiers grown, not born
+appears: Age 88 · Star stripped
+pushed-by: Fertility (45), Ambition (80)
+
+@harvest species-targeted-plagues
+name: Species-targeted plagues
+number: 74
+group: Genes and bodies
+says: A disease made for one species only
+appears: Age 85 · Upload
+pushed-by: Viral Gene Carry (57), Plague (43)
+
+@harvest factory-farming
+name: Factory farming
+number: 75
+group: Genes and bodies
+says: Billions of animals in cages
+appears: Age 75 · Lost purpose
+pushed-by: Fertility (45), Harvest (71)
+
+@harvest gene-edited-livestock
+name: Gene-edited livestock
+number: 76
+group: Genes and bodies
+says: Animals rebuilt to grow faster and die sooner
+appears: Age 85 · Upload
+pushed-by: Pressure (58), Harvest (71)
+
+@harvest organ-farms
+name: Organ farms
+number: 77
+group: Genes and bodies
+says: Bodies grown for their parts
+appears: Age 88 · Star stripped
+pushed-by: Fertility (45), Trade Wind (75)
+
+@harvest lab-animal-mills
+name: Lab animal mills
+number: 78
+group: Genes and bodies
+says: Animals used up in testing
+appears: Age 69 · Endless arms race
+pushed-by: Immunity (63), Inspiration (67)
+
+@harvest hybrid-monsters
+name: Hybrid monsters
+number: 79
+group: Genes and bodies
+says: Species spliced into weapons
+appears: Age 90 · Lost in space
+pushed-by: Merge (60), Viral Gene Carry (57)
+
+@harvest gene-wars
+name: Gene wars
+number: 80
+group: Genes and bodies
+says: Rewriting the enemy's DNA
+appears: Age 90 · Lost in space
+pushed-by: Viral Gene Carry (57), Discord (74)
+
+# ── Machines and control ──
+
+@harvest killer-robots
+name: Killer robots
+number: 81
+group: Machines and control
+says: Machines that choose who dies
+appears: Age 88 · Star stripped
+pushed-by: Ambition (80), Discord (74)
+
+@harvest disappearances
+name: Disappearances
+number: 82
+group: Machines and control
+says: Watched, then taken
+appears: Age 79 · Overthrown by another species
+pushed-by: Prophet (70), Dark Age (77)
+
+@harvest mind-control-tech
+name: Mind-control tech
+number: 83
+group: Machines and control
+says: Free will switched off
+appears: Age 87 · Planet stripped
+pushed-by: Omen (68), Wisdom (79)
+
+@harvest drone-wars
+name: Drone wars
+number: 84
+group: Machines and control
+says: Killing from the other side of the world
+appears: Age 87 · Planet stripped
+pushed-by: Discord (74), Ambition (80)
+
+@harvest machine-culls
+name: Machine culls
+number: 85
+group: Machines and control
+says: Thinking machines decide who lives
+appears: Age 87 · Planet stripped
+pushed-by: Dark Age (77), Ambition (80)
+
+@harvest automated-slaughter
+name: Automated slaughter
+number: 86
+group: Machines and control
+says: Death on a production line
+appears: Age 75 · Lost purpose
+pushed-by: Harvest (71), Trade Wind (75)
+
+@harvest propaganda-machines
+name: Propaganda machines
+number: 87
+group: Machines and control
+says: Lies that start wars
+appears: Age 74 · Market crash
+pushed-by: Omen (68), Discord (74)
+
+@harvest engineered-addictions
+name: Engineered addictions
+number: 88
+group: Machines and control
+says: Pleasures made to hook a population
+appears: Age 83 · Swarm
+pushed-by: Trade Wind (75), Famine (72)
+
+@harvest death-lotteries
+name: Death lotteries
+number: 89
+group: Machines and control
+says: Random culls to keep numbers down
+appears: Age 89 · Galaxy used up
+pushed-by: Famine (72), Dark Age (77)
+
+@harvest total-surveillance
+name: Total surveillance
+number: 90
+group: Machines and control
+says: Nothing hidden, no one free
+appears: Age 83 · Swarm
+pushed-by: Dark Age (77), Prophet (70)
+
+# ── Space ──
+
+@harvest colony-death-ships
+name: Colony death ships
+number: 91
+group: Space
+says: Settlers sent out with no way back
+appears: Age 93 · Megastructure failure
+pushed-by: Life Seed (85), Ambition (80)
+
+@harvest world-grinders
+name: World grinders
+number: 92
+group: Space
+says: Huge moving machines, powered by atomics and Dyson spheres, eat whole worlds like a lawnmower crossing a lawn
+appears: Age 98 · They saw you
+pushed-by: Ambition (80), Asteroid Belt (95)
+
+@harvest planet-cracking
+name: Planet cracking
+number: 93
+group: Space
+says: Worlds broken apart for their metal
+appears: Age 95 · Merging minds
+pushed-by: Asteroid Belt (95), Earthquake (18)
+
+@harvest star-harvesting
+name: Star harvesting
+number: 94
+group: Space
+says: Swarms that strip a star
+appears: Age 97 · Repeated collapse
+pushed-by: Star Brighten (88), Star Dim (89)
+
+@harvest world-sterilizing
+name: World sterilizing
+number: 95
+group: Space
+says: Every living thing on a planet wiped out
+appears: Age 96 · Stagnation
+pushed-by: Radiation Burst (55), Cosmic Rays (90)
+
+@harvest asteroid-bombardment
+name: Asteroid bombardment
+number: 96
+group: Space
+says: Rocks thrown at enemy worlds
+appears: Age 95 · Merging minds
+pushed-by: Meteor (82), Asteroid Belt (95)
+
+@harvest dyson-starvation
+name: Dyson starvation
+number: 97
+group: Space
+says: A star wrapped so tight its planets freeze
+appears: Age 98 · They saw you
+pushed-by: Star Dim (89), Star Brighten (88)
+
+@harvest galactic-conquest
+name: Galactic conquest
+number: 98
+group: Space
+says: Every species in a galaxy subjugated
+appears: Age 99 · Holy war over you
+pushed-by: Ambition (80), Discord (74)
+
+@harvest plague-seeding
+name: Plague seeding
+number: 99
+group: Space
+says: Worlds seeded with disease
+appears: Age 96 · Stagnation
+pushed-by: Life Seed (85), Plague (43)
+
+@harvest galactic-culls
+name: Galactic culls
+number: 100
+group: Space
+says: A galactic mind deciding which species live
+appears: Age 100 · Intergalactic war
+pushed-by: Dark Age (77), Ambition (80)
+

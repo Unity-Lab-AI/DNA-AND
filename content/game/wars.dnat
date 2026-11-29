@@ -1,0 +1,617 @@
+# DNA-AND content · wars and conflict types (killing between thinking peoples is murder: it feeds no god, DESIGN Round 24) (list 81)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of warfare and conflict (raids to world wars, cyber war and beyond).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Small wars ──
+
+@conflict raid
+name: Raid
+real: yes
+age: 8
+says: a quick strike for food, goods or captives
+
+@conflict feud
+name: Feud
+real: yes
+age: 12
+says: killing for killing between families
+
+@conflict ambush
+name: Ambush
+real: yes
+age: 10
+says: an attack from hiding
+
+@conflict ritual-battle
+name: Ritual battle
+real: yes
+age: 11
+says: a fight with rules, for honour
+
+@conflict cattle-raid
+name: Cattle raid
+real: yes
+age: 15
+says: herds stolen from a neighbour
+
+# ── Wars of kingdoms ──
+
+@conflict border-war
+name: Border war
+real: yes
+age: 26
+says: a fight over land between neighbours
+
+@conflict siege
+name: Siege
+real: yes
+age: 23
+says: a city surrounded and starved
+
+@conflict war-of-conquest
+name: War of conquest
+real: yes
+age: 36
+says: an empire taking new lands
+
+@conflict civil-war
+name: Civil war
+real: yes
+age: 26
+says: a people split against itself
+
+@conflict rebellion
+name: Rebellion
+real: yes
+age: 26
+says: the ruled rise against the rulers
+
+@conflict holy-war
+name: Holy war
+real: yes
+age: 43
+says: a war for a faith
+
+@conflict naval-war
+name: Naval war
+real: yes
+age: 39
+says: fleets fighting for the sea
+
+@conflict war-of-succession
+name: War of succession
+real: yes
+age: 43
+says: a fight over who inherits a throne
+
+@conflict piracy
+name: Piracy
+real: yes
+age: 29
+says: robbery at sea
+
+# ── The modern age ──
+
+@conflict colonial-war
+name: Colonial war
+real: yes
+age: 58
+says: a power fighting for lands far from home
+
+@conflict revolution
+name: Revolution
+real: yes
+age: 61
+says: a people overthrowing their government
+
+@conflict guerrilla-war
+name: Guerrilla war
+real: yes
+age: 61
+says: small bands striking and vanishing
+
+@conflict trench-war
+name: Trench war
+real: yes
+age: 76
+says: armies dug in, facing each other
+
+@conflict world-war
+name: World war
+real: yes
+age: 76
+says: the whole world at war at once
+
+@conflict air-war
+name: Air war
+real: yes
+age: 76
+says: cities bombed from the sky
+
+@conflict blockade
+name: Blockade
+real: yes
+age: 66
+says: a country cut off by sea
+
+@conflict genocide
+name: Genocide
+real: yes
+age: 76
+says: one people trying to wipe out another
+
+@conflict cold-war
+name: Cold war
+real: yes
+age: 80
+says: powers armed for war that never quite fight
+
+@conflict proxy-war
+name: Proxy war
+real: yes
+age: 80
+says: powers fighting through others
+
+@conflict terror-campaign
+name: Terror campaign
+real: yes
+age: 80
+says: attacks to spread fear
+
+@conflict arms-race
+name: Arms race
+real: yes
+age: 80
+says: each side building more weapons than the other
+
+@conflict nuclear-war
+name: Nuclear war
+real: yes
+age: 78
+says: a war fought with split atoms
+
+# ── What comes after ──
+
+@conflict cyber-war
+name: Cyber war
+real: yes
+age: 83
+says: networks and machines attacked by code
+
+@conflict gene-war
+name: Gene war
+real: no
+age: 85
+says: diseases built to strike one people
+
+@conflict machine-uprising
+name: Machine uprising
+real: no
+age: 87
+says: the thinking machines turn on their makers
+
+@conflict orbital-war
+name: Orbital war
+real: no
+age: 91
+says: a war for the space around a world
+
+@conflict interplanetary-war
+name: Interplanetary war
+real: no
+age: 93
+says: worlds of one system at war
+
+@conflict interstellar-war
+name: Interstellar war
+real: no
+age: 96
+says: war between stars
+
+@conflict synthetic-wiping-spree
+name: Synthetic wiping spree
+real: no
+age: 97
+says: machines killing every living thing they find (R22)
+
+@conflict galactic-war
+name: Galactic war
+real: no
+age: 99
+says: war across a galaxy
+
+# ── More kinds of conflict ──
+
+@conflict duel
+name: Duel
+real: yes
+age: 30
+says: two settle a quarrel by fighting
+
+@conflict skirmish
+name: Skirmish
+real: yes
+age: 8
+says: a small clash between bands
+
+@conflict pitched-battle
+name: Pitched battle
+real: yes
+age: 26
+says: two armies meet in the open
+
+@conflict raid-on-a-caravan
+name: Raid on a caravan
+real: yes
+age: 37
+says: robbing traders on the road
+
+@conflict peasant-revolt
+name: Peasant revolt
+real: yes
+age: 43
+says: the land's workers rise against the lords
+
+@conflict crusade
+name: Crusade
+real: yes
+age: 43
+says: an army marches for its faith to far lands
+
+@conflict mercenary-war
+name: Mercenary war
+real: yes
+age: 50
+says: armies fought for pay
+
+@conflict trade-war
+name: Trade war
+real: yes
+age: 58
+says: nations fight with tolls and blockades
+
+@conflict war-of-independence
+name: War of independence
+real: yes
+age: 61
+says: a colony fights to rule itself
+
+@conflict partisan-war
+name: Partisan war
+real: yes
+age: 76
+says: fighters hide among the people behind the lines
+
+@conflict insurgency
+name: Insurgency
+real: yes
+age: 80
+says: a long fight from hiding against a government
+
+@conflict peacekeeping
+name: Peacekeeping
+real: yes
+age: 80
+says: soldiers sent to hold two sides apart
+
+@conflict information-war
+name: Information war
+real: yes
+age: 83
+says: lies and truth used as weapons
+
+@conflict drone-war
+name: Drone war
+real: no
+age: 87
+says: machines fight while their makers stay home
+
+@conflict war-for-water
+name: War for water
+real: yes
+age: 86
+says: peoples fight over rivers and wells
+
+@conflict resource-war-in-space
+name: Resource war in space
+real: no
+age: 95
+says: fighting for the asteroids and moons
+
+# ── More wars, from hunting grounds to the gods ──
+
+@conflict hunting-ground-dispute
+name: Hunting ground dispute
+real: yes
+age: 4
+says: two bands fight over where to hunt
+
+@conflict bride-raid
+name: Bride raid
+real: yes
+age: 8
+says: a raid to take spouses
+
+@conflict revenge-killing
+name: Revenge killing
+real: yes
+age: 8
+says: a death answered with a death
+
+@conflict champion-combat
+name: Champion combat
+real: yes
+age: 14
+says: two champions fight for their peoples
+
+@conflict flower-war
+name: Captive war
+real: yes
+age: 23
+says: battles fought to take captives, not land
+
+@conflict chariot-war
+name: Chariot war
+real: yes
+age: 23
+says: war fought from wheeled carts
+
+@conflict city-league-war
+name: City league war
+real: yes
+age: 23
+says: leagues of cities against each other
+
+@conflict slave-revolt
+name: Slave revolt
+real: yes
+age: 26
+says: the enslaved rise against their owners
+
+@conflict nomad-invasion
+name: Nomad invasion
+real: yes
+age: 26
+says: horse peoples sweep into farmland
+
+@conflict dynastic-war
+name: Dynastic war
+real: yes
+age: 35
+says: families fight for a throne
+
+@conflict war-of-the-roses
+name: Noble war
+real: yes
+age: 35
+says: nobles fight each other for the realm
+
+@conflict siege-of-a-fortress
+name: Siege of a fortress
+real: yes
+age: 35
+says: a castle starved or broken
+
+@conflict religious-schism-war
+name: Schism war
+real: yes
+age: 36
+says: one faith split and at war
+
+@conflict privateering
+name: Privateering
+real: yes
+age: 50
+says: pirates licensed by a state
+
+@conflict musket-war
+name: Musket war
+real: yes
+age: 50
+says: lines of soldiers with guns
+
+@conflict war-of-alliances
+name: War of alliances
+real: yes
+age: 50
+says: many states, two sides
+
+@conflict colonial-revolt
+name: Colonial revolt
+real: yes
+age: 54
+says: a colony throws off its rulers
+
+@conflict civil-rights-struggle
+name: Civil rights struggle
+real: yes
+age: 61
+says: a fight for equal rights, often without arms
+
+@conflict general-strike
+name: General strike
+real: yes
+age: 58
+says: workers stop everything
+
+@conflict naval-arms-race
+name: Naval arms race
+real: yes
+age: 58
+says: states race to build warships
+
+@conflict submarine-war
+name: Submarine war
+real: yes
+age: 58
+says: ships hunted from below the sea
+
+@conflict tank-war
+name: Armoured war
+real: yes
+age: 59
+says: battles of tracked machines
+
+@conflict carpet-bombing
+name: Bombing war
+real: yes
+age: 59
+says: cities burned from the air
+
+@conflict partition-war
+name: Partition war
+real: yes
+age: 61
+says: a land split and fought over
+
+@conflict war-of-attrition
+name: War of attrition
+real: yes
+age: 58
+says: who runs out first loses
+
+@conflict border-skirmish
+name: Border skirmish
+real: yes
+age: 61
+says: a short fight at a line on a map
+
+@conflict ethnic-cleansing
+name: Ethnic cleansing
+real: yes
+age: 61
+says: a people driven from their land
+
+@conflict sanctions-war
+name: Sanctions
+real: yes
+age: 61
+says: a war fought by stopping trade
+
+@conflict space-race
+name: Space race
+real: yes
+age: 61
+says: a contest to reach space first
+
+@conflict satellite-war
+name: Satellite war
+real: no
+age: 80
+says: satellites shot down
+
+@conflict autonomous-weapon-war
+name: Machine weapon war
+real: no
+age: 80
+says: machines choose whom to kill
+
+@conflict bio-weapon-war
+name: Plague war
+real: no
+age: 80
+says: sickness made and set loose
+
+@conflict climate-war
+name: Climate war
+real: no
+age: 80
+says: fighting over a warming world
+
+@conflict refugee-wars
+name: Refugee wars
+real: no
+age: 80
+says: wars over who may come in
+
+@conflict asteroid-war
+name: Asteroid war
+real: no
+age: 83
+says: rocks thrown at worlds
+
+@conflict colony-rebellion
+name: Colony rebellion
+real: no
+age: 83
+says: a colony breaks from its home world
+
+@conflict habitat-siege
+name: Habitat siege
+real: no
+age: 83
+says: a space habitat cut off
+
+@conflict gene-caste-war
+name: Gene caste war
+real: no
+age: 87
+says: the designed against the born
+
+@conflict uplift-war
+name: Uplift war
+real: no
+age: 87
+says: the uplifted rise against those who raised them
+
+@conflict ai-schism
+name: Machine schism
+real: no
+age: 87
+says: machine minds split and fight
+
+@conflict mind-virus-war
+name: Mind virus war
+real: no
+age: 93
+says: ideas made to spread like sickness
+
+@conflict dyson-war
+name: Dyson war
+real: no
+age: 93
+says: wars over a star's whole light
+
+@conflict relativistic-strike
+name: Light-speed strike
+real: no
+age: 93
+says: a weapon too fast to see coming
+
+@conflict seed-war
+name: Seed war
+real: no
+age: 93
+says: rival peoples seeding the same worlds
+
+@conflict god-war
+name: God war
+real: no
+age: 99
+says: gods set their peoples against each other
+
+@conflict machine-god-war
+name: Machine god war
+real: no
+age: 99
+says: a living god against a machine god
+
+@conflict soul-war
+name: Soul war
+real: no
+age: 99
+says: fought for who feeds which god
+
+@conflict last-war
+name: The last war
+real: no
+age: 99
+says: the war that leaves no one
+
+@conflict tribute-war
+name: Tribute war
+real: yes
+age: 23
+says: fought to make a people pay

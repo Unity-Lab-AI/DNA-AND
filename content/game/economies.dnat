@@ -1,0 +1,615 @@
+# DNA-AND content · economies and trade (beside the 20 in society.dnat) (list 80)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: economic history (gift and barter to markets, money, banking, industry and global trade).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Before money ──
+
+@economy sharing
+name: Sharing
+real: yes
+age: 4
+says: the band shares what it finds
+
+@economy gift-exchange
+name: Gift exchange
+real: yes
+age: 12
+says: gifts given and returned bind people
+
+@economy redistribution
+name: Redistribution
+real: yes
+age: 20
+says: the chief gathers and hands out
+
+# ── Money and markets ──
+
+@economy commodity-money
+name: Commodity money
+real: yes
+age: 23
+says: grain, shells or cattle as money
+
+@economy weighed-metal
+name: Weighed metal
+real: yes
+age: 25
+says: silver and copper by weight
+
+@economy coinage
+name: Coinage
+real: yes
+age: 34
+says: money stamped by the state
+
+@economy markets
+name: Markets
+real: yes
+age: 34
+says: an open place where prices are set
+
+@economy trade-routes
+name: Trade routes
+real: yes
+age: 37
+says: roads and seas that carry goods between peoples
+
+@economy caravans
+name: Caravans
+real: yes
+age: 37
+says: goods carried across deserts
+
+@economy merchant-guilds
+name: Merchant guilds
+real: yes
+age: 50
+says: traders banded together
+
+@economy credit
+name: Credit
+real: yes
+age: 50
+says: a promise to pay later
+
+@economy paper-money
+name: Paper money
+real: yes
+age: 50
+says: notes that stand for coin
+
+@economy banking
+name: Banking
+real: yes
+age: 59
+says: money kept, lent and moved
+
+@economy joint-stock-company
+name: Joint-stock company
+real: yes
+age: 58
+says: many owners share one venture
+
+@economy stock-exchange
+name: Stock exchange
+real: yes
+age: 59
+says: shares bought and sold
+
+# ── Industry and after ──
+
+@economy free-trade
+name: Free trade
+real: yes
+age: 64
+says: goods cross borders without tolls
+
+@economy central-bank
+name: Central bank
+real: yes
+age: 61
+says: one bank for a nation's money
+
+@economy global-trade
+name: Global trade
+real: yes
+age: 81
+says: goods made and sold across the whole world
+
+@economy digital-money
+name: Digital money
+real: yes
+age: 83
+says: money as numbers on the network
+
+@economy interplanetary-trade
+name: Interplanetary trade
+real: no
+age: 93
+says: goods carried between worlds
+
+@economy star-power-economy
+name: Star-power economy
+real: no
+age: 98
+says: an economy run on a Dyson sphere's energy
+
+# ── More economies ──
+
+@economy hunting-shares
+name: Hunting shares
+real: yes
+age: 8
+says: the kill divided by custom
+
+@economy bride-wealth
+name: Bride wealth
+real: yes
+age: 16
+says: goods paid between families at a marriage
+
+@economy temple-economy
+name: Temple economy
+real: yes
+age: 23
+says: the temple stores, lends and hands out
+
+@economy slave-labour
+name: Slave labour
+real: yes
+age: 26
+says: work forced from the owned
+
+@economy serfdom
+name: Serfdom
+real: yes
+age: 43
+says: farmers bound to the lord's land
+
+@economy fairs
+name: Fairs
+real: yes
+age: 43
+says: great markets held each year
+
+@economy usury-laws
+name: Usury laws
+real: yes
+age: 43
+says: rules against lending for interest
+
+@economy bills-of-exchange
+name: Bills of exchange
+real: yes
+age: 50
+says: a paper promise that moves money between cities
+
+@economy insurance
+name: Insurance
+real: yes
+age: 59
+says: risk shared for a fee
+
+@economy monopoly
+name: Monopoly
+real: yes
+age: 58
+says: one seller for a whole market
+
+@economy labour-unions
+name: Labour unions
+real: yes
+age: 64
+says: workers joined to bargain
+
+@economy welfare-state
+name: Welfare state
+real: yes
+age: 76
+says: the state cares for the old, sick and poor
+
+@economy consumer-economy
+name: Consumer economy
+real: yes
+age: 79
+says: buying as the engine of the economy
+
+@economy gig-economy
+name: Gig economy
+real: yes
+age: 83
+says: work by the task
+
+@economy sharing-economy
+name: Sharing economy
+real: yes
+age: 83
+says: things lent and shared over the network
+
+@economy machine-labour
+name: Machine labour
+real: no
+age: 88
+says: machines do most of the work
+
+@economy universal-income
+name: Universal income
+real: no
+age: 88
+says: money for every person, working or not
+
+# ── More economies, from foraging to the stars ──
+
+@economy foraging-economy
+name: Foraging economy
+real: yes
+age: 3
+says: each takes what the land gives that day
+
+@economy food-storage
+name: Food storage
+real: yes
+age: 8
+says: grain kept for the lean months
+
+@economy barter
+name: Barter
+real: yes
+age: 8
+says: goods swapped for goods
+
+@economy potlatch
+name: Feasting gifts
+real: yes
+age: 10
+says: status won by giving most away
+
+@economy pastoral-wealth
+name: Herd wealth
+real: yes
+age: 12
+says: wealth counted in animals
+
+@economy farming-surplus
+name: Farming surplus
+real: yes
+age: 14
+says: more food than the farmers eat
+
+@economy granary-state
+name: Granary state
+real: yes
+age: 23
+says: the rulers keep the grain and hand it out
+
+@economy tribute
+name: Tribute
+real: yes
+age: 23
+says: the weak pay the strong
+
+@economy taxation
+name: Taxation
+real: yes
+age: 23
+says: a share of every harvest to the rulers
+
+@economy corvee-labour
+name: Labour duty
+real: yes
+age: 23
+says: work owed to the state each year
+
+@economy shell-money
+name: Shell money
+real: yes
+age: 16
+says: rare shells passed as payment
+
+@economy cattle-money
+name: Cattle money
+real: yes
+age: 16
+says: payment in animals
+
+@economy salt-trade
+name: Salt trade
+real: yes
+age: 23
+says: salt bought and sold across lands
+
+@economy spice-trade
+name: Spice trade
+real: yes
+age: 36
+says: spices carried across the world
+
+@economy silk-trade
+name: Silk trade
+real: yes
+age: 36
+says: cloth carried along long roads
+
+@economy sea-trade
+name: Sea trade
+real: yes
+age: 35
+says: ships carry goods between ports
+
+@economy moneylending
+name: Moneylending
+real: yes
+age: 35
+says: loans with interest
+
+@economy coin-debasement
+name: Coin debasement
+real: yes
+age: 36
+says: less metal in each coin
+
+@economy state-monopoly
+name: State monopoly
+real: yes
+age: 50
+says: the rulers alone may sell a thing
+
+@economy mercantilism
+name: Mercantilism
+real: yes
+age: 50
+says: sell abroad, buy little, hoard gold
+
+@economy plantation-economy
+name: Plantation economy
+real: yes
+age: 50
+says: great farms of one crop for trade
+
+@economy cottage-industry
+name: Cottage industry
+real: yes
+age: 50
+says: goods made at home for merchants
+
+@economy factory-system
+name: Factory system
+real: yes
+age: 54
+says: many workers, one roof, machines
+
+@economy railway-economy
+name: Railway economy
+real: yes
+age: 54
+says: goods moved by rail across a land
+
+@economy industrial-capitalism
+name: Industrial capitalism
+real: yes
+age: 54
+says: owners of factories own the wealth
+
+@economy company-towns
+name: Company towns
+real: yes
+age: 58
+says: a company owns the town and its shops
+
+@economy cooperatives
+name: Cooperatives
+real: yes
+age: 58
+says: the workers own their work
+
+@economy planned-economy
+name: Planned economy
+real: yes
+age: 61
+says: the state decides what is made
+
+@economy mixed-economy
+name: Mixed economy
+real: yes
+age: 61
+says: markets and state together
+
+@economy war-economy
+name: War economy
+real: yes
+age: 59
+says: everything turned to the war
+
+@economy mass-production
+name: Mass production
+real: yes
+age: 59
+says: the same thing made by the millions
+
+@economy oil-economy
+name: Oil economy
+real: yes
+age: 59
+says: wealth from oil
+
+@economy service-economy
+name: Service economy
+real: yes
+age: 61
+says: most work is serving, not making
+
+@economy knowledge-economy
+name: Knowledge economy
+real: yes
+age: 76
+says: wealth from what is known
+
+@economy attention-economy
+name: Attention economy
+real: yes
+age: 76
+says: wealth from being looked at
+
+@economy data-economy
+name: Data economy
+real: yes
+age: 76
+says: wealth from records of people
+
+@economy subscription-economy
+name: Subscription economy
+real: yes
+age: 76
+says: everything rented, nothing owned
+
+@economy microfinance
+name: Small loans
+real: yes
+age: 76
+says: tiny loans to the poorest
+
+@economy carbon-markets
+name: Carbon markets
+real: yes
+age: 76
+says: paying for what the air takes
+
+@economy circular-economy
+name: Circular economy
+real: yes
+age: 80
+says: nothing thrown away, all made again
+
+@economy automated-factories
+name: Automated factories
+real: no
+age: 80
+says: factories with no workers
+
+@economy robot-labour-tax
+name: Robot labour tax
+real: no
+age: 83
+says: machines taxed in place of workers
+
+@economy asteroid-mining-economy
+name: Asteroid mining economy
+real: no
+age: 83
+says: wealth dug from the small bodies
+
+@economy orbital-manufacturing
+name: Orbital manufacturing
+real: no
+age: 83
+says: things made in weightless factories
+
+@economy energy-credit
+name: Energy credit
+real: no
+age: 83
+says: money counted in energy
+
+@economy fusion-abundance
+name: Fusion abundance
+real: no
+age: 87
+says: power so cheap it is nearly free
+
+@economy matter-printing
+name: Matter printing
+real: no
+age: 87
+says: anything printed from plain matter
+
+@economy post-scarcity
+name: Post-scarcity
+real: no
+age: 87
+says: enough of everything for all
+
+@economy reputation-economy
+name: Reputation economy
+real: no
+age: 87
+says: standing is the only money
+
+@economy time-banking
+name: Time banking
+real: no
+age: 80
+says: hours of work as money
+
+@economy colony-charter-economy
+name: Colony charter economy
+real: no
+age: 83
+says: a colony pays back those who sent it
+
+@economy terraforming-bonds
+name: Terraforming bonds
+real: no
+age: 87
+says: shares in a world still being made
+
+@economy dyson-economy
+name: Dyson economy
+real: no
+age: 93
+says: a star's whole light as wealth
+
+@economy interstellar-credit
+name: Interstellar credit
+real: no
+age: 93
+says: debts that take years of light to settle
+
+@economy gene-trade
+name: Gene trade
+real: no
+age: 87
+says: designs for living things bought and sold
+
+@economy mind-upload-markets
+name: Mind upload markets
+real: no
+age: 93
+says: copies of minds bought and sold
+
+@economy machine-mind-economy
+name: Machine mind economy
+real: no
+age: 93
+says: machines trading with machines
+
+@economy soul-economy
+name: Soul economy
+real: no
+age: 99
+says: what a god holds, counted and traded
+
+@economy galactic-commons
+name: Galactic commons
+real: no
+age: 99
+says: the wealth of a galaxy shared
+
+@economy ark-rationing
+name: Ark rationing
+real: no
+age: 87
+says: every gram counted on a long voyage
+
+@economy salvage-economy
+name: Salvage economy
+real: no
+age: 93
+says: wealth from the wrecks of the fallen
+
+@economy guild-credit
+name: Guild credit
+real: yes
+age: 36
+says: merchants lend to each other on their guild's word

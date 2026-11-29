@@ -1,0 +1,551 @@
+# DNA-AND content · buildings (list 67)
+# Real seeds: buildings of human history in the order they came, each tied to the age that brings it
+# (content/game/ages.dnat, by number). researched: the history of architecture (prehistoric shelters, the Neolithic,
+# Mesopotamia and Egypt, the classical and medieval worlds, industry and the modern city).
+# Buildings are generated live in the builder species' own image (LAW 14); the rest of the 100 are invented per species.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Stone and wood ──
+
+@building windbreak
+name: Windbreak
+real: yes
+age: 4
+says: a wall of branches or hide against the wind round a hearth
+
+@building cave-dwelling
+name: Cave dwelling
+real: yes
+age: 4
+says: a rock shelter made home, its mouth closed by hides
+
+@building hut
+name: Hut
+real: yes
+age: 7
+says: a frame of poles covered in hide, bark or grass
+
+@building mammoth-bone-house
+name: Mammoth-bone house
+real: yes
+age: 7
+says: a dome of bones and tusks where trees are few
+
+@building pit-house
+name: Pit house
+real: yes
+age: 7
+says: a floor dug into the ground under a roof, warm in winter
+
+@building tent
+name: Tent
+real: yes
+age: 7
+says: a portable shelter for people who follow the herds
+
+# ── The first farmers ──
+
+@building mud-brick-house
+name: Mud-brick house
+real: yes
+age: 16
+says: sun-dried bricks laid in walls
+
+@building granary
+name: Granary
+real: yes
+age: 14
+says: a raised store that keeps grain dry and safe
+
+@building animal-pen
+name: Animal pen
+real: yes
+age: 15
+says: a fence that keeps the herd together at night
+
+@building longhouse
+name: Longhouse
+real: yes
+age: 16
+says: one long hall for a whole kin group
+
+@building stilt-house
+name: Stilt house
+real: yes
+age: 16
+says: a home raised over water or floods
+
+@building kiln
+name: Kiln
+real: yes
+age: 17
+says: an oven hot enough to fire pottery
+
+@building irrigation-canal
+name: Irrigation canal
+real: yes
+age: 19
+says: dug channels that carry river water to fields
+
+@building chief-s-hall
+name: Chief's hall
+real: yes
+age: 20
+says: a great house where the chief feasts and judges
+
+# ── Cities and kingdoms ──
+
+@building city-wall
+name: City wall
+real: yes
+age: 23
+says: a ring of stone or brick round a city
+
+@building temple
+name: Temple
+real: yes
+age: 23
+says: a house for a god, at the city's heart
+
+@building ziggurat
+name: Ziggurat
+real: yes
+age: 26
+says: a stepped mountain of brick with a shrine on top
+
+@building palace
+name: Palace
+real: yes
+age: 26
+says: the house of a king, his court and his stores
+
+@building observatory
+name: Observatory
+real: yes
+age: 28
+says: a place to watch and measure the sky
+
+@building harbour
+name: Harbour
+real: yes
+age: 29
+says: a sheltered place for ships to load
+
+@building pyramid
+name: Pyramid
+real: yes
+age: 31
+says: a tomb of stone that outlasts the kingdom
+
+@building standing-stones
+name: Standing stones
+real: yes
+age: 31
+says: a ring of great stones aligned to the sun
+
+@building mine
+name: Mine
+real: yes
+age: 32
+says: shafts dug for ore
+
+@building forge
+name: Forge
+real: yes
+age: 32
+says: a hearth and anvil for working iron
+
+# ── The classical world ──
+
+@building market
+name: Market
+real: yes
+age: 34
+says: an open square for trade
+
+@building theatre
+name: Theatre
+real: yes
+age: 35
+says: tiered seats for plays and speeches
+
+@building aqueduct
+name: Aqueduct
+real: yes
+age: 37
+says: a channel on arches that carries water to a city
+
+@building paved-road
+name: Paved road
+real: yes
+age: 37
+says: a stone road that carries armies and trade
+
+@building arena
+name: Arena
+real: yes
+age: 38
+says: a ring of seats round a fighting floor
+
+@building bath-house
+name: Bath house
+real: yes
+age: 38
+says: heated public baths
+
+@building fort
+name: Fort
+real: yes
+age: 39
+says: a walled camp for a standing army
+
+@building lighthouse
+name: Lighthouse
+real: yes
+age: 38
+says: a tower with a fire to guide ships
+
+@building library
+name: Library
+real: yes
+age: 41
+says: a building that keeps the written word
+
+# ── Middle ages and discovery ──
+
+@building castle
+name: Castle
+real: yes
+age: 44
+says: a lord's stronghold of stone walls and towers
+
+@building watermill
+name: Watermill
+real: yes
+age: 45
+says: a wheel turned by a river to grind grain
+
+@building windmill
+name: Windmill
+real: yes
+age: 45
+says: sails turned by the wind to grind and pump
+
+@building cathedral
+name: Cathedral
+real: yes
+age: 46
+says: a vast stone church reaching for the sky
+
+@building university
+name: University
+real: yes
+age: 46
+says: halls where scholars teach and argue
+
+@building guild-hall
+name: Guild hall
+real: yes
+age: 50
+says: the meeting house of a craft
+
+@building printing-house
+name: Printing house
+real: yes
+age: 52
+says: presses that make books by the hundred
+
+@building shipyard
+name: Shipyard
+real: yes
+age: 54
+says: slipways where ocean-going ships are built
+
+@building bank
+name: Bank
+real: yes
+age: 59
+says: a house that keeps and lends money
+
+# ── Industry ──
+
+@building factory
+name: Factory
+real: yes
+age: 64
+says: machines and workers under one roof
+
+@building railway-station
+name: Railway station
+real: yes
+age: 65
+says: the hub where trains meet the town
+
+@building steel-mill
+name: Steel mill
+real: yes
+age: 66
+says: furnaces that make steel by the ton
+
+@building power-station
+name: Power station
+real: yes
+age: 68
+says: a plant that makes electricity for a city
+
+@building oil-refinery
+name: Oil refinery
+real: yes
+age: 70
+says: towers that split crude oil into fuels
+
+@building skyscraper
+name: Skyscraper
+real: yes
+age: 72
+says: a steel-framed tower many storeys high
+
+@building hospital
+name: Hospital
+real: yes
+age: 69
+says: a building for the sick, built round germ theory
+
+# ── Modern and after ──
+
+@building airport
+name: Airport
+real: yes
+age: 73
+says: runways and halls for flight
+
+@building dam
+name: Dam
+real: yes
+age: 75
+says: a wall across a river for power and water
+
+@building nuclear-reactor
+name: Nuclear reactor
+real: yes
+age: 78
+says: a plant that makes power from split atoms
+
+@building launch-pad
+name: Launch pad
+real: yes
+age: 80
+says: a tower and pad that send rockets up
+
+@building data-centre
+name: Data centre
+real: yes
+age: 83
+says: halls of machines that hold the network
+
+@building gene-lab
+name: Gene lab
+real: yes
+age: 84
+says: a laboratory that reads and writes DNA
+
+@building fusion-plant
+name: Fusion plant
+real: no
+age: 89
+says: a plant that makes power from joined atoms
+
+@building robot-factory
+name: Robot factory
+real: yes
+age: 88
+says: a factory where machines build machines
+
+@building space-station
+name: Space station
+real: yes
+age: 91
+says: a home in orbit
+
+@building moon-base
+name: Moon base
+real: no
+age: 92
+says: a settlement under domes or underground on a moon
+
+@building space-elevator
+name: Space elevator
+real: no
+age: 93
+says: a cable from the ground to orbit
+
+@building terraforming-plant
+name: Terraforming plant
+real: no
+age: 94
+says: machines that change a world's air
+
+@building asteroid-mine
+name: Asteroid mine
+real: no
+age: 95
+says: a station that strips a rock for metal
+
+@building starship-dock
+name: Starship dock
+real: no
+age: 96
+says: a yard where ships to other stars are built
+
+@building dyson-swarm
+name: Dyson swarm
+real: no
+age: 97
+says: a cloud of collectors round a star
+
+@building dyson-sphere
+name: Dyson sphere
+real: no
+age: 98
+says: a shell round a star to catch all its light
+
+# ── More buildings ──
+
+@building smokehouse
+name: Smokehouse
+real: yes
+age: 16
+says: smoke that keeps meat and fish
+
+@building well
+name: Well
+real: yes
+age: 16
+says: a shaft dug down to water
+
+@building barn
+name: Barn
+real: yes
+age: 16
+says: a house for animals and hay
+
+@building shrine
+name: Shrine
+real: yes
+age: 11
+says: a small holy place
+
+@building burial-mound
+name: Burial mound
+real: yes
+age: 20
+says: earth heaped over the honoured dead
+
+@building watchtower
+name: Watchtower
+real: yes
+age: 26
+says: a tower to see the enemy coming
+
+@building granary-of-the-state
+name: Granary of the state
+real: yes
+age: 26
+says: the king's great store of grain
+
+@building canal-lock
+name: Canal lock
+real: yes
+age: 45
+says: gates that lift boats from one level to another
+
+@building inn
+name: Inn
+real: yes
+age: 37
+says: a house for travellers
+
+@building mosque-church-or-temple-of-a-faith
+name: Mosque, church or temple of a faith
+real: yes
+age: 43
+says: a house of worship of a great faith (as a kind)
+
+@building monastery
+name: Monastery
+real: yes
+age: 43
+says: a home for monks
+
+@building lighthouse-tower
+name: Lighthouse tower
+real: yes
+age: 54
+says: a tall tower of light on a dangerous coast
+
+@building fortress-star
+name: Fortress star
+real: yes
+age: 58
+says: a low, many-pointed fort against cannon
+
+@building opera-house
+name: Opera house
+real: yes
+age: 57
+says: a hall for opera
+
+@building museum
+name: Museum
+real: yes
+age: 60
+says: a house of treasures for all to see
+
+@building prison
+name: Prison
+real: yes
+age: 61
+says: a building to hold the convicted
+
+@building school
+name: School
+real: yes
+age: 61
+says: a house for teaching children
+
+@building department-store
+name: Department store
+real: yes
+age: 72
+says: every good under one roof
+
+@building stadium
+name: Stadium
+real: yes
+age: 72
+says: a great ring of seats for games
+
+@building cinema
+name: Cinema
+real: yes
+age: 74
+says: a hall for films
+
+@building suspension-bridge
+name: Suspension bridge
+real: yes
+age: 72
+says: a road hung from cables
+
+@building arcology
+name: Arcology
+real: no
+age: 94
+says: a whole city in one great building
+
+@building orbital-ring
+name: Orbital ring
+real: no
+age: 97
+says: a ring round a world, joined to its ground
+

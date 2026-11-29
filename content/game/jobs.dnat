@@ -1,0 +1,450 @@
+# DNA-AND content · jobs and roles (list 79)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of work and the division of labour (foraging bands to the modern economy).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Bands ──
+
+@job hunter
+name: Hunter
+real: yes
+age: 1
+says: tracks and kills game for the band
+
+@job gatherer
+name: Gatherer
+real: yes
+age: 1
+says: knows every plant, root and season
+
+@job toolmaker
+name: Toolmaker
+real: yes
+age: 2
+says: shapes the stone and bone
+
+@job fire-keeper
+name: Fire keeper
+real: yes
+age: 3
+says: keeps the flame alive
+
+@job elder
+name: Elder
+real: yes
+age: 12
+says: remembers and decides
+
+@job healer
+name: Healer
+real: yes
+age: 11
+says: knows the herbs and the spirits of sickness
+
+@job shaman
+name: Shaman
+real: yes
+age: 11
+says: speaks with the spirits
+
+@job storyteller
+name: Storyteller
+real: yes
+age: 5
+says: keeps the tribe's memory in words
+
+# ── Farms and villages ──
+
+@job farmer
+name: Farmer
+real: yes
+age: 14
+says: sows, tends and reaps
+
+@job herder
+name: Herder
+real: yes
+age: 15
+says: drives and guards the flocks
+
+@job potter
+name: Potter
+real: yes
+age: 17
+says: makes the pots that store everything
+
+@job weaver
+name: Weaver
+real: yes
+age: 18
+says: makes cloth
+
+@job builder
+name: Builder
+real: yes
+age: 16
+says: raises walls and roofs
+
+@job chief
+name: Chief
+real: yes
+age: 20
+says: leads the villages
+
+# ── Cities and kingdoms ──
+
+@job priest
+name: Priest
+real: yes
+age: 23
+says: serves the temple and its god
+
+@job scribe
+name: Scribe
+real: yes
+age: 24
+says: writes the records
+
+@job smith
+name: Smith
+real: yes
+age: 25
+says: works metal at the forge
+
+@job merchant
+name: Merchant
+real: yes
+age: 23
+says: buys, carries and sells
+
+@job soldier
+name: Soldier
+real: yes
+age: 26
+says: fights for the king
+
+@job king
+name: King
+real: yes
+age: 26
+says: rules the kingdom
+
+@job tax-collector
+name: Tax collector
+real: yes
+age: 26
+says: takes the king's share
+
+@job sailor
+name: Sailor
+real: yes
+age: 29
+says: works the ships
+
+@job judge
+name: Judge
+real: yes
+age: 30
+says: decides by the law
+
+@job architect
+name: Architect
+real: yes
+age: 31
+says: plans the great buildings
+
+@job astronomer
+name: Astronomer
+real: yes
+age: 28
+says: reads the sky and keeps the calendar
+
+@job slave
+name: Slave
+real: yes
+age: 26
+says: forced to work, owned by another
+
+# ── The classical world to the middle ages ──
+
+@job philosopher
+name: Philosopher
+real: yes
+age: 35
+says: asks what is true and good
+
+@job engineer
+name: Engineer
+real: yes
+age: 38
+says: builds roads, aqueducts and machines
+
+@job physician
+name: Physician
+real: yes
+age: 40
+says: treats the sick by study
+
+@job teacher
+name: Teacher
+real: yes
+age: 41
+says: teaches the young to read
+
+@job knight
+name: Knight
+real: yes
+age: 43
+says: a mounted warrior bound to a lord
+
+@job monk
+name: Monk
+real: yes
+age: 43
+says: prays and copies books
+
+@job miller
+name: Miller
+real: yes
+age: 45
+says: grinds the grain at the mill
+
+@job guild-master
+name: Guild master
+real: yes
+age: 50
+says: leads a craft and trains apprentices
+
+@job printer
+name: Printer
+real: yes
+age: 52
+says: prints the books
+
+@job explorer
+name: Explorer
+real: yes
+age: 54
+says: sails to find new lands
+
+@job banker
+name: Banker
+real: yes
+age: 59
+says: keeps and lends money
+
+# ── Industry and after ──
+
+@job scientist
+name: Scientist
+real: yes
+age: 57
+says: tests the world by experiment
+
+@job factory-worker
+name: Factory worker
+real: yes
+age: 64
+says: runs the machines
+
+@job railway-engineer
+name: Railway engineer
+real: yes
+age: 65
+says: drives the trains
+
+@job electrician
+name: Electrician
+real: yes
+age: 68
+says: wires the power
+
+@job nurse
+name: Nurse
+real: yes
+age: 69
+says: cares for the sick in hospitals
+
+@job pilot
+name: Pilot
+real: yes
+age: 73
+says: flies the aircraft
+
+@job programmer
+name: Programmer
+real: yes
+age: 79
+says: writes the code
+
+@job astronaut
+name: Astronaut
+real: yes
+age: 80
+says: goes into space
+
+@job geneticist
+name: Geneticist
+real: yes
+age: 84
+says: reads and writes DNA
+
+@job robot-overseer
+name: Robot overseer
+real: no
+age: 88
+says: runs the machines that do the work
+
+@job terraformer
+name: Terraformer
+real: no
+age: 94
+says: remakes a world's air and seas
+
+@job starship-captain
+name: Starship captain
+real: no
+age: 96
+says: takes a ship to other stars
+
+# ── More jobs ──
+
+@job fisher
+name: Fisher
+real: yes
+age: 10
+says: takes fish from river and sea
+
+@job tanner
+name: Tanner
+real: yes
+age: 6
+says: turns hides into leather
+
+@job brewer
+name: Brewer
+real: yes
+age: 17
+says: makes beer and wine
+
+@job baker
+name: Baker
+real: yes
+age: 14
+says: bakes the bread
+
+@job mason
+name: Mason
+real: yes
+age: 23
+says: cuts and lays stone
+
+@job carpenter
+name: Carpenter
+real: yes
+age: 23
+says: works wood into houses and ships
+
+@job miner
+name: Miner
+real: yes
+age: 25
+says: digs ore from the ground
+
+@job herald
+name: Herald
+real: yes
+age: 26
+says: carries the ruler's word
+
+@job spy
+name: Spy
+real: yes
+age: 26
+says: learns an enemy's secrets
+
+@job courtesan
+name: Courtesan
+real: yes
+age: 26
+says: companion to the powerful
+
+@job gladiator
+name: Gladiator
+real: yes
+age: 38
+says: fights for the crowd
+
+@job lawyer
+name: Lawyer
+real: yes
+age: 38
+says: argues the law for others
+
+@job cartographer
+name: Cartographer
+real: yes
+age: 54
+says: draws the maps
+
+@job apothecary
+name: Apothecary
+real: yes
+age: 46
+says: mixes the medicines
+
+@job journalist
+name: Journalist
+real: yes
+age: 61
+says: reports the news
+
+@job police-officer
+name: Police officer
+real: yes
+age: 64
+says: keeps order in the cities
+
+@job accountant
+name: Accountant
+real: yes
+age: 59
+says: keeps the books
+
+@job photographer
+name: Photographer
+real: yes
+age: 67
+says: makes pictures with light
+
+@job mechanic
+name: Mechanic
+real: yes
+age: 72
+says: mends the machines
+
+@job air-traffic-controller
+name: Air traffic controller
+real: yes
+age: 79
+says: guides the aircraft
+
+@job data-scientist
+name: Data scientist
+real: yes
+age: 83
+says: finds meaning in great numbers
+
+@job gene-counsellor
+name: Gene counsellor
+real: yes
+age: 84
+says: explains what a person's DNA means
+
+@job asteroid-miner
+name: Asteroid miner
+real: no
+age: 95
+says: strips rock in space for metal
+

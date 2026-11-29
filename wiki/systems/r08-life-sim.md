@@ -1,8 +1,8 @@
 ---
 title: R8 · Life simulation
 status: partial
-sources: [docs/DESIGN.md (rounds 1, 3, 4), docs/ROADMAP.md#R8]
-last-verified: 2cf573f
+sources: [docs/DESIGN.md (rounds 1, 3, 4), docs/ROADMAP.md#R8, docs/LIFE-MODEL.md, src/life/LifeSims.cs, src/game/UniverseView.Game.cs]
+last-verified: a2a788b
 ---
 
 # 🦠 R8 · Life Simulation
@@ -96,3 +96,10 @@ From the research review (DESIGN 149, TODO R8b), checked against the code:
 | Ecosystems | Region nutrients, crowding | Trophic levels with energy loss, nutrient cycles, niches, keystone and invasive species, succession, biomes, seasons |
 | Species change | Mutation and splitting at random | Selection by fitness, sexual selection, drift, gene flow, geographic splitting, hybrids |
 | World and life | None | Life making the air, rock and soil; the world reshaping life |
+
+## 🌍 Life on the one world (2026-11-29)
+- **LifeSims** (`src/life/LifeSims.cs`) gives every world Unity Universe's PlanetSims opens its own PlanetLife, stepped each tick by the years that world lived, fed by that world's own weather and ground. It saves as LIFS and is in WorldHash, so a replay is exact in life too.
+- **GameAttach** (`src/game/UniverseView.Game.cs`) makes the god's state and LifeSims as the view makes the world, so life's events reach souls, milestones and the score in the running program.
+- **Three chemistries** (DESIGN 776, "life can survioe in places we dont understand truely carbon based is only one type"): carbon in water, a cold life of ammonia and methane seas, a life of rock and heat on dry land. The lightning never refuses a spot.
+- **Checked by probes:** one spark spreads over a whole planet (254 species in 30 million years), deaths pay souls, the climb to cells is a milestone, a supernova ends it all.
+- **The god's hands:** `life.spark` (the lightning: first spark free), `harvest.reap` (reaping by hand, paying souls), and eleven life nudges heard from `power.applied` (bloom, blight, plague, cure and the rest, from powers.dnat).

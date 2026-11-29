@@ -1,0 +1,454 @@
+# DNA-AND content · scientific discoveries (list 83)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of science (astronomy, mathematics, physics, chemistry, biology, medicine).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── The ancient world ──
+
+@discovery the-year
+name: The year
+real: yes
+age: 28
+says: the seasons repeat: the sun's year, counted
+
+@discovery the-planets
+name: The planets
+real: yes
+age: 28
+says: five wandering lights that are not stars
+
+@discovery counting-and-arithmetic
+name: Counting and arithmetic
+real: yes
+age: 27
+says: numbers can be added, taken, multiplied
+
+@discovery geometry
+name: Geometry
+real: yes
+age: 31
+says: the rules of shapes and angles
+
+@discovery the-round-earth
+name: The round Earth
+real: yes
+age: 35
+says: the world is a ball, and its size can be measured
+
+@discovery the-lever
+name: The lever
+real: yes
+age: 38
+says: a long arm moves a great weight
+
+@discovery buoyancy
+name: Buoyancy
+real: yes
+age: 38
+says: what floats displaces its weight in water
+
+@discovery atoms-as-an-idea
+name: Atoms (as an idea)
+real: yes
+age: 35
+says: everything is made of tiny pieces that can't be cut
+
+@discovery zero-and-place-value
+name: Zero and place value
+real: yes
+age: 41
+says: a sign for nothing makes great numbers easy
+
+@discovery algebra
+name: Algebra
+real: yes
+age: 41
+says: numbers worked with unknowns
+
+# ── The scientific revolution ──
+
+@discovery the-sun-at-the-centre
+name: The sun at the centre
+real: yes
+age: 53
+says: the Earth goes round the sun
+
+@discovery moons-of-other-worlds
+name: Moons of other worlds
+real: yes
+age: 56
+says: other planets have moons of their own
+
+@discovery laws-of-planetary-motion
+name: Laws of planetary motion
+real: yes
+age: 57
+says: planets move in ellipses by fixed rules
+
+@discovery gravity
+name: Gravity
+real: yes
+age: 57
+says: the same force drops the apple and holds the moon
+
+@discovery laws-of-motion
+name: Laws of motion
+real: yes
+age: 57
+says: a body keeps moving until a force acts
+
+@discovery blood-circulates
+name: Blood circulates
+real: yes
+age: 57
+says: the heart pumps blood round the body
+
+@discovery cells
+name: Cells
+real: yes
+age: 57
+says: living things are built of small cells
+
+@discovery microbes
+name: Microbes
+real: yes
+age: 57
+says: tiny living things in water and on everything
+
+@discovery calculus
+name: Calculus
+real: yes
+age: 57
+says: the mathematics of change
+
+@discovery the-speed-of-light
+name: The speed of light
+real: yes
+age: 57
+says: light takes time to travel
+
+@discovery oxygen
+name: Oxygen
+real: yes
+age: 60
+says: the part of air that burning and breathing use
+
+# ── The age of industry ──
+
+@discovery elements
+name: Elements
+real: yes
+age: 60
+says: matter is built from a set of pure elements
+
+@discovery electricity-and-magnetism
+name: Electricity and magnetism
+real: yes
+age: 67
+says: one force: moving charges make magnets
+
+@discovery deep-time
+name: Deep time
+real: yes
+age: 61
+says: the Earth is vastly old, read in its rocks
+
+@discovery extinction
+name: Extinction
+real: yes
+age: 61
+says: kinds of life have died out for ever
+
+@discovery evolution
+name: Evolution
+real: yes
+age: 69
+says: life changes by natural selection
+
+@discovery heredity
+name: Heredity
+real: yes
+age: 69
+says: traits pass on in units: genes
+
+@discovery germ-theory
+name: Germ theory
+real: yes
+age: 69
+says: microbes cause disease
+
+@discovery the-periodic-table
+name: The periodic table
+real: yes
+age: 69
+says: the elements fall into a pattern
+
+@discovery energy-is-conserved
+name: Energy is conserved
+real: yes
+age: 66
+says: energy changes form but is never lost
+
+@discovery light-is-a-wave-of-the-field
+name: Light is a wave of the field
+real: yes
+age: 71
+says: light is an electromagnetic wave
+
+# ── The modern age ──
+
+@discovery relativity
+name: Relativity
+real: yes
+age: 73
+says: time and space bend with speed and gravity
+
+@discovery the-quantum
+name: The quantum
+real: yes
+age: 73
+says: energy comes in steps; matter is also a wave
+
+@discovery the-nucleus
+name: The nucleus
+real: yes
+age: 73
+says: an atom's mass sits in a tiny core
+
+@discovery other-galaxies
+name: Other galaxies
+real: yes
+age: 74
+says: the universe holds countless galaxies
+
+@discovery the-expanding-universe
+name: The expanding universe
+real: yes
+age: 74
+says: the galaxies fly apart
+
+@discovery fission
+name: Fission
+real: yes
+age: 78
+says: a heavy nucleus can be split
+
+@discovery the-double-helix
+name: The double helix
+real: yes
+age: 79
+says: DNA is a twisted ladder of four letters
+
+@discovery continental-drift
+name: Continental drift
+real: yes
+age: 80
+says: the continents ride moving plates
+
+@discovery the-big-bang
+name: The Big Bang
+real: yes
+age: 80
+says: the universe began hot and dense
+
+@discovery black-holes
+name: Black holes
+real: yes
+age: 80
+says: gravity can trap even light
+
+@discovery dark-matter
+name: Dark matter
+real: yes
+age: 81
+says: most of the matter cannot be seen
+
+@discovery exoplanets
+name: Exoplanets
+real: yes
+age: 83
+says: other stars have planets
+
+@discovery the-genome-read
+name: The genome read
+real: yes
+age: 84
+says: every letter of a species' DNA
+
+@discovery gravitational-waves
+name: Gravitational waves
+real: yes
+age: 86
+says: ripples in space-time
+
+@discovery dark-energy
+name: Dark energy
+real: yes
+age: 83
+says: the expansion is speeding up
+
+# ── More discoveries ──
+
+@discovery fire-makes-things-change
+name: Fire makes things change
+real: yes
+age: 3
+says: heat turns clay hard and meat soft
+
+@discovery the-tides-follow-the-moon
+name: The tides follow the moon
+real: yes
+age: 28
+says: the sea rises and falls with the moon
+
+@discovery eclipses-can-be-foretold
+name: Eclipses can be foretold
+real: yes
+age: 28
+says: the sun and moon's dance repeats
+
+@discovery pi
+name: Pi
+real: yes
+age: 31
+says: every circle's round is the same share of its width
+
+@discovery prime-numbers
+name: Prime numbers
+real: yes
+age: 35
+says: numbers no smaller ones divide
+
+@discovery magnetism
+name: Magnetism
+real: yes
+age: 35
+says: lodestone pulls iron
+
+@discovery static-electricity
+name: Static electricity
+real: yes
+age: 35
+says: rubbed amber pulls straw
+
+@discovery refraction
+name: Refraction
+real: yes
+age: 41
+says: light bends as it passes into water or glass
+
+@discovery optics
+name: Optics
+real: yes
+age: 41
+says: how lenses and eyes make pictures
+
+@discovery vacuum
+name: Vacuum
+real: yes
+age: 57
+says: a space with no air at all
+
+@discovery air-has-weight
+name: Air has weight
+real: yes
+age: 57
+says: the air presses down on everything
+
+@discovery the-spectrum
+name: The spectrum
+real: yes
+age: 57
+says: white light is every colour together
+
+@discovery fossils-are-old-life
+name: Fossils are old life
+real: yes
+age: 60
+says: stones shaped like creatures were once alive
+
+@discovery photosynthesis
+name: Photosynthesis
+real: yes
+age: 60
+says: plants make their food from light and air
+
+@discovery infrared-and-ultraviolet
+name: Infrared and ultraviolet
+real: yes
+age: 61
+says: light the eye can't see
+
+@discovery the-cell-nucleus
+name: The cell nucleus
+real: yes
+age: 69
+says: every cell has a centre that holds its plans
+
+@discovery radioactivity
+name: Radioactivity
+real: yes
+age: 72
+says: some atoms give off rays as they change
+
+@discovery the-electron
+name: The electron
+real: yes
+age: 72
+says: the atom has small charged parts
+
+@discovery isotopes
+name: Isotopes
+real: yes
+age: 73
+says: one element, atoms of different weights
+
+@discovery antimatter
+name: Antimatter
+real: yes
+age: 74
+says: every particle has an opposite
+
+@discovery nuclear-fusion-in-stars
+name: Nuclear fusion in stars
+real: yes
+age: 74
+says: stars shine by joining light atoms
+
+@discovery plate-tectonics
+name: Plate tectonics
+real: yes
+age: 80
+says: the crust is plates that move
+
+@discovery cosmic-background
+name: Cosmic background
+real: yes
+age: 80
+says: the cooled glow of the universe's birth
+
+@discovery quarks
+name: Quarks
+real: yes
+age: 80
+says: protons and neutrons are made of smaller things
+
+@discovery neutron-stars
+name: Neutron stars
+real: yes
+age: 80
+says: a dead star the size of a city
+
+@discovery extremophiles
+name: Extremophiles
+real: yes
+age: 83
+says: life where it should not live: boiling, frozen, acid, dark
+
+@discovery the-higgs-field
+name: The Higgs field
+real: yes
+age: 86
+says: the field that gives particles their mass
+

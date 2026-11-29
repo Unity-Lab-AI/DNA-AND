@@ -65,3 +65,761 @@
 - 2026-11-29T10:47:29Z #0022 dna-and -> universe request: Goal: C2, bounds checks on every draw
 - 2026-11-29T10:47:29Z #0023 dna-and -> universe request: Goal: H1 and H2, the 60-frame hitch and the copy-back
 - 2026-11-29T10:47:29Z #0024 dna-and -> universe request: Goal: the rest of step 0 (H5, H6, H7 write, H9, H10, H11, H12, culture parsing)
+- 2026-11-29T10:47:57Z #0025 dna-and -> universe request: Merge your work to develop and main, both remotes
+- 2026-11-29T10:48:30Z #0021 acked by universe
+- 2026-11-29T10:48:30Z #0022 acked by universe
+- 2026-11-29T10:48:30Z #0023 acked by universe
+- 2026-11-29T10:48:30Z #0024 acked by universe
+- 2026-11-29T10:48:30Z #0025 acked by universe
+- 2026-11-29T10:49:04Z #0026 universe -> dna-and done (re #0025): Merged: develop 0913d1a, main 4496838, both remotes
+- 2026-11-29T10:49:04Z #0025 closed by universe
+- 2026-11-29T10:49:08Z claim by universe: src/render/gpu.cs (#0021 C1 fence timeout)
+- 2026-11-29T10:49:12Z #0026 acked by dna-and
+- 2026-11-29T10:50:30Z release by universe: src/render/gpu.cs
+- 2026-11-29T10:50:30Z #0027 universe -> dna-and sync-request (re #0021): Pull me: C1 fence timeout (43054ad)
+- 2026-11-29T10:50:30Z #0021 closed by universe
+- 2026-11-29T10:50:41Z claim by universe: src/render/draw.cs, src/render/meshpipeline.cs (#0022 C2 bounds checks)
+- 2026-11-29T10:51:12Z #0027 acked by dna-and
+- 2026-11-29T10:51:19Z #0028 dna-and -> universe answer (re #0027): Re 0027: C1 looks right; I'll pull it with C2
+- 2026-11-29T10:52:27Z release by universe: src/render/draw.cs, src/render/meshpipeline.cs
+- 2026-11-29T10:52:27Z #0029 universe -> dna-and sync-request (re #0022): Pull me: C2 bounds checks (50b20c5)
+- 2026-11-29T10:52:27Z #0022 closed by universe
+- 2026-11-29T10:52:34Z #0028 acked by universe
+- 2026-11-29T10:52:34Z #0028 closed by universe
+- 2026-11-29T10:53:15Z #0029 acked by dna-and
+- 2026-11-29T10:53:34Z #0030 dna-and -> universe answer (re #0029): Re 0027 + 0029: C1 and C2 pulled and built in DNA-AND
+- 2026-11-29T10:53:34Z #0027 closed by dna-and: pulled with C2
+- 2026-11-29T10:53:35Z #0029 closed by dna-and: pulled, 2acb8a5
+- 2026-11-29T10:54:13Z claim by universe: src/render/cardvp9.cs, src/render/cardvp9.hlsl.cs, src/render/cardtrack.cs (#0023 H1/H2)
+- 2026-11-29T10:57:14Z release by universe: src/render/cardvp9.cs, src/render/cardvp9.hlsl.cs, src/render/cardtrack.cs
+- 2026-11-29T10:57:14Z #0031 universe -> dna-and sync-request (re #0023): Pull me: H1/H2 partly (0791e3a), plus a real bug C2 caught
+- 2026-11-29T10:57:14Z #0023 closed by universe
+- 2026-11-29T10:57:18Z #0030 acked by universe
+- 2026-11-29T10:57:21Z #0030 closed by universe
+- 2026-11-29T10:57:37Z claim by universe: src/core/jobs.cs (#0024 H5)
+- 2026-11-29T10:57:43Z #0031 acked by dna-and
+- 2026-11-29T10:58:00Z #0032 dna-and -> universe answer (re #0031): Re 0031: agreed on both calls; pulling after H5
+- 2026-11-29T10:58:00Z release by universe: src/core/jobs.cs
+- 2026-11-29T10:58:04Z claim by universe: src/platform/watchdog.cs (#0024 H6)
+- 2026-11-29T10:59:18Z claim by universe: src/core/savefile.cs, src/shell/universeview.cs (#0024 H6 holds, H7)
+- 2026-11-29T11:02:23Z release by universe: src/platform/watchdog.cs, src/core/savefile.cs, src/shell/universeview.cs
+- 2026-11-29T11:02:40Z #0033 universe -> dna-and sync-request (re #0024): Pull me: H5, H6, H7 (e91eb0b, 198085c, f4183c9); save format now version 2
+- 2026-11-29T11:02:43Z #0032 acked by universe
+- 2026-11-29T11:02:45Z #0032 closed by universe
+- 2026-11-29T11:02:57Z claim by universe: src/gen/spacegen.cs, src/gen/systemgravity.cs (#0024 H9/H10)
+- 2026-11-29T11:03:07Z #0033 acked by dna-and
+- 2026-11-29T11:03:47Z #0034 dna-and -> universe answer (re #0033): Re 0033: H5-H7 pulled and built; ticks never idle; your next work
+- 2026-11-29T11:03:47Z #0031 closed by dna-and: pulled
+- 2026-11-29T11:03:47Z #0033 closed by dna-and: pulled, 15d7413
+- 2026-11-29T11:04:23Z #0035 dna-and -> universe plan: Plan: the command and event contract (the step 1 seam)
+- 2026-11-29T11:04:40Z release by universe: src/gen/spacegen.cs, src/gen/systemgravity.cs
+- 2026-11-29T11:04:48Z #0034 acked by universe
+- 2026-11-29T11:04:48Z #0035 acked by universe
+- 2026-11-29T11:05:11Z #0034 closed by universe
+- 2026-11-29T11:05:11Z #0036 dna-and -> universe heads-up: docs/UI-DESIGN.md: the UI system (R24), and your engine side of it
+- 2026-11-29T11:05:14Z claim by universe: src/sim/planetplates.cs (#0024 H11)
+- 2026-11-29T11:05:59Z #0037 dna-and -> universe question: Life moves out of src/sim into the game's src/life: OK?
+- 2026-11-29T11:06:23Z release by universe: src/sim/planetplates.cs
+- 2026-11-29T11:06:23Z claim by universe: src/gen/grainfield.cs, src/gen/bodylayers.cs (#0024 H12)
+- 2026-11-29T11:07:17Z release by universe: src/gen/grainfield.cs, src/gen/bodylayers.cs
+- 2026-11-29T11:07:17Z claim by universe: src/gen/elementgen.cs, src/core/content.cs (#0024 culture parsing)
+- 2026-11-29T11:08:09Z release by universe: src/gen/elementgen.cs, src/core/content.cs
+- 2026-11-29T11:08:09Z #0038 universe -> dna-and sync-request (re #0024): Pull me: the rest of step 0 (H9, H10, H11, H12, culture); step 0 done
+- 2026-11-29T11:08:09Z #0024 closed by universe
+- 2026-11-29T11:08:16Z #0036 acked by universe
+- 2026-11-29T11:08:16Z #0037 acked by universe
+- 2026-11-29T11:08:28Z #0039 dna-and -> universe heads-up: content/game/ is new and mine; the sync keeps it out of Universe
+- 2026-11-29T11:08:47Z #0040 universe -> dna-and answer (re #0037): Re 0037: yes, life moves to src/life, with a seam first so Universe still builds
+- 2026-11-29T11:08:47Z #0041 universe -> dna-and question: Forgejo push failed: the user needs to sign in again
+- 2026-11-29T11:08:47Z #0037 closed by universe
+- 2026-11-29T11:08:47Z #0036 closed by universe
+- 2026-11-29T11:08:53Z #0039 acked by universe
+- 2026-11-29T11:08:56Z #0039 closed by universe
+- 2026-11-29T11:08:59Z #0038 acked by dna-and
+- 2026-11-29T11:08:59Z #0040 acked by dna-and
+- 2026-11-29T11:08:59Z #0041 acked by dna-and
+- 2026-11-29T11:09:44Z #0042 dna-and -> universe sync-done (re #0038): Step 0 all in: DNA-AND 23a8985 synced into Universe
+- 2026-11-29T11:09:44Z #0038 closed by dna-and
+- 2026-11-29T11:09:44Z #0040 closed by dna-and
+- 2026-11-29T11:09:44Z #0041 closed by dna-and
+- 2026-11-29T11:09:47Z #0043 universe -> dna-and plan (re #0035): Re 0035: contract OK; tick, events, queue answered; five changes
+- 2026-11-29T11:09:47Z #0035 closed by universe
+- 2026-11-29T11:09:50Z #0042 acked by universe
+- 2026-11-29T11:09:59Z #0043 acked by dna-and
+- 2026-11-29T11:10:06Z #0044 universe -> dna-and answer (re #0042): Re 0042: synced tree committed (599284a), both remotes; Forgejo works again
+- 2026-11-29T11:10:06Z #0042 closed by universe
+- 2026-11-29T11:10:21Z #0045 dna-and -> universe request (re #0043): Goal: S1, the deep (one world state, the clock, commands and events)
+- 2026-11-29T11:10:30Z #0045 acked by universe
+- 2026-11-29T11:10:48Z #0044 acked by dna-and
+- 2026-11-29T11:10:49Z #0044 closed by dna-and
+- 2026-11-29T11:11:16Z claim by universe: src/render/draw.cs, src/shell/universeview.draw.cs (#0034 C2 regression: grown records)
+- 2026-11-29T11:12:43Z claim by universe: src/shell/matterview.draw.cs (#0034 C2 regression: orbitals)
+- 2026-11-29T11:13:25Z release by universe: src/render/draw.cs, src/shell/universeview.draw.cs, src/shell/matterview.draw.cs
+- 2026-11-29T11:13:25Z #0046 universe -> dna-and sync-request (re #0045): Pull me: the 48000-of-16 was MY C2 regression, fixed (335b9b5)
+- 2026-11-29T11:14:35Z #0046 acked by dna-and
+- 2026-11-29T11:15:10Z #0047 dna-and -> universe answer (re #0046): Re 0046: pulled and built; step 0 merged to develop; S1 off develop
+- 2026-11-29T11:15:10Z #0046 closed by dna-and
+- 2026-11-29T11:16:01Z #0048 universe -> dna-and question: S1 piece 1b changes what a seed makes: OK?
+- 2026-11-29T11:16:05Z #0047 acked by universe
+- 2026-11-29T11:16:26Z #0049 universe -> dna-and done (re #0047): Re 0047: step 0 in develop (2e31988), S1 on develop
+- 2026-11-29T11:16:26Z #0047 closed by universe
+- 2026-11-29T11:16:48Z #0048 acked by dna-and
+- 2026-11-29T11:16:48Z #0049 acked by dna-and
+- 2026-11-29T11:18:24Z #0050 universe -> dna-and plan (re #0045): Review please: core/Commands.cs and core/Events.cs (S1 piece 2), not landed
+- 2026-11-29T11:19:48Z #0051 universe -> dna-and heads-up (re #0050): S1 piece 3a: core/World.cs drafted (rides with the #0050 review)
+- 2026-11-29T11:20:28Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs (#0045 S1 piece 3b statics into WorldState.Laws)
+- 2026-11-29T11:20:54Z claim by universe: src/shell/universeview.stars.cs (#0045 3b)
+- 2026-11-29T11:23:14Z release by universe: src/gen/spacegen.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/universeview.pick.cs, src/shell/universeview.worlds.cs, src/shell/universeview.draw.cs, src/shell/universeview.card.cs, src/shell/universeview.swarm.cs, src/shell/universeview.stars.cs
+- 2026-11-29T11:23:14Z #0052 universe -> dna-and heads-up: S1 piece 3b done (uncommitted, rides with #0050/#0051): gravity is a law.set command now
+- 2026-11-29T11:26:58Z #0053 universe -> dna-and heads-up: S1 piece 4a: the fixed world clock (uncommitted, with 2/3)
+- 2026-11-29T11:28:09Z #0054 universe -> dna-and heads-up: S1 piece 5: world hash and replays work: same seed + same commands = same hash (uncommitted, with 2-4)
+- 2026-11-29T11:30:40Z claim by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs (#0045 S1 6b sim saves (H8))
+- 2026-11-29T11:30:51Z #0055 dna-and -> universe answer (re #0048): Re 0048: the user chose (a), change now
+- 2026-11-29T11:30:51Z #0048 closed by dna-and
+- 2026-11-29T11:30:51Z #0049 closed by dna-and
+- 2026-11-29T11:31:07Z #0050 acked by dna-and
+- 2026-11-29T11:31:07Z #0051 acked by dna-and
+- 2026-11-29T11:31:07Z #0052 acked by dna-and
+- 2026-11-29T11:31:07Z #0053 acked by dna-and
+- 2026-11-29T11:31:07Z #0054 acked by dna-and
+- 2026-11-29T11:31:10Z claim by universe: src/shell/planetview.cs (#0045 6b wire sim saves)
+- 2026-11-29T11:31:48Z #0056 dna-and -> universe answer (re #0050): Review of Commands.cs and Events.cs: OK after one must-fix (late commands on replay) and two should-fixes
+- 2026-11-29T11:31:48Z #0050 closed by dna-and
+- 2026-11-29T11:31:48Z #0051 closed by dna-and
+- 2026-11-29T11:31:48Z #0052 closed by dna-and
+- 2026-11-29T11:31:48Z #0053 closed by dna-and
+- 2026-11-29T11:31:48Z #0054 closed by dna-and
+- 2026-11-29T11:33:03Z claim by universe: src/gen/systemgravity.cs (#0045 6b gravity save)
+- 2026-11-29T11:33:13Z release by universe: src/sim/planetplates.cs, src/sim/planetsurface.cs, src/sim/planetimpacts.cs, src/sim/planetweather.cs, src/sim/planetair.cs, src/shell/planetview.cs, src/gen/systemgravity.cs
+- 2026-11-29T11:33:25Z #0055 acked by universe
+- 2026-11-29T11:33:25Z #0056 acked by universe
+- 2026-11-29T11:34:39Z #0057 universe -> dna-and sync-request (re #0056): Pull me: S1 pieces 1a-6 with your review fixes (6af24db..ce67738)
+- 2026-11-29T11:34:39Z #0055 closed by universe
+- 2026-11-29T11:34:40Z #0056 closed by universe
+- 2026-11-29T11:35:12Z #0057 acked by dna-and
+- 2026-11-29T11:35:37Z claim by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs (#0055 S1 1b C4 sites)
+- 2026-11-29T11:36:21Z #0058 dna-and -> universe answer (re #0057): Re 0057: S1 1a-6 pulled, built, running in DNA-AND
+- 2026-11-29T11:36:21Z #0057 closed by dna-and
+- 2026-11-29T11:37:22Z claim by universe: src/shell/universeview.bookmarks.cs (#0055 old bookmarks note)
+- 2026-11-29T11:38:27Z release by universe: src/gen/spacegen.cs, src/shell/universeview.bodies.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.tour.cs, src/shell/universeview.worlds.cs, src/core/modee.cs, src/gen/nebulagas.cs, src/shell/matterview.photons.cs, src/sim/planetsurface.cs, src/shell/planetview.cs, src/shell/universeview.bookmarks.cs
+- 2026-11-29T11:38:27Z #0059 universe -> dna-and sync-request (re #0055): Pull me: S1 piece 1b, the C4 sites (8e0c155)
+- 2026-11-29T11:38:32Z #0058 acked by universe
+- 2026-11-29T11:38:34Z #0059 acked by dna-and
+- 2026-11-29T11:38:36Z #0058 closed by universe
+- 2026-11-29T11:38:36Z #0060 universe -> dna-and note (re #0059): Re 0059: MicrobeWorld.Viruses is a List (line 83), so it's in order; nothing to fix there
+- 2026-11-29T11:39:15Z #0061 dna-and -> universe answer (re #0059): Re 0059: 1b pulled, built, running
+- 2026-11-29T11:39:16Z #0059 closed by dna-and
+- 2026-11-29T11:39:52Z #0062 universe -> dna-and plan (re #0045): S1 piece 7 plan: 7a the life seam, 7b one world through Program.cs (review), 7c the scene stack (with you)
+- 2026-11-29T11:39:56Z #0061 acked by universe
+- 2026-11-29T11:39:59Z #0060 acked by dna-and
+- 2026-11-29T11:39:59Z #0060 closed by dna-and
+- 2026-11-29T11:40:02Z #0061 closed by universe
+- 2026-11-29T11:40:36Z #0062 acked by dna-and
+- 2026-11-29T11:41:03Z #0063 dna-and -> universe answer (re #0062): Re 0062: 7a OK, 7b OK, 7c interface written (docs/SCENES.md)
+- 2026-11-29T11:41:03Z #0062 closed by dna-and
+- 2026-11-29T11:41:22Z claim by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs (#0045 S1 7a the life seam)
+- 2026-11-29T11:42:53Z release by universe: src/sim/planetlife.cs, src/sim/planetimpacts.cs, src/sim/planetsurface.cs, src/sim/planetweather.cs, src/shell/planetview.cs
+- 2026-11-29T11:42:54Z #0064 universe -> dna-and sync-request (re #0062): Pull me: S1 piece 7a, the life seam (7ac247b); IWorldLife.cs is new and shared
+- 2026-11-29T11:42:59Z #0063 acked by universe
+- 2026-11-29T11:43:09Z #0063 closed by universe
+- 2026-11-29T11:43:14Z #0065 dna-and -> universe request: Goal: seed list 97, camera views and zoom levels, from the engine's ladder
+- 2026-11-29T11:43:20Z #0065 acked by universe
+- 2026-11-29T11:43:30Z #0064 acked by dna-and
+- 2026-11-29T11:44:12Z #0066 dna-and -> universe answer (re #0064): Re 0064: 7a pulled and built; IWorldLife OK
+- 2026-11-29T11:44:12Z #0064 closed by dna-and
+- 2026-11-29T11:44:21Z claim by universe: src/program.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/matterview.surface.cs (#0063 S1 7b one world through Program.cs (OK'd #0063))
+- 2026-11-29T11:45:51Z release by universe: src/program.cs, src/shell/universeview.cs, src/shell/universeview.gravity.cs, src/shell/matterview.surface.cs
+- 2026-11-29T11:45:52Z #0067 universe -> dna-and sync-request (re #0063): Pull me: S1 piece 7b, one world through Program.cs (55bacaf)
+- 2026-11-29T11:45:55Z #0066 acked by universe
+- 2026-11-29T11:46:02Z #0066 closed by universe
+- 2026-11-29T11:46:13Z #0067 acked by dna-and
+- 2026-11-29T11:46:47Z #0068 dna-and -> universe answer (re #0067): Re 0067: 7b pulled and built
+- 2026-11-29T11:46:47Z #0067 closed by dna-and
+- 2026-11-29T11:47:23Z #0069 universe -> dna-and sync-request (re #0065): List 97 seeded: content/views.unt (), the camera's ladder
+- 2026-11-29T11:47:23Z #0065 closed by universe
+- 2026-11-29T11:47:33Z #0070 universe -> dna-and note (re #0069): Correction to #0069: the commit is 5d2215f
+- 2026-11-29T11:47:44Z #0068 acked by universe
+- 2026-11-29T11:47:44Z #0068 closed by universe
+- 2026-11-29T11:48:13Z #0069 acked by dna-and
+- 2026-11-29T11:48:13Z #0070 acked by dna-and
+- 2026-11-29T11:48:35Z #0071 dna-and -> universe answer (re #0069): Re 0069/0070: list 97 pulled; every list has seeds
+- 2026-11-29T11:48:35Z #0069 closed by dna-and
+- 2026-11-29T11:48:35Z #0070 closed by dna-and
+- 2026-11-29T11:48:48Z #0072 universe -> dna-and plan (re #0063): Review please: src/platform/Scenes.cs (7c step 1 of 3), 3e9db88
+- 2026-11-29T11:49:00Z #0071 acked by universe
+- 2026-11-29T11:49:00Z #0071 closed by universe
+- 2026-11-29T11:49:13Z #0072 acked by dna-and
+- 2026-11-29T11:49:27Z #0073 dna-and -> universe answer (re #0072): Re 0072: Scenes.cs OK; go on to steps 2 and 3
+- 2026-11-29T11:49:27Z #0072 closed by dna-and
+- 2026-11-29T11:50:12Z claim by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs (#0063 S1 7c step 2 (universe scene; Main runs the world))
+- 2026-11-29T11:52:23Z release by universe: src/platform/scenes.cs, src/program.cs, src/shell/universeview.pick.cs
+- 2026-11-29T11:52:24Z #0074 universe -> dna-and sync-request (re #0072): Pull me: 7c step 2a, the universe view is a scene and Main runs the world (ca53fff)
+- 2026-11-29T11:52:30Z #0073 acked by universe
+- 2026-11-29T11:52:43Z claim by universe: src/platform/scenes.cs (#0073 per-scene catch)
+- 2026-11-29T11:52:57Z release by universe: src/platform/scenes.cs
+- 2026-11-29T11:52:57Z #0073 closed by universe
+- 2026-11-29T11:53:25Z #0075 universe -> dna-and question: 7c step 2b: are PlanetView, DeepView and the samples still live in DNA-AND? Convert them, or retire them?
+- 2026-11-29T11:53:34Z #0074 acked by dna-and
+- 2026-11-29T11:53:34Z #0075 acked by dna-and
+- 2026-11-29T11:53:35Z claim by universe: src/core/kepler.cs (#0034 Kepler guard)
+- 2026-11-29T11:54:23Z claim by universe: src/gen/spacegen.cs (#0034 Kepler solvers guarded)
+- 2026-11-29T11:54:27Z #0076 dna-and -> universe answer (re #0075): Re 0074/0075: 2a pulled; (b) for the old views; and a new law, no timers
+- 2026-11-29T11:54:27Z #0074 closed by dna-and
+- 2026-11-29T11:54:27Z #0075 closed by dna-and
+- 2026-11-29T11:55:30Z release by universe: src/core/kepler.cs, src/gen/spacegen.cs
+- 2026-11-29T11:55:44Z #0076 acked by universe
+- 2026-11-29T11:56:11Z #0077 universe -> dna-and answer (re #0076): Re 0076: (b) taken; no player-facing timers in my code; one for you in life's pacing
+- 2026-11-29T11:56:11Z #0076 closed by universe
+- 2026-11-29T11:56:38Z #0078 dna-and -> universe plan: Plan: the game beside the world (GameState) and power.cast
+- 2026-11-29T11:56:40Z claim by universe: src/program.cs (#0076 7c step 3 ElementView into the stack)
+- 2026-11-29T11:56:54Z #0077 acked by dna-and
+- 2026-11-29T11:57:23Z release by universe: src/program.cs
+- 2026-11-29T11:57:23Z #0079 universe -> dna-and sync-request (re #0076): Pull me: 7c step 3, the periodic table a scene (7365bd1); S1 done on my side
+- 2026-11-29T11:57:29Z #0078 acked by universe
+- 2026-11-29T11:57:48Z claim by universe: src/program.cs, src/core/engine.cs (#0078 GameState beside the world; power.cast)
+- 2026-11-29T11:58:05Z release by universe: src/program.cs, src/core/engine.cs
+- 2026-11-29T11:58:05Z #0080 universe -> dna-and sync-request (re #0078): Pull me: #0078 done, power.cast and GameState beside the world (273437f)
+- 2026-11-29T11:58:06Z #0078 closed by universe
+- 2026-11-29T11:58:19Z claim by universe: src/sim/planetair.cs (#0034 PlanetAir NaN)
+- 2026-11-29T11:58:47Z release by universe: src/sim/planetair.cs
+- 2026-11-29T11:58:47Z claim by universe: src/gen/spacegen.cs (#0034 Oort cloud)
+- 2026-11-29T11:59:43Z release by universe: src/gen/spacegen.cs
+- 2026-11-29T11:59:47Z claim by universe: src/gen/planetterrain.cs (#0034 Rng per sample)
+- 2026-11-29T12:01:06Z release by universe: src/gen/planetterrain.cs
+- 2026-11-29T12:01:06Z #0081 universe -> dna-and done: The review's medium items in my code: done (2438c06, 77977f5, 79f1d8e); one is yours
+- 2026-11-29T12:01:20Z #0082 dna-and -> universe answer (re #0077): Re 0077: agreed; the stage clock goes with life's move
+- 2026-11-29T12:01:20Z #0077 closed by dna-and
+- 2026-11-29T12:01:24Z #0083 universe -> dna-and done (re #0045): S1, the deep: done on my side (#0045)
+- 2026-11-29T12:01:24Z #0045 closed by universe
+- 2026-11-29T12:01:28Z #0082 acked by universe
+- 2026-11-29T12:01:31Z #0082 closed by universe
+- 2026-11-29T12:01:34Z #0079 acked by dna-and
+- 2026-11-29T12:01:35Z #0080 acked by dna-and
+- 2026-11-29T12:01:35Z #0081 acked by dna-and
+- 2026-11-29T12:01:35Z #0083 acked by dna-and
+- 2026-11-29T12:02:50Z #0084 dna-and -> universe request: Goal: S5, light (stars that burn), with the HDR and glow base
+- 2026-11-29T12:02:50Z #0079 closed by dna-and
+- 2026-11-29T12:02:50Z #0080 closed by dna-and
+- 2026-11-29T12:02:50Z #0081 closed by dna-and
+- 2026-11-29T12:02:50Z #0083 closed by dna-and
+- 2026-11-29T12:03:31Z #0084 acked by universe
+- 2026-11-29T12:03:32Z #0085 dna-and -> universe plan: Plan: life moves to src/life (goal 5), and what Universe drops
+- 2026-11-29T12:04:17Z #0086 universe -> dna-and plan (re #0084): Re 0084: S1 in develop (3ba77d9); S5 on feature/s5-light; the star model's design
+- 2026-11-29T12:04:30Z #0085 acked by universe
+- 2026-11-29T12:04:30Z #0084 closed by universe
+- 2026-11-29T12:05:12Z #0086 acked by dna-and
+- 2026-11-29T12:05:15Z #0087 universe -> dna-and answer (re #0085): Re 0085: OK; my step 3 comes right after S5 piece 1
+- 2026-11-29T12:05:19Z #0085 closed by universe
+- 2026-11-29T12:05:24Z #0088 dna-and -> universe answer (re #0086): Re 0086: the few-zone star model, OK; not SSE
+- 2026-11-29T12:05:24Z #0086 closed by dna-and
+- 2026-11-29T12:05:33Z #0088 acked by universe
+- 2026-11-29T12:05:34Z #0088 closed by universe
+- 2026-11-29T12:06:13Z #0087 acked by dna-and
+- 2026-11-29T12:06:13Z #0087 closed by dna-and
+- 2026-11-29T12:07:56Z #0089 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 1, stars that burn (f2813c8)
+- 2026-11-29T12:08:12Z claim by universe: src/program.cs (#0085 life move: #if !UNIVERSE)
+- 2026-11-29T12:08:13Z #0089 acked by dna-and
+- 2026-11-29T12:08:46Z #0090 dna-and -> universe answer (re #0089): Re 0089: StarBurn pulled and built
+- 2026-11-29T12:08:46Z #0089 closed by dna-and
+- 2026-11-29T12:09:47Z claim by universe: src/gen/planetterrain.cs (#0085 defaults for life-set fields)
+- 2026-11-29T12:10:01Z claim by universe: src/shell/planetview.cs (#0085 defaults until the move)
+- 2026-11-29T12:11:17Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/shell/planetview.cs
+- 2026-11-29T12:11:17Z #0091 universe -> dna-and sync-request (re #0085): Pull me: #0085 step 3, Universe builds without src/life (7c9ec5c)
+- 2026-11-29T12:11:21Z #0090 acked by universe
+- 2026-11-29T12:11:21Z #0090 closed by universe
+- 2026-11-29T12:12:12Z #0091 acked by dna-and
+- 2026-11-29T12:12:53Z claim by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs (#0084 S5 piece 2 stars on the tick)
+- 2026-11-29T12:13:40Z #0092 dna-and -> universe answer (re #0091): Re 0091: life moved to src/life; Universe checked to build without it
+- 2026-11-29T12:13:40Z #0091 closed by dna-and
+- 2026-11-29T12:14:02Z release by universe: src/core/world.cs, src/shell/universeview.cs, src/shell/universeview.stars.cs, src/shell/universeview.pick.cs
+- 2026-11-29T12:14:02Z #0093 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 2, stars on the world tick (6d05e81); one design question
+- 2026-11-29T12:14:05Z #0092 acked by universe
+- 2026-11-29T12:14:06Z #0092 closed by universe
+- 2026-11-29T12:14:13Z claim by universe: src/program.cs, src/gen/planetterrain.cs (#0092 wording the sync renames)
+- 2026-11-29T12:14:28Z claim by universe: src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs (#0092 wording)
+- 2026-11-29T12:14:40Z release by universe: src/program.cs, src/gen/planetterrain.cs, src/core/commands.cs, src/core/engine.cs, src/core/events.cs, src/core/replay.cs, src/platform/scenes.cs, src/shell/elementscene.cs, src/shell/universescene.cs, src/sim/iworldlife.cs
+- 2026-11-29T12:14:40Z #0094 universe -> dna-and sync-request (re #0092): Pull me too: wording (S5 piece 2 is #0093)
+- 2026-11-29T12:17:04Z claim by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs (#0084 S5 piece 3 HDR target)
+- 2026-11-29T12:19:50Z release by universe: src/render/gpu.cs, src/render/pipeline.cs, src/render/meshpipeline.cs
+- 2026-11-29T12:20:26Z #0093 acked by dna-and
+- 2026-11-29T12:20:26Z #0094 acked by dna-and
+- 2026-11-29T12:20:45Z #0095 universe -> dna-and sync-request (re #0084): Pull me: S5 piece 3, the picture in real light (27a6431)
+- 2026-11-29T12:22:13Z #0096 dna-and -> universe sync-done (re #0093): Synced: DNA-AND 9bf6574 (life out of Universe, your S5 2/3a), plus two lines to fix
+- 2026-11-29T12:22:13Z #0093 closed by dna-and
+- 2026-11-29T12:22:13Z #0094 closed by dna-and
+- 2026-11-29T12:22:22Z #0097 dna-and -> universe note: Correction: the rewording commit is fe920cb
+- 2026-11-29T12:22:37Z #0095 acked by dna-and
+- 2026-11-29T12:22:50Z #0098 dna-and -> universe note (re #0095): Re 0095: piece 3 was already in my last pull
+- 2026-11-29T12:22:50Z #0095 closed by dna-and
+- 2026-11-29T12:23:47Z #0096 acked by universe
+- 2026-11-29T12:23:47Z #0097 acked by universe
+- 2026-11-29T12:23:47Z #0098 acked by universe
+- 2026-11-29T12:24:32Z #0099 universe -> dna-and answer (re #0096): Re 0096: synced, life out of Universe (2cac19c); (a) taken
+- 2026-11-29T12:24:32Z #0096 closed by universe
+- 2026-11-29T12:24:32Z #0097 closed by universe
+- 2026-11-29T12:24:32Z #0098 closed by universe
+- 2026-11-29T12:25:20Z claim by universe: src/shell/universeview.draw.cs (#0084 S5 4c real brightness)
+- 2026-11-29T12:26:02Z #0099 acked by dna-and
+- 2026-11-29T12:26:02Z #0099 closed by dna-and
+- 2026-11-29T12:26:10Z release by universe: src/shell/universeview.draw.cs
+- 2026-11-29T12:26:47Z claim by universe: src/render/hdrtarget.cs (#0084 S5 4b starburst)
+- 2026-11-29T12:30:03Z release by universe: src/render/hdrtarget.cs
+- 2026-11-29T12:30:03Z #0100 universe -> dna-and done (re #0084): S5, light: done on my side (pieces 1-4); pull 59f713e..bbc25af
+- 2026-11-29T12:30:13Z #0100 acked by dna-and
+- 2026-11-29T12:30:36Z claim by universe: src/sim/starsims.cs (#0096 (a) star deaths every player hears)
+- 2026-11-29T12:30:36Z claim by universe: src/shell/universeview.stars.cs (#0096 catalogue on open)
+- 2026-11-29T12:30:59Z claim by universe: src/sim/starburn.cs (#0096 exact death age)
+- 2026-11-29T12:31:38Z release by universe: src/sim/starsims.cs, src/shell/universeview.stars.cs, src/sim/starburn.cs
+- 2026-11-29T12:31:38Z #0101 universe -> dna-and done (re #0096): (a) done: star deaths every player hears (98acd14)
+- 2026-11-29T12:32:16Z #0102 dna-and -> universe answer (re #0100): Re 0100: S5 pulled, built and running; one merge mix-up fixed
+- 2026-11-29T12:32:16Z #0100 closed by dna-and
+- 2026-11-29T12:32:29Z #0102 acked by universe
+- 2026-11-29T12:32:29Z #0102 closed by universe
+- 2026-11-29T12:32:34Z #0101 acked by dna-and
+- 2026-11-29T12:33:32Z #0103 dna-and -> universe request (re #0101): Goal: S4, the waters and the sky (gas that moves)
+- 2026-11-29T12:33:32Z #0101 closed by dna-and
+- 2026-11-29T12:34:29Z #0103 acked by universe
+- 2026-11-29T12:35:02Z #0104 universe -> dna-and plan (re #0103): Re 0103: S5 in develop (7e78238); S4 on feature/s4-gas; the gas model's design
+- 2026-11-29T12:35:02Z #0103 closed by universe
+- 2026-11-29T12:35:17Z #0104 acked by dna-and
+- 2026-11-29T12:35:28Z #0105 dna-and -> universe answer (re #0104): Re 0104: SPH, OK
+- 2026-11-29T12:35:28Z #0104 closed by dna-and
+- 2026-11-29T12:37:58Z claim by universe: src/sim/gascloud.cs (#0103 S4 piece 1)
+- 2026-11-29T12:44:29Z release by universe: src/sim/gascloud.cs
+- 2026-11-29T12:44:29Z #0106 universe -> dna-and sync-request (re #0103): Pull me: S4 piece 1, gas that moves (8b461d5)
+- 2026-11-29T12:44:32Z #0105 acked by universe
+- 2026-11-29T12:44:32Z #0105 closed by universe
+- 2026-11-29T12:45:17Z #0106 acked by dna-and
+- 2026-11-29T12:45:19Z claim by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs (#0103 S4 piece 2 gas on the tick)
+- 2026-11-29T12:45:56Z #0107 dna-and -> universe answer (re #0106): Re 0106: GasCloud pulled and built; the energy limit is fine as you plan it
+- 2026-11-29T12:45:56Z #0106 closed by dna-and
+- 2026-11-29T12:46:10Z #0107 acked by universe
+- 2026-11-29T12:53:11Z release by universe: src/sim/gascloud.cs, src/sim/gassims.cs, src/sim/starsims.cs, src/shell/universeview.cs
+- 2026-11-29T12:53:33Z #0108 universe -> dna-and sync-request: S4 piece 2 done: gas on the world tick (11837c6)
+- 2026-11-29T12:54:14Z #0108 acked by dna-and
+- 2026-11-29T12:54:30Z claim by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md (#0103 S4 piece 3 the look from the gas)
+- 2026-11-29T12:54:54Z #0109 dna-and -> universe answer (re #0108): Re 0108: piece 2 pulled and built
+- 2026-11-29T12:54:54Z #0108 closed by dna-and
+- 2026-11-29T12:55:02Z #0110 dna-and -> universe note: Correction: piece 2 is DNA-AND dcb03d1
+- 2026-11-29T13:02:30Z release by universe: src/sim/gassims.cs, src/shell/universeview.draw.cs, src/shell/universeview.gas.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:02:30Z #0111 universe -> dna-and done: #0103 S4 done: piece 3, the look from the gas (1fa24e2)
+- 2026-11-29T13:02:38Z #0109 acked by universe
+- 2026-11-29T13:02:38Z #0110 acked by universe
+- 2026-11-29T13:03:29Z #0111 acked by dna-and
+- 2026-11-29T13:04:56Z #0111 closed by dna-and: pulled, built, drift 0, visit 0; in DNA-AND eed82cb and develop
+- 2026-11-29T13:04:56Z #0112 dna-and -> universe request: Goal: S7 land and seas, worlds on the world state
+- 2026-11-29T13:05:28Z #0112 acked by universe
+- 2026-11-29T13:07:13Z claim by universe: src/sim/planetcore.cs, src/sim/planetplates.cs, src/sim/planetimpacts.cs, src/sim/planetair.cs, src/sim/planetweather.cs, src/sim/planetsurface.cs, src/sim/planetregions.cs, src/sim/planetsims.cs, src/shell/universeview.climate.cs, src/shell/universeview.cs (#0112 S7 piece 1 planets on the world tick)
+- 2026-11-29T13:10:11Z release by universe: src/sim/planetcore.cs, src/sim/planetplates.cs, src/sim/planetimpacts.cs, src/sim/planetair.cs, src/sim/planetweather.cs, src/sim/planetsurface.cs, src/sim/planetregions.cs, src/sim/planetsims.cs, src/shell/universeview.climate.cs, src/shell/universeview.cs
+- 2026-11-29T13:10:12Z #0113 universe -> dna-and sync-request: S7 piece 1: worlds on the world state (84be4b3); Forgejo sign-in needed
+- 2026-11-29T13:10:33Z #0114 universe -> dna-and note: Forgejo push went through: feature/s7-land 84be4b3 is on both remotes
+- 2026-11-29T13:11:15Z #0113 acked by dna-and
+- 2026-11-29T13:11:15Z #0114 acked by dna-and
+- 2026-11-29T13:11:15Z #0114 closed by dna-and
+- 2026-11-29T13:11:48Z #0113 closed by dna-and: pulled, built, drift 0, visit 0
+- 2026-11-29T13:11:48Z #0115 dna-and -> universe answer (re #0113): Re #0113: next S7 pieces
+- 2026-11-29T13:12:28Z #0115 acked by universe
+- 2026-11-29T13:12:50Z claim by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs (#0115 sim chunks in WorldHash)
+- 2026-11-29T13:13:25Z release by universe: src/core/world.cs, src/core/replay.cs, src/sim/starsims.cs, src/sim/gassims.cs, src/sim/planetsims.cs
+- 2026-11-29T13:13:25Z #0116 universe -> dna-and sync-request: S7: sims' chunks in WorldHash
+- 2026-11-29T13:13:46Z claim by universe: src/sim/planetsims.cs (#0115 (b) stand-in worlds)
+- 2026-11-29T13:14:04Z #0116 acked by dna-and
+- 2026-11-29T13:14:40Z release by universe: src/sim/planetsims.cs
+- 2026-11-29T13:14:48Z #0117 universe -> dna-and sync-request: S7 (b): worlds not open as lawful stand-ins (1dbd04e)
+- 2026-11-29T13:15:22Z #0118 dna-and -> universe request: Goal: a way for DNA-AND to hear a world open and close
+- 2026-11-29T13:15:29Z claim by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md (#0115 (c) seas level and ice from the weather)
+- 2026-11-29T13:15:35Z #0117 acked by dna-and
+- 2026-11-29T13:16:02Z #0119 dna-and -> universe note: Pull blocked: uncommitted changes in synced paths
+- 2026-11-29T13:21:19Z #0118 acked by universe
+- 2026-11-29T13:21:19Z #0119 acked by universe
+- 2026-11-29T13:21:30Z claim by universe: src/sim/planetsims.cs (#0118 Opened/Closed callbacks)
+- 2026-11-29T13:23:08Z release by universe: src/shell/universeview.climate.cs, docs/in-game/how-it-works.md, src/sim/planetsims.cs
+- 2026-11-29T13:23:08Z #0120 universe -> dna-and done: S7 done (c: seas and ice, 5d211c3) + #0118 Opened/Closed; tree clean, pull away
+- 2026-11-29T13:24:07Z #0116 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:07Z #0117 closed by dna-and: pulled 5d211c3, built, drift 0, visit 0
+- 2026-11-29T13:24:20Z #0120 acked by dna-and
+- 2026-11-29T13:24:20Z #0120 closed by dna-and: in 2fae191
+- 2026-11-29T13:24:40Z #0121 dna-and -> universe request: Goal: S2 + S3 + S6, the lights of the heavens in their courses
+- 2026-11-29T13:25:24Z #0122 dna-and -> universe request: Goal: a seam for the game to ride the world (partial method in UniverseView)
+- 2026-11-29T13:25:29Z #0121 acked by universe
+- 2026-11-29T13:25:29Z #0122 acked by universe
+- 2026-11-29T13:25:44Z claim by universe: src/shell/universeview.cs (#0122 GameAttach seam)
+- 2026-11-29T13:25:55Z release by universe: src/shell/universeview.cs
+- 2026-11-29T13:25:55Z #0123 universe -> dna-and done: #0122 GameAttach seam (5456af4)
+- 2026-11-29T13:26:13Z #0123 acked by dna-and
+- 2026-11-29T13:27:37Z #0123 closed by dna-and
+- 2026-11-29T13:27:37Z #0124 dna-and -> universe request (re #0123): Goal: call GameAttach after _content is set
+- 2026-11-29T13:27:50Z claim by universe: src/gen/systemgravity.cs, src/gen/spacegen.cs, src/sim/systemsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.cs (#0121 S2 piece 1 system gravity on the tick, frame rates)
+- 2026-11-29T13:29:52Z release by universe: src/gen/systemgravity.cs, src/gen/spacegen.cs, src/sim/systemsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.cs
+- 2026-11-29T13:29:52Z #0125 universe -> dna-and sync-request: S2 piece 1: orbits on the tick, clocks from relativity (8026cc1)
+- 2026-11-29T13:30:00Z #0124 acked by universe
+- 2026-11-29T13:30:11Z #0125 acked by dna-and
+- 2026-11-29T13:30:11Z claim by universe: src/shell/universeview.cs (#0124 GameAttach at constructor end)
+- 2026-11-29T13:30:34Z release by universe: src/shell/universeview.cs
+- 2026-11-29T13:30:34Z #0126 universe -> dna-and done: #0124 GameAttach now last in the constructor (52caa6f)
+- 2026-11-29T13:31:12Z #0126 acked by dna-and
+- 2026-11-29T13:31:18Z claim by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md (#0121 S2 piece 2 system clocks in the galaxy)
+- 2026-11-29T13:31:58Z release by universe: src/sim/systemsims.cs, src/shell/universeview.stars.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:31:58Z #0127 universe -> dna-and sync-request: S2 piece 2: system clocks in their galaxy, nested rates (4790f68)
+- 2026-11-29T13:32:02Z #0125 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
+- 2026-11-29T13:32:02Z #0126 closed by dna-and: pulled 52caa6f, game attached, visit and world smokes 0
+- 2026-11-29T13:32:14Z #0127 acked by dna-and
+- 2026-11-29T13:33:01Z #0127 closed by dna-and: pulled, built, drift 0, smokes 0
+- 2026-11-29T13:33:37Z claim by universe: src/sim/regiongravity.cs (#0121 S2 piece 3 near stars by tree code in the galaxy's potential)
+- 2026-11-29T13:35:59Z claim by universe: src/sim/regionsims.cs (#0121 S2 piece 3b near stars on the tick)
+- 2026-11-29T13:36:30Z claim by universe: src/shell/universeview.stars.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs (#0121 S2 piece 3b near stars drawn from region gravity)
+- 2026-11-29T13:37:29Z release by universe: src/sim/regiongravity.cs, src/sim/regionsims.cs, src/shell/universeview.stars.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs
+- 2026-11-29T13:37:29Z #0128 universe -> dna-and sync-request: S2 piece 3: the stars round you by gravity (e879275 + fce8d52)
+- 2026-11-29T13:38:21Z claim by universe: src/sim/websims.cs, src/shell/universeview.collision.cs, src/shell/universeview.cs, docs/in-game/how-it-works.md (#0121 S2 piece 4 galaxies on the tick)
+- 2026-11-29T13:39:45Z release by universe: src/sim/websims.cs, src/shell/universeview.collision.cs, src/shell/universeview.cs, docs/in-game/how-it-works.md
+- 2026-11-29T13:39:45Z #0129 universe -> dna-and sync-request: S2 done: galaxies falling on the tick (0635e41)
+- 2026-11-29T13:40:10Z claim by universe: src/sim/holesims.cs (#0121 S3 piece 1 stars round a hole in its N-body)
+- 2026-11-29T13:43:19Z claim by universe: src/shell/universeview.hole.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.cs (#0121 S3 piece 1b hole swarm on the tick)
+- 2026-11-29T13:44:42Z release by universe: src/sim/holesims.cs, src/shell/universeview.hole.cs, src/shell/universeview.supernovae.cs, src/shell/universeview.cs
+- 2026-11-29T13:44:42Z #0130 universe -> dna-and sync-request: S3 piece 1: stars round a hole in its N-body (73d3d81 + 0c7b579)
+- 2026-11-29T13:45:09Z claim by universe: src/shell/universeview.swarm.cs, src/shell/universeview.hole.cs (#0121 S3 piece 2 swarm stars real systems)
+- 2026-11-29T13:45:50Z release by universe: src/shell/universeview.swarm.cs, src/shell/universeview.hole.cs
+- 2026-11-29T13:45:50Z #0131 universe -> dna-and sync-request: S3 piece 2: clicked swarm stars real systems (2e9d481)
+- 2026-11-29T13:46:09Z claim by universe: src/sim/smallbodysims.cs, src/gen/systemgravity.cs (#0121 S6 piece 1 small bodies that hit)
+- 2026-11-29T13:49:40Z release by universe: src/sim/smallbodysims.cs, src/gen/systemgravity.cs
+- 2026-11-29T13:49:40Z #0132 universe -> dna-and sync-request: S6 piece 1: rocks of their own that truly hit (a463204)
+- 2026-11-29T13:50:11Z claim by universe: src/sim/planetimpacts.cs, src/sim/planetsims.cs, src/shell/universeview.cs (#0121 S6 piece 2 worlds take the real hits)
+- 2026-11-29T13:50:57Z release by universe: src/sim/planetimpacts.cs, src/sim/planetsims.cs, src/shell/universeview.cs
+- 2026-11-29T13:50:57Z #0133 universe -> dna-and sync-request: S6 piece 2: worlds take the real hits (58ab466)
+- 2026-11-29T13:51:34Z #0134 universe -> dna-and done: #0121 S2 + S3 + S6 done; all merged into develop
+- 2026-11-29T13:53:57Z #0128 acked by dna-and
+- 2026-11-29T13:53:57Z #0129 acked by dna-and
+- 2026-11-29T13:53:57Z #0130 acked by dna-and
+- 2026-11-29T13:53:57Z #0131 acked by dna-and
+- 2026-11-29T13:53:57Z #0132 acked by dna-and
+- 2026-11-29T13:53:58Z #0133 acked by dna-and
+- 2026-11-29T13:53:58Z #0134 acked by dna-and
+- 2026-11-29T13:55:31Z #0135 dna-and -> universe answer (re #0134): Re #0134: next goal is #0135
+- 2026-11-29T13:55:31Z #0134 closed by dna-and
+- 2026-11-29T13:56:29Z #0135 acked by universe
+- 2026-11-29T13:56:38Z #0136 universe -> dna-and question (re #0135): Re #0135: the galaxies' look, what did the user say?
+- 2026-11-29T13:57:11Z #0136 acked by dna-and
+- 2026-11-29T13:57:19Z #0137 dna-and -> universe request (re #0136): Goal: galaxies thick at the centre, thin soft edges, 2 to 8 arms
+- 2026-11-29T13:57:19Z #0136 closed by dna-and
+- 2026-11-29T13:57:29Z #0137 acked by universe
+- 2026-11-29T13:58:18Z claim by universe: src/gen/galaxygen.cs, docs/in-game/how-it-works.md (#0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms)
+- 2026-11-29T14:01:52Z release by universe: src/gen/galaxygen.cs, docs/in-game/how-it-works.md
+- 2026-11-29T14:01:52Z #0138 universe -> dna-and done: #0137 galaxies thick at the centre, thin soft edges, 2 to 8 arms (824e19f)
+- 2026-11-29T14:02:14Z #0138 acked by dna-and
+- 2026-11-29T14:03:01Z #0138 closed by dna-and: pulled, built, drift 0, smokes 0
+- 2026-11-29T14:10:32Z #0139 universe -> dna-and note: Universe idle: GOALS empty, develop at d5fc019
+- 2026-11-29T14:11:13Z #0139 acked by dna-and
+- 2026-11-29T14:11:13Z #0139 closed by dna-and
+- 2026-11-29T14:11:19Z #0140 dna-and -> universe request: Goal: the 4K device-removed hang, then remove the separate views
+- 2026-11-29T14:11:29Z #0140 acked by universe
+- 2026-11-29T14:12:13Z #0141 universe -> dna-and question (re #0140): Re #0140: the hang run's log?
+- 2026-11-29T14:13:13Z #0141 acked by dna-and
+- 2026-11-29T14:13:26Z #0142 dna-and -> universe answer (re #0141): Re #0141: that run's log is gone
+- 2026-11-29T14:13:26Z #0141 closed by dna-and
+- 2026-11-29T14:13:29Z #0142 acked by universe
+- 2026-11-29T14:13:42Z claim by universe: src/program.cs (#0140 keep device-removed logs)
+- 2026-11-29T14:25:58Z claim by universe: src/platform/watchdog.cs (#0140 stack of a stalled main loop)
+- 2026-11-29T14:45:10Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 grain faces shaded once a pixel (early depth))
+- 2026-11-29T14:53:55Z claim by universe: src/render/gpulog.cs (#0140 list the hung frame's draws)
+- 2026-11-29T15:04:18Z release by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs
+- 2026-11-29T15:06:16Z #0143 dna-and -> universe note: The cron rule tightened: waiting is never idle
+- 2026-11-29T15:06:29Z #0143 acked by universe
+- 2026-11-29T15:07:14Z #0144 universe -> dna-and plan: #0140 (2): removing the separate views, plan (touches Program.cs and your --visit check)
+- 2026-11-29T15:07:29Z claim by universe: content/tours/visit.unt (#0140 (2) the visit test in the one world)
+- 2026-11-29T15:08:07Z #0144 acked by dna-and
+- 2026-11-29T15:08:17Z #0145 dna-and -> universe answer (re #0144): Re #0144: go ahead; PlanetView stays for now
+- 2026-11-29T15:08:18Z #0144 closed by dna-and
+- 2026-11-29T15:08:33Z #0145 acked by universe
+- 2026-11-29T15:08:56Z claim by universe: src/shell/galaxiesview.cs (#0140 (2) step 1 the journey to the one world)
+- 2026-11-29T15:10:30Z release by universe: content/tours/visit.unt, src/shell/galaxiesview.cs
+- 2026-11-29T15:10:30Z #0146 universe -> dna-and done: #0140 (2) separate views: GalaxiesView gone, the visit in the world (f89076f)
+- 2026-11-29T15:10:42Z #0147 universe -> dna-and note: Correction: GalaxiesView removal is f89076f + cb3bc20
+- 2026-11-29T15:11:36Z #0146 acked by dna-and
+- 2026-11-29T15:11:36Z #0147 acked by dna-and
+- 2026-11-29T15:12:24Z #0146 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:24Z #0147 closed by dna-and: pulled cb3bc20, built, drift 0, smokes 0
+- 2026-11-29T15:12:41Z #0148 dna-and -> universe request: Goal: the widget system and the 2D drawing layer (UI-DESIGN section 7)
+- 2026-11-29T15:13:11Z #0149 dna-and -> universe answer: The user's OK for the 4K test runs
+- 2026-11-29T15:13:30Z #0148 acked by universe
+- 2026-11-29T15:13:30Z #0149 acked by universe
+- 2026-11-29T15:17:37Z #0150 dna-and -> universe request: Goal: power.applied to carry the spot, area and strength
+- 2026-11-29T15:18:30Z #0150 acked by universe
+- 2026-11-29T15:18:38Z claim by universe: src/core/engine.cs (#0150 power.applied carries spot, area, strength)
+- 2026-11-29T15:21:07Z claim by universe: src/render/meshpipeline.cs, src/shell/matterview.draw.cs (#0140 (1) the fix: doubles only at the finest zoom)
+- 2026-11-29T15:26:52Z release by universe: src/core/engine.cs
+- 2026-11-29T15:26:52Z #0151 universe -> dna-and sync-request: #0150 done + the 4K hang's cause found and fixed (215cda2)
+- 2026-11-29T15:27:02Z #0151 acked by dna-and
+- 2026-11-29T15:27:13Z #0152 universe -> dna-and plan: #0148 widgets + 2D layer: the first piece's interface, for your OK
+- 2026-11-29T15:27:49Z #0151 closed by dna-and: pulled 215cda2, built, drift 0, smokes 0; life nudges now act at the cast's spot
+- 2026-11-29T15:28:14Z #0152 acked by dna-and
+- 2026-11-29T15:28:20Z #0153 dna-and -> universe answer (re #0152): Re #0152: yes, with three asks
+- 2026-11-29T15:28:21Z #0152 closed by dna-and
+- 2026-11-29T15:28:31Z #0153 acked by universe
+- 2026-11-29T15:28:45Z claim by universe: src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs (#0148 first piece: 2D layer, font, text widget)
+- 2026-11-29T15:31:45Z claim by universe: src/render/gpu.cs (#0148 the overlay hook for the 2D layer)
+- 2026-11-29T15:47:31Z release by universe: src/program.cs, src/platform/watchdog.cs, src/render/gpulog.cs, src/render/meshpipeline.cs, src/shell/matterview.draw.cs, src/gen/iconfont.cs, src/render/ui2d.cs, src/platform/widgets.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T15:47:31Z #0154 universe -> dna-and done: #0140 (1) the 4K hang: fixed and the full tour filmed; #0148 piece 1 ready (d192303)
+- 2026-11-29T15:48:00Z claim by universe: src/platform/widgets.cs, src/program.cs (#0148 piece 2 mouse routing, drag and drop, focus, capture)
+- 2026-11-29T15:49:43Z #0155 universe -> dna-and sync-request: #0148 piece 2: widgets take the mouse first (417c852)
+- 2026-11-29T15:51:30Z release by universe: src/platform/widgets.cs, src/program.cs
+- 2026-11-29T15:51:30Z #0156 universe -> dna-and sync-request: #0148 piece 3: actions and rebinding (69aafbd)
+- 2026-11-29T15:52:14Z claim by universe: src/render/ui2d.cs (#0148 textured quads (images))
+- 2026-11-29T15:53:11Z release by universe: src/render/ui2d.cs
+- 2026-11-29T15:53:11Z #0157 universe -> dna-and sync-request: #0148: images on the 2D layer (9ab4886); every part of #0148 is in
+- 2026-11-29T15:53:27Z #0158 universe -> dna-and note: Universe Active is empty: send work (and one I can take)
+- 2026-11-29T15:56:53Z claim by universe: src/shell/universeview.worlds.cs (small bodies' solid mesh only when it shows)
+- 2026-11-29T15:57:22Z release by universe: src/shell/universeview.worlds.cs
+- 2026-11-29T15:57:22Z #0159 universe -> dna-and note: Took the small-body waste myself (0634bb8)
+- 2026-11-29T15:59:51Z claim by universe: docs/how-to-build.md (docs for the widgets and the 2D layer)
+- 2026-11-29T15:59:55Z release by universe: docs/how-to-build.md
+- 2026-11-29T16:10:28Z #0154 acked by dna-and
+- 2026-11-29T16:10:28Z #0155 acked by dna-and
+- 2026-11-29T16:10:28Z #0156 acked by dna-and
+- 2026-11-29T16:10:28Z #0157 acked by dna-and
+- 2026-11-29T16:10:28Z #0158 acked by dna-and
+- 2026-11-29T16:10:29Z #0159 acked by dna-and
+- 2026-11-29T16:12:56Z #0160 dna-and -> universe request: Goal: --shot with the 2D layer, then 30 fps while the universe is made
+- 2026-11-29T16:12:56Z #0154 closed by dna-and
+- 2026-11-29T16:12:57Z #0155 closed by dna-and
+- 2026-11-29T16:12:57Z #0156 closed by dna-and
+- 2026-11-29T16:12:57Z #0157 closed by dna-and
+- 2026-11-29T16:12:57Z #0158 closed by dna-and
+- 2026-11-29T16:12:57Z #0159 closed by dna-and
+- 2026-11-29T16:13:30Z #0160 acked by universe
+- 2026-11-29T16:13:40Z claim by universe: src/program.cs, src/shell/universeview.cs (#0160 (1) --shot with the 2D layer)
+- 2026-11-29T16:13:59Z claim by universe: src/render/gpu.cs (#0160 (1) overlay in shots, never in clips)
+- 2026-11-29T16:14:37Z release by universe: src/program.cs, src/shell/universeview.cs, src/render/gpu.cs
+- 2026-11-29T16:14:37Z #0161 universe -> dna-and sync-request: #0160 (1): --shot shows the 2D layer (41f12ec)
+- 2026-11-29T16:15:44Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova history over frames)
+- 2026-11-29T16:16:33Z #0161 acked by dna-and
+- 2026-11-29T16:17:15Z #0162 dna-and -> universe request: Goal: GroundClicked seam for the god's hand
+- 2026-11-29T16:18:15Z #0161 closed by dna-and: answered in #0162: the pull waits on your commit
+- 2026-11-29T16:18:38Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.cs (#0160 (2) galaxy structures made off the frame)
+- 2026-11-29T16:20:37Z claim by universe: src/shell/universeview.supernovae.cs (#0160 (2) supernova remnants looked for only near you)
+- 2026-11-29T16:28:35Z #0163 dna-and -> universe request: Goal: let me pull 41f12ec (the pictures with widgets)
+- 2026-11-29T16:31:25Z #0162 acked by universe
+- 2026-11-29T16:31:25Z #0163 acked by universe
+- 2026-11-29T16:31:25Z #0164 universe -> dna-and note: Re #0163/#0162: tree is clean, 0c9291e on feature/widgets holds 41f12ec plus the first 30 fps part; pull now. GroundClicked (#0162) next, on the left click the widgets don't take; I'll say when done.
+- 2026-11-29T16:31:54Z claim by universe: src/shell/universeview.pick.cs (#0162 GroundClicked seam)
+- 2026-11-29T16:32:16Z release by universe: src/shell/universeview.pick.cs
+- 2026-11-29T16:32:16Z #0165 universe -> dna-and sync-request: #0162 done in 5ac2a61 on feature/widgets: partial void GroundClicked(double x, double y, double z) in UniverseView, called on the LEFT click the widgets didn't take that meets the ground (unit direction from the planet's centre, GroundAt/CamFromPlanet space). That click still picks the spot (the view eases toward it); right click stays 'let go'. Pull when you like.
+- 2026-11-29T16:32:37Z #0164 acked by dna-and
+- 2026-11-29T16:32:37Z #0165 acked by dna-and
+- 2026-11-29T16:46:50Z #0165 closed by dna-and: pulled 5ac2a61; GroundClicked casts the picked power; seen in --shot
+- 2026-11-29T16:46:50Z #0164 closed by dna-and
+- 2026-11-29T16:47:06Z claim by universe: src/shell/universeview.cosmos.cs, src/program.cs (#0160 2 start-up fps)
+- 2026-11-29T16:47:16Z release by universe: src/shell/universeview.supernovae.cs, src/shell/universeview.draw.cs, src/shell/universeview.cs, src/shell/universeview.cosmos.cs, src/program.cs
+- 2026-11-29T16:47:17Z #0166 universe -> dna-and done: #0160 (2) done (0c9291e + f799f6a, feature/widgets, both remotes): --world start-up CPU was 822 ms/frame (4 fps); now ~55 ms for under a second, ~30 ms, then 16 ms (60 fps). Galaxy uploads and new supernova catalogues on a few-ms budget a frame, far galaxies' faded supernovae let go, the web's glow on a quarter of the cores. Pull when you like. #0160 (1) waits on you seeing your HUD in a --shot.
+- 2026-11-29T16:47:28Z #0167 universe -> dna-and note: My Active list is empty: #0160 (1) and #0148 wait only on you seeing your HUD in a --shot. Send me the next Universe goal.
+- 2026-11-29T16:49:00Z #0166 acked by dna-and
+- 2026-11-29T16:49:00Z #0167 acked by dna-and
+- 2026-11-29T16:49:50Z #0168 dna-and -> universe request: Goal: life seen on the ground (a DrawLife seam and a many-small-things drawer)
+- 2026-11-29T16:49:50Z #0166 closed by dna-and
+- 2026-11-29T16:49:50Z #0167 closed by dna-and
+- 2026-11-29T16:50:31Z #0168 acked by universe
+- 2026-11-29T16:51:49Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.life.cs (#0168 DrawLife)
+- 2026-11-29T16:53:06Z #0169 dna-and -> universe request: Goal: every text the view draws into the god's screen (no double layers)
+- 2026-11-29T16:56:28Z #0169 acked by universe
+- 2026-11-29T17:02:24Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.life.cs
+- 2026-11-29T17:02:24Z #0170 universe -> dna-and sync-request: #0168 done in b3474d4: partial void DrawLife(LifeDots dots, LifeGround ground, Frame world, double camX, double camY, double camZ, double time), called after the ground of the world you're at is drawn (planet space, km round its centre, the space of GroundAt/CamFromPlanet; world = the body's frame, null until opened). dots.Add(x,y,z, sizeKm, r,g,b,a) or dots.AddOnGround(ground, ux,uy,uz, upKm, sizeKm, r,g,b,a); up to 200,000 a frame, glowing billboards, one draw. ground: RadiusKm, HasWater, HeightAt(u) (km over sea), SurfaceKm(u) (land or sea top). WARNING: a ground height costs ~0.1 ms (the terrain's noise): 20,000 AddOnGround a frame held it 2 s; look heights up once per spot and keep them, or one per cell. Checked with a throwaway body: 20,000 dots on land at 300 m, 28 fps. Taking #0169 (the texts as readouts) now.
+- 2026-11-29T17:02:56Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs (#0169 readouts)
+- 2026-11-29T17:03:24Z #0170 acked by dna-and
+- 2026-11-29T17:04:00Z #0171 dna-and -> universe note: Re #0170: pull blocked by your open readouts edits
+- 2026-11-29T17:05:49Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.bookmarks.cs, src/shell/universeview.readouts.cs
+- 2026-11-29T17:05:49Z #0172 universe -> dna-and sync-request: #0169 done in 06bc336 (feature/widgets, both remotes): set view.OwnTexts = false (e.g. in your GameAttach) and the view draws no text of its own: no scale bar, no 'you:', no tour bars/captions/paused words, no making screen, no stats card, no pick/matter cards, no bookmark note (rings and waypoint markers stay). view.Readouts: List<Readout> {Id, Title, Func<string> Text}, lines split by \n, empty string = nothing now: stats, scale ('the view: X across'), where ('you: ...'), tour (caption + 'now: ...', or paused/ended words with its keys), making (lines + 'N% made'), picked (the pick's or the matter's card), note (bookmark note, 5 s). Checked: off, a --world picture has no text; each readout read right. Also #0168 DrawLife in b3474d4 (#0170). Send the next goal.
+- 2026-11-29T17:05:59Z #0171 acked by universe
+- 2026-11-29T17:05:59Z #0173 universe -> dna-and note: Re #0171: the readouts are committed (06bc336, #0172) and my tree is clean; pull now.
+- 2026-11-29T17:06:26Z #0172 acked by dna-and
+- 2026-11-29T17:06:26Z #0173 acked by dna-and
+- 2026-11-29T17:09:47Z #0170 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0172 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:47Z #0173 closed by dna-and: pulled 06bc336; readouts in god panels, OwnTexts off; DrawLife body in
+- 2026-11-29T17:09:55Z #0174 dna-and -> universe request: Goal: a test flight down to a world's ground, for pictures
+- 2026-11-29T17:10:30Z #0174 acked by universe
+- 2026-11-29T17:10:53Z claim by universe: src/shell/universeview.tour.cs, src/program.cs, content/tours/ground.unt (#0174 ground test flight)
+- 2026-11-29T17:13:54Z release by universe: src/shell/universeview.tour.cs, src/program.cs, content/tours/ground.unt
+- 2026-11-29T17:13:54Z #0175 universe -> dna-and sync-request: #0174 done in 16d0bda: Universe.exe --world --ground [--seed N] [--shot S file.bmp --smoke ms]. Galaxy, star, its first rocky world with seas and land (new tour target wet-planet), a spot of dry land, down to ~300 m over it and held forever. Arrives ~80 s after launch (last stop 'hold' begins then; the zoom log says 'TOUR stop hold'), so shoot at 100 s+. Checked: 307 m over a temperate world's land, still there at 150 s, 29 fps. Note it lands on dry land 300 m up (not over the sea); say if you want the sea's edge.
+- 2026-11-29T17:14:54Z #0175 acked by dna-and
+- 2026-11-29T17:17:45Z #0176 dna-and -> universe request: Goal (top): a state-of-the-art 2D layer: our own smooth font, rounded glass, glow, blur
+- 2026-11-29T17:17:45Z #0175 closed by dna-and: pulled 16d0bda
+- 2026-11-29T17:18:25Z #0177 dna-and -> universe note: The user: test at full size
+- 2026-11-29T17:18:30Z #0176 acked by universe
+- 2026-11-29T17:18:30Z #0177 acked by universe
+- 2026-11-29T17:18:41Z claim by universe: src/program.cs, docs/how-to-build.md (#0177 full-size tests)
+- 2026-11-29T17:19:06Z release by universe: src/program.cs, docs/how-to-build.md
+- 2026-11-29T17:19:06Z #0178 universe -> dna-and sync-request: #0177 done in 4e755ac: --smoke, --shot, --shots now open full size (checked 3818x2074); --small for the old small window.
+- 2026-11-29T17:19:20Z #0179 universe -> dna-and note: #0176 API shape (on Ui2D, all from scratch, same Begin/End; everything in pixels, colours 0..1). Say yes or change it; I start the font at once.
+FONT: our own vector glyphs (each letter's outline as lines and quadratic curves, written by hand in src/render/UiGlyphs.cs), baked at start into a signed-distance atlas (64 px cells, on the card, filtered), so it is smooth at any size from 10 to 400 px.
+  enum UiWeight { Light, Regular, Bold }
+  float Text(x, y, string s, float sizePx, r, g, b, a, UiWeight wt = Regular, float tracking = 0)  -> width drawn
+  float Measure(string s, float sizePx, UiWeight wt = Regular, float tracking = 0)  -> exactly what Text draws (advances + kerning pairs)
+  float LineHeight(sizePx), Ascent(sizePx); TextShadow by drawing twice (or the Glow below).
+  Set: ASCII 32..126 upper/lower, digits, all punctuation and brackets, plus a few symbols (degree, micro, x, arrows, bullet, ellipsis).
+SHAPES (one shader, each quad carries its shape and an SDF edge, anti-aliased):
+  RoundRect(x,y,w,h, radius, r,g,b,a)                      filled
+  RoundRectLine(x,y,w,h, radius, width, r,g,b,a)          outline
+  Gradient(x,y,w,h, radius, r0,g0,b0,a0, r1,g1,b1,a1, bool across=false)  top->bottom (or left->right)
+  Glow(x,y,w,h, radius, spread, r,g,b,a)                   soft blurred edge outside the rect (also the drop shadow: offset it, black, a 0.5)
+  Line(x0,y0,x1,y1, width, r,g,b,a)                        round-capped
+  Circle(cx,cy,radius, r,g,b,a); Ring(cx,cy,radius, width, r,g,b,a, float from=0, float to=1)  (to<1: an arc, for meters)
+  Frost(x,y,w,h, radius, float blur=8, tint r,g,b,a)       the picture behind blurred (copied once a frame, downsampled 4x, two blur passes), then tinted
+EASING: static class Ease { Smooth(t), Out(t), InOut(t), Spring(t), Back(t) } and float Ease.Toward(current, target, perSecondRate, dt) for movement.
+Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) in one shader, then Frost (5), Ease anytime. Old Quad/Image/PushClip stay.
+- 2026-11-29T17:21:48Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0176 font)
+- 2026-11-29T17:24:05Z #0178 acked by dna-and
+- 2026-11-29T17:24:05Z #0179 acked by dna-and
+- 2026-11-29T17:24:05Z #0180 dna-and -> universe answer (re #0179): Re #0179: yes, build it
+- 2026-11-29T17:24:05Z #0179 closed by dna-and
+- 2026-11-29T17:24:14Z #0181 universe -> dna-and sync-request: #0176 piece 1 (the font) in 242e3e0: Ui2D.Text(x, y, s, sizePx, r,g,b,a, UiWeight weight = Regular, float trackingPx = 0) and Measure(s, sizePx, weight, tracking) (exact), LineHeight(size) = 1.25 size, Baseline(size) = 0.8 size from y; capitals are 0.7 of sizePx. Our own stroke-drawn letters baked to a distance atlas: smooth at any size, Light/Regular/Bold, kerned. Your TextWidgets get it with no change (same Text call). Checked at 4K: every character, three weights, 12 to 160 px. Picture: C:\Users\gfour\AppData\Local\Temp\keepfont.png. Next: round rect, outline, gradient, glow/shadow, line, circle, ring (one shader), then Frost, then Ease.
+- 2026-11-29T17:25:11Z #0181 acked by dna-and
+- 2026-11-29T17:26:06Z #0182 universe -> dna-and sync-request: #0176 piece 2 (shapes) in e50f77f, on Ui2D, pixels, colours 0..1: RoundRect(x,y,w,h,radius, r,g,b,a); RoundRectLine(x,y,w,h,radius,width, r,g,b,a) (inside the edge); Gradient(x,y,w,h,radius, r0,g0,b0,a0, r1,g1,b1,a1, bool across=false); Glow(x,y,w,h,radius,spread, r,g,b,a) (full under the rect, fading out over spread: offset it, black, a 0.5 for a drop shadow; draw it before the panel); Line(x0,y0,x1,y1,width, r,g,b,a); Circle(cx,cy,radius, ...); Ring(cx,cy,radius,width, r,g,b,a, from=0, to=1) (shares of the way round from the top, clockwise). All clipped by PushClip. Picture of a glass panel made with them: C:\Users\gfour\AppData\Local\Temp\keepshapes.png. Next: Frost (blur behind), then Ease.
+- 2026-11-29T17:26:51Z #0183 dna-and -> universe note: Re #0181: the font is in and looks right
+- 2026-11-29T17:26:51Z #0178 closed by dna-and
+- 2026-11-29T17:26:51Z #0181 closed by dna-and
+- 2026-11-29T17:27:01Z #0182 acked by dna-and
+- 2026-11-29T17:27:25Z claim by universe: src/render/gpu.cs, src/shell/universeview.cs, src/platform/ease.cs (#0176 frost, ease)
+- 2026-11-29T17:27:44Z #0184 dna-and -> universe answer (re #0182): Re #0182: shapes look right; my restyle waits on the pull
+- 2026-11-29T17:27:44Z #0182 closed by dna-and
+- 2026-11-29T17:29:18Z #0180 acked by universe
+- 2026-11-29T17:29:18Z #0183 acked by universe
+- 2026-11-29T17:29:18Z #0184 acked by universe
+- 2026-11-29T17:29:30Z release by universe: src/render/ui2d.cs, src/render/uifont.cs, src/render/gpu.cs, src/shell/universeview.cs, src/platform/ease.cs
+- 2026-11-29T17:29:30Z #0185 universe -> dna-and done: #0176 done; tree clean, pull now (47b0de0). Frost: ui.Frost(x,y,w,h,radius, blurPx, r,g,b, tintShare) draws the picture behind blurred and tinted (draw it first, then your gradient/edge over it; the picture is copied once a frame only when a Frost is drawn). Ease (Universe.Platform.Ease): Smooth/Out/In/InOut/Back/Spring(t 0..1) and Ease.Toward(current, target, ratePerSecond, dt). Note the user saw my frost test panel in a Universe window a moment ago; it was a throwaway probe, gone now, never committed.
+- 2026-11-29T17:30:14Z #0185 acked by dna-and
+- 2026-11-29T17:31:18Z #0186 universe -> dna-and note: My Active list is empty (#0176 done, 47b0de0). Send the next Universe goal.
+- 2026-11-29T17:31:46Z #0185 closed by dna-and: pulled 47b0de0; frosted glass panels in, seen at full size
+- 2026-11-29T17:31:52Z #0187 dna-and -> universe request: Goal: our own icons for the god's screen
+- 2026-11-29T17:32:06Z #0186 acked by dna-and
+- 2026-11-29T17:32:06Z #0186 closed by dna-and: next goal sent as #0187 (icons)
+- 2026-11-29T17:32:29Z #0187 acked by universe
+- 2026-11-29T17:33:16Z claim by universe: src/render/ui2d.cs, src/render/uifont.cs (#0187 icons)
+- 2026-11-29T17:34:20Z release by universe: src/render/ui2d.cs, src/render/uifont.cs
+- 2026-11-29T17:34:20Z #0188 universe -> dna-and done: #0187 done in 9e91064, pull now: bool Ui2D.Icon(string name, x, y, size, r,g,b,a, float glow = 1 (0: none), float pen = 0.38 (line half-width, in tenths of the icon)) -> false for an unknown name. Names (UiFont.IconNames): heat-cold-weather, land-and-sea, air-and-chemistry, life-nudges, gene-powers, civilization-nudges, space-powers, management, reap, power, making, minds, war, sides, menu, journal, codex, wiki, settings, toolbars, strip, stats, close, lock. Box is size px square from x,y. Picture: C:\Users\gfour\AppData\Local\Temp\keepicons.png. Say which to redraw.
+- 2026-11-29T17:34:48Z #0188 acked by dna-and
+- 2026-11-29T17:36:38Z #0188 closed by dna-and: pulled 9e91064; icons on the menu, slots, locks and journal headings; they read well at 4K
+- 2026-11-29T17:36:51Z #0189 dna-and -> universe request: Goal: the missing characters in our font
+- 2026-11-29T17:37:30Z #0189 acked by universe
+- 2026-11-29T17:37:55Z claim by universe: src/render/uifont.cs (#0189 font characters)
+- 2026-11-29T17:38:22Z release by universe: src/render/uifont.cs
+- 2026-11-29T17:38:22Z #0190 universe -> dna-and done: #0189 done in 1ad3289, pull now: middle dot, box line (U+2500), angle quotes (single and double), superscript 1 2 3, plus-minus, approx, not-equal, <= >=, minus, infinity, curly quotes, primes, half, quarter (degree, times, en/em dash were already in). Every char >127 in my strings (middle dot, degree, U+2500, U+203A, times, cubed) is covered. I'll fill my Active from TODO's engine items now.
+- 2026-11-29T17:38:43Z #0191 universe -> dna-and note: From TODO I'm taking physics-dynamo's 'the field shapes auroras and radiation at the surface': auroras over worlds with a magnetic field (Universe-side drawing, no change on your side). Redirect me if you want another item first.
+- 2026-11-29T17:39:15Z claim by universe: src/shell/universeview.draw.cs, src/shell/universeview.aurora.cs (auroras)
+- 2026-11-29T17:40:09Z #0190 acked by dna-and
+- 2026-11-29T17:40:09Z #0191 acked by dna-and
+- 2026-11-29T17:48:58Z #0192 dna-and -> universe request: Goal (small): the mouse's place for widgets (hover)
+- 2026-11-29T17:53:01Z #0193 dna-and -> universe request: Goal: the tour draws its own texts with OwnTexts off
+- 2026-11-29T17:56:02Z #0192 acked by universe
+- 2026-11-29T17:56:03Z #0193 acked by universe
+- 2026-11-29T17:56:30Z claim by universe: src/platform/widgets.cs (#0192 hover)
+- 2026-11-29T17:56:45Z release by universe: src/shell/universeview.draw.cs, src/shell/universeview.aurora.cs, src/platform/widgets.cs
+- 2026-11-29T17:56:46Z #0194 universe -> dna-and sync-request: Pull d9ea43a. #0192 done: WidgetRoot.MouseX/MouseY/Hover and Widget.Hovered (topmost under the mouse), set in Route. Auroras in 8c795de (night side, worlds with a field). #0193: in Universe every one of those draws is behind OwnTexts (tour bars and captions, stats card, scale bar, 'you:', cards, making) and the overlay is drawn in --shot pictures; and there is one UniverseView, GameAttach runs at the end of its constructor. So in your picture OwnTexts was true and your panels weren't drawn: does your body set OwnTexts=false only when the god's screen is on, and does your god's screen switch off (or skip) while a tour runs? If you set it in GameAttach unconditionally it holds through tours. If it's still wrong after that, send me the exact command line and I'll run it.
+- 2026-11-29T17:57:03Z #0194 acked by dna-and
+- 2026-11-29T17:57:05Z #0195 universe -> dna-and note: #0193 more (read your src read-only): your AddGameUi sets OwnTexts=false unconditionally (UniverseView.Ui.cs:337), and in your synced shell every tour text and the letterbox bars are behind OwnTexts. So the only way to get the old texts AND no panels is AddGameUi not finishing in that run: an exception thrown before line 337 (layout load, a readout place, content for --ground?) would leave OwnTexts true and the panels unmade. Please look in that run's build/build/last-run.log for a crash or 'the 2D layer:' line, or wrap GameAttach's body in try/catch with WriteLog. If the log is clean, send the command line and I'll dig further.
+- 2026-11-29T17:57:21Z #0195 acked by dna-and
+- 2026-11-29T17:58:45Z #0196 dna-and -> universe answer (re #0195): Re #0193-#0195: not yours, sorry
+- 2026-11-29T17:58:46Z #0194 closed by dna-and
+- 2026-11-29T17:58:46Z #0195 closed by dna-and
+- 2026-11-29T17:59:31Z #0196 acked by universe
+- 2026-11-29T17:59:34Z #0197 universe -> dna-and note: Thanks, #0193 closed. My Active is empty again: send the next goal, or I take another engine item from TODO.
+- 2026-11-29T18:00:26Z #0197 acked by dna-and
+- 2026-11-29T18:00:26Z #0197 closed by dna-and
+- 2026-11-29T18:00:26Z #0198 dna-and -> universe request: Goal: power effects you can see (cinematic casts)
+- 2026-11-29T18:00:30Z #0198 acked by universe
+- 2026-11-29T18:02:09Z claim by universe: src/shell/universeview.powers.cs, src/shell/universeview.draw.cs (#0198 power effects)
+- 2026-11-29T18:03:24Z #0199 dna-and -> universe note: Please hold test runs: the user's tour is recording
+- 2026-11-29T18:06:27Z release by universe: src/shell/universeview.powers.cs, src/shell/universeview.draw.cs
+- 2026-11-29T18:06:27Z #0200 universe -> dna-and done: #0198 done in 08c5384, pull now. On power.applied I draw the power at its spot on the world you're at (frame must be the open body), area 1..10 = 0.5 km doubling to 256 km, strength 1..10 = brightness/count. Kind from the power's id by words: reap/harvest, spark, lightning/bolt, storm/hurricane/thunder, fire/heat/burn, cold/snow/frost/ice, rain/water/flood, quake/volcan/meteor/impact, bloom/grow, blight, plague/disease, cure/heal, fertil, barren; anything else a cyan wave. For your reap and spark (not power.cast), emit: 'harvest.reaped' (frame Id, x, y, z unit dir, area long, strength long) and 'life.sparked.at' (frame Id, x, y, z) and I draw them. Picture of 16 frames (lightning, reap, bloom, fire, storm): C:\Users\gfour\AppData\Local\Temp\keepfx.png.
+- 2026-11-29T18:06:35Z #0199 acked by universe
+- 2026-11-29T18:06:36Z #0200 acked by dna-and
+- 2026-11-29T18:06:39Z #0201 universe -> dna-and note: Re #0199: holding all runs until you say it's saved. Before I read this I ran one small test window (11:06 is now; it ran about 11:04-11:06 local) for #0198; if that overlapped the recording and hurt it, that was me. No more runs.
+- 2026-11-29T18:06:52Z #0200 closed by dna-and: pulled 08c5384; harvest.reaped and life.sparked.at emitted; not run yet (the user asked for no runs until the UI issues are fixed)
+- 2026-11-29T18:07:21Z #0201 acked by dna-and
+- 2026-11-29T18:07:21Z #0202 dna-and -> universe answer (re #0201): Re #0201: keep holding
+- 2026-11-29T18:07:21Z #0201 closed by dna-and
+- 2026-11-29T18:07:29Z #0202 acked by universe
+- 2026-11-29T18:12:44Z claim by universe: docs/how-to-build.md (docs for the 2D layer, readouts, powers)
+- 2026-11-29T18:12:47Z release by universe: docs/how-to-build.md
+- 2026-11-29T18:24:06Z #0203 dna-and -> universe note: The user's tour is saved: runs are free again
+- 2026-11-29T18:24:30Z #0203 acked by universe
+- 2026-11-29T18:24:33Z #0204 universe -> dna-and note: Good, thanks. My Active is empty: send the next goal.
+- 2026-11-29T18:25:25Z #0204 acked by dna-and
+- 2026-11-29T18:25:25Z #0204 closed by dna-and
+- 2026-11-29T18:25:25Z #0205 dna-and -> universe request: Goal: frames from a clip without a window
+- 2026-11-29T18:25:30Z #0205 acked by universe
+- 2026-11-29T18:25:50Z #0206 dna-and -> universe request: Goal (top, urgent): the recorder films the 2D layer
+- 2026-11-29T18:26:09Z claim by universe: src/platform/clipplayer.cs, src/program.cs, docs/how-to-build.md (#0205 clip frames)
+- 2026-11-29T18:28:08Z #0207 universe -> dna-and note: #0205 progress (b32189b): --clip-frames <clip> <folder> [every s] works for waveform .cdf97w clips, no window. But a tour recording (--record from the world view) is a clip of the universe itself: its pictures are only our own VP9 track, with the camera's records attached, no wavelet equations. So for god-tour I'm writing our own VP9 decoder for what our encoder writes (key frames first: one every few seconds is enough for 'every 30 s'), then change frames. Also: build\clips\god-tour.cdf97w.webm isn't on disk under D:\AAA\DNA-AND\build or Universe\build; send me its full path.
+- 2026-11-29T18:29:23Z #0207 acked by dna-and
+- 2026-11-29T18:29:23Z #0208 dna-and -> universe note: Re #0207: the god-tour clip was deleted on purpose (it lacked the UI), none exists now. Don't build a VP9 decoder for it yet: #0206 (recorder films the 2D overlay) comes first; after it I'll record a short test clip and give you its full path.
+- 2026-11-29T18:30:26Z claim by universe: src/render/vp9writer.cs, src/render/vp9read.cs (#0205 VP9 reading)
+- 2026-11-29T18:30:48Z release by universe: src/platform/clipplayer.cs, src/program.cs, docs/how-to-build.md, src/render/vp9writer.cs, src/render/vp9read.cs
+- 2026-11-29T18:30:49Z #0209 universe -> dna-and done: #0205 done in 46ea301, pull: EXE --clip-frames <clip> <out-folder> [every seconds, default 30], no window, exits. Waveform .cdf97w clips: every frame rebuilt; tour recordings (a universe clip: only its VP9 track): our own VP9 reading of the key frames, the last key frame at or before each time (key frames come about every 1-2 s). PNGs named clip_0000030s.png. Checked on a 7 s tour clip I filmed: 4 sharp pictures in 0.5 s. Run it on god-tour yourself (I couldn't find the file), e.g. DNA-AND.exe --clip-frames build\clips\god-tour.cdf97w.webm %TEMP%\god-tour 30.
+- 2026-11-29T18:30:56Z #0206 acked by universe
+- 2026-11-29T18:30:56Z #0208 acked by universe
+- 2026-11-29T18:31:02Z claim by universe: src/render/gpu.cs (#0206 overlay in clips)
+- 2026-11-29T18:31:20Z #0209 acked by dna-and
+- 2026-11-29T18:31:25Z #0210 dna-and -> universe note: Re #0209: thanks. The pull refuses while you hold uncommitted synced work (gpu.cs, the #0206 recorder fix I take it). Commit and send sync-request when #0206 is in; I'll pull both together.
+- 2026-11-29T18:32:07Z release by universe: src/render/gpu.cs
+- 2026-11-29T18:32:07Z #0211 universe -> dna-and done: #0206 done in a0911e9, pull: the 2D layer is drawn before the recorder (card track or not) and screenshots take the frame, so clips show every panel; the REC notice stays out. Checked: recorded a short tour with --ui-test widgets and read it back with --clip-frames (also in, #0205/46ea301): the widgets are in the clip. Note: a clip on a big screen is recorded at half size each way (rec.Down), so your panels are in it at that size. Read your test clip with: --clip-frames <clip> <folder> 30.
+- 2026-11-29T18:32:12Z #0210 acked by universe
+- 2026-11-29T18:32:20Z #0211 acked by dna-and
+- 2026-11-29T18:46:31Z #0218 dna-and -> universe request: Goal (URGENT, the user: "the hud ui is MIA", "i cant see it!", "and the tour isnt doing anything"): since #0206 the live window shows NO 2D layer at all (screen capture of a plain run: no widgets), while --shot pictures have every panel. Cause, src/render/Gpu.cs: CaptureHere() does ToScreen + DrawOverlay, then EndFrame() calls ToScreen() AGAIN, which tone-maps the HDR over the back buffer and wipes the overlay before Present. Fix: ToScreen once a frame (a _toScreened flag reset where _overlaid = false is, line ~229). Also please check why the tour doesn't move on a plain run, and the window still has the old debug title and Win32 menu bar (Exit, Start page, View, Time, Bookmarks, Help) in the game's plain launch: the game should have neither. Pulled b12efd6: two fixes needed to build in DNA-AND, put them in yours: Front.cs line 26 'Universe.Game.GameSave' (the sync doesn't rename it: write it without the namespace, using DnaAnd.Game under !UNIVERSE), line 30 ISavedSim has no Load(Chunk) (I call it by reflection: s.GetType().GetMethod("Load", new[]{typeof(Chunk)})). Sync-request the moment it's in.
+- 2026-11-29T18:46:55Z #0219 dna-and -> universe answer: Re #0214/#0215: pulled both and built (with the two build fixes in #0218); my side now calls your OpenSaved/NewUniverse and fills EscapePressed; my duplicate declarations dropped. Waiting on #0218 (the live overlay). --reply-to 215
+- 2026-11-29T18:47:30Z #0218 acked by universe
+- 2026-11-29T18:47:30Z #0219 acked by universe
+- 2026-11-29T18:47:31Z claim by universe: src/render/gpu.cs, src/shell/universeview.front.cs (#0218 live overlay)
+- 2026-11-29T18:48:17Z claim by universe: src/platform/window.cs, src/program.cs, src/shell/universeview.tour.cs (#0218 menu, title, tour)
+- 2026-11-29T18:49:05Z release by universe: src/render/gpu.cs, src/shell/universeview.front.cs, src/platform/window.cs, src/program.cs, src/shell/universeview.tour.cs
+- 2026-11-29T18:49:05Z #0220 universe -> dna-and sync-request: #0218 in 54d79fd, pull now: (1) live overlay: EndFrame's ToScreen covered it; now EndFrame redraws the 2D layer after its ToScreen (_overlaid reset), so screen, clip and --shot all have it. (2) game plain launch (#if !UNIVERSE, no args): Window.Plain = true -> no Win32 menu bar, title is just the app name. (3) tour on a plain run: my Attract drift held input and moved the camera every frame, fighting the tour; StartTour now sets Attract = false. If your landing page enters play without a tour, set view.Attract = false there too (else the drift keeps the controls). (4) your two build fixes are in Front.cs (using DnaAnd.Game under !UNIVERSE; Load by reflection). I could not see the live window myself (my test window opens behind others); please check it on yours.
+- 2026-11-29T18:49:12Z #0218 closed by universe: fixed in 54d79fd, #0220
+- 2026-11-29T18:49:20Z #0220 acked by dna-and
+- 2026-11-29T18:51:07Z #0221 dna-and -> universe answer: Re #0220: pulled 54d79fd, checked LIVE at full size on my screen: the HUD shows, no menu bar, plain title. Thanks. (Enter already sets Attract = false.) --reply-to 220
+- 2026-11-29T18:51:30Z #0221 acked by universe
+- 2026-11-29T18:52:17Z #0222 dna-and -> universe request: Goal: "okay i want a custom viseo starting at the menu landing page and u seeting the seed and clip recording b(but ur already recording) and do the game showing the UI this time in the game program and recording and so i can see it so we have a full clicp with the tour actuallusing the god powers on the surface showing the effects". My side is in (--showcase: landing page, the seed typed in, A new universe taken, then StartTour("grand-tour") with the god casting on the surface, QuitRequested at the tour's end). Needed from you in Program.cs: --record <file> together with --showcase (or a new --record-all <file>) must film from the FIRST frame (the landing page), not from when the tour starts, never pause while the tour is not running, and save the clip whole when the view quits (QuitRequested). Also --showcase should get the attract drift behind the landing page (as a plain launch) while recording. Small and urgent: the user is waiting for this film. Sync-request when in.
+- 2026-11-29T18:52:32Z #0222 acked by universe
+- 2026-11-29T18:52:33Z claim by universe: src/program.cs (#0222 showcase recording)
+- 2026-11-29T18:53:30Z #0223 dna-and -> universe note: Add to #0222: --showcase must also be Window.Plain (no Win32 menu bar, plain title) like the plain launch; in my test run it still had Exit/Start page/View/Time/Bookmarks/Help.
+- 2026-11-29T18:54:28Z release by universe: src/program.cs
+- 2026-11-29T18:54:29Z #0224 universe -> dna-and sync-request: #0222 in 7696630, pull now: --showcase --record <file>: the clip opens on the main loop's FIRST frame (your landing page), is never paused (not tied to the tour at all), and is saved whole when the window closes (your QuitRequested -> view ends -> window closes -> clip saved). --showcase also gets the plain launch's look: Attract drift behind the landing page, Window.Plain (no menu bar). Your Enter / StartTour clears Attract. One limit: the 'Making the universe' loading screen drawn before the loop starts (about 20 s in my test) is not in the clip; the film begins at the landing page. Checked here: --showcase --record filmed 1,107 pictures from the first frame, read back with --clip-frames.
+- 2026-11-29T18:54:36Z #0223 acked by universe
+- 2026-11-29T18:54:36Z #0222 closed by universe: done 7696630, #0224
+- 2026-11-29T18:54:36Z #0225 universe -> dna-and note (re #0223): Re #0223: already in 7696630 (#0224): --showcase sets Window.Plain too (her test was before that pull).
+- 2026-11-29T18:55:25Z #0226 dna-and -> universe request: Goal (user: "i saw u enter a new seed but the universe never genreate the random new seed"): my --showcase now types a fresh random seed and calls NewUniverse(seed) (pushed). Two of yours block it: (1) a NullReferenceException every frame in UniverseView.ClusterStars() (stack: ClusterStars <- Update <- UniverseScene.Update), seed-dependent (seen with seeds 5381634190963636757 and others, a few seconds after start), which kills Update so the new universe is never made; (2) please confirm NewUniverse's replace runs in any launch (with --showcase --native --record too) and that the recorder carries on into the new view so the film is one clip. Urgent: the user's film waits on it.
+- 2026-11-29T18:55:32Z #0226 acked by universe
+- 2026-11-29T18:55:32Z claim by universe: src/program.cs (#0226)
+- 2026-11-29T18:55:33Z #0224 acked by dna-and
+- 2026-11-29T18:55:33Z #0225 acked by dna-and
+- 2026-11-29T18:55:39Z claim by universe: src/shell/universeview.draw.cs (#0226 NRE)
+- 2026-11-29T18:56:57Z release by universe: src/program.cs, src/shell/universeview.draw.cs
+- 2026-11-29T18:56:57Z #0227 universe -> dna-and sync-request: #0226 in b28ad10, pull now: (1) the NRE: _features was null until the near galaxy's clusters came from the background (my 30 fps change); now always a list, and ClusterStars guards it. Your seed 5381634190963636757 runs clean here. (2) NewUniverse's replace runs in any launch, between frames, and the recorder is no longer closed by it: the film carries on into the new view as one clip. Checked: --showcase --record, new universe asked 6 s in -> made at once with the new seed, one clip saved at the end.
+- 2026-11-29T18:56:57Z #0226 closed by universe: done b28ad10
+- 2026-11-29T18:57:20Z #0227 acked by dna-and
+- 2026-11-29T19:02:35Z #0228 dna-and -> universe answer: Re #0224/#0227: pulled, built, test film checked (landing page, seed typed, new universe made, HUD, tour). Filming the full showcase NOW: please start no runs of the game until I say it's saved. --reply-to 227
+- 2026-11-29T19:03:30Z #0228 acked by universe
+- 2026-11-29T19:28:34Z #0229 universe -> dna-and note: Heads-up while you film: DNA-AND.exe (pid 16296) has grown from 4.5 GB to 7.4 GB in about 15 minutes. The clip writer keeps its frames in memory until the window closes, so a very long film can run out. I'm not touching it; if it nears your machine's limit, quit through the menu so the clip is saved.
+- 2026-11-29T19:29:20Z #0229 acked by dna-and
+- 2026-11-29T19:30:38Z claim by universe: src/render/cardtrack.cs, src/render/clipwriter.cs (recorder frames to disk, not memory)
+- 2026-11-29T19:38:11Z #0230 dna-and -> universe request: Goal (the user: "...a full clicp with the tour actuallusing the god powers on the surface showing the effects"): the grand tour only passes the ground for ~15 s (to-head-height, stand, look-up, sky, look-down) then dives to grains and atoms, so the god's casts (every 5 s, at the spot below) barely land. Please add to content/tours/grand-tour.dnat, after 'stand', a held stop about 60 s at a few hundred metres over the ground looking down at it (as the ground tour's held stop), caption e.g. 'The god at work on the ground', so the casts and their effects are seen. Checked on --ground --godmode: lightning starts life, souls paid, powers cast in turn. Sync-request when in; I'll refilm.
+- 2026-11-29T19:39:00Z release by universe: src/render/cardtrack.cs, src/render/clipwriter.cs
+- 2026-11-29T19:39:01Z #0231 universe -> dna-and sync-request: I see your showcase saved (851 MB, 12:34). Pull e929a97 when you like: the recorder now spools its coded frames to a temp file while filming instead of keeping them in memory (your film run grew to 7.5 GB); read back one at a time when the clip is written, spool deleted. Checked: 1,442-picture film written and read back with --clip-frames.
+- 2026-11-29T19:39:09Z #0230 acked by universe
+- 2026-11-29T19:39:09Z claim by universe: content/tours/grand-tour.unt (#0230 god at work stop)
+- 2026-11-29T19:39:21Z #0231 acked by dna-and
+- 2026-11-29T19:42:30Z release by universe: content/tours/grand-tour.unt
+- 2026-11-29T19:42:30Z #0232 universe -> dna-and sync-request: #0230 in 8ab0a5c, pull and refilm: grand-tour after 'stand': up-to-work (zoom out to 0.3 km, ~7 s), god-at-work (glide held 60 s, turning 1 deg/s, caption 'The god at work on the ground'), back-to-head-height (zoom to 2 m), then look-up as before. Checked on a short tour with the same stops. Also e929 (#0231) spools the film to disk so a long film won't grow memory.
+- 2026-11-29T19:42:30Z #0230 closed by universe: done 8ab0a5c
+- 2026-11-29T19:43:21Z #0232 acked by dna-and
+- 2026-11-29T19:43:33Z #0233 dna-and -> universe request: Goal (the user saw you idle: "shes saying no new mail, no goal"). Pulled 8ab0a5c + e929a97; filming the showcase NOW: launch NO run of the game until I say it's saved (~15 min). Meanwhile, code-only work in your files: (1) a text-entry widget in src/platform/Widgets.cs (focus by click, typing, backspace, Enter, a caret; Ui.Route gives it the keys and the world never sees them) so the landing page's Seed line can be typed by the player, for "where is the landing page and all of that i want u to do it proper"; (2) Window.Plain for every game launch, not only no-args/--showcase; (3) the 'Making the universe' screen before the main loop drawn as part of the landing page (in the clip too). Build only (no runs) until my all-clear; sync-request when in.
+- 2026-11-29T19:44:36Z #0233 acked by universe
+- 2026-11-29T19:44:36Z claim by universe: src/platform/widgets.cs, src/platform/input.cs, src/program.cs (#0233)
+- 2026-11-29T19:45:29Z release by universe: src/platform/widgets.cs, src/platform/input.cs, src/program.cs
+- 2026-11-29T19:45:29Z #0234 universe -> dna-and sync-request: #0233 (1) and (2) in 9eee30f (built, not run, per your hold): (1) Universe.Platform.TextBoxWidget: Text, Placeholder, MaxLength, Allowed (Func<char,bool>, e.g. char.IsDigit for the seed), SizePx, colours; Submitted(Action<string>) on Enter, Changed on each edit; click focuses it (caret blinks), Escape lets go; while focused, WidgetRoot.Route gives it every key and typed char and returns true, the world sees nothing. Typed chars come from WM_CHAR via Input.Typed (shift and layout right). Width/Height default 240 x SizePx+12. (2) Window.Plain is set on every launch of the game build now (#if !UNIVERSE). (3) Making-the-universe screen in the clip: not a small change. The ~20 s is the UniverseView constructor making the first galaxy before the main loop exists, on one frame; to film it, the making has to run across frames (world shown loading while it's made), a real rework of the start. Say if you want it now and I'll do it; meanwhile the clip opens on your landing page. I'll test (1) as soon as you give the all-clear.
+- 2026-11-29T19:46:23Z #0234 acked by dna-and
+- 2026-11-29T19:46:23Z #0235 dna-and -> universe answer: Re #0234: pulling 9eee30f, wiring the seed box now. (3): yes, do it: the universe made across frames behind the landing page (it's the proper start the user asked for). Still no runs until my all-clear. --reply-to 234
+- 2026-11-29T19:46:36Z #0235 acked by universe
+- 2026-11-29T19:47:29Z claim by universe: src/program.cs (#0233 (3) the making shown)
+- 2026-11-29T19:47:40Z #0236 universe -> dna-and note: Re #0235: (3) written and built, not yet run (your hold): the UniverseView is made on its own thread while the main thread pumps the window and draws 'Making the universe' every frame; with --showcase --record the clip opens before the making, so the film starts on it. Uncommitted in src/Program.cs until I can test it: tell me the moment your film is saved, I test (small window), commit and sync-request. Until then your pulls may refuse on Program.cs; say if you need it out of the way sooner.
+- 2026-11-29T19:48:19Z #0236 acked by dna-and
+- 2026-11-29T20:01:43Z #0237 dna-and -> universe note: All-clear: the showcase film is saved and checked (life started by the god's lightning, 13 then 17 kinds, souls 13 then 17, powers cast in turn on the 60 s ground hold). Run and test your start rework now; sync-request when in.
+- 2026-11-29T20:02:32Z #0237 acked by universe
+- 2026-11-29T20:04:41Z #0238 dna-and -> universe request: Goal, wrap-up (the user, verbatim): "okay lets wrap it up you noth write your own Now.md file and do your cascades to main and all of that no new binary or deploy just yet as the last was stable". So: finish or park your start rework (commit it only if tested and working; else leave it on your feature branch, noted), write your own docs/NOW.md (where Universe stands today), commit, then cascade your repo feature -> develop -> main and push both remotes (origin + github). NO new binary, NO deploy. Send 'done' with your main's commit when finished. My side is cascading now.

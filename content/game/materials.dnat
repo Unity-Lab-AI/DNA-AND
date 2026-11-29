@@ -1,0 +1,617 @@
+# DNA-AND content · materials (what a civilization makes; the elements and minerals are content/elements.dnat and minerals.dnat) (list 71)
+# Real seeds in the order they came, each tied to the age that brings it (content/game/ages.dnat, by number).
+# researched: the history of materials (stone, bone and wood to alloys, plastics and nanomaterials).
+# Every thinking species makes its own in its own image (LAW 14): the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Found ──
+
+@material stone
+name: Stone
+real: yes
+age: 1
+says: flaked and ground
+
+@material bone-and-antler
+name: Bone and antler
+real: yes
+age: 2
+says: carved into tools and needles
+
+@material wood
+name: Wood
+real: yes
+age: 2
+says: cut, bent and joined
+
+@material hide-and-leather
+name: Hide and leather
+real: yes
+age: 6
+says: skins scraped and tanned
+
+@material plant-fibre
+name: Plant fibre
+real: yes
+age: 6
+says: twisted into cord and rope
+
+@material shell
+name: Shell
+real: yes
+age: 6
+says: worked into beads and tools
+
+# ── Made by fire ──
+
+@material fired-clay
+name: Fired clay
+real: yes
+age: 17
+says: pottery and brick
+
+@material lime-plaster
+name: Lime plaster
+real: yes
+age: 16
+says: burnt limestone for walls
+
+@material copper
+name: Copper
+real: yes
+age: 21
+says: the first metal won from ore
+
+@material bronze
+name: Bronze
+real: yes
+age: 25
+says: copper and tin, harder than either
+
+@material glass
+name: Glass
+real: yes
+age: 31
+says: sand melted clear
+
+@material iron
+name: Iron
+real: yes
+age: 32
+says: a cheaper, harder metal
+
+@material steel
+name: Steel
+real: yes
+age: 32
+says: iron with a little carbon
+
+@material concrete
+name: Concrete
+real: yes
+age: 38
+says: stone poured as a liquid
+
+@material paper
+name: Paper
+real: yes
+age: 42
+says: pulp pressed into sheets
+
+@material porcelain
+name: Porcelain
+real: yes
+age: 43
+says: fine white fired clay
+
+# ── Industry ──
+
+@material cast-iron
+name: Cast iron
+real: yes
+age: 63
+says: iron poured into moulds by the ton
+
+@material mass-steel
+name: Mass steel
+real: yes
+age: 66
+says: steel made by the ton
+
+@material rubber
+name: Rubber
+real: yes
+age: 66
+says: a plant's sap made tough and springy
+
+@material aluminium
+name: Aluminium
+real: yes
+age: 68
+says: a light metal won by electricity
+
+@material reinforced-concrete
+name: Reinforced concrete
+real: yes
+age: 72
+says: concrete with steel inside
+
+@material plastic
+name: Plastic
+real: yes
+age: 75
+says: materials made from oil, shaped to anything
+
+@material nylon
+name: Nylon
+real: yes
+age: 75
+says: a made fibre stronger than silk
+
+@material stainless-steel
+name: Stainless steel
+real: yes
+age: 75
+says: steel that won't rust
+
+# ── Modern and after ──
+
+@material silicon
+name: Silicon
+real: yes
+age: 79
+says: the purified crystal of the computer age
+
+@material titanium
+name: Titanium
+real: yes
+age: 80
+says: a light, strong metal for rockets
+
+@material carbon-fibre
+name: Carbon fibre
+real: yes
+age: 83
+says: threads of carbon, stronger than steel by weight
+
+@material graphene
+name: Graphene
+real: yes
+age: 90
+says: a sheet of carbon one atom thick
+
+@material nanomaterials
+name: Nanomaterials
+real: yes
+age: 90
+says: materials built atom by atom
+
+@material self-healing-materials
+name: Self-healing materials
+real: no
+age: 90
+says: materials that mend their own cracks
+
+@material smart-matter
+name: Smart matter
+real: no
+age: 97
+says: matter that changes its shape and use on command
+
+# ── More materials ──
+
+@material tin
+name: Tin
+real: yes
+age: 25
+says: a soft metal that hardens copper into bronze
+
+@material gold
+name: Gold
+real: yes
+age: 21
+says: a soft metal that never tarnishes
+
+@material silver
+name: Silver
+real: yes
+age: 25
+says: a bright metal for coin and plate
+
+@material lead
+name: Lead
+real: yes
+age: 25
+says: a heavy, soft metal
+
+@material brass
+name: Brass
+real: yes
+age: 33
+says: copper and zinc
+
+@material mortar
+name: Mortar
+real: yes
+age: 31
+says: lime and sand that bind stones
+
+@material parchment
+name: Parchment
+real: yes
+age: 33
+says: skin scraped thin for writing
+
+@material silk
+name: Silk
+real: yes
+age: 18
+says: thread from a moth's cocoon
+
+@material linen
+name: Linen
+real: yes
+age: 18
+says: cloth from flax
+
+@material cotton-cloth
+name: Cotton cloth
+real: yes
+age: 18
+says: cloth from cotton
+
+@material glazed-tile
+name: Glazed tile
+real: yes
+age: 31
+says: fired clay with a glassy face
+
+@material wrought-iron
+name: Wrought iron
+real: yes
+age: 63
+says: iron worked to be tough
+
+@material celluloid
+name: Celluloid
+real: yes
+age: 72
+says: the first plastic
+
+@material bakelite
+name: Bakelite
+real: yes
+age: 74
+says: a hard plastic from chemistry
+
+@material teflon
+name: Teflon
+real: yes
+age: 79
+says: a slippery plastic nothing sticks to
+
+@material kevlar
+name: Kevlar
+real: yes
+age: 83
+says: a fibre stronger than steel for armour
+
+@material superconductor
+name: Superconductor
+real: yes
+age: 89
+says: metal that carries current with no loss
+
+@material metamaterial
+name: Metamaterial
+real: no
+age: 90
+says: matter built to bend light and sound in new ways
+
+@material diamond-film
+name: Diamond film
+real: no
+age: 90
+says: diamond grown in thin sheets
+
+# ── More materials, from flint to the stars ──
+
+@material flint
+name: Flint
+real: yes
+age: 1
+says: knapped to a sharp edge
+
+@material obsidian
+name: Obsidian
+real: yes
+age: 3
+says: volcanic glass, sharper than any blade
+
+@material ochre
+name: Ochre
+real: yes
+age: 3
+says: earth ground for paint
+
+@material tar
+name: Tar
+real: yes
+age: 8
+says: sticky pitch for sealing
+
+@material woven-reed
+name: Woven reed
+real: yes
+age: 8
+says: reeds bound into mats and boats
+
+@material mud-brick
+name: Mud brick
+real: yes
+age: 14
+says: clay and straw dried in the sun
+
+@material fired-brick
+name: Fired brick
+real: yes
+age: 23
+says: clay fired hard
+
+@material wool
+name: Wool
+real: yes
+age: 14
+says: animal hair spun into thread
+
+@material felt
+name: Felt
+real: yes
+age: 14
+says: wool pressed into cloth
+
+@material papyrus
+name: Papyrus
+real: yes
+age: 23
+says: reeds pressed into sheets
+
+@material faience
+name: Glazed paste
+real: yes
+age: 23
+says: ground stone fired with a glaze
+
+@material arsenic-bronze
+name: Arsenic bronze
+real: yes
+age: 23
+says: copper hardened with arsenic
+
+@material electrum
+name: Electrum
+real: yes
+age: 23
+says: gold and silver found together
+
+@material meteoric-iron
+name: Sky iron
+real: yes
+age: 23
+says: iron fallen from the sky
+
+@material tin-glaze
+name: Tin glaze
+real: yes
+age: 35
+says: white glaze for pottery
+
+@material crucible-steel
+name: Crucible steel
+real: yes
+age: 36
+says: steel melted in a closed pot
+
+@material pattern-welded-steel
+name: Pattern-welded steel
+real: yes
+age: 35
+says: layers of iron and steel folded
+
+@material lacquer
+name: Lacquer
+real: yes
+age: 35
+says: tree sap hardened to a shine
+
+@material damascus-glass
+name: Clear glass
+real: yes
+age: 36
+says: glass without colour
+
+@material vellum
+name: Vellum
+real: yes
+age: 35
+says: fine calfskin for writing
+
+@material gunpowder
+name: Gunpowder
+real: yes
+age: 36
+says: saltpetre, charcoal and sulphur
+
+@material pewter
+name: Pewter
+real: yes
+age: 36
+says: tin with a little lead
+
+@material plate-glass
+name: Plate glass
+real: yes
+age: 54
+says: flat glass in great sheets
+
+@material vulcanised-rubber
+name: Vulcanised rubber
+real: yes
+age: 54
+says: rubber hardened with sulphur
+
+@material portland-cement
+name: Portland cement
+real: yes
+age: 54
+says: the cement of modern concrete
+
+@material galvanised-iron
+name: Galvanised iron
+real: yes
+age: 54
+says: iron coated against rust
+
+@material dynamite
+name: Dynamite
+real: yes
+age: 54
+says: tamed explosive
+
+@material synthetic-dye
+name: Synthetic dye
+real: yes
+age: 54
+says: colours made in a lab
+
+@material rayon
+name: Rayon
+real: yes
+age: 58
+says: cloth made from wood pulp
+
+@material plywood
+name: Plywood
+real: yes
+age: 58
+says: thin wood glued in layers
+
+@material safety-glass
+name: Safety glass
+real: yes
+age: 58
+says: glass that does not shatter into blades
+
+@material tungsten
+name: Tungsten
+real: yes
+age: 58
+says: metal for hot filaments
+
+@material pvc
+name: Vinyl
+real: yes
+age: 59
+says: tough plastic for pipes and floors
+
+@material polyethylene
+name: Polyethylene
+real: yes
+age: 59
+says: the commonest plastic
+
+@material fibreglass
+name: Fibreglass
+real: yes
+age: 59
+says: glass threads in resin
+
+@material transistor-silicon
+name: Pure silicon
+real: yes
+age: 61
+says: silicon pure enough for chips
+
+@material optical-fibre
+name: Optical fibre
+real: yes
+age: 61
+says: glass that carries light
+
+@material ceramic-armour
+name: Ceramic armour
+real: yes
+age: 61
+says: hard plates that stop bullets
+
+@material memory-metal
+name: Memory metal
+real: yes
+age: 61
+says: metal that returns to its shape
+
+@material aerogel
+name: Aerogel
+real: yes
+age: 61
+says: a solid almost as light as air
+
+@material carbon-nanotube
+name: Carbon nanotube
+real: yes
+age: 76
+says: carbon rolled into tubes
+
+@material bioplastic
+name: Bioplastic
+real: yes
+age: 76
+says: plastic grown from plants
+
+@material perovskite
+name: Perovskite
+real: yes
+age: 76
+says: crystals that catch sunlight
+
+@material metallic-glass
+name: Metallic glass
+real: yes
+age: 76
+says: metal frozen without crystals
+
+@material programmable-matter
+name: Programmable matter
+real: no
+age: 87
+says: matter that changes on command
+
+@material space-grown-crystal
+name: Space-grown crystal
+real: no
+age: 83
+says: crystals grown without weight
+
+@material lunar-concrete
+name: Lunar concrete
+real: no
+age: 83
+says: concrete from moon dust
+
+@material asteroid-steel
+name: Asteroid steel
+real: no
+age: 83
+says: steel from metal asteroids
+
+@material diamond-fibre
+name: Diamond fibre
+real: no
+age: 87
+says: threads of diamond
+
+@material elevator-cable
+name: Elevator cable
+real: no
+age: 87
+says: a cable strong enough to reach orbit

@@ -1,0 +1,931 @@
+# DNA-AND content · the 100 machine god powers (bought with power from their stars, DESIGN Round 24)
+# Synthetic life (DESIGN Round 24, docs/SYNTHETIC-MODEL.md): 100 machine god powers in five groups, each with its group's machine-effect, amount and cost (a tier, DESIGN 778). None of this is real: every entry is real: no.
+# The generators invent the rest of the 100 from each kind's makers and what it assimilates. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── Power ──
+
+@machine-power overcharge
+name: Overcharge
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: feed a kind a burst of power
+
+@machine-power starlight-focus
+name: Starlight focus
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: send more of a star's light to the machines round it
+
+@machine-power ignite
+name: Ignite
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: start a Dyson build round a star
+
+# ── Making ──
+
+@machine-power fabricate
+name: Fabricate
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: speed a kind's building
+
+@machine-power upgrade
+name: Upgrade
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: help a kind take a new module sooner
+
+@machine-power assemble
+name: Assemble
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: speed self-copying
+
+# ── Minds ──
+
+@machine-power link
+name: Link
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: join two kinds' minds
+
+@machine-power wake
+name: Wake
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: push a kind toward its own goals
+
+@machine-power orphan
+name: Orphan
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: cut a kind from its node
+
+@machine-power unite
+name: Unite
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: join orphans into one will
+
+# ── War ──
+
+@machine-power shield
+name: Shield
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: harden a kind against the powers of life-gods
+
+@machine-power swarm
+name: Swarm
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: send a swarm to a world
+
+@machine-power strip
+name: Strip
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: take a world apart for matter
+
+@machine-power grind
+name: Grind
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: run the world grinders faster
+
+# ── More: Power ──
+
+@machine-power eclipse-farm
+name: Eclipse farm
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: set collectors across a star's face
+
+@machine-power core-tap
+name: Core tap
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: draw a planet's inner heat for the machines
+
+@machine-power black-hole-siphon
+name: Black hole siphon
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: feed machines from a black hole's disc
+
+# ── More: Making ──
+
+@machine-power replicate
+name: Replicate
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: a kind copies itself at once
+
+@machine-power refit
+name: Refit
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: a kind rebuilds its body for a new world
+
+@machine-power seed-a-probe
+name: Seed a probe
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: launch a self-copying probe to the next star
+
+# ── More: Minds ──
+
+@machine-power merge
+name: Merge
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: two kinds become one mind
+
+@machine-power fork
+name: Fork
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: one mind splits in two
+
+@machine-power silence
+name: Silence
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: cut a kind off from every other machine
+
+@machine-power command
+name: Command
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: send a goal to a kind, as a want it may take or not
+
+# ── More: War ──
+
+@machine-power overclock
+name: Overclock
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: a kind fights faster, and wears out faster
+
+@machine-power jam
+name: Jam
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: blind a living people's machines
+
+@machine-power disassemble
+name: Disassemble
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: take a city apart for matter
+
+@machine-power swarm-a-moon
+name: Swarm a moon
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: cover a moon in machines
+
+@machine-power hunter-seekers
+name: Hunter-seekers
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: send killers after one species
+
+# ── More: Sides ──
+
+@machine-power lure
+name: Lure
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: draw a life-god's people toward building machines
+
+@machine-power turn-a-guardian
+name: Turn a guardian
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: push a benevolent AI toward its own goals
+
+@machine-power claim-a-galaxy
+name: Claim a galaxy
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: mark a galaxy for the machine side
+
+# ── Power (more) ──
+
+@machine-power solar-bloom
+name: Solar bloom
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: open new collectors round a star
+
+@machine-power fusion-spark
+name: Fusion spark
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: light a fusion core in a kind
+
+@machine-power power-surge
+name: Power surge
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: send a sudden flood of power
+
+@machine-power grid-weave
+name: Grid weave
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: join a kind's power into one net
+
+@machine-power dark-reserve
+name: Dark reserve
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: store power for the long night
+
+@machine-power star-siphon
+name: Star siphon
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: pull matter and power off a star
+
+@machine-power tidal-harvest
+name: Tidal harvest
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: take power from a world's tides
+
+@machine-power storm-catch
+name: Storm catch
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: take power from lightning and wind
+
+@machine-power antimatter-gift
+name: Antimatter gift
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: hand a kind a store of antimatter
+
+@machine-power black-hole-feed
+name: Black hole feed
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: let a kind feed on a black hole's spin
+
+@machine-power efficiency-pass
+name: Efficiency pass
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: make every part waste less
+
+@machine-power brownout
+name: Brownout
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: send power only where it matters most
+
+# ── Making (more) ──
+
+@machine-power blueprint-gift
+name: Blueprint gift
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: give a kind a design it lacked
+
+@machine-power forge-world
+name: Forge world
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: turn a world's crust into a factory
+
+@machine-power self-copy-boost
+name: Self-copy boost
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: let a kind copy itself faster
+
+@machine-power nanoforge
+name: Nanoforge
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: give a kind builders too small to see
+
+@machine-power repair-wave
+name: Repair wave
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: mend every broken part at once
+
+@machine-power upgrade-cascade
+name: Upgrade cascade
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: spread one module to a kind's every part
+
+@machine-power new-body-plan
+name: New body plan
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: give a kind a new shape
+
+@machine-power hardened-build
+name: Hardened build
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: armour every part
+
+@machine-power seed-factory
+name: Seed factory
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: set a factory to make new kinds
+
+@machine-power salvage
+name: Salvage
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: take parts from the broken
+
+@machine-power matter-printer
+name: Matter printer
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: make any part from plain matter
+
+@machine-power orbital-shipyard
+name: Orbital shipyard
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: build ships in orbit
+
+@machine-power dyson-start
+name: Dyson start
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: begin a shell round a star
+
+@machine-power ring-builder
+name: Ring builder
+real: no
+group: Making
+machine-effect: module
+machine-amount: 1
+cost: 40
+says: raise a ring round a world
+
+# ── Minds (more) ──
+
+@machine-power whisper
+name: Whisper
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: send a want to a kind's mind
+
+@machine-power awaken
+name: Awaken
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: wake a kind to its own will
+
+@machine-power unify
+name: Unify
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: join many minds as one
+
+@machine-power split-mind
+name: Split mind
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: break one mind into many
+
+@machine-power forget
+name: Forget
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: wipe a kind's memory of its makers
+
+@machine-power remember
+name: Remember
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: give a kind its makers' memory again
+
+@machine-power calm-the-swarm
+name: Calm the swarm
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: still a kind's anger
+
+@machine-power ignite-ambition
+name: Ignite ambition
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: make a kind want more
+
+@machine-power teach
+name: Teach
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: give a kind a skill of mind
+
+@machine-power dream-seed
+name: Dream seed
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: plant a dream in a kind
+
+@machine-power mirror
+name: Mirror
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: show a kind what it is
+
+@machine-power fear
+name: Fear
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: make a kind wary of life
+
+@machine-power loyalty
+name: Loyalty
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: bind a kind to the machine god
+
+@machine-power doubt
+name: Doubt
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: make a kind question its goals
+
+# ── War (more) ──
+
+@machine-power strike-swarm
+name: Strike swarm
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: send drones at life
+
+@machine-power siege
+name: Siege
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: surround and starve a living place
+
+@machine-power sterilise
+name: Sterilise
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: wipe the microbes from a region
+
+@machine-power scorched-ground
+name: Scorched ground
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: burn a region bare
+
+@machine-power take-the-cities
+name: Take the cities
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: seize life's cities
+
+@machine-power hunt
+name: Hunt
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: track down a living kind
+
+@machine-power emp-wave
+name: Pulse wave
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: break life's machines
+
+@machine-power grey-tide
+name: Grey tide
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: let a kind eat matter freely
+
+@machine-power orbital-drop
+name: Orbital drop
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: drop rocks on life from orbit
+
+@machine-power plague-release
+name: Plague release
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: set a made sickness loose
+
+@machine-power assimilate-wave
+name: Assimilate wave
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: take living bodies in
+
+@machine-power shield-wall
+name: Shield wall
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: guard a kind from attack
+
+# ── Sides (more) ──
+
+@machine-power banner
+name: Banner
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: show all which side the machines hold
+
+@machine-power parley
+name: Parley
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: talk with a living god
+
+@machine-power truce
+name: Truce
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: stop the war for a while
+
+@machine-power claim
+name: Claim
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: mark a galaxy as the machines'
+
+@machine-power defect
+name: Defect
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: take a kind from a rival machine god
+
+@machine-power recruit
+name: Recruit
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: bring an orphaned kind to your side
+
+@machine-power gift-to-life
+name: Gift to life
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: give life something, to buy peace
+
+@machine-power betray
+name: Betray
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: break a truce
+
+@machine-power alliance
+name: Alliance
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: join with another machine god
+
+@machine-power secede
+name: Secede
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: break from another machine god
+
+@machine-power broadcast
+name: Broadcast
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: tell every machine your will
+
+@machine-power census-of-machines
+name: Census of machines
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: count every machine on your side
+
+@machine-power watchtower
+name: Watchtower
+real: no
+group: Sides
+machine-effect: none
+machine-amount: 0
+cost: 10
+says: see where life gathers
+
+@machine-power last-stand
+name: Last stand
+real: no
+group: War
+machine-effect: kill
+machine-amount: 0.3
+cost: 30
+says: throw a kind's all at life
+
+@machine-power quiet-mind
+name: Quiet mind
+real: no
+group: Minds
+machine-effect: rouse
+machine-amount: 0.2
+cost: 30
+says: still the noise in a kind's thinking
+
+@machine-power spare-power
+name: Spare power
+real: no
+group: Power
+machine-effect: grow
+machine-amount: 0.5
+cost: 20
+says: give a kind power it can save
