@@ -452,3 +452,125 @@ real: yes
 age: 86
 says: the field that gives particles their mass
 
+
+# ── More real seeds (2026-11-30) ──
+
+@discovery the-stars-move-together
+name: The fixed stars
+real: yes
+age: 16
+says: the stars turn together each night; a few wander
+
+@discovery hygiene-saves-lives
+name: Clean hands save lives
+real: yes
+age: 63
+says: washing between the sick stops death spreading
+
+@discovery vaccination
+name: Vaccination
+real: yes
+age: 60
+says: a mild sickness guards against a deadly one
+
+@discovery anaesthesia
+name: Anaesthesia
+real: yes
+age: 63
+says: a gas that takes pain away so the body can be opened
+
+@discovery the-nervous-impulse
+name: Nerves are electric
+real: yes
+age: 60
+says: the body's signals run on electricity
+
+@discovery the-ice-ages
+name: Ice ages
+real: yes
+age: 63
+says: the world was once buried under ice, and will be again
+
+@discovery thermodynamics
+name: Heat flows downhill
+real: yes
+age: 63
+says: heat moves from hot to cold, and order runs down
+
+@discovery the-gas-laws
+name: The gas laws
+real: yes
+age: 54
+says: pressure, volume and heat of a gas tied together
+
+@discovery chemical-bonds
+name: Chemical bonds
+real: yes
+age: 68
+says: atoms hold to one another by sharing electrons
+
+@discovery the-photon
+name: Light comes in grains
+real: yes
+age: 72
+says: light is made of packets of energy
+
+@discovery uncertainty
+name: Uncertainty
+real: yes
+age: 73
+says: position and speed cannot both be known exactly
+
+@discovery antibiotics
+name: Antibiotics
+real: yes
+age: 73
+says: a mould that kills bacteria
+
+@discovery the-neutrino
+name: The neutrino
+real: yes
+age: 76
+says: a near-weightless particle passing through everything
+
+@discovery the-genetic-code
+name: The genetic code
+real: yes
+age: 79
+says: three letters of DNA spell one link of a protein
+
+@discovery chaos
+name: Chaos
+real: yes
+age: 79
+says: tiny changes grow into huge ones: the weather can't be told far ahead
+
+@discovery prions
+name: Prions
+real: yes
+age: 82
+says: a misfolded protein that spreads its fold
+
+@discovery the-microbiome
+name: The microbiome
+real: yes
+age: 86
+says: the body is a world of microbes that keep it alive
+
+@discovery epigenetics
+name: Epigenetics
+real: yes
+age: 86
+says: life switches its genes on and off and passes some of it on
+
+@discovery the-asteroid-that-ended-the-dinosaurs
+name: The great impact
+real: yes
+age: 79
+says: a rock from space ended an age of giants
+
+@discovery water-on-other-worlds
+name: Water on other worlds
+real: yes
+age: 87
+says: oceans hidden under ice on moons

@@ -206,7 +206,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 80 | Economies and trade | ✅ `content/game/economies.dnat` (100, from foraging to the stars), with `content/game/society.dnat` (20, how they trade) |
 | 81 | Wars and conflict types | ✅ `content/game/wars.dnat` (100, hunting grounds to the gods) |
 | 82 | Ways civilizations destroy themselves | ✅ `content/game/endings.dnat` (all 100) |
-| 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (73 seeds) |
+| 83 | Scientific discoveries | 🟨 partly: `content/game/discoveries.dnat` (93 seeds) |
 | 84 | Inventions | 🟨 partly: `content/game/inventions.dnat` (78 seeds) |
 | 85 | Medicines | ✅ `content/game/medicines.dnat` (100, healing clay to the stars) |
 | 86 | Transport | 🟨 partly: `content/game/transport.dnat` (76 on the world, walking to fusion drives), and `content/space-tech.dnat` |
