@@ -174,7 +174,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Build from `content/small-bodies.dnat`: all 39 entries (Asteroids by makeup, Asteroids by orbit, Comets, Dwarf planets and far bodies, Meteors and meteorites) and these rules:
   - [ ] small-seed: every asteroid, comet and dwarf planet is generated live from the world seed; nothing is pre-built
   - [x] small-makeup-by-distance: stony asteroids are more common close to the star, dark carbon-rich ones farther out, icy bodies beyond the frost line — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Worlds.cs:210 stony inside, carbon-rich outside
-  - [ ] small-comet-source: short-period comets come from the Kuiper belt and scattered disk; long-period comets fall in from the Oort cloud
+  - [~] small-comet-source: short-period comets come from the Kuiper belt and scattered disk; long-period comets fall in from the Oort cloud — built 2026-11-30 (Unity Universe, 919268f: comets' cards say short-period Kuiper or long-period Oort by their source); awaits a look
   - [~] small-comet-tails: comets grow a coma and two tails only near their star; the ion tail always points away from the star — built 2026-11-30 (Unity Universe, 4479d97: coma and tails only in the inner system, Kuiper and Oort comets bare nuclei, drawn and on the card); awaits a look
   - [~] small-impacts: near-planet asteroids and falling comets can hit worlds; impact size and effect follow the 10 impact sizes on the space page (built on the planet's clock: `src/sim/PlanetImpacts.cs`; not yet from the real asteroids and comets of the system)
   - [ ] small-meteorites: a meteorite's type follows the asteroid it came from; carbon-rich ones can deliver the chemistry of life
