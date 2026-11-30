@@ -226,11 +226,15 @@ namespace DnaAnd.Sim
         private double Nutrients(int i) { return Math.Max(0.05, Math.Min(1.5, (0.2 + _wet[i] * 0.5 + _warm[i] * 0.4 + (Weather != null ? Weather.Upwelling[i] : 0) + (Surface != null ? (_wet[i] > 0.6 ? Surface.RiverMud[i] : Math.Min(0.3, Surface.SoilM[i] / 10)) : 0)) * GodGround(i))); }   // soil on land, river mud in the sea   // upwelling currents add more
         // the god's own changes to the ground and sea (Unity Universe's PlanetWeather): fertile soil and minerals feed life, salt starves
         // it (except in the sea), the sea's soup of organics feeds the first life
+        // death feeds life (TODO "Death feeds life: what dies is eaten by scavengers and rotted by fungi and bacteria back into nutrients"):
+        // the world's recent dead rot back into its soil and sea, fading as they are used
+        private double _deadLately;
         private double GodGround(int i)
         {
             if (Weather == null || Weather.Fertile == null) return 1;
             double f = 1 + 0.6 * Weather.Fertile[i] + 0.3 * Weather.Minerals[i] - (_wet[i] > 0.6 ? 0 : 0.7 * Weather.Salt[i]);
             if (Weather.Soup != null) f += 0.8 * Weather.Soup[i];
+            f += Math.Min(0.4, 0.05 * Math.Log10(1 + _deadLately));
             return Math.Max(0.1, f);
         }
 
@@ -286,7 +290,7 @@ namespace DnaAnd.Sim
         /// <summary>Changes when the life's cover on the ground may look different (every 20 steps), so the ground's colour is read again.</summary>
         public int CoverVersion { get; private set; }
         private int _coverSteps;
-        public void Step(double years) { lock (Gate) StepLocked(years); if (Sparks > 0 && ++_coverSteps % 20 == 0) CoverVersion++; }
+        public void Step(double years) { lock (Gate) { StepLocked(years); _deadLately *= Math.Exp(-years / 2000.0); } if (Sparks > 0 && ++_coverSteps % 20 == 0) CoverVersion++; }
         private void StepLocked(double years)
         {
             if (Sparks == 0) { Years += years; return; }
@@ -846,6 +850,7 @@ namespace DnaAnd.Sim
         // the life a disaster kills, told to the game as natural death (crowds rounded to whole deaths of a crowd each)
         private void Died(int species, double crowds)
         {
+            _deadLately += Math.Max(0, crowds);                                          // (what dies feeds the rot-eaters and the soil: see GodGround)
             if (Events == null || crowds <= 0) return;
             long n = (long)Math.Round(crowds);                                            // a crowd's death pays as one natural death (to be balanced)
             string cause = _cause != "murder" && Machines > LifeCrowds ? "held-by-machines" : _cause;   // (a world the machines hold gives off no souls)

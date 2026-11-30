@@ -405,7 +405,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Life cycles: eggs, larvae, metamorphosis (caterpillar to butterfly), seeds and seedlings, spores, alternation of generations in plants
   - [ ] Lifespan and ageing: every species has its own lifespan from its genes and size; old age always comes
   - [ ] Parental care: from none (millions of eggs) to long care (few young), set by the genes
-  - [ ] Death feeds life: what dies is eaten by scavengers and rotted by fungi and bacteria back into nutrients
+  - [~] Death feeds life: what dies is eaten by scavengers and rotted by fungi and bacteria back into nutrients — in part 2026-11-30: a world's recent dead rot back into its soil and sea, feeding its life (PlanetLife._deadLately in GodGround, fading over about 2,000 years); scavengers and decomposers as their own kinds still to come
 - **Every kind of species interaction**
   - [~] Predation and herbivory (+/−): hunters eat prey, grazers eat plants (first pass built: the food web per region)
   - [~] Competition (−/−): for food, light, space and mates, within a species and between species (first pass built: crowding per stage, sharing nutrients)
