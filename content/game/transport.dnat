@@ -598,3 +598,29 @@ name: Hoverboard
 real: no
 age: 93
 says: a board that floats a hand's width over the ground
+
+# ── To a hundred (2026-11-30) ──
+
+@transport horse-tram
+name: Horse tram
+real: yes
+age: 63
+says: a carriage on rails pulled by horses
+
+@transport narrowboat
+name: Narrowboat
+real: yes
+age: 60
+says: a slim boat for narrow canals
+
+@transport cargo-bike
+name: Cargo bike
+real: yes
+age: 72
+says: a bicycle with a box for loads
+
+@transport ice-breaker
+name: Icebreaker
+real: yes
+age: 72
+says: a ship that smashes a path through ice

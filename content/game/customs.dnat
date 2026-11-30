@@ -596,3 +596,29 @@ name: Choosing a child's genes
 real: no
 age: 92
 says: parents pick what their child is made of
+
+# ── To a hundred (2026-11-30) ──
+
+@custom first-haircut
+name: First haircut
+real: yes
+age: 23
+says: a child's first cut hair kept or offered
+
+@custom house-blessing
+name: Blessing a new house
+real: yes
+age: 26
+says: a new home made safe with a rite
+
+@custom wedding-cake
+name: Wedding cake
+real: yes
+age: 54
+says: a tall cake shared by the newly married
+
+@custom baby-shower
+name: Gifts before a birth
+real: yes
+age: 72
+says: friends bring gifts before the child comes

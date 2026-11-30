@@ -572,3 +572,53 @@ name: DNA sequencer
 real: yes
 age: 87
 says: reads the letters of a genome
+
+# ── To a hundred (2026-11-30) ──
+
+@tool awl
+name: Awl
+real: yes
+age: 5
+says: a point for piercing hide
+
+@tool harpoon
+name: Harpoon
+real: yes
+age: 10
+says: a barbed point that stays in the catch
+
+@tool spade
+name: Spade
+real: yes
+age: 23
+says: a flat blade for digging
+
+@tool plumb-bob
+name: Plumb bob
+real: yes
+age: 29
+says: a weight on a string that shows true down
+
+@tool bellows-pump
+name: Water pump
+real: yes
+age: 54
+says: a piston that lifts water from a well
+
+@tool hydraulic-press
+name: Hydraulic press
+real: yes
+age: 63
+says: water pressure that crushes and shapes metal
+
+@tool oscilloscope
+name: Oscilloscope
+real: yes
+age: 76
+says: draws an electric signal as a moving line
+
+@tool mass-spectrometer
+name: Mass spectrometer
+real: yes
+age: 79
+says: weighs molecules one by one

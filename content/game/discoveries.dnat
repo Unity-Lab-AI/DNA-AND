@@ -574,3 +574,47 @@ name: Water on other worlds
 real: yes
 age: 87
 says: oceans hidden under ice on moons
+
+# ── To a hundred (2026-11-30) ──
+
+@discovery the-moon-shines-by-the-sun
+name: The moon's borrowed light
+real: yes
+age: 29
+says: the moon shines with the sun's light
+
+@discovery the-pulse
+name: The pulse
+real: yes
+age: 33
+says: the heart's beat felt at the wrist
+
+@discovery magnetism-of-the-earth
+name: The earth is a magnet
+real: yes
+age: 54
+says: the world itself turns the compass needle
+
+@discovery the-atom-has-parts
+name: The atom has parts
+real: yes
+age: 68
+says: the atom is not the smallest thing
+
+@discovery hormones
+name: Hormones
+real: yes
+age: 68
+says: messages carried in the blood
+
+@discovery superconductivity
+name: Superconductivity
+real: yes
+age: 68
+says: cold metals that carry current with no loss
+
+@discovery the-ozone-hole
+name: The ozone hole
+real: yes
+age: 82
+says: the sky's shield thinned by our own gases

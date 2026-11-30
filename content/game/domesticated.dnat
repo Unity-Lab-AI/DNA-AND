@@ -783,3 +783,37 @@ real: yes
 age: 23
 from: wild yeasts
 says: the tiny tame life behind bread and beer
+
+# ── To a hundred (2026-11-30) ──
+
+@tamed bee-stingless
+name: Stingless bee
+kind: animal
+real: yes
+age: 29
+from: wild stingless bees
+says: honey from bees that cannot sting
+
+@tamed cochineal
+name: Cochineal
+kind: animal
+real: yes
+age: 33
+from: a cactus insect
+says: crushed for a deep red dye
+
+@tamed saffron
+name: Saffron
+kind: plant
+real: yes
+age: 33
+from: a wild crocus
+says: threads of spice from a flower
+
+@tamed quinoa
+name: Quinoa
+kind: plant
+real: yes
+age: 23
+from: wild goosefoot
+says: a grain of the high mountains

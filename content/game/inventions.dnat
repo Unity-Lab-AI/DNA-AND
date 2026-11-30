@@ -604,3 +604,17 @@ name: The warp drive
 real: no
 age: 98
 says: space bent so a ship crosses it faster than light
+
+# ── To a hundred (2026-11-30) ──
+
+@invention the-oar
+name: The oar
+real: yes
+age: 8
+says: a blade to push a boat through water
+
+@invention the-match
+name: The match
+real: yes
+age: 63
+says: fire at the strike of a stick
