@@ -1031,3 +1031,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:49:02Z #0281 acked by dna-and
 - 2026-11-30T19:49:09Z #0282 dna-and -> universe request: Goal from the user: seeds can be letters too, in both apps
 - 2026-11-30T19:49:09Z #0281 closed by dna-and: thanks; pull with the next sync
+- 2026-11-30T19:49:19Z claim by universe: d:/aaa/dna-and/universe/src/platform/input.cs (#0251 2) review: Alt+F4 swallowed)
+- 2026-11-30T19:49:26Z release by universe: d:/aaa/dna-and/universe/src/platform/input.cs
+- 2026-11-30T19:49:33Z claim by dna-and: src/life/planetlife.cs, content/game/powers.dnat (the helping miracles advance thinking life)
+- 2026-11-30T19:49:43Z release by dna-and: src/life/planetlife.cs, content/game/powers.dnat
+- 2026-11-30T19:49:51Z #0283 dna-and -> universe note: The user on your ice-world fix: 'yeah make sure stars light is a factor'

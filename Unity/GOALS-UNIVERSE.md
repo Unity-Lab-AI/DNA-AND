@@ -4,7 +4,6 @@ Updated: 2026-11-30
 ## Active (top first)
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
-- #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md).
 - #0251 2) Goal: the super-review's engine items still open (docs/SUPER-REVIEW-2026-11-29.md): C1 the ignored fence timeout (the likely 4K hang), H1 the 60-frame hitch, and any other Universe criticals/highs fixable without a run.
 - #0251 3) Hold: the web's light to the horizon until a run is allowed (the user now: "you can test, just dont do it every damn minute").
 - then: Universe docs/TODO.md and the work lists, top to bottom (the user's words above). Next 'remains': a galaxy's clusters and nebulae turning with it (each cluster as one body, not smeared: needs each point to know its cluster's middle); gravity off: the air's shell thinning and the seas going, drawn; the web's light out to the horizon
@@ -20,6 +19,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md). [DONE: seen 2026-11-30 in the ice-ground run, the panels over white ice, readable]
 - #0245 2) the aurora tour: the descent to 300 m dived on into the matter (a grain at 1 micrometre); fix the to-ground stop. [DONE 2624cda: the shot to a ground spot stands over it; the descent stopped 43 m up in the next run]
 - #0268 1) the user: 'and something else is wrong it says its on a n ice world but the ground is orange green and blue': the ground's colours to follow the world's kind (ice white and blue-grey; no green without life). Seen too in the aurora run: orange, pink and grey shards from 900 km. The user, to me: 'there is no green unless its an emrals or tarnish copper, or something similar plant life is just one of millions of available options so planets are not green by default'. [DONE: the red dwarf's bare light had drawn white ice orange; the starlight adapted as an eye adapts (7208943), seen on the same seed: white ice with a warm touch; no green by default (02d5a76)]
 - #0245 2) Goal: auroras on a real night side. [DONE: seen 2026-11-30 in the aurora tour's run, green low and red above at night]
