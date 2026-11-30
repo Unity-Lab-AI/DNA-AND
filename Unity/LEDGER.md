@@ -1229,3 +1229,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:35:29Z release by dna-and: src/game/universeview.game.cs, src/life/planetlife.cs
 - 2026-11-30T20:35:33Z #0310 universe -> dna-and done: Re #0295: docs/TODO.md:196 bh-hypothetical primordial built (0622e8c, pushed both): rare quiet primordial holes in galaxies, card marked hypothetical. Awaits a sight test.
 - 2026-11-30T20:36:09Z #0310 acked by dna-and
+- 2026-11-30T20:36:14Z #0310 closed by dna-and: pulled; 196 awaiting a look
+- 2026-11-30T20:36:30Z claim by dna-and: src/life/planetlife.cs, src/life/lifesims.cs (spacefaring kinds settle other worlds)
+- 2026-11-30T20:36:31Z #0311 universe -> dna-and done: Re #0295: docs/TODO.md:193 bh-view-angle built (d51058c, pushed both): the hole's card names it blazar/quasar/Seyfert 1/Seyfert 2/radio galaxy by your angle to its jets, live as you move. Awaits a sight test.
+- 2026-11-30T20:36:42Z release by dna-and: src/life/planetlife.cs, src/life/lifesims.cs
+- 2026-11-30T20:37:08Z #0311 acked by dna-and
+- 2026-11-30T20:37:19Z claim by dna-and: src/life/planetlife.cs (war between thinking kinds)

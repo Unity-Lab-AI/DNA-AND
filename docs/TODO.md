@@ -190,7 +190,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] bh-seed: every black hole is generated live from the world seed; nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
   - [ ] bh-mass-kind: mass decides the kind: stellar from dead heavy stars, intermediate from mergers, supermassive at galaxy centers
   - [ ] bh-feeding: a black hole with gas falling in grows a hot disk and may fire jets; a starved one stays dark
-  - [ ] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust
+  - [~] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust — built 2026-11-30 (Unity Universe, d51058c: the card names it blazar, quasar, Seyfert 1 or 2 or radio galaxy by your angle to its jets, live); awaits a sight test
   - [ ] bh-spin-energy: energy can be drawn from a spinning black hole's ergosphere; advanced civilizations can tap it
   - [ ] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path
   - [~] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such — built 2026-11-30 (Unity Universe, 0622e8c: rare quiet primordial holes in galaxies, card marked hypothetical); awaits a sight test
@@ -497,7 +497,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [~] Space travel and reaching other planets — in part 2026-11-30: a spacefaring kind settles other open worlds (from travel step 11 its own system, from step 26 any): a colony of its own genes and climb lands there (LifeSims.Colonies, PlanetLife.Colonise); ships seen travelling, and worlds not yet opened, still to come
 - [ ] Spreading life and colonies
 - [ ] Dyson spheres
-- [ ] War across galaxies
+- [~] War across galaxies — in part 2026-11-30: where thinking kinds of different lines share a region (settlers from other worlds and galaxies among them), each wears the others down by their numbers, armour softening it, and the war dead pay souls as deaths do; fleets and battles between worlds still to come
 
 ### R11 — God mode
 **Spec:** `wiki/systems/r11-god-mode.md`, `docs/wiki/god-powers.md`, `docs/wiki/souls-and-harvesting.md`, `docs/wiki/nudges.md`, `docs/wiki/dark-harvest.md`, `docs/POWERS.md`

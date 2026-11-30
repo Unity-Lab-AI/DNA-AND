@@ -284,6 +284,21 @@ namespace DnaAnd.Sim
                 // thinking life harvests for its god (the creator: "later on u get the intelligent sure intelligences using their powers to harvest
                 // life for you"): where a thinking kind lives, its hunting, farming and herding take a share of the other life there, and those
                 // deaths pay souls as any natural death does; the more of them, the more they take (up to a twentieth a thousand years)
+                // war: where thinking kinds of different lines share a region (settlers from other worlds and galaxies among them), each wears the
+                // others down; the one with more crowds and stronger armour loses less (TODO "War across galaxies")
+                {
+                    var lines = new Dictionary<int, double>(); foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke >= 0 && ws.G.Synth == 0 && cell.ContainsKey(wid)) { double h; lines.TryGetValue(ws.Root, out h); lines[ws.Root] = h + cell[wid]; } }
+                    if (lines.Count >= 2)
+                    {
+                        double total = 0; foreach (var v in lines.Values) total += v;
+                        foreach (int wid in keys)
+                        {
+                            var ws = All[wid]; if (ws.Spoke < 0 || ws.G.Synth == 1 || !cell.ContainsKey(wid)) continue;
+                            double enemy = total - lines[ws.Root], loss = Math.Min(0.4, 0.04 * (years / 1000.0) * (enemy / Math.Max(1, total)) * (1 - 0.5 * ws.G.Armour));
+                            double was = cell[wid], take = was * loss; if (take > 0) { cell[wid] = was - take; Died(wid, take); }
+                        }
+                    }
+                }
                 double thinkers = 0; foreach (int tid in keys) { var tg = All[tid]; if (tg.Spoke >= 0 && tg.G.Synth == 0) thinkers += cell[tid]; }
                 if (thinkers > 0)
                 {
