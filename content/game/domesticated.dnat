@@ -621,3 +621,165 @@ age: 18
 from: wild hemp
 says: fibre, seed and oil
 
+
+# ── More real seeds (2026-11-30) ──
+
+@tamed quail
+name: Quail
+kind: animal
+real: yes
+age: 26
+from: the wild quail
+says: small birds kept for eggs and meat
+
+@tamed mule
+name: Mule
+kind: animal
+real: yes
+age: 26
+from: a horse and a donkey crossed
+says: a strong, sure-footed beast of burden
+
+@tamed elephant
+name: Working elephant
+kind: animal
+real: yes
+age: 29
+from: the wild elephant, tamed one by one
+says: carries loads and logs; never truly bred tame
+
+@tamed mongoose
+name: Mongoose
+kind: animal
+real: yes
+age: 29
+from: the wild mongoose
+says: kept to kill snakes and rats
+
+@tamed guinea-fowl
+name: Guinea fowl
+kind: animal
+real: yes
+age: 29
+from: the helmeted guinea fowl
+says: a loud bird that eats ticks
+
+@tamed koi
+name: Koi
+kind: animal
+real: yes
+age: 46
+from: the common carp
+says: bright fish bred for ponds
+
+@tamed salmon-farmed
+name: Farmed salmon
+kind: animal
+real: yes
+age: 86
+from: the Atlantic salmon
+says: raised in sea pens
+
+@tamed sunflower
+name: Sunflower
+kind: plant
+real: yes
+age: 23
+from: the wild sunflower
+says: seeds for oil and food
+
+@tamed chickpea
+name: Chickpea
+kind: plant
+real: yes
+age: 23
+from: the wild chickpea
+says: a hardy pulse of dry lands
+
+@tamed almond
+name: Almond
+kind: plant
+real: yes
+age: 26
+from: the bitter wild almond
+says: its poison bred out
+
+@tamed walnut
+name: Walnut
+kind: plant
+real: yes
+age: 29
+from: the wild walnut
+says: a rich nut from a long-lived tree
+
+@tamed pumpkin
+name: Pumpkin
+kind: plant
+real: yes
+age: 23
+from: wild gourds
+says: a squash grown huge
+
+@tamed strawberry
+name: Strawberry
+kind: plant
+real: yes
+age: 60
+from: two wild strawberries crossed
+says: a fruit bred by chance in a garden
+
+@tamed avocado
+name: Avocado
+kind: plant
+real: yes
+age: 26
+from: the wild avocado
+says: a rich green fruit
+
+@tamed pineapple
+name: Pineapple
+kind: plant
+real: yes
+age: 29
+from: the wild pineapple
+says: a sweet fruit of many fused berries
+
+@tamed coconut
+name: Coconut
+kind: plant
+real: yes
+age: 26
+from: the wild coconut palm
+says: water, milk, meat and fibre from one nut
+
+@tamed vanilla
+name: Vanilla
+kind: plant
+real: yes
+age: 46
+from: a wild orchid
+says: pods cured into a scent
+
+@tamed black-pepper
+name: Black pepper
+kind: plant
+real: yes
+age: 29
+from: a wild vine
+says: a spice worth its weight in silver
+
+@tamed mushroom
+name: Cultivated mushroom
+kind: fungus
+real: yes
+age: 54
+from: the wild field mushroom
+says: grown in the dark on compost
+
+@tamed yeast
+name: Brewer's yeast
+kind: fungus
+real: yes
+age: 23
+from: wild yeasts
+says: the tiny tame life behind bread and beer
