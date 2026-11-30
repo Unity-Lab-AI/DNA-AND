@@ -510,3 +510,222 @@ says: any line can climb to intelligence: primates, wolves, crows, parrots, octo
 @rule animal-extinction
 real: rule
 says: lines die out; extinct groups like trilobites and dinosaurs stay greyed out on the tree forever
+
+# ── More orders: spiders, crustaceans, worms, mollusks, corals and jellies, amphibians, reptiles (lists 11-15, 17, 18; 2026-11-30) ──
+
+@order spiders
+name: Spiders
+real: yes
+class: arachnids
+phylum: arthropods
+says: silk spinners; venom fangs; webs and hunting
+
+@order scorpions
+name: Scorpions
+real: yes
+class: arachnids
+phylum: arthropods
+says: claws and a venomous sting in the tail; glow under ultraviolet
+
+@order mites-ticks
+name: Mites and ticks
+real: yes
+class: arachnids
+phylum: arthropods
+says: tiny; many live on or in other animals
+
+@order harvestmen
+name: Harvestmen
+real: yes
+class: arachnids
+phylum: arthropods
+says: one round body on long legs; no silk, no venom
+
+@order crabs
+name: Crabs
+real: yes
+class: crustaceans
+phylum: arthropods
+says: short tail tucked under; walk sideways
+
+@order lobsters-crayfish
+name: Lobsters and crayfish
+real: yes
+class: crustaceans
+phylum: arthropods
+says: long tails and big claws
+
+@order shrimps
+name: Shrimps and prawns
+real: yes
+class: crustaceans
+phylum: arthropods
+says: swimming tails and long feelers
+
+@order krill
+name: Krill
+real: yes
+class: crustaceans
+phylum: arthropods
+says: small swarming shrimp; food for whales
+
+@order barnacles
+name: Barnacles
+real: yes
+class: crustaceans
+phylum: arthropods
+says: glued head down to rock, kicking food in with their legs
+
+@order woodlice
+name: Woodlice
+real: yes
+class: crustaceans
+phylum: arthropods
+says: crustaceans that left the sea for damp ground
+
+@order earthworms
+name: Earthworms
+real: yes
+class: segmented-worms
+phylum: segmented-worms
+says: eat their way through soil and turn it
+
+@order leeches
+name: Leeches
+real: yes
+class: segmented-worms
+phylum: segmented-worms
+says: suckers at both ends; some drink blood
+
+@order bristle-worms
+name: Bristle worms
+real: yes
+class: segmented-worms
+phylum: segmented-worms
+says: sea worms with paddles of bristles
+
+@order tapeworms
+name: Tapeworms
+real: yes
+class: flatworms
+phylum: flatworms
+says: live in guts, no mouth, take food through the skin
+
+@order snails-slugs
+name: Snails and slugs
+real: yes
+class: gastropods
+phylum: mollusks
+says: a foot to crawl on; a coiled shell or none
+
+@order clams-mussels
+name: Clams and mussels
+real: yes
+class: bivalves
+phylum: mollusks
+says: two shells hinged; filter the water
+
+@order octopuses
+name: Octopuses
+real: yes
+class: cephalopods
+phylum: mollusks
+says: eight arms, no shell, clever and colour-changing
+
+@order squids-cuttlefish
+name: Squid and cuttlefish
+real: yes
+class: cephalopods
+phylum: mollusks
+says: ten arms, jet swimming, a shell inside
+
+@order nautiluses
+name: Nautiluses
+real: yes
+class: cephalopods
+phylum: mollusks
+says: a chambered shell that floats them
+
+@order stony-corals
+name: Stony corals
+real: yes
+class: anthozoans
+phylum: cnidarians
+says: build reefs of limestone with algae living inside them
+
+@order sea-anemones
+name: Sea anemones
+real: yes
+class: anthozoans
+phylum: cnidarians
+says: a stinging flower of tentacles on the rock
+
+@order true-jellyfish
+name: True jellyfish
+real: yes
+class: scyphozoans
+phylum: cnidarians
+says: a bell that pulses through the water
+
+@order box-jellyfish
+name: Box jellyfish
+real: yes
+class: cubozoans
+phylum: cnidarians
+says: eyes and deadly venom
+
+@order frogs-toads
+name: Frogs and toads
+real: yes
+class: amphibians
+phylum: chordates
+says: no tail as adults; long jumping legs
+
+@order salamanders-newts
+name: Salamanders and newts
+real: yes
+class: amphibians
+phylum: chordates
+says: tailed; can grow back lost limbs
+
+@order caecilians
+name: Caecilians
+real: yes
+class: amphibians
+phylum: chordates
+says: legless, burrowing amphibians
+
+@order turtles
+name: Turtles and tortoises
+real: yes
+class: reptiles
+phylum: chordates
+says: a shell grown from the ribs
+
+@order lizards
+name: Lizards
+real: yes
+class: reptiles
+phylum: chordates
+says: scaly, most with four legs; some drop their tails
+
+@order snakes
+name: Snakes
+real: yes
+class: reptiles
+phylum: chordates
+says: legless; smell with the tongue; some venomous
+
+@order crocodilians
+name: Crocodilians
+real: yes
+class: reptiles
+phylum: chordates
+says: armoured ambush hunters; kin of the birds
+
+@order tuatara
+name: Tuatara
+real: yes
+class: reptiles
+phylum: chordates
+says: the last of an ancient line, with a third eye on its head

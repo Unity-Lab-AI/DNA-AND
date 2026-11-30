@@ -134,14 +134,14 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 8 | Trees | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30) |
 | 9 | Flowers and pollination types | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30) |
 | 10 | Insects | ✅ `content/life/animals.dnat` |
-| 11 | Spiders, scorpions and mites | 🟨 partly: `content/life/animals.dnat` |
-| 12 | Crustaceans (crabs, shrimp) | 🟨 partly: `content/life/animals.dnat` |
-| 13 | Worms | 🟨 partly: `content/life/animals.dnat` |
-| 14 | Snails, clams, octopus and squid | 🟨 partly: `content/life/animals.dnat` |
-| 15 | Corals and jellyfish | 🟨 partly: `content/life/animals.dnat` |
+| 11 | Spiders, scorpions and mites | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
+| 12 | Crustaceans (crabs, shrimp) | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
+| 13 | Worms | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
+| 14 | Snails, clams, octopus and squid | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
+| 15 | Corals and jellyfish | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
 | 16 | Fish | ✅ `content/life/animals.dnat` |
-| 17 | Amphibians | 🟨 partly: `content/life/animals.dnat` |
-| 18 | Reptiles | 🟨 partly: `content/life/animals.dnat` |
+| 17 | Amphibians | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
+| 18 | Reptiles | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
 | 19 | Birds | ✅ `content/life/animals.dnat` |
 | 20 | Animals: mammals | ✅ `content/life/animals.dnat` |
 | 21 | Extinct life (dinosaurs, trilobites and so on) | ✅ `content/life/extinct.dnat` |
