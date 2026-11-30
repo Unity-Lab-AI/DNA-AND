@@ -231,7 +231,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r06-planet.md`, `docs/wiki/planets-and-templates.md`, `docs/wiki/elements.md`
 - [ ] Build from `content/resource-fields.dnat`: all 26 entries (Made by magma, Made by hot fluids, Made by water and time, Made by weather, Fields in space) and these rules:
   - [ ] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites
-  - [ ] deposit-life: some resources need life to have existed first: banded iron needs oxygen makers, coal needs forests, oil and gas need ancient sea life
+  - [~] deposit-life: some resources need life to have existed first: banded iron needs oxygen makers, coal needs forests, oil and gas need ancient sea life — built 2026-11-30 (Unity Universe, 0c6caf0: coal, oil and gas only once life has lived, banded iron only once life has made oxygen); awaits a sight test
   - [~] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds — built 2026-11-30 (Unity Universe, a129d01: PlanetTerrain.Tectonic, stagnant-lid worlds with far fewer of the plate-made deposits); awaits a sight test
   - [ ] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first
   - [ ] field-space: space fields follow what the bodies are made of (small bodies, giants, nebulas, rings)
@@ -461,7 +461,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] city-own-image: cities follow the builder species' body plan and genes: insect species build hive cities of segmented cells, burrowers build underground, fliers build tall towers and roosts, swimmers build reef and underwater cities, giants build huge, small species build dense
   - [ ] city-grows: a settlement climbs the 100 grouping steps (camp, hamlet, village, town, city…), growing districts and infrastructure as it goes
   - [ ] city-age: the civilization's age decides its materials and infrastructure, from mud and paths to composites and spaceports
-  - [ ] city-terrain: cities grow along rivers, coasts and trade routes; hills get defenses; layouts bend around the land
+  - [~] city-terrain: cities grow along rivers, coasts and trade routes; hills get defenses; layouts bend around the land — in part 2026-11-30: thinking kinds grow best where land meets water and along rivers (PlanetLife growth), so their towns and cities gather on coasts and rivers; trade routes, hill defences and layouts bending round the land still to come
   - [ ] city-society: the city's society shapes it: temples tower in theocracies, palaces in monarchies, factories in industrial economies (100 kinds of society)
   - [ ] city-conditions: on hostile worlds cities need the tech for every world condition: domes, shielded roofs, floating platforms (the 10 × 10 world matrix)
   - [ ] city-fall: collapsed civilizations leave ruins that decay and can be resettled

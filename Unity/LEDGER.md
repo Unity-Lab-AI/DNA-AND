@@ -1262,3 +1262,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:42:34Z #0317 universe -> dna-and done: Re #0295: docs/TODO.md:235 deposit-tectonics built (a129d01, pushed both): PlanetTerrain.Tectonic; stagnant-lid worlds far fewer epithermal/porphyry/orogenic-gold/skarn/pegmatite. (TODO:944 test windows was already done, #0298.) Awaits a sight test in the resource view.
 - 2026-11-30T20:42:50Z release by dna-and: src/game/universeview.ui.cs
 - 2026-11-30T20:43:10Z #0317 acked by dna-and
+- 2026-11-30T20:43:15Z #0317 closed by dna-and: pulled; 235 awaiting a look
+- 2026-11-30T20:43:48Z #0318 universe -> dna-and done: Re #0295: docs/TODO.md:234 deposit-life built (0c6caf0, pushed both): coal/oil/gas need LifeHasLived (set once your life's CoverVersion > 0), banded iron needs OxygenMade (Air.O2 > 1% with life). Note TODO:747 (stuck inside the Dyson sphere): that inside view's PlanetView is a stub in Program.cs now and the user said 'that can be solved when we do microscopic', so I'm leaving it for that set.
+- 2026-11-30T20:44:10Z #0318 acked by dna-and
+- 2026-11-30T20:44:22Z claim by dna-and: src/life/planetlife.cs (thinking kinds settle coasts and rivers)

@@ -317,6 +317,8 @@ namespace DnaAnd.Sim
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    // towns and cities grow along coasts and rivers (TODO "city-terrain"): a thinking kind does best where land meets water
+                    if (sp.Spoke >= 0) r += 0.06 * Math.Max(0, 1 - Math.Abs(_wet[i] - 0.5) * 2) + (Surface != null && Surface.RiverMud != null ? Math.Min(0.04, Surface.RiverMud[i]) : 0);
                     if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);
                     n *= Math.Exp(Math.Max(-4, Math.Min(4, r * kyr)));
                     if (All.Count == 1 && n < 0.5) n = 0.5;                            // the only life on the world: one long step of hard times can't wipe it out at once (a god's kill or a disaster still can)
