@@ -256,6 +256,8 @@ namespace DnaAnd.Sim
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
                         var strand = Dna.Write(g).Replicate(_rng, 0.005);
+                        if (g.Stage >= 2 && _rng.NextDouble() < 0.2)                       // many-celled life breeds with two parents: now and then the new kind's strand is crossed with a close kind's living here
+                            foreach (int mid in cell.Keys) { var m = All[mid]; if (mid != id && m.G.Stage == g.Stage && m.G.Synth == g.Synth && Dna.Distance(strand, Dna.Write(m.G)) < 60) { strand = Dna.Cross(strand, Dna.Write(m.G), _rng); break; } }
                         if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in
                             foreach (int vid in cell.Keys) { var v = All[vid]; if (v.G.Stage == 0 && vid != id) { strand.Transfer(Dna.Write(v.G), _rng); break; } }
                         g = strand.Read(g);

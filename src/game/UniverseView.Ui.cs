@@ -476,13 +476,17 @@ namespace DnaAnd.Shell
             BuildJournal(0);                                                   // (again, with the layout's filter)
             RebuildBar();
             foreach (var bar in _bars) bar.Moved = SaveLayout;
-            World.Events.Hear("player.sided", e => BuildJournal(0));
-            int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; RebuildBar(); BuildJournal(_journalFrom); } });
+            // the world's events come on the world's thread: they only ask, and the screen rebuilds on its own thread before it lays out
+            // (rebuilt from the world's thread, a panel's list changed while it was being drawn: "Collection was modified")
+            World.Events.Hear("player.sided", e => { _rebuildJournal = true; });
+            int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; _rebuildBars = true; } });
+            Ui.Add(new GodTicker { Tick = () => { if (_rebuildBars) { _rebuildBars = false; RebuildBar(); _rebuildJournal = true; } if (_rebuildJournal) { _rebuildJournal = false; BuildJournal(_journalFrom); } } });
             _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
             AddFront();
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats;
+        private volatile bool _rebuildBars, _rebuildJournal;
         // the system stats, each kind shown or not (Settings, kept in the layout)
         private static readonly string[] StatKinds = { "FPS", "CPU", "GPU", "Memory and card", "CPU by part" };
         private readonly bool[] _statOn = { true, true, true, false, false };

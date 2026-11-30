@@ -15,6 +15,8 @@ namespace DnaAnd.Shell
         public GameState Game { get; private set; }
         /// <summary>The life of every open world.</summary>
         public LifeSims Life { get; private set; }
+        private volatile bool _gameUiWanted;
+        partial void BeforeUi() { if (_gameUiWanted) { _gameUiWanted = false; AddGameUi(); } }
 
         /// <summary>A show run (--godmode): the god with every power, casting through the tour.</summary>
         public static readonly bool ShowGod = Array.IndexOf(Environment.GetCommandLineArgs(), "--godmode") >= 0 || Array.IndexOf(Environment.GetCommandLineArgs(), "--showcase") >= 0;
@@ -28,7 +30,7 @@ namespace DnaAnd.Shell
             Life.Hook(f => { var b = World.Get(f); return b != null && b.Parent != null ? b.Parent.Id : 0UL; },
                       p => { var gr = _ground; return (x, y, z) => gr.GroundAt(x, y, z); });   // (opened as the view opens the world you are at: that ground)
             World.AddSim(Life);
-            AddGameUi();
+            _gameUiWanted = true;                                                 // (built by the drawing thread before its next layout, never while it draws: BeforeUi)
             Life.HearPowers(World.Events, _content);
             PlanetLife.LoadMachineGoals(_content); PlanetLife.LoadTech(_content);                            // (the machine goals a machine kind's mind holds)                          // (the life nudges: bloom, blight, plague, cure...)
             if (!World.Commands.Knows("player.side")) World.Commands.Register("player.side", (c, ev) => { Game.SetSide((int)c.Args[1].L); ev.Emit(c.Tick, "player.sided", WorldValue.Of(c.Args[0].L), WorldValue.Of(c.Args[1].L)); return null; }, WorldValue.Kinds.Long, WorldValue.Kinds.Long);
