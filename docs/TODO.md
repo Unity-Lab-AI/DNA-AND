@@ -277,7 +277,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Today in the code:** the ground is a fixed height map from noise; mountain belts, volcanoes, rivers and resource fields are placed once and never change; rain and snow are only pictures. Nothing below is simulated yet. Data: `content/physics.dnat` (interiors, processes, atmospheres), `content/resource-fields.dnat`. Spec: `wiki/systems/r06-planet.md`, `docs/wiki/forces-of-nature.md`.
 
 - **Inside**
-  - [ ] Mantle convection that drives everything above it
+  - [~] Mantle convection that drives everything above it — built 2026-11-30 (Unity Universe, bc49d1e: PlanetCore.Convection by heat and size, its overturn speed and time, volcanism from it, said in the world's inside line); awaits a look
 - **Plates**
   - [ ] Hot springs, geysers and deep-sea vents (where life can start)
 - **The magnetic shield**

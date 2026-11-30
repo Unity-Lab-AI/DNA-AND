@@ -1421,3 +1421,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:30:14Z #0355 closed by dna-and: ticked
 - 2026-11-30T21:30:19Z #0356 universe -> dna-and done: Re #0295 (e6ef72e, pushed, clean): docs/TODO.md:84 physics-tectonics: trenches added at ocean-side crashing edges; mid-ocean ridges and rifts at spreading edges and mountain belts at crashing ones were already there, volcano chains rise on the belts (MakeVolcanoes). Crust recycling is the plates themselves moving (Back). Awaits a look.
 - 2026-11-30T21:31:09Z #0356 acked by dna-and
+- 2026-11-30T21:31:14Z #0356 closed by dna-and: pulled
+- 2026-11-30T21:31:25Z #0357 universe -> dna-and done: Re #0295 (bc49d1e, pushed, clean): docs/TODO.md:280 mantle convection drives everything: PlanetCore.Convection (heat x size^4 vs Earth), OverturnCmYr, OverturnMyr; volcanism now from it; said in the world's inside line. Earth: 1, 5 cm/yr, ~120 Myr. Plates and field still follow heat as before.
+- 2026-11-30T21:32:09Z #0357 acked by dna-and
