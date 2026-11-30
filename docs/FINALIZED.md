@@ -1070,3 +1070,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Natural selection: the ones that fit best leave the most young — so (checked 2026-11-30): each crowd grows by how well it fits its region's food and conditions (Fit, the food web), so the best-fitting leave the most
 
 - [x] Gene flow: groups that meet mix their genes — so (2026-11-30): close kinds meeting in a region cross their strands (Dna.Cross at a new species, the merge miracle)
+
+- [x] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust — built 2026-11-30 (Unity Universe, d51058c: the card names it blazar, quasar, Seyfert 1 or 2 or radio galaxy by your angle to its jets, live); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: 'seen from here (86 degrees off its jets' axis): a radio galaxy')
+
+- [x] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: the title 'among the stars of Kumam')

@@ -157,7 +157,7 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [~] (built in part: the living planet's changes as wavelet terms over the six faces, `PlanetTerrain.BakeChanges`) Planet ground: the height and colour fields of each planet as wavelet equations per cube face; the living planet's changes (drift, erosion, craters, sea level) written as term edits; ground pieces rebuilt from the level that fits their size (fixes the coarse, blocky ground seen from orbit at native resolution)
 - [ ] Planet saves: the changed ground saved as its wavelet terms
-- [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; and the drawn clouds follow it (77364a8: more over rain and fog, less over dry ground); all built, awaiting a sight test
+- [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; and the drawn clouds follow it (77364a8: more over rain and fog, less over dry ground); all built, awaiting a sight test; the weather field seen working (#0330: an ice world's card "-111 C, rain 5%"), the clouds not yet seen
 - [x] Resource fields and the element map as wavelet fields — done (Unity Universe, 4095266): PlanetTerrain.FieldShareAt, each resource field's abundance round a spot from its wavelet terms (FieldTerms); the fields' makeup of elements is in content
 - [x] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels — done (Unity Universe checked it, #0325): GalaxyGen draws star density and gas from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom
 - [x] Nebulas and the deep sky as wavelet fields — done (Unity Universe checked it, #0326): every nebula's gas worked by the stored CDF 9/7 waveform in the billboard shader (Pipeline.cs wvfield, through Draw.cs)
@@ -190,7 +190,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] bh-seed: every black hole is generated live from the world seed; nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
   - [ ] bh-mass-kind: mass decides the kind: stellar from dead heavy stars, intermediate from mergers, supermassive at galaxy centers
   - [ ] bh-feeding: a black hole with gas falling in grows a hot disk and may fire jets; a starved one stays dark
-  - [~] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust — built 2026-11-30 (Unity Universe, d51058c: the card names it blazar, quasar, Seyfert 1 or 2 or radio galaxy by your angle to its jets, live); awaits a sight test
+  - [x] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust — built 2026-11-30 (Unity Universe, d51058c: the card names it blazar, quasar, Seyfert 1 or 2 or radio galaxy by your angle to its jets, live); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: 'seen from here (86 degrees off its jets' axis): a radio galaxy')
   - [ ] bh-spin-energy: energy can be drawn from a spinning black hole's ergosphere; advanced civilizations can tap it
   - [ ] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path
   - [~] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such — built 2026-11-30 (Unity Universe, 0622e8c: rare quiet primordial holes in galaxies, card marked hypothetical); awaits a sight test
@@ -223,8 +223,8 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] galaxy-center: big galaxies get a supermassive black hole at the center; some feed it and become active
   - [ ] galaxy-neighbors: a world can hold more than one galaxy; extra galaxies sit in pairs, groups or clusters along filaments, with voids between
   - [ ] galaxy-collisions: galaxies that pass close pull out tidal tails, may trigger a starburst, and can merge into one
-  - [~] galaxy-satellites: big galaxies are circled by dwarf and satellite galaxies — built 2026-11-30 (Unity Universe, 2e649c2: two to five dwarf satellites round every big galaxy); awaits a sight test
-  - [~] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
+  - [~] galaxy-satellites: big galaxies are circled by dwarf and satellite galaxies — built 2026-11-30 (Unity Universe, 2e649c2: two to five dwarf satellites round every big galaxy); awaits a sight test; the sight run found satellites nearer the start than the home galaxy's heart, so the home galaxy has none now (ac58796), others keep theirs
+  - [x] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: the title 'among the stars of Kumam')
 
 
 ### R6 — Planet
