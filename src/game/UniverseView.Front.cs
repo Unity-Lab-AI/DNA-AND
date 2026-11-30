@@ -19,7 +19,7 @@ namespace DnaAnd.Shell
         private static string SavesDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "saves"); } }
 
         private TextBoxWidget _seedBox; private static bool _goIn;
-        private ulong? SeedTyped() { ulong v; return _seedBox != null && ulong.TryParse(_seedBox.Text, out v) ? v : (ulong?)null; }
+        private ulong? SeedTyped() { return _seedBox != null ? DnaAnd.Core.SeedText.Parse(_seedBox.Text) : null; }   // (a number, or any words: "blue dawn" is always the same universe)
         private void NewFromBox() { _goIn = true; NewUniverse(SeedTyped() ?? NewSeed()); }  private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
@@ -32,7 +32,7 @@ namespace DnaAnd.Shell
             _landing = Ui.Add(new GodPanel { Id = "landing", Title = "DNA-AND", Anchor = C, Width = 560, Height = 10, Visible = false });
             _landing.Add(new GodLine { Source = () => "A universe of your making", OffsetX = 12, OffsetY = 36, Width = 536, SizePx = 18, Dim = true });
             _landing.Add(new GodLine { Id = "landing.seed", Icon = () => "sides", Source = () => "Seed", OffsetX = 12, OffsetY = 66, Width = 100, SizePx = 20 });
-            _seedBox = _landing.Add(new TextBoxWidget { Placeholder = "random (type a number)", Allowed = char.IsDigit, MaxLength = 20, SizePx = 20, OffsetX = 120, OffsetY = 64, Width = 420 });   // (the player types a seed, or leaves it for a random one)
+            _seedBox = _landing.Add(new TextBoxWidget { Placeholder = "random (type a number or any words)", MaxLength = 40, SizePx = 20, OffsetX = 120, OffsetY = 64, Width = 420 });   // (the player types a seed, or leaves it for a random one)
             _seedBox.Submitted = t => NewFromBox();
             float y = 110;
             Action<GodPanel, string, string, Func<string>, Func<bool>, Action> item = (p, id, icon, label, dim, act) =>
@@ -41,7 +41,7 @@ namespace DnaAnd.Shell
                 l.Clicked = w => { if (dim == null || !dim()) act(); }; y += 44;
             };
             item(_landing, "continue", "power", () => Newest() != null ? "Continue   " + Path.GetFileNameWithoutExtension(Newest()) : "Continue   (no saved game yet)", () => Newest() == null, () => Open(Newest()));
-            item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + SeedTyped() : "   (a random seed)"), null, NewFromBox);
+            item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + DnaAnd.Core.SeedText.Words(SeedTyped().Value, _seedBox.Text) : "   (a random seed)"), null, NewFromBox);
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
             item(_landing, "quit", "close", () => "Quit", null, () => QuitRequested = true);

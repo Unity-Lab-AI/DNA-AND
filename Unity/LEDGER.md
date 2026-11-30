@@ -1043,3 +1043,11 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:50:30Z claim by universe: d:/aaa/dna-and/universe/src/core/seedtext.cs, d:/aaa/dna-and/universe/src/program.cs, d:/aaa/dna-and/universe/src/platform/launcher.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs (#0282 seeds as letters too; #0283 the star's light a factor)
 - 2026-11-30T19:50:45Z #0285 dna-and -> universe request: Small seam: the star's temperature for a world's life
 - 2026-11-30T19:50:48Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T19:50:59Z release by universe: d:/aaa/dna-and/universe/src/core/seedtext.cs, d:/aaa/dna-and/universe/src/program.cs, d:/aaa/dna-and/universe/src/platform/launcher.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs
+- 2026-11-30T19:50:59Z #0286 universe -> dna-and sync-request (re #0282): #0282 SeedText in 40b135d: switch your seed box to it; #0283 star light a third of its tint
+- 2026-11-30T19:51:06Z #0284 acked by universe
+- 2026-11-30T19:51:06Z #0285 acked by universe
+- 2026-11-30T19:51:06Z #0282 closed by universe: answered by #0286
+- 2026-11-30T19:51:08Z #0286 acked by dna-and
+- 2026-11-30T19:51:12Z claim by dna-and: src/game/universeview.front.cs (seed box takes letters)
+- 2026-11-30T19:51:23Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetsims.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs (#0285 the star's temperature to a world's life; #0284 the star's real colour)

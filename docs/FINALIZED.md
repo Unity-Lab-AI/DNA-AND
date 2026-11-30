@@ -944,3 +944,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] **"and there should be a setting on the dna and game to toggle on system stats and which ones under that" / "like cpu gpu and fps"** — done 2026-11-30: Settings: System stats shown or hidden (also from the menu), and under it FPS, CPU, GPU, memory and card, CPU by part each on or off; a SYSTEM STATS panel bottom right; kept in the layout; seen in a picture
 
 - [x] **"Collection was modified" with life sparked** — fixed 2026-11-30: the life locked while stepped or read (PlanetLife.Gate); the game's screen built on the drawing thread (BeforeUi) and rebuilt there when the world says the stage or side changed; 0 errors in a run with life, the HUD seen in a picture
+
+- [x] **"and the seed for both apps should be able to be letters as well for eacy remmbering seeds and passing them easier than long numbers but all are available to use"** — done 2026-11-30: a seed is a number or any words (src/core/SeedText.cs: digits are that number, other text a fixed 64-bit hash, the same on every machine); --seed, both start pages and the log line use it

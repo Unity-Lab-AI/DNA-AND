@@ -11,7 +11,7 @@
 
 | | Button | What it does |
 |:-:|---|---|
-| 🌱 | **New World** | Pick a seed (or random) and a galaxy size, and start |
+| 🌱 | **New World** | Pick a seed (a number or any words, like "blue dawn": the same words always make the same universe; or random) and start |
 | 📂 | **Continue / Load** | Pick up where you left off, from your save slots |
 | 🤝 | **Multiplayer** | Host or join a shared world |
 | 🏆 | **Genebank + Leaderboard** | Top players and their uploaded genomes |
