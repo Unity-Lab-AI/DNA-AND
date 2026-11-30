@@ -202,7 +202,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [~] star-name: only our own star is called the Sun; every other star is a star — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 - [ ] Build from `content/solar-systems.dnat`: all 31 entries (Kinds of systems (real), Real examples, Zones a system is built from) and these rules:
   - [ ] system-resonance: young planets often drift into locked resonant chains; most chains later break apart
-  - [ ] system-hill-sphere: a moon can only stay with a planet inside that planet's sphere of pull; too far out and the star takes it
+  - [~] system-hill-sphere: a moon can only stay with a planet inside that planet's sphere of pull; too far out and the star takes it — built 2026-11-30 (Unity Universe, ee449ca: moons kept within half their planet's Hill sphere, none for a planet hugging its star); awaits a look
   - [ ] system-seed: every system is generated live from the world seed; nothing is pre-built
   - [x] system-star-first: the star is picked first; its type sets where the habitable zone and frost line fall — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 star's zones scaled from it
   - [x] system-zones: rocky planets mostly form inside the frost line, giants outside it, belts sit in the gaps, and an Oort cloud surrounds it all — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:324 kinds weighted vs habitable zone and frost line; belts SpaceGen.cs:254
