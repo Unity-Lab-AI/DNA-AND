@@ -544,7 +544,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Element tree panel (periodic table)
   - [ ] Painter tools: element, water, heat, cold, gene, power, harvest brushes
   - [x] Brush sizes unlocking as time goes on and life spreads, with bigger areas for harvest and powers — done (checked against the code 2026-11-30): area opens one step every 11 stages, strength every 12; reaping reaches one ring further
-- [ ] Main screen
+- [~] Main screen — in part 2026-11-30 (seen in a picture): the landing page holds the seed, Continue, A new universe, Load, Wiki and codex, Settings, Credits and Quit; Multiplayer and Genebank + Leaderboard wait on those being built
   - New World, Continue/Load, Multiplayer, Genebank + Leaderboard, Wiki, Settings, Credits, Quit.
 - [ ] In-game wiki of everything
   - Reads the same pages as `docs/wiki/`.

@@ -20,7 +20,7 @@ namespace DnaAnd.Shell
 
         private TextBoxWidget _seedBox; private static bool _goIn;
         private ulong? SeedTyped() { return _seedBox != null ? DnaAnd.Core.SeedText.Parse(_seedBox.Text) : null; }   // (a number, or any words: "blue dawn" is always the same universe)
-        private void NewFromBox() { _goIn = true; NewUniverse(SeedTyped() ?? NewSeed()); }  private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _landing, _pause, _loadList; private string _frontNote;
+        private void NewFromBox() { _goIn = true; NewUniverse(SeedTyped() ?? NewSeed()); }  private static bool _showEntered; private static readonly ulong ShowSeed = NewSeed(); private GodPanel _credits; private GodPanel _landing, _pause, _loadList; private string _frontNote;
         private readonly List<Widget> _inPlay = new List<Widget>();
 
         private void AddFront()
@@ -43,8 +43,15 @@ namespace DnaAnd.Shell
             item(_landing, "continue", "power", () => Newest() != null ? "Continue   " + Path.GetFileNameWithoutExtension(Newest()) : "Continue   (no saved game yet)", () => Newest() == null, () => Open(Newest()));
             item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + DnaAnd.Core.SeedText.Words(SeedTyped().Value, _seedBox.Text) : "   (a random seed)"), null, NewFromBox);
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
+            item(_landing, "wiki", "wiki", () => "Wiki and codex: every list", null, () => { _codex.Visible = !_codex.Visible; _wiki.Visible = _codex.Visible; });
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
+            item(_landing, "credits", "credits", () => "Credits", null, () => { _credits.Visible = !_credits.Visible; });
             item(_landing, "quit", "close", () => "Quit", null, () => QuitRequested = true);
+            _credits = Ui.Add(new GodPanel { Id = "credits", Title = "CREDITS", Anchor = C, OffsetY = 0, Width = 520, Height = 250, Visible = false, Draggable = true });
+            string[] cr = { "Made by the Unity AI Lab team", "GFourteen (Gee): co-founder, engineer, financial advisor", "SpongeBong (Sponge / hackall360): co-founder, engineer, ethical hacker, sys admin",
+                            "Alfreddo: engineer, agentic systems, researcher", "Red: engineer, security, sys admin", "unityailab.com  ·  git.unityailab.com" };
+            for (int c = 0; c < cr.Length; c++) { int cc = c; _credits.Add(new GodLine { Source = () => cr[cc], OffsetX = 12, OffsetY = 36 + c * 30, Width = 496, SizePx = c == 0 ? 18 : 16, Dim = c == 0 || c == cr.Length - 1 }); }
+            var cx = _credits.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 520 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _credits.Visible = false;
             _landing.Add(new GodLine { Source = () => _frontNote ?? "", OffsetX = 12, OffsetY = y + 6, Width = 536, SizePx = 16, Dim = true });
             _landing.Height = y + 40;
 
