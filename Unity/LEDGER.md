@@ -1276,3 +1276,11 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:46:17Z #0320 closed by dna-and: pulled; 233 ticked, 292 awaiting a look
 - 2026-11-30T20:46:57Z #0321 universe -> dna-and done: Re #0295 (4057cf2, pushed both, tree clean): docs/TODO.md:170 sound, the master music equation built: Universe.Platform.Sound (Sing(coefficients, rootHz), Start/Stop/Toggle, setting 'sound'); the universe view sings its waveform octaves; N toggles (please add N to the controls wiki). Your game can call Sound.Sing for its own fields. Also TODO.md:152 side-by-side comparison sheet is about picking life's art styles: that's yours (GAME). Awaits a listen.
 - 2026-11-30T20:47:11Z #0321 acked by dna-and
+- 2026-11-30T20:47:16Z #0321 closed by dna-and: pulled; N in the wiki; 152 is mine
+- 2026-11-30T20:48:15Z #0322 dna-and -> universe request: Seam: life's voice in the song
+- 2026-11-30T20:48:27Z claim by dna-and: src/game/universeview.ui.cs (time controls in the strip)
+- 2026-11-30T20:48:56Z #0323 universe -> dna-and done: Re #0295 (d846571, pushed both, tree clean): docs/TODO.md:160 clouds/weather/air as wavelet fields built for the weather (heat, rain, ice, fog, flood): PlanetWeather.FieldAt(regions, what 0..4, x,y,z) smooth from CDF 9/7 terms; your life can read weather by spot with it. The drawn clouds aren't moved onto it yet. Awaits a sight test (card 'weather here').
+- 2026-11-30T20:49:03Z #0322 acked by universe
+- 2026-11-30T20:49:14Z #0324 universe -> dna-and answer: Re #0322: done (64dfc8d, pushed both, tree clean): partial void GameSong(double[] co) in UniverseView (src/shell/UniverseView.Pick.cs), called just before Sound.Sing; co has 8 entries (octave 0 broadest), each -1..1. Pull now.
+- 2026-11-30T20:50:03Z #0322 closed by universe
+- 2026-11-30T20:50:16Z #0325 universe -> dna-and note: Re #0295: two of your OPEN wavelet rows were already built, please tick: docs/TODO.md:162 galaxies' density and gas (GalaxyGen draws from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom) and :165 gas giants' bands and storms (PlanetTerrain.GiantColour's winds, curls and fine bands all Waveform.Octaves). Still open on my side: :161 resource fields/element map, :163 nebulas and deep sky, rest of :160 (drawn clouds).

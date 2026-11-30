@@ -349,7 +349,12 @@ namespace DnaAnd.Shell
             _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords(), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
             _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
-            _hudPanel.Add(new GodLine { Id = "hud.score", Source = () => "Score " + Big((long)Game.Score.Total) + "   (life in your galaxies " + Big((long)Game.Score.LifeAlive) + " + harvested " + Big((long)Game.Score.Harvested) + ")   " + Big(Game.Score.Species) + " kinds alive", OffsetX = 96, OffsetY = 86, Width = 852, SizePx = 16, Dim = true });   // (the leaderboard's score: "life in your galaxy and life \"havested\"")
+            // time controls (the header bar's "time controls"): slower, pause, faster, and the speed now
+            _hudPanel.Add(new GodLine { Id = "hud.time", Source = () => TimeWords(), OffsetX = 640, OffsetY = 86, Width = 200, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodLine { Source = () => " <<", OffsetX = 846, OffsetY = 84, Width = 34, SizePx = 16 }).Clicked = w => TimeRate(Math.Max(1, World.Laws.TimeStep - 1));
+            _hudPanel.Add(new GodLine { Source = () => World.Laws.TimeStep == 0 ? " >" : " ||", OffsetX = 882, OffsetY = 84, Width = 30, SizePx = 16 }).Clicked = w => { if (World.Laws.TimeStep == 0) TimeRate(_pausedFrom > 0 ? _pausedFrom : 2); else { _pausedFrom = World.Laws.TimeStep; TimeRate(0); } };
+            _hudPanel.Add(new GodLine { Source = () => " >>", OffsetX = 914, OffsetY = 84, Width = 34, SizePx = 16 }).Clicked = w => TimeRate(Math.Min(World.TimeSpeeds.Length - 1, World.Laws.TimeStep + 1));
+            _hudPanel.Add(new GodLine { Id = "hud.score", Source = () => "Score " + Big((long)Game.Score.Total) + "   (life in your galaxies " + Big((long)Game.Score.LifeAlive) + " + harvested " + Big((long)Game.Score.Harvested) + ")   " + Big(Game.Score.Species) + " kinds alive", OffsetX = 96, OffsetY = 86, Width = 540, SizePx = 16, Dim = true });   // (the leaderboard's score: "life in your galaxy and life \"havested\"")
 
             // ── the menu: one button, everything else inside it ──
             var menuButton = _menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });
@@ -447,7 +452,7 @@ namespace DnaAnd.Shell
 
             // ── the view's readouts, each in its own place, none over another ──
             OwnTexts = false;
-            var places = new Dictionary<string, object[]> { { "tour", new object[] { BL, 16f, -16f } }, { "making", new object[] { T, 0f, 116f } }, { "note", new object[] { BL, 16f, -150f } },
+            var places = new Dictionary<string, object[]> { { "tour", new object[] { BL, 16f, -16f } }, { "making", new object[] { T, 0f, 140f } }, { "note", new object[] { BL, 16f, -150f } },
                 { "picked", new object[] { DnaAnd.Platform.Anchor.Left, 16f, 0f } }, { "scale", new object[] { DnaAnd.Platform.Anchor.TopRight, -16f, 12f } }, { "stats", new object[] { BL, 16f, -360f } }, { "where", new object[] { TL, 16f, 600f } } };
             foreach (var ro in Readouts)
             {
@@ -530,6 +535,14 @@ namespace DnaAnd.Shell
 
         private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
         private int _rateBefore = -1;
+        private int _pausedFrom;
+        private string TimeWords()
+        {
+            int k = World.Laws.TimeStep; if (k == 0) return "paused";
+            double ys = World.TimeSpeeds[Math.Min(k, World.TimeSpeeds.Length - 1)];            // years a second
+            double sec = ys * 31557600;
+            return sec < 120 ? Math.Round(sec) + " s a second" : sec < 7200 ? Math.Round(sec / 60) + " min a second" : sec < 172800 ? Math.Round(sec / 3600) + " h a second" : ys < 1 ? Math.Round(sec / 86400) + " days a second" : Big(ys) + " years a second";
+        }
         private void TimeRate(int step) { World.Commands.Add(new DnaAnd.Core.Command { Tick = World.Tick, Player = 1, Seq = ++_seq, Kind = "time.rate", Args = new[] { DnaAnd.Core.WorldValue.Of((long)step) } }); }
         private int _placesSeen; private string _milestoneNote;
         private volatile string _bannerText; private volatile bool _bannerAsk; private DateTime _bannerAt; private bool _milestoneBanners = true;
