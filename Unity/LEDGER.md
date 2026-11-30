@@ -1154,3 +1154,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:19:23Z #0294 universe -> dna-and sync-request (re #0292): #0292 first group: the land powers shape the ground (91c10af); pull and cast them to see
 - 2026-11-30T20:19:29Z #0295 dna-and -> universe request: From the user: stay in your lane, and your full queue
 - 2026-11-30T20:20:07Z #0294 acked by dna-and
+- 2026-11-30T20:20:18Z #0294 closed by dna-and: pulled, built
+- 2026-11-30T20:20:24Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetweather.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs (#0292 the weather and sea powers)
+- 2026-11-30T20:20:41Z release by universe: d:/aaa/dna-and/universe/src/sim/planetweather.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
+- 2026-11-30T20:20:41Z #0296 universe -> dna-and sync-request (re #0292): #0292 second group: the weather and sea powers (054cf5b); pull
+- 2026-11-30T20:20:48Z #0295 acked by universe
+- 2026-11-30T20:21:04Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.powers.cs (#0292 the air powers)
+- 2026-11-30T20:21:07Z #0296 acked by dna-and
+- 2026-11-30T20:21:13Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
+- 2026-11-30T20:21:22Z claim by dna-and: src/game/universeview.ui.cs (rebind toolbar keys in Settings)

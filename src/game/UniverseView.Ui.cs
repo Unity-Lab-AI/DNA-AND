@@ -380,7 +380,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 16 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 17 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -469,6 +469,8 @@ namespace DnaAnd.Shell
                 _settings.Add(new GodLine { Source = () => "      " + StatKinds[kk] + ": " + (_statOn[kk] ? "on" : "off"), OffsetX = 8, OffsetY = sy, Width = 424, Dim = !_sysStats.Visible }).Clicked = w => { _statOn[kk] = !_statOn[kk]; SaveLayout(); };
                 sy += 32;
             }
+            _settings.Add(new GodLine { Source = () => _rebind >= 0 ? "Press the key for slot " + (_rebind + 1) + " of " + _barKeys.Length + "   (Esc: stop)" : "Toolbar keys: " + KeyNames() + "   (click to rebind)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _rebind = 0; };
+            sy += 32;
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
@@ -511,8 +513,16 @@ namespace DnaAnd.Shell
         private readonly int[] _barKeys = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xBD, 0xBB };
         /// <summary>A key on the first toolbar's slots picks (or, pressed again, puts down) that slot's miracle; true when one was taken.</summary>
         partial void GameKeys(DnaAnd.Platform.Input input, ref bool handled) { if (_bars[0] != null && (_landing == null || !_landing.Visible) && BarKeys(input)) handled = true; }   // (the view's own keys wait: with Shift the numbers stay the bookmarks')
+        private int _rebind = -1;                                               // the slot being rebound (Settings), or -1
+        private string KeyNames() { var o = new List<string>(); foreach (int k in _barKeys) o.Add(k == 0 ? "-" : k == 0xBD ? "-" : k == 0xBB ? "=" : k >= 0x70 && k <= 0x87 ? "F" + (k - 0x6F) : ((char)k).ToString()); return string.Join(" ", o.ToArray()); }
         internal bool BarKeys(DnaAnd.Platform.Input input)
         {
+            if (_rebind >= 0)                                                     // rebinding: the next key pressed is this slot's, then the next slot's
+            {
+                if (input.WasPressed(0x1B)) { _rebind = -1; SaveLayout(); return true; }
+                for (int k = 8; k < 256; k++) if (k != 0x10 && k != 0x11 && k != 0x12 && input.WasPressed(k)) { _barKeys[_rebind++] = k; if (_rebind >= _barKeys.Length) { _rebind = -1; SaveLayout(); } return true; }
+                return true;
+            }
             if (input.IsDown(0x10) || input.IsDown(0x11) || input.IsDown(0x12)) return false;            // (with Shift, Ctrl or Alt the keys are the view's)
             for (int i = 0; i < _barKeys.Length && i < BarSlots; i++)
             {
