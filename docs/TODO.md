@@ -160,7 +160,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; the drawn clouds still to move onto them
 - [ ] Resource fields and the element map as wavelet fields
 - [x] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels — done (Unity Universe checked it, #0325): GalaxyGen draws star density and gas from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom
-- [ ] Nebulas and the deep sky as wavelet fields
+- [x] Nebulas and the deep sky as wavelet fields — done (Unity Universe checked it, #0326): every nebula's gas worked by the stored CDF 9/7 waveform in the billboard shader (Pipeline.cs wvfield, through Draw.cs)
 - [~] (built in part: the star's surface and its plasma dived into) Stars up close: surface plasma as a wavelet field with mode-E detail
 - [x] Gas giants: cloud bands and storms as wavelet fields — done (Unity Universe checked it, #0325): PlanetTerrain.GiantColour's winds, curls and fine bands all from Waveform.Octaves
 - [~] Life on the ground: where each species lives (population density) as wavelet fields per planet — built 2026-11-30: PlanetLife.DensityAt, each kind's crowds by region made a smooth CDF 9/7 field over the world (the weather's WeatherField), remade as the cover changes; the Watcher miracle reads it at the spot; drawing life by it still to come

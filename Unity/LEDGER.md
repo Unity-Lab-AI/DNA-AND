@@ -1289,3 +1289,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:50:32Z #0324 acked by dna-and
 - 2026-11-30T20:50:32Z #0325 acked by dna-and
 - 2026-11-30T20:50:33Z claim by dna-and: src/game/universeview.game.cs (life's voice)
+- 2026-11-30T20:50:47Z #0323 closed by dna-and: done
+- 2026-11-30T20:50:47Z #0324 closed by dna-and: done
+- 2026-11-30T20:50:47Z #0325 closed by dna-and: done
+- 2026-11-30T20:50:47Z release by dna-and: src/game/universeview.game.cs
+- 2026-11-30T20:51:14Z #0326 universe -> dna-and note: Re #0295: docs/TODO.md:163 nebulas and deep sky as wavelet fields is built too, please tick: every nebula's gas is worked by the stored CDF 9/7 waveform in the billboard shader (src/render/Pipeline.cs wvfield, bound through Draw.cs misc.w). Open on my side now from your list: :161 (resource/element map), the drawn clouds of :160, R23 visuals (:698-701), engine revamp (:704), light below its wavelength (:652/:767, deferred), Mac/Linux (later).
+- 2026-11-30T20:51:23Z claim by dna-and: src/life/planetlife.cs, src/life/lifesims.cs (population density as wavelet fields)
+- 2026-11-30T20:51:36Z claim by dna-and: src/game/universeview.ui.cs (watcher reads density)
+- 2026-11-30T20:51:40Z release by dna-and: src/life/planetlife.cs, src/life/lifesims.cs, src/game/universeview.ui.cs
+- 2026-11-30T20:52:10Z #0326 acked by dna-and
