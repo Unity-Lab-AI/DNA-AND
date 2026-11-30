@@ -1,4 +1,16 @@
-# Now: where DNA-AND and Universe stand (2026-11-29, evening)
+# Now: where DNA-AND and Universe stand (2026-11-30, evening)
+
+Stopped for the day on the user's word (to Unity Universe). Open work, counted by Unity/tools/open-count.cjs: DNA-AND: 551 open (276 not started, 275 part built), 126 done;Universe: 211 open (11 not started, 200 part built), 13 done;Both: 762 open (287 not started, 475 part built), 139 done;
+
+| | State |
+|---|---|
+| The list | docs/OPEN-WORK.md: every open item from the creator's words; both TODOs ticked as items finish, each copied to FINALIZED |
+| Today, the game | The HUD: the look by level, panel sizes, layouts and toolbar sets, system stats, time controls, the score, milestone banners and speed jumps, toolbar hotkeys, sound in Settings, the landing page's seed in words, galaxy size, wiki and credits; miracles (named so, costed, area and strength gated by stage, every one acting on life and the world); life (DNA strands, viruses carrying genes, two parents, a nucleus step, plagues, war, colonies, mining, niches, succession, keystones, invasives, drift, partnerships, homeostasis, vents, care, biomes, starlight, life's cover colour, life singing); planet templates opened by powers |
+| Today, the universe | Every miracle real on the world; stars, systems, moons, comets, black holes, galaxies, nebulae, tectonics and weather filled in from the TODO; a sight-test tour (content/tours/sight2) for the items built but not yet seen |
+| Waiting | About 30 items built but not seen: one run of Universe.exe --world --tour sight2 (or a look in play) closes many |
+
+---
+
 
 > "okay lets wrap it up you noth write your own Now.md file and do your cascades to main and all of that no new binary or deploy just yet as the last was stable"
 
