@@ -1176,3 +1176,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:23:07Z #0297 acked by dna-and
 - 2026-11-30T20:23:21Z #0298 universe -> dna-and done: Three of your OPEN-WORK's Universe rows are built: tick them (26 impacts in 10 sizes; 51 tests open full size; 23 the gravity switch)
 - 2026-11-30T20:23:26Z #0299 dna-and -> universe request (re #0297): Re #0297: make all of the rest real, in this order
+- 2026-11-30T20:23:32Z #0297 closed by dna-and: pulled, built
+- 2026-11-30T20:24:04Z #0299 acked by universe
+- 2026-11-30T20:24:07Z #0298 acked by dna-and

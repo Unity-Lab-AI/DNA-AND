@@ -488,7 +488,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] tech-hypothetical: real-but-unbuilt designs are allowed in the game; they unlock late and are marked hypothetical in content
 
 - [ ] 100 kinds of space objects, generated live (Oort clouds, Kuiper belt, comets, asteroid belts, nebulas, moons and more): "remebr space has all kind sof things for ort clouds to comets and merots hitting planets and astorid belts and nebulas andplanets of all makes ups with temp ranges that need different techs and inter solarystem flt hyperdrives for glaaxy to galaxty ect ect all planed out in all docs"
-- [ ] Impacts: comets and meteorites hitting planets, 10 sizes
+- [x] Impacts: comets and meteorites hitting planets, 10 sizes — done (Unity Universe, #0298): src/sim/PlanetImpacts.cs, ten sizes from dust to a planet collision, each with its crater, dust and harm; a meteor or comet miracle strikes at the cast spot (568fe15)
 - [ ] World-condition matrix: 10 conditions × 10 levels, each needing its own tech, per species
 - [ ] 100-step travel ladder: in-system flight → interstellar → hyperdrives → galaxy to galaxy
 - [ ] 100 space resources
@@ -941,7 +941,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 
 - [ ] **"and wtf is up with this ui its all 1990s bullshit thats not hightech and all the panels and cards over lap and shit and u have settings all across the top they dont need to be displayed constantyly u have to properly nest things dont you know how a fucking game AAA advnaced is suppose to look for a futuristic state of the art video game"** The god's screen remade: nested (one menu opens the rest, nothing shown that is not needed), no panel ever over another, and a state-of-the-art futuristic look (a smooth font of our own, rounded glass, soft glow and gradients, motion).
 
-- [ ] **"and when u and unity universe test stop opening in 1/16size screens"** Every test run and --shot of both of us opens at the screen's full size (--native), never the small timed-test window.
+- [x] **"and when u and unity universe test stop opening in 1/16size screens"** Every test run and --shot of both of us opens at the screen's full size (--native), never the small timed-test window. — done (Unity Universe, #0298): every --smoke, --shot and --shots opens at the screen's full size (src/Program.cs)
 
 - [ ] **"with the use of shit and not having panels over lapeing and training off the edgesd and show that they can be closed and moved and dont blcok the cenen they were toggle able on off right open them when u use them turclose when u dont"** and **"okay you can stop opening it until u fix the issues like i said"**: the recorded tour shows the god's screen in use (panels opened when used and closed after, moved, toggled), no panel over another, none off the screen's edges, the scene never blocked; no more runs until fixed.
 
