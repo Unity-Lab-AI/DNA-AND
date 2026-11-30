@@ -425,7 +425,7 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate")) return;
             lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
         }
         private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
@@ -441,6 +441,14 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "gene" || effect == "mutate")                        // the gene miracles: "different outcomes good and bad"
+                        {
+                            if (!helped.Add(id) || g.Synth == 1) continue;
+                            var ng = g;
+                            if (effect == "mutate") ng = Dna.Write(g).Replicate(_rng, Math.Min(0.2, 0.01 * a)).Read(g);
+                            else { float v = Dna.Trait(g, who), d = (float)(0.1 * a) * (_rng.NextDouble() < 0.25 ? -1 : 1); Dna.SetTrait(ref ng, who, Math.Max(who == "Size" ? 0.5f : 0f, Math.Min(who == "Size" ? 3f : 1f, v + d))); }
+                            All[id].G = ng; continue;
+                        }
                         if (effect == "carry-genes")                                       // a virus moves genes between the kinds living here: each takes one gene from another, good or bad ("different outcomes good and bad")
                         {
                             if (cell.Count < 2 || !helped.Add(id)) continue;

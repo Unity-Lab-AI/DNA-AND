@@ -509,7 +509,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Unlocking powers with points from the amount of life in your galaxies
   - Each power unlocks at exactly one stage. The 5 starters are at stage 1. The table is in `docs/wiki/god-powers.md` and `docs/wiki/stages-of-life.md`.
   - 100 unlock points = the 100 stages of life: "Stages + ranked tiers (Suggested)".
-- [ ] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you"
+- [~] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you" — in part (found built): souls come from life's deaths and the god's Reap by hand, and every miracle is paid in souls; thinking life harvesting for you still to come
   - The currency is **Souls**. Cost = tier × area × strength. 100 tiers, T1–T100. T81–T100 have cooldowns.
   - Replaced (LAW 17, DESIGN 774): no cooldowns: "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers"
   - Harvesting is slow and shows as a glow that scares intelligent life. Mass deaths give lots of souls.
@@ -518,7 +518,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Now the machine-loving god's path, paying power from their stars (DESIGN Round 24; R22 below)
 - [ ] Endgame: intelligent life harvests life for its own needs, spreads and uses up nutrients and resources: "since all life is like a virus advanced forms seprad and use up avasil nutrientrs and resources and have to spread. jsut liek real life"
   - 100 harvest steps, one per age, with the six big jumps marked.
-- [ ] Gene powers with good and bad outcomes
+- [~] Gene powers with good and bad outcomes — in part 2026-11-30: radiation burst and pressure mutate the strands of every kind in reach (a stretch of real DNA changes, good or bad), immunity, size, senses and instinct push one trait, one time in four the other way; viral gene carry moves genes; steady genes, split, merge and lifespan still to act
 - [ ] Life starting from the player's first action
   - Starting toolkit: lightning, heat (fire), cold, water, spark of life, add genes, and add elements: "option one but things like add genes add elements ect ect real life so full perioditic table of elements".
 

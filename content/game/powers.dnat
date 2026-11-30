@@ -594,6 +594,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Raises mutation rate
 plus: Fast new traits
 minus: Cancers, defects
+life-effect: mutate
+life-who: all
+life-amount: 5
 
 @power steady-genes
 name: Steady genes
@@ -627,6 +630,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Pushes evolution toward a trait (like air breathing)
 plus: Guides life
 minus: No guarantee, can cost other traits
+life-effect: mutate
+life-who: all
+life-amount: 2
 
 @power split-species
 name: Split species
@@ -670,6 +676,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Strengthens an instinct
 plus: Better survival
 minus: Less flexible behavior
+life-effect: gene
+life-who: Speed
+life-amount: 1
 
 @power immunity
 name: Immunity
@@ -680,6 +689,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Boosts disease resistance
 plus: Survives plagues
 minus: Viruses evolve stronger
+life-effect: gene
+life-who: Defence
+life-amount: 1.5
 
 @power lifespan
 name: Lifespan
@@ -700,6 +712,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Nudges bigger or smaller bodies
 plus: Fits the environment
 minus: Bigger needs more food
+life-effect: gene
+life-who: Size
+life-amount: 3
 
 @power senses
 name: Senses
@@ -710,6 +725,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Sharpens a sense
 plus: Better hunting and escape
 minus: Costs energy
+life-effect: gene
+life-who: Eyes
+life-amount: 1.5
 
 # ── Civilization nudges ──
 

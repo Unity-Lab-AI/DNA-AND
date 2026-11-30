@@ -123,6 +123,8 @@ namespace DnaAnd.Sim
         public static int Distance(Dna a, Dna b) { int n = Math.Min(a._n, b._n), d = Math.Abs(a._n - b._n); for (int i = 0; i < n; i++) if (a[i] != b[i]) d++; return d; }
 
         // the genome's fields by the gene map's names
+        public static float Trait(Genome g, string t) { return Get(g, t); }
+        public static void SetTrait(ref Genome g, string t, float v) { Set(ref g, t, v); }
         private static float Get(Genome g, string t)
         {
             switch (t)
