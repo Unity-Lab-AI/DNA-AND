@@ -549,3 +549,125 @@ real: no
 age: 97
 says: a ring round a world, joined to its ground
 
+
+# ── More real seeds (2026-11-30) ──
+
+@building igloo
+name: Snow house
+real: yes
+age: 10
+says: a dome of snow blocks that holds the warmth in
+
+@building cistern
+name: Cistern
+real: yes
+age: 29
+says: a tank cut in rock to hold rainwater
+
+@building forum
+name: Public square
+real: yes
+age: 33
+says: an open square where people meet, trade and argue
+
+@building tomb
+name: Rock-cut tomb
+real: yes
+age: 29
+says: a grave carved into a cliff
+
+@building mill-pond
+name: Mill pond
+real: yes
+age: 43
+says: water held back to drive a mill
+
+@building pagoda
+name: Tiered tower
+real: yes
+age: 43
+says: a tower of many roofs over sacred relics
+
+@building covered-market
+name: Covered market
+real: yes
+age: 46
+says: a roofed hall of stalls
+
+@building canal-city
+name: City of canals
+real: yes
+age: 46
+says: streets of water between the houses
+
+@building botanic-garden
+name: Botanic garden
+real: yes
+age: 54
+says: plants from the whole world grown together to study
+
+@building greenhouse
+name: Glasshouse
+real: yes
+age: 60
+says: glass walls that let warm-land plants grow in the cold
+
+@building post-office
+name: Post office
+real: yes
+age: 63
+says: where letters are sorted and sent
+
+@building telegraph-station
+name: Telegraph office
+real: yes
+age: 65
+says: where the wires bring the news
+
+@building parliament
+name: Parliament house
+real: yes
+age: 63
+says: where chosen people meet to make the laws
+
+@building water-tower
+name: Water tower
+real: yes
+age: 68
+says: a tank held high so water runs to every tap
+
+@building sewer
+name: Sewers
+real: yes
+age: 65
+says: tunnels that carry a city's filth away
+
+@building radio-mast
+name: Radio mast
+real: yes
+age: 72
+says: a tall tower that sends voices through the air
+
+@building shopping-mall
+name: Shopping mall
+real: yes
+age: 79
+says: a covered town of shops
+
+@building wind-farm
+name: Wind farm
+real: yes
+age: 86
+says: rows of turbines turning wind into power
+
+@building solar-farm
+name: Solar farm
+real: yes
+age: 86
+says: fields of panels drinking sunlight
+
+@building seed-vault
+name: Seed vault
+real: yes
+age: 87
+says: seeds of every crop kept frozen in a mountain
