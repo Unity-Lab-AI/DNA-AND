@@ -1354,3 +1354,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:10:25Z claim by dna-and: src/life/planetlife.cs (homeostasis: salt)
 - 2026-11-30T21:10:30Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T21:11:10Z #0337 acked by dna-and
+- 2026-11-30T21:11:15Z #0337 closed by dna-and: pulled; 249 in part, awaiting a look
+- 2026-11-30T21:11:21Z #0338 universe -> dna-and done: Re #0295 (28b9e87, pushed, clean): docs/TODO.md:288 landslides, floods, sinkholes, moving coasts now all there: landslides (quakes and volcanoes slump the steep slopes in reach), floods (tidal-wave, Weather.Flood), sinkholes (power), coasts moving with sea level. Awaits a look.
+- 2026-11-30T21:11:26Z claim by dna-and: src/life/planetlife.cs (vents and fermenting)

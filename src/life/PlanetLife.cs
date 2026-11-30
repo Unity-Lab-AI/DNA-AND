@@ -272,6 +272,9 @@ namespace DnaAnd.Sim
             double heat = 1 - Math.Abs(warmth - g.Warm) * 1.2;   // (life bears about 33 C either side of what suits it best: its climate may change under it)
             // food: light and nutrients for plant-like life, plant-like life for grazers, other animals for hunters
             double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey;
+            // the other real ways to get energy (TODO "Metabolism and energy"): single cells in the deep sea live off the vents' chemicals with no
+            // light at all; and with little oxygen in the air, cells that don't eat light ferment what they find
+            if (g.Stage <= 1) { if (_wet[i] > 0.8) food += (1 - g.Photo) * 0.25; if (Oxygen < 0.05) food += (1 - g.Photo) * 0.1 * (1 - Oxygen / 0.05); }
             double wet = Weather != null && _wet[i] < 0.6 ? Math.Min(1, _wet[i] * Weather.Rain[i]) : _wet[i];   // on land, rain decides how wet it is
             double water = g.Chem == 2 ? 1 : 0.3 + g.Coat * 0.7 + (0.7 - g.Coat * 0.7) * wet;   // (rock-and-heat life needs no water)   // the wetter the region, the less a tough coat is needed              // dry land needs a tough coat
             double shield = 1 - Radiation * 0.7 * (1 - _wet[i]);                     // without a magnetic shield, life on dry land is burned by the star
