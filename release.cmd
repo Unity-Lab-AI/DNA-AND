@@ -12,6 +12,8 @@ if exist "%STAGE%" rmdir /s /q "%STAGE%"
 mkdir "%STAGE%"
 copy /y "%~dp0build\preview-release\DNA-AND.exe" "%STAGE%\DNA-AND.exe" > nul
 xcopy /e /i /q /y "%~dp0content" "%STAGE%\content" > nul
+rem the players' wiki, read in the game (the codex's "The wiki" pages)
+xcopy /e /i /q /y "%~dp0docs\wiki" "%STAGE%\docs\wiki" > nul
 copy /y "%~dp0docs\release\README.txt" "%STAGE%\README.txt" > nul
 copy /y "%~dp0LICENSE.txt" "%STAGE%\LICENSE.txt" > nul
 copy /y "%~dp0PRIVACY.txt" "%STAGE%\PRIVACY.txt" > nul

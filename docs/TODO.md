@@ -546,7 +546,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] Brush sizes unlocking as time goes on and life spreads, with bigger areas for harvest and powers — done (checked against the code 2026-11-30): area opens one step every 11 stages, strength every 12; reaping reaches one ring further
 - [~] Main screen — in part 2026-11-30 (seen in a picture): the landing page holds the seed, Continue, A new universe, Load, Wiki and codex, Settings, Credits and Quit; Multiplayer and Genebank + Leaderboard wait on those being built
   - New World, Continue/Load, Multiplayer, Genebank + Leaderboard, Wiki, Settings, Credits, Quit.
-- [~] In-game wiki of everything — in part 2026-11-30: the codex opens "The wiki: N pages" (docs/wiki beside the game or above its build folder), a page read in the wiki panel as plain text, the wheel turning it; every list in the codex; still to do: the release copying docs/wiki beside the exe, links between pages
+- [~] In-game wiki of everything — in part 2026-11-30: the codex opens "The wiki: N pages" (docs/wiki beside the game or above its build folder), a page read in the wiki panel as plain text, the wheel turning it; every list in the codex; the release ships docs/wiki beside the exe; still to do: links between pages
   - Reads the same pages as `docs/wiki/`.
 - [ ] Settings
   - Graphics, Sound, Controls (every key can be rebound), Gameplay, Online, Accessibility.
