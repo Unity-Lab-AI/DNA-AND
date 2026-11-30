@@ -420,7 +420,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] Carrying capacity: each place holds only so much life; boom and crash when food comes and goes — done (checked against the code 2026-11-30): PlanetLife: Room 200 crowds a region, crowds over it cut back, growth by the region's food web
   - [x] Niches: each species fills its own way of living; two cannot share one for long — in part (found 2026-11-30): each stage competes with its own kind for a region's room, so kinds living the same way crowd each other out; and (2026-11-30) one niche per kind: a kind living the same way as a bigger crowd beside it (same stage, same diet) slowly loses out to it
   - [ ] Keystone species: some species hold a whole system together; lose them and it collapses
-  - [~] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; taking over where nothing eats them still to come
+  - [x] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; and (2026-11-30) a newly arrived small crowd where no hunter lives grows unchecked and takes over
   - [ ] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again
   - [ ] Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and light
   - [ ] Seasons, day and night: life times its breeding, growing, sleeping, hibernating and migrating to them

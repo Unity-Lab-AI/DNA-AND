@@ -344,6 +344,9 @@ namespace DnaAnd.Sim
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    // invasive (TODO "Invasive species: life carried to a new place can take over where nothing eats it"): a kind newly arrived from
+                    // elsewhere (settlers, life lured or migrating, a crowd that just spread in: still a small crowd here) where no hunter lives grows unchecked
+                    if (n < 1 && sp.G.Stage >= 2 && web.Hunted < 0.05 && Sorted(cell).Count > 1) r += 0.05;
                     // one niche, one kind (TODO "Niches: each species fills its own way of living; two cannot share one for long"): a kind living the
                     // same way as a bigger crowd beside it (the same stage, eating the same way) slowly loses out to it
                     foreach (int oid in keys)

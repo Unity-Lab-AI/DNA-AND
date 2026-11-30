@@ -1328,3 +1328,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:03:55Z #0333 acked by dna-and
 - 2026-11-30T21:03:55Z #0333 closed by dna-and: ok
 - 2026-11-30T21:03:55Z claim by dna-and: src/life/planetlife.cs (one niche per kind)
+- 2026-11-30T21:04:06Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:04:17Z claim by dna-and: src/life/planetlife.cs (invasive species)

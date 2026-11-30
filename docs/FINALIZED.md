@@ -1076,3 +1076,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: the title 'among the stars of Kumam')
 
 - [x] Niches: each species fills its own way of living; two cannot share one for long — in part (found 2026-11-30): each stage competes with its own kind for a region's room, so kinds living the same way crowd each other out; and (2026-11-30) one niche per kind: a kind living the same way as a bigger crowd beside it (same stage, same diet) slowly loses out to it
+
+- [x] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; and (2026-11-30) a newly arrived small crowd where no hunter lives grows unchecked and takes over
