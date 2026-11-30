@@ -21,6 +21,8 @@ namespace DnaAnd.Shell
         public static float S = 1;
         /// <summary>The player's own size for the whole screen, 0.8 to 1.5 (Settings), on top of the screen's scale.</summary>
         public static float UserScale = 1;
+        /// <summary>The instruments' level (1 + stage / 10): the look itself upgrades as the god advances, never by a clock.</summary>
+        public static int Level = 1;
         public static void Frame(Ui2D ui, float x, float y, float w, float h, float a, float glow)
         {
             float sc = S, r = 14 * sc;
@@ -30,6 +32,16 @@ namespace DnaAnd.Shell
             ui.Gradient(x, y, w, h, r, 0.06f, 0.11f, 0.19f, 0.55f * a, BackR, BackG, BackB, 0.6f * a);                // deep glass, lighter at the top
             ui.Gradient(x + 2 * sc, y + 2 * sc, w - 4 * sc, Math.Min(h * 0.4f, 60 * sc), r - 2 * sc, 1, 1, 1, 0.06f * a, 1, 1, 1, 0);   // the sheen
             ui.RoundRectLine(x, y, w, h, r, 1.2f * sc, EdgeR, EdgeG, EdgeB, 0.38f * a * Math.Min(1.6f, glow));      // the cyan edge
+            if (Level >= 3)                                                                                        // level 3: gold brackets at the corners
+            {
+                float L = Math.Min(28 * sc, Math.Min(w, h) * 0.3f), t = 2 * sc, ga = 0.75f * a;
+                ui.Quad(x, y, L, t, GoldR, GoldG, GoldB, ga); ui.Quad(x, y, t, L, GoldR, GoldG, GoldB, ga);
+                ui.Quad(x + w - L, y, L, t, GoldR, GoldG, GoldB, ga); ui.Quad(x + w - t, y, t, L, GoldR, GoldG, GoldB, ga);
+                ui.Quad(x, y + h - t, L, t, GoldR, GoldG, GoldB, ga); ui.Quad(x, y + h - L, t, L, GoldR, GoldG, GoldB, ga);
+                ui.Quad(x + w - L, y + h - t, L, t, GoldR, GoldG, GoldB, ga); ui.Quad(x + w - t, y + h - L, t, L, GoldR, GoldG, GoldB, ga);
+            }
+            if (Level >= 5) ui.RoundRectLine(x + 4 * sc, y + 4 * sc, w - 8 * sc, h - 8 * sc, r - 4 * sc, 1f * sc, EdgeR, EdgeG, EdgeB, 0.18f * a);   // level 5: a second, inner edge
+            if (Level >= 8 && glow <= 1) ui.Glow(x, y, w, h, r, 10 * sc, GoldR, GoldG, GoldB, 0.1f * a);                // level 8: a standing gold halo
         }
     }
 
@@ -313,6 +325,7 @@ namespace DnaAnd.Shell
         private void AddGameUi()
         {
             GodLine.MouseHeld = () => Ui.Holding;
+            Ui.Add(new GodTicker { Tick = () => GodLook.Level = InstrumentLevel });   // (first, so every panel is framed at the level reached)
             var TL = DnaAnd.Platform.Anchor.TopLeft; var T = DnaAnd.Platform.Anchor.Top; var TR = DnaAnd.Platform.Anchor.TopRight;
             var BL = DnaAnd.Platform.Anchor.BottomLeft; var B = DnaAnd.Platform.Anchor.Bottom;
 
