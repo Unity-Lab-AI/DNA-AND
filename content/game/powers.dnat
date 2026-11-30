@@ -654,6 +654,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Nudges toward intelligence
 plus: Path to civilization
 minus: Intelligent life may destroy everything
+life-effect: advance
+life-who: minds
+life-amount: 1
 
 @power instinct
 name: Instinct
@@ -716,6 +719,9 @@ group: Civilization nudges
 says: Speeds a discovery
 plus: Faster technology
 minus: May skip safety
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power omen
 name: Omen
@@ -746,6 +752,9 @@ group: Civilization nudges
 says: Raises a leader
 plus: Unites tribes
 minus: Can turn to tyranny
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power harvest
 name: Harvest
@@ -806,6 +815,9 @@ group: Civilization nudges
 says: Boosts culture and science
 plus: Leaps forward
 minus: Pride, weaker defense
+life-effect: advance
+life-who: thinking
+life-amount: 2
 
 @power dark-age
 name: Dark age
@@ -836,6 +848,9 @@ group: Civilization nudges
 says: Encourages caution
 plus: Less self-destruction
 minus: Slower progress
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power ambition
 name: Ambition
@@ -846,6 +861,9 @@ group: Civilization nudges
 says: Encourages expansion
 plus: Faster spread
 minus: More war
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 # ── Space powers ──
 

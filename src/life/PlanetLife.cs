@@ -405,7 +405,11 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance")) return;
+            lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
+        }
+        private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
+        {
             int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount; var helped = new HashSet<int>();
             for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
             {
@@ -417,6 +421,8 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "advance")                                           // the helping miracles (inspiration, wisdom, a golden age...): a thinking kind climbs its steps
+                        { if ((All[id].Spoke >= 0 || (who == "minds" && g.Stage >= 4)) && helped.Add(id)) All[id].Steps += Math.Max(1, (int)Math.Round(a)); continue; }
                         double was = cell[id];
                         if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
                         if (effect == "grow" && All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps++;   // a thinking kind the god helps climbs its steps sooner (wild, tribes, villages... space): "its all based on how the god helps the life to evolve if ur on it you can get there quicker"
