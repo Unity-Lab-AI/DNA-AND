@@ -1,0 +1,29 @@
+# DNA-AND content · the god's screen: layout templates
+# Picked in Settings ("Layout"): each sets the panels back where they began, then their sizes (0.7 to 1.5), how much is seen
+# (0.2 to 1) and which are hidden. Panels: strip, drawer (journal, codex, wiki), bars (the toolbars and the hand). Spec: docs/UI-DESIGN.md
+
+@layout standard
+name: Standard
+says: every panel where it began, at its own size
+
+@layout wide-view
+name: Wide view
+says: smaller, fainter panels, the most of the universe seen
+size-strip: 0.8
+size-drawer: 0.8
+size-bars: 0.8
+seen-strip: 0.7
+seen-drawer: 0.8
+seen-bars: 0.7
+
+@layout big-screen
+name: Big screen
+says: everything larger, for a screen seen from across a room
+size-strip: 1.3
+size-drawer: 1.3
+size-bars: 1.3
+
+@layout clear-sky
+name: Clear sky
+says: only the toolbars and the hand; the strip hidden (the menu brings it back)
+hide: strip

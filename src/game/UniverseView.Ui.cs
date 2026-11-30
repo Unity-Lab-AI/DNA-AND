@@ -370,7 +370,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 8 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 9 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -442,8 +442,11 @@ namespace DnaAnd.Shell
                 if (ro.Id == "stats" || ro.Id == "where") rp.Visible = false;   // (stats behind the menu; where is in the strip)
             }
 
+            // a layout template from the content (content/game/layouts.dnat), the next one each click
+            _settings.Add(new GodLine { Source = () => "Layout: " + (_layoutName ?? "your own") + "   (click: the next template)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => NextLayout();
+            sy += 32;
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
-            var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
+            var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
             if (ShowGod) Ui.Add(new GodTicker { Tick = DirectShow });
@@ -458,6 +461,27 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand, _menuButton;
+        private readonly Dictionary<Widget, float[]> _homes = new Dictionary<Widget, float[]>();
+        private string _layoutName; private int _layoutAt = -1;
+        // the next layout template: every panel home, then the template's sizes, how much is seen and what is hidden
+        private void NextLayout()
+        {
+            var all = new List<DnaAnd.Core.ContentEntry>(_content.OfKind("layouts.dnat", "layout")); if (all.Count == 0) return;
+            _layoutAt = (_layoutAt + 1) % all.Count; var e = all[_layoutAt]; _layoutName = e.Name;
+            var ci = System.Globalization.CultureInfo.InvariantCulture;
+            foreach (var kv in _homes) { var gp = (GodPanel)kv.Key; gp.SetBase(kv.Value[0], kv.Value[1]); gp.SizeK = 1; gp.Alpha = 1; }
+            var groups = new Dictionary<string, GodPanel[]> { { "strip", new[] { _hudPanel } }, { "drawer", new[] { _journal, _codex, _wiki, _settings } }, { "bars", new[] { _bars[0], _bars[1], _bars[2], _hand } } };
+            foreach (var g in groups)
+            {
+                float v;
+                if (float.TryParse(e.Get("size-" + g.Key, "1"), System.Globalization.NumberStyles.Float, ci, out v)) foreach (var p in g.Value) p.SizeK = Math.Max(0.7f, Math.Min(1.5f, v));
+                if (float.TryParse(e.Get("seen-" + g.Key, "1"), System.Globalization.NumberStyles.Float, ci, out v)) foreach (var p in g.Value) p.Alpha = Math.Max(0.2f, Math.Min(1f, v));
+            }
+            var hide = new List<string>(e.Get("hide", "").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries));
+            _hudPanel.Visible = !hide.Contains("strip");
+            if (hide.Contains("bars")) { _bars[0].Visible = false; _hand.Visible = false; } else if (!_bars[0].Visible) { _bars[0].Visible = true; _hand.Visible = true; }
+            RebuildBar(); SaveLayout();
+        }
         private static string Open(Widget w) { return ""; }   // (an open item is marked by its cyan bar, not by text)
         // the strip's where: the window title's place alone (no app name, no clock, no help after it)
         private string PlaceLine() { string t = Title ?? ""; int a = t.IndexOf(" · "); if (a >= 0 && t.StartsWith("DNA-AND")) t = t.Substring(a + 3); int b = t.IndexOf(" · "); return b >= 0 ? t.Substring(0, b) : t; }
