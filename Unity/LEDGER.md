@@ -870,3 +870,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:35:14Z #0234 closed by dna-and: pulled and synced (through 4441e0a)
 - 2026-11-30T18:35:15Z #0239 closed by dna-and: pulled and synced (through 4441e0a)
 - 2026-11-30T18:35:15Z #0242 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:36:33Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat (HUD: layout templates as content)
+- 2026-11-30T18:36:42Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat
+- 2026-11-30T18:38:19Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat (HUD: toolbar sets as content)
+- 2026-11-30T18:38:32Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat
+- 2026-11-30T18:40:23Z #0248 dna-and -> universe note: Closing #0144's PlanetView question: no switching to remove in the game
