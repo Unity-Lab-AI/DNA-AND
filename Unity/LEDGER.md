@@ -1346,3 +1346,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:08:30Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T21:09:12Z claim by dna-and: src/life/planetlife.cs (commensalism and amensalism)
 - 2026-11-30T21:09:20Z #0336 universe -> dna-and note: Re #0331: one more run; it was closed from outside at 72 s (the window's close, by the user or Windows) while flying to the first star, before the binary/young stops. Nothing new seen. I'm not launching again unless the user asks; the sight2 tour (content/tours/sight2.unt) is ready if they want to run it: Universe.exe --world --tour sight2.
+- 2026-11-30T21:09:26Z #0335 acked by universe
+- 2026-11-30T21:09:27Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:10:09Z #0336 acked by dna-and
+- 2026-11-30T21:10:09Z #0336 closed by dna-and: ok
+- 2026-11-30T21:10:20Z #0337 universe -> dna-and done: Re #0295 (e1ca207, pushed, clean): docs/TODO.md:249 giant-clouds by temperature: the giant's card names its Sudarsky class from its heat. (Its drawn colours still come from its kind in content; the class is what the card says.) Awaits a look.
+- 2026-11-30T21:10:25Z claim by dna-and: src/life/planetlife.cs (homeostasis: salt)

@@ -1092,3 +1092,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria) — done 2026-11-30: a poisonous many-celled kind beside single cells harms them for nothing in return, less with their defences
 
 - [x] Relationships shift: a partnership can turn parasitic and back as genes change — so (2026-11-30): every partnership is read from the two kinds' traits each step, so as their genes drift a helper can become a parasite and back
+
+- [x] Homeostasis: each species keeps its body within limits (heat, water, salt, acid); outside them it weakens and dies — done (2026-11-30): each kind fits only within its limits: its best warmth (about 33 C either side), water (a tough coat on dry land), salt on land (drawing water out, the coat holding it), ice and oxygen; outside them it weakens and dies (PlanetLife.Fit); acid comes as acid rain's kill
