@@ -474,3 +474,125 @@ name: Wake for an uploaded mind
 real: no
 age: 94
 says: mourning a body while its mind lives on
+
+# ── More real seeds (2026-11-30, second set) ──
+
+@custom naming-ceremony-of-the-dead
+name: Speaking the names of the dead
+real: yes
+age: 16
+says: the names of the dead said aloud once a year
+
+@custom sweat-lodge
+name: Sweat lodge
+real: yes
+age: 16
+says: steam in a closed hut to clean body and spirit
+
+@custom rain-dance
+name: Rain dance
+real: yes
+age: 23
+says: dancing to call the rain onto the fields
+
+@custom bride-price-cattle
+name: Cattle for a bride
+real: yes
+age: 23
+says: a husband's family gives herds to the bride's
+
+@custom feud-truce
+name: Truce days
+real: yes
+age: 33
+says: days when no feud may be fought
+
+@custom ancestor-procession
+name: Procession of the ancestors
+real: yes
+age: 37
+says: images of the dead carried through the streets
+
+@custom oath-on-a-holy-book
+name: Oath on a holy book
+real: yes
+age: 43
+says: a hand on scripture to bind the truth
+
+@custom trial-by-ordeal
+name: Trial by ordeal
+real: yes
+age: 43
+says: guilt judged by fire, water or combat
+
+@custom tithe
+name: Tithe
+real: yes
+age: 43
+says: a tenth of all given to the temple
+
+@custom coronation
+name: Coronation
+real: yes
+age: 43
+says: a ruler crowned before the people
+
+@custom christening-gifts
+name: Gifts for a newborn
+real: yes
+age: 43
+says: silver and clothes for a child's first days
+
+@custom apprenticeship
+name: Apprenticeship
+real: yes
+age: 43
+says: the young bound to a master to learn a craft
+
+@custom the-grand-tour
+name: The long journey of youth
+real: yes
+age: 54
+says: the young travel far before settling
+
+@custom calling-cards
+name: Calling cards
+real: yes
+age: 63
+says: a card left to say you came to visit
+
+@custom national-anthem
+name: National anthem
+real: yes
+age: 63
+says: a people's song sung standing
+
+@custom minute-of-silence
+name: A minute of silence
+real: yes
+age: 72
+says: everyone falls still to remember the dead
+
+@custom tipping
+name: Tipping
+real: yes
+age: 72
+says: a little extra left for whoever served you
+
+@custom selfie
+name: Pictures of oneself
+real: yes
+age: 86
+says: faces held up to a camera and shared with the world
+
+@custom gender-reveal
+name: Telling the child's sex
+real: yes
+age: 87
+says: a party where the unborn's sex is shown
+
+@custom gene-naming-day
+name: Choosing a child's genes
+real: no
+age: 92
+says: parents pick what their child is made of
