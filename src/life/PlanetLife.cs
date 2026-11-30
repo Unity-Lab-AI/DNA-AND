@@ -406,7 +406,7 @@ namespace DnaAnd.Sim
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
             if (amount <= 0 || (effect != "grow" && effect != "kill")) return;
-            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount;
+            int i = RegionAt(x, y, z); var done = new HashSet<int> { i }; var ring = new List<int> { i }; double a = amount; var helped = new HashSet<int>();
             for (int r = 1; r <= Math.Max(1, area) && ring.Count > 0; r++)
             {
                 foreach (int k in ring)
@@ -419,6 +419,7 @@ namespace DnaAnd.Sim
                         if (!fits) continue;
                         double was = cell[id];
                         if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
+                        if (effect == "grow" && All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps++;   // a thinking kind the god helps climbs its steps sooner (wild, tribes, villages... space): "its all based on how the god helps the life to evolve if ur on it you can get there quicker"
                         else { double n = was * (1 - Math.Min(1, a)); Died(id, was - (n < 0.05 ? 0 : n)); if (n < 0.05) cell.Remove(id); else cell[id] = n; }
                     }
                 }
