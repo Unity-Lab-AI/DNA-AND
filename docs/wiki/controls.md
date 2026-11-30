@@ -32,6 +32,7 @@
 | **, .** | Time slower and faster: real time, a minute, an hour, a day, a week or a month a second, a year in 20 seconds, a year or ten years a second (also the Time menu, which has the Gravity switch too) |
 | **1 – 0, -, =** | The first toolbar's slots: pick that miracle (pressed again, put it down); rebindable in layout.txt |
 | **Shift + 1 – 9** | Fly to the bookmark of that number (**M** keeps the view) |
+| **1 – 5** (Universe) | Time speeds (1×, 10×, 100×, 1,000×, max); in the game the numbers are the toolbar's, so time is set with **, .** |
 | **H** | The scale bar and the information cards, on or off |
 | **T** / **R** | The grand tour, from the cosmic web to a quark, ending with how much of the universe it reached: start or carry on / start again |
 | **B** | Among atoms: glide across the bond to the next atom |
