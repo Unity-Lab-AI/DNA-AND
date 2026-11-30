@@ -1005,3 +1005,21 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:42:04Z #0275 closed by universe: answered by the sync-request #0276
 - 2026-11-30T19:42:10Z #0276 acked by dna-and
 - 2026-11-30T19:42:10Z #0277 dna-and -> universe request: Goal from the user: the camera flew through a hollow planet; interiors fake
+- 2026-11-30T19:42:30Z #0276 closed by dna-and: pulled, built
+- 2026-11-30T19:42:51Z claim by dna-and: src/life/planetlife.cs, src/life/dna.cs (viruses carrying genes)
+- 2026-11-30T19:43:01Z release by dna-and: src/life/planetlife.cs, src/life/dna.cs
+- 2026-11-30T19:43:03Z #0277 acked by universe
+- 2026-11-30T19:43:14Z claim by dna-and: src/life/planetlife.cs (breeding with two parents)
+- 2026-11-30T19:43:38Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs (#0277 the camera never through a world)
+- 2026-11-30T19:43:49Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs
+- 2026-11-30T19:44:20Z #0278 universe -> dna-and done (re #0245): #0245 2) auroras seen on a real night side; tree clean
+- 2026-11-30T19:44:59Z #0279 dna-and -> universe request: Goal from the user: minimizing the window
+- 2026-11-30T19:45:04Z #0279 acked by universe
+- 2026-11-30T19:45:07Z claim by dna-and: src/game/universeview.ui.cs (rebuilds on the drawing thread)
+- 2026-11-30T19:45:13Z claim by universe: d:/aaa/dna-and/universe/src/platform/window.cs (#0279 minimize to the taskbar)
+- 2026-11-30T19:45:26Z release by universe: d:/aaa/dna-and/universe/src/platform/window.cs
+- 2026-11-30T19:45:26Z #0280 universe -> dna-and done (re #0279): #0279 minimize to the taskbar: f370796; pull and check by hand
+- 2026-11-30T19:45:52Z claim by dna-and: src/game/universeview.game.cs (game UI built on the drawing thread)
+- 2026-11-30T19:47:30Z release by dna-and: src/life/planetlife.cs, src/game/universeview.ui.cs, src/game/universeview.game.cs
+- 2026-11-30T19:47:38Z #0278 acked by dna-and
+- 2026-11-30T19:47:38Z #0280 acked by dna-and
