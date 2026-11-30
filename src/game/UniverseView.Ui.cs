@@ -755,6 +755,7 @@ namespace DnaAnd.Shell
             }
             if (_codexFile == null)
             {
+                if (_codexFrom == 0) { var ms = _codex.Add(new GodLine { Source = () => "Milestones of stage " + Math.Max(1, Game.StageReached) + " (100)", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true }); ms.Clicked = w => { var g = Game.Milestones.Generate(Math.Max(1, Game.StageReached)); for (int q = 0; q < g.Count; q++) g[q] = (q + 1) + ". " + g[q]; _page = g.ToArray(); _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; }; y += 30; }
                 if (_codexFrom == 0 && WikiPages().Count > 0) { var wp = _codex.Add(new GodLine { Source = () => "The wiki: " + WikiPages().Count + " pages", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true }); wp.Clicked = w => { _codexFile = "pages"; _codexFrom = 0; BuildCodex(); }; y += 30; }
                 var files = new List<string>(); foreach (var e in _content.Entries) if (!files.Contains(e.File)) files.Add(e.File);
                 files.Sort(StringComparer.Ordinal); _codexFrom = Math.Min(_codexFrom, Math.Max(0, files.Count - 1));

@@ -28,6 +28,7 @@ namespace DnaAnd.Game
 
         public Milestones(ContentLibrary content)
         {
+            _content = content;
             foreach (var e in content.OfKind("stages.dnat", "stage"))
             {
                 int n; if (!int.TryParse(e.Get("number", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out n) || n < 1 || n > 100) continue;
@@ -55,6 +56,52 @@ namespace DnaAnd.Game
                     long have; Counts.TryGetValue(kind, out have); Counts[kind] = have + add;
                 });
             }
+        }
+
+        // ── the milestone generator: each stage's 100 milestones built from the top-100 lists, 10 from each of 10 families
+        // (docs/wiki/milestones.md: "new kinds, body parts, senses, abilities, moving, eating, breathing and skin, defenses, behaviors and
+        // groups, places reached"); the 100th is the stage's headline. The same stage gives the same hundred every game. ──
+        private static readonly string[][] Families =
+        {
+            new[] { "new kinds", "order", "family" },          // a new kind of life (the animal orders and plant families)
+            new[] { "body parts", "organ", "body-plan" },
+            new[] { "senses", "gene:Eyes" },
+            new[] { "abilities", "gene" },
+            new[] { "moving", "moving" },
+            new[] { "eating", "eating", "role" },
+            new[] { "breathing and skin", "breathing", "covering" },
+            new[] { "defenses", "defence" },
+            new[] { "behaviors and groups", "behavior", "partnership" },
+            new[] { "places reached", "template" },
+        };
+        private readonly Dictionary<string, List<string>> _pool = new Dictionary<string, List<string>>();
+        private readonly ContentLibrary _content;
+        private List<string> Pool(string[] fam)
+        {
+            List<string> l; if (_pool.TryGetValue(fam[0], out l)) return l; l = new List<string>();
+            foreach (var e in _content.Entries)
+                for (int k = 1; k < fam.Length; k++)
+                {
+                    string kind = fam[k], want = null; int c = kind.IndexOf(':'); if (c > 0) { want = kind.Substring(c + 1); kind = kind.Substring(0, c); }
+                    if (e.Kind == kind && (want == null || e.Get("builds", "") == want)) l.Add(e.Name);
+                }
+            l.Sort(StringComparer.Ordinal); _pool[fam[0]] = l; return l;
+        }
+        /// <summary>The 100 milestones of a stage: 99 from the ten families (10 each, the last family 9), then the stage's headline.</summary>
+        public List<string> Generate(int stage)
+        {
+            var o = new List<string>();
+            for (int f = 0; f < Families.Length; f++)
+            {
+                var pool = Pool(Families[f]); int take = f == Families.Length - 1 ? 9 : 10;
+                for (int i = 0; i < take; i++)
+                {
+                    string what = pool.Count > 0 ? pool[(stage * 37 + f * 11 + i * 7) % pool.Count] : "something new";
+                    o.Add(Families[f][0] == "places reached" ? "Life reaches a " + what : "First " + what.ToLowerInvariant() + " (" + Families[f][0] + ")");
+                }
+            }
+            Stage st; o.Add(_stages.TryGetValue(stage, out st) ? st.Headline : "stage " + stage);
+            return o;
         }
 
         public IList<Reached> All { get { return _reached.AsReadOnly(); } }
