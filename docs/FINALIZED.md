@@ -1098,3 +1098,9 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Metabolism and energy: every species gets energy one real way (light, chemicals from vents, eating others, fermenting, breathing oxygen) and pays for its body, its moving and its breeding out of it — in part (found 2026-11-30): each kind's energy from light (Photo), eating plants (Graze) or others (Hunt), and its chemistry (carbon in water, a cold ammonia life, a life of rock and heat); and (2026-11-30) single cells in the deep sea living off the vents' chemicals with no light, and fermenting where the air has little oxygen
 
 - [x] Parental care: from none (millions of eggs) to long care (few young), set by the genes — done 2026-11-30: from the genes, big-bodied big-headed kinds (nerves and more) grow more slowly but lose far fewer to hunters; small simple ones breed fast and lose most (PlanetLife growth)
+
+- [x] nebula-place: star-forming nebulas sit mostly in a galaxy's spiral arms — done (Unity Universe checked it, #0348): SpaceGen disc() puts nebulae on the spiral arms
+
+- [x] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements — done (Unity Universe checked it, #0348): GasSims opens a planetary nebula or remnant on every star.died
+
+- [x] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it — done (Unity Universe checked it, #0348): emission red, reflection blue, dark nebulae dusky (Colour(6))

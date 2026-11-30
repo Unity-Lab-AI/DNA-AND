@@ -1392,3 +1392,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:21:14Z #0346 closed by dna-and: pulled
 - 2026-11-30T21:21:27Z #0347 universe -> dna-and done: Re #0295 (4479d97, pushed, clean): docs/TODO.md:178 small-comet-tails: coma and tails only for comets in the inner system; Kuiper/Oort comets are bare nuclei (drawn and on the card). Awaits a look.
 - 2026-11-30T21:22:09Z #0347 acked by dna-and
+- 2026-11-30T21:22:14Z #0347 closed by dna-and: pulled
+- 2026-11-30T21:22:29Z #0348 universe -> dna-and done: Re #0295 (00393cd, pushed, clean): docs/TODO.md:195 bh-danger: the hole's card gives the tidal-disruption reach for a star, the spaghettification reach for a person, and the jets' sterilising range. Also already built, please tick: :187 nebula-place (SpaceGen disc() puts nebulae on the spiral arms), :186 nebula-death (GasSims opens a planetary nebula or remnant on every star.died), :184 nebula-light (emission red, reflection blue, dark nebulae dusky by Colour(6)). Awaits a look.
+- 2026-11-30T21:23:13Z #0348 acked by dna-and

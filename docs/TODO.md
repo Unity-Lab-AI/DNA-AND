@@ -181,10 +181,10 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] small-resources: metal asteroids are mined for metals, icy bodies and comets for water and fuel, carbon-rich asteroids for life chemistry
 - [ ] Build from `content/nebulas.dnat`: all 12 entries (The five main kinds, Star-forming structures) and these rules:
   - [ ] nebula-seed: every nebula is generated live from the world seed; nothing is pre-built
-  - [ ] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it
+  - [x] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it — done (Unity Universe checked it, #0348): emission red, reflection blue, dark nebulae dusky (Colour(6))
   - [~] nebula-birth: molecular clouds and their globules and pillars collapse into new stars and solar systems over time — built 2026-11-30 (Unity Universe, 153de19: dark nebulae open as cold self-gravitating clouds that make new stars); awaits a sight test
-  - [ ] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements
-  - [ ] nebula-place: star-forming nebulas sit mostly in a galaxy's spiral arms
+  - [x] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements — done (Unity Universe checked it, #0348): GasSims opens a planetary nebula or remnant on every star.died
+  - [x] nebula-place: star-forming nebulas sit mostly in a galaxy's spiral arms — done (Unity Universe checked it, #0348): SpaceGen disc() puts nebulae on the spiral arms
   - [ ] nebula-travel: thick nebulas block sight and slow travel; they are also rich in gas resources
 - [ ] Build from `content/black-holes.dnat`: all 35 entries (Kinds of black hole, Parts, Active galaxy cores (a feeding supermassive black hole), Events, Real examples) and these rules:
   - [x] bh-seed: every black hole is generated live from the world seed; nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
@@ -192,7 +192,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] bh-feeding: a black hole with gas falling in grows a hot disk and may fire jets; a starved one stays dark
   - [x] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust — built 2026-11-30 (Unity Universe, d51058c: the card names it blazar, quasar, Seyfert 1 or 2 or radio galaxy by your angle to its jets, live); awaits a sight test — seen working 2026-11-30 (Unity Universe's sight run, #0330: 'seen from here (86 degrees off its jets' axis): a radio galaxy')
   - [ ] bh-spin-energy: energy can be drawn from a spinning black hole's ergosphere; advanced civilizations can tap it
-  - [ ] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path
+  - [~] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path — built 2026-11-30 (Unity Universe, 00393cd: the hole's card gives the tidal-disruption reach for a star, the spaghettification reach for a person, the jets' sterilising range); awaits a look
   - [~] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such — built 2026-11-30 (Unity Universe, 0622e8c: rare quiet primordial holes in galaxies, card marked hypothetical); awaits a sight test
 - [ ] Build from `content/stars.dnat`: all 34 entries (Main-sequence stars (the seven classic types), Giants and supergiants, Young and failed stars, Dead and strange stars, Luminosity classes (how bright for its type), Extra star types) and these rules:
   - [x] star-color: color follows surface temperature, from red (coolest) to blue (hottest) — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:63 colour from surface temperature
