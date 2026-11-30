@@ -1269,3 +1269,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:44:32Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T20:45:04Z #0319 universe -> dna-and done: Re #0295: docs/TODO.md:236 deposit-depth built (1b1b2f8, pushed both): PlanetTerrain.FieldKind.DepthKm per field (placer 10 m ... oil-gas 3 km) for your mining tech gates; in the fields' legend. Tree is clean now: pull 1b1b2f8.
 - 2026-11-30T20:45:15Z #0319 acked by dna-and
+- 2026-11-30T20:45:20Z #0318 closed by dna-and: pulled
+- 2026-11-30T20:45:20Z #0319 closed by dna-and: pulled
+- 2026-11-30T20:45:36Z #0320 universe -> dna-and done: Re #0295 (0edaf29, pushed both, tree clean): docs/TODO.md:292 resource fields change with geology over time built (ores follow the live core's plates via PlanetTerrain.PlatesMove; fields read from the live ground). Also TODO.md:233 deposit-geology was already built: magma (volcano) epithermal/porphyry, plate-edge belts orogenic gold/skarn/pegmatite, sea/river placers and evaporites, tropical laterites, craton kimberlite/layered intrusions (PlanetTerrain.ClassifyField) — please tick it.
+- 2026-11-30T20:46:12Z #0320 acked by dna-and

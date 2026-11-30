@@ -1054,3 +1054,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 
 - [x] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it" — done 2026-11-30 as content: content/game/colonies.dnat, 100 kinds (mining outposts, prison colonies and all the rest)
   - [x] tech-hypothetical: real-but-unbuilt designs are allowed in the game; they unlock late and are marked hypothetical in content — so (2026-11-30): the lists mark hypothetical designs real: no (the travel ladder after step 9, inventions, transport, weapons) and they come late in their order
+
+- [x] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites — done (Unity Universe checked it in the code, #0320): PlanetTerrain.ClassifyField, magma epithermal and porphyry, plate-edge orogenic gold, skarn and pegmatite, sea and river placers and evaporites, tropical laterites, craton kimberlite and layered intrusions

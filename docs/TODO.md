@@ -230,7 +230,7 @@ Order: galactic scale down, the same order as the sample sets.
 ### R6 — Planet
 **Spec:** `wiki/systems/r06-planet.md`, `docs/wiki/planets-and-templates.md`, `docs/wiki/elements.md`
 - [ ] Build from `content/resource-fields.dnat`: all 26 entries (Made by magma, Made by hot fluids, Made by water and time, Made by weather, Fields in space) and these rules:
-  - [ ] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites
+  - [x] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites — done (Unity Universe checked it in the code, #0320): PlanetTerrain.ClassifyField, magma epithermal and porphyry, plate-edge orogenic gold, skarn and pegmatite, sea and river placers and evaporites, tropical laterites, craton kimberlite and layered intrusions
   - [~] deposit-life: some resources need life to have existed first: banded iron needs oxygen makers, coal needs forests, oil and gas need ancient sea life — built 2026-11-30 (Unity Universe, 0c6caf0: coal, oil and gas only once life has lived, banded iron only once life has made oxygen); awaits a sight test
   - [~] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds — built 2026-11-30 (Unity Universe, a129d01: PlanetTerrain.Tectonic, stagnant-lid worlds with far fewer of the plate-made deposits); awaits a sight test
   - [~] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first — in part 2026-11-30: each kind of deposit has its depth (Unity Universe, 1b1b2f8: PlanetTerrain.FieldKind.DepthKm, placers 10 m to oil and gas 3 km, in the fields' legend); mining tech gating by depth still to come
@@ -289,7 +289,7 @@ Order: galactic scale down, the same order as the sample sets.
 - **From outside**
 - **Everything feeds everything**
   - [ ] Each process changes the others and the life on the world: plates make mountains, mountains change rain, rain feeds rivers, rivers carry nutrients to the sea; volcanoes and impacts cause die-offs; ice ages move life toward the warm middle
-  - [ ] Resource fields form and change with this geology over time (magma makes ores, hot fluids make veins, seas lay down sediments)
+  - [~] Resource fields form and change with this geology over time (magma makes ores, hot fluids make veins, seas lay down sediments) — built 2026-11-30 (Unity Universe, 0edaf29: ores follow the live core's plates, fields read from the live ground); awaits a sight test
 - **Content still to write (researched, like `content/physics.dnat`)**
 
 ### R7 — Genomes
