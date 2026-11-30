@@ -346,7 +346,7 @@ namespace DnaAnd.Shell
             // ── the strip (top middle): only what a god needs at a glance ──
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 92, Draggable = true });
             _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
-            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + Big(World.Years) + " years", OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
+            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords(), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
             _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
 
@@ -486,6 +486,13 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats;
+        // the strip's time: on a world with life, how long its life has lived (the world keeps its own time); else the universe's clock
+        private string YearsWords()
+        {
+            var life = Life != null && _wBody != null && _planet >= 0 ? Life.Get(_wBody.Id) : null;
+            if (life != null && life.Sparks > 0) return Big(life.Years) + " years of life";
+            return Big(World.Years) + " years";
+        }
         private volatile bool _rebuildBars, _rebuildJournal;
         // the system stats, each kind shown or not (Settings, kept in the layout)
         private static readonly string[] StatKinds = { "FPS", "CPU", "GPU", "Memory and card", "CPU by part" };
