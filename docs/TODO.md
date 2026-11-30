@@ -233,7 +233,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites
   - [~] deposit-life: some resources need life to have existed first: banded iron needs oxygen makers, coal needs forests, oil and gas need ancient sea life — built 2026-11-30 (Unity Universe, 0c6caf0: coal, oil and gas only once life has lived, banded iron only once life has made oxygen); awaits a sight test
   - [~] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds — built 2026-11-30 (Unity Universe, a129d01: PlanetTerrain.Tectonic, stagnant-lid worlds with far fewer of the plate-made deposits); awaits a sight test
-  - [ ] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first
+  - [~] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first — in part 2026-11-30: each kind of deposit has its depth (Unity Universe, 1b1b2f8: PlanetTerrain.FieldKind.DepthKm, placers 10 m to oil and gas 3 km, in the fields' legend); mining tech gating by depth still to come
   - [ ] field-space: space fields follow what the bodies are made of (small bodies, giants, nebulas, rings)
   - [ ] field-deplete: every deposit and field can run out; civilizations that strip them must move on, as the endgame harvest says
 - [ ] Build from `content/moons.dnat`: all 18 entries (By how they formed, By surface and inside, By orbit) and these rules:

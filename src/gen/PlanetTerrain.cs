@@ -748,12 +748,15 @@ namespace DnaAnd.Gen
         public readonly bool ResourceView;
         /// <summary>Coal, oil and gas are made from buried life, so they appear only once life has lived and died on this world.</summary>
         public bool LifeHasLived = false;
+        /// <summary>Banded iron formed only once life made free oxygen (it rusted the iron out of the seas in layers): none before.</summary>
+        public bool OxygenMade = false;
         /// <summary>Whether its crust moves in plates (as Earth's) or is one stagnant lid (as Mars', Venus', Mercury's): plates need a rocky
         /// world big enough to stay hot inside (about 3,000 to 12,000 km in radius) with water to soften its rock. Plate edges and the
         /// fluids they drive make most ore; a stagnant lid has far fewer deposits.</summary>
         public bool Tectonic { get { return Solid && HasWater && Radius > 3000 && Radius < 12000; } }
 
-        public sealed class FieldKind { public string Id, Name, Where; public float R, G, B; public bool Buried; }
+        public sealed class FieldKind { public string Id, Name, Where; public float R, G, B; public bool Buried; /// <summary>How deep it lies, typically (km): what it takes to mine it (placers and surface ores first, deep ones later).</summary>
+            public double DepthKm; }
         public static readonly List<FieldKind> Fields = new List<FieldKind>();
         /// <summary>What each kind of world's air is made of, from content.</summary>
         public static readonly Dictionary<string, string> Air = new Dictionary<string, string>();
@@ -764,6 +767,10 @@ namespace DnaAnd.Gen
         private static readonly float[,] FieldColour = { { 0.2f, 0.5f, 1f }, { 1f, 0.92f, 0.1f }, { 1f, 0.6f, 0.1f }, { 0.2f, 0.95f, 0.6f }, { 1f, 0.75f, 0f },
             { 0.75f, 0.4f, 1f }, { 1f, 0.5f, 0.8f }, { 1f, 0.88f, 0.45f }, { 1f, 1f, 1f }, { 0.95f, 0.32f, 0.12f }, { 0.8f, 0.1f, 0.1f }, { 0.45f, 0.9f, 1f },
             { 0.65f, 0.65f, 0.25f }, { 0.55f, 0.55f, 0.58f }, { 0.95f, 0.2f, 0.95f }, { 0.2f, 0.75f, 0.25f }, { 0.75f, 0.97f, 1f } };
+        // how deep each lies, typically (km), by real mining: sea water and ice at the surface, placers and laterites in the top metres,
+        // evaporites, coal and sediment-hosted copper some hundreds of metres, orogenic gold and porphyries down to a kilometre or two, oil and
+        // gas to several, kimberlite pipes and layered intrusions reached a kilometre or more down
+        private static readonly double[] FieldDepthKm = { 0, 0.05, 0.3, 1.5, 1, 0.8, 0.5, 0.01, 0.2, 0.02, 0.1, 1, 1.5, 0.5, 3, 0.5, 0 };
         private static readonly bool[] FieldBuried = { false, false, false, true, false, true, true, false, false, false, false, true, true, true, true, true, false };
 
         /// <summary>Reads every field's name and where it is found from content/resource-fields.dnat.</summary>
@@ -776,7 +783,7 @@ namespace DnaAnd.Gen
             foreach (var e in content.Entries) if ((e.Kind == "planet" || e.Kind == "giant") && e.Props.ContainsKey("air")) Air[e.Id] = e.Get("air", "");
             for (int i = 0; i < FieldIds.Length; i++)
             {
-                var k = new FieldKind { Id = FieldIds[i], Name = FieldIds[i], Where = "", R = FieldColour[i, 0], G = FieldColour[i, 1], B = FieldColour[i, 2], Buried = FieldBuried[i] };
+                var k = new FieldKind { Id = FieldIds[i], Name = FieldIds[i], Where = "", R = FieldColour[i, 0], G = FieldColour[i, 1], B = FieldColour[i, 2], Buried = FieldBuried[i], DepthKm = FieldDepthKm[i] };
                 foreach (var e in content.Entries)
                     if (e.Id == FieldIds[i] && (e.Kind == "deposit" || e.Kind == "field")) { k.Name = e.Name; k.Where = e.Get("where", e.Get("says", "")); }
                 Fields.Add(k);
@@ -913,7 +920,7 @@ namespace DnaAnd.Gen
                 if (latB < 0.32 && h > 0.04 && h < 1.2 && mtn < 0.15) { r = 0.62f; g = 0.26f; b = 0.14f; return FieldIndex("laterite"); }   // red tropical soil
             if (land > 0.25 && mtn < 0.08)
             {
-                if (Spot(x, y, z, 10, 18, 0.6))
+                if (OxygenMade && Spot(x, y, z, 10, 18, 0.6))
                 {
                     double band = Math.Sin(Fbm(x, y, z, _seed + 77u, 300, 3) * 60) * 0.5 + 0.5;            // red and grey stripes
                     if (band > 0.5) { r = 0.55f; g = 0.2f; b = 0.15f; } else { r = 0.4f; g = 0.38f; b = 0.38f; }
