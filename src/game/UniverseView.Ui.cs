@@ -753,15 +753,31 @@ namespace DnaAnd.Shell
             if (why == null) { string info = Reading(PickedPower, x, y, z); if (info != null) LastCast = info; }   // (the management miracles answer in the hand)
         }
 
+        /// <summary>A world rated on the 10 world conditions (TODO "planet-conditions"), each 0 (deadly) to 10 (like Earth): temperature,
+        /// gravity, air pressure, air makeup, radiation, water, day length, surface, magnetic shield, local life.</summary>
+        internal int[] WorldConditions(ulong body)
+        {
+            var w = Planets.Get(body); if (w == null) return null;
+            Func<double, double, int> near = (v, best) => (int)Math.Round(10 * Math.Max(0, 1 - Math.Abs(Math.Log(Math.Max(1e-6, v) / best)) / 2.3));
+            double tC = w.Air != null ? w.Air.TempK - 273.15 : 15, g = w.Spec.RadiusKm / 6371.0;
+            var life = Life.Get(body); double sea = 0; if (w.Weather != null) { int wet = 0; foreach (var r in w.Weather.Rain) if (r > 0.5) wet++; sea = wet / (double)w.Weather.Rain.Length; }
+            return new[] { (int)Math.Round(10 * Math.Max(0, 1 - Math.Abs(tC - 15) / 60)), near(g, 1), near(w.Air != null ? w.Air.Pressure : 1, 1), (int)Math.Round(10 * Math.Max(0, 1 - Math.Abs((w.Air != null ? w.Air.O2 : 0) - 0.21) / 0.21)),
+                (int)Math.Round(10 * (1 - (life != null ? life.Radiation : 0.25))), (int)Math.Round(10 * Math.Min(1, sea * 1.4)), near(w.Spec.DayHours, 24), 7,
+                (int)Math.Round(10 * Math.Min(1, w.Core != null ? w.Core.Field : 0)), life == null || life.Sparks == 0 ? 0 : Math.Min(10, life.Alive / 5) };
+        }
+        internal static readonly string[] ConditionNames = { "temperature", "gravity", "air pressure", "air makeup", "radiation", "water", "day length", "surface", "magnetic shield", "local life" };
+
         // what the management miracles tell the god (census, gene scan, watcher, forecast): read from the world's life at the spot
         private string Reading(string id, double x, double y, double z)
         {
             var life = _wBody != null ? Life.Get(_wBody.Id) : null; if (life == null) return null;
             switch (id)
             {
-                case "census": return "Census: " + Big(life.Alive) + " kinds alive on this world (" + Big((long)life.LifeCrowds) + " crowds), " + Big(Game.Score.Species) + " in your galaxies; score " + Big((long)Game.Score.Total);
+                case "census": { var c = WorldConditions(_wBody.Id); string cw = ""; var pg = new List<string> { "This world, out of 10 (10: like Earth):" }; if (c != null) for (int q = 0; q < c.Length; q++) { cw += (q == 0 ? "" : ", ") + ConditionNames[q] + " " + c[q]; pg.Add(ConditionNames[q] + ": " + c[q]); } _page = pg.ToArray(); _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; return "Census: " + Big(life.Alive) + " kinds alive (" + Big((long)life.LifeCrowds) + " crowds); the world: " + cw; }
+                case "census-old": return "Census: " + Big(life.Alive) + " kinds alive on this world (" + Big((long)life.LifeCrowds) + " crowds), " + Big(Game.Score.Species) + " in your galaxies; score " + Big((long)Game.Score.Total);
                 case "gene-scan": { var here = life.At(x, y, z); if (here.Count == 0) return "Gene scan: nothing lives here"; var sp = here[0].Key; string dna = DnaAnd.Sim.Dna.Write(sp.G).ToString(); return "Gene scan: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + ", " + dna.Substring(0, Math.Min(48, dna.Length)) + "..."; }
                 case "watcher": { var here = life.At(x, y, z); if (here.Count == 0) return "Watcher: nothing here to watch"; var sp = here[0].Key; return "Watcher: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + " (kind " + sp.Id + "): " + Big((long)sp.Total) + " crowds over the world"; }
+                case "scan-world": return null;
                 case "forecast": return "Forecast: " + (life.Machines > life.LifeCrowds * 0.5 ? "the machines are rising here" : life.Alive < 3 ? "life is thin here: one disaster could end it" : "no great danger yet");
             }
             return null;

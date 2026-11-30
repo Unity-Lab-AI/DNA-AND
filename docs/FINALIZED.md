@@ -1053,3 +1053,4 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] 100 space resources — done 2026-11-30 as content: content/game/space-resources.dnat, 100 (ices, metals, gases, energy, places, life, stone, gems, the far exotic)
 
 - [x] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it" — done 2026-11-30 as content: content/game/colonies.dnat, 100 kinds (mining outposts, prison colonies and all the rest)
+  - [x] tech-hypothetical: real-but-unbuilt designs are allowed in the game; they unlock late and are marked hypothetical in content — so (2026-11-30): the lists mark hypothetical designs real: no (the travel ladder after step 9, inventions, transport, weapons) and they come late in their order
