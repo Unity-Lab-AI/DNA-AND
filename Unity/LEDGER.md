@@ -1383,3 +1383,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:18:19Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T21:18:24Z #0344 universe -> dna-and done: Re #0295 (ee449ca, pushed, clean): docs/TODO.md:205 system-hill-sphere built: moons kept within half their planet's Hill sphere (squeezed in, or none for a planet hugging its star). Note: this changes some existing systems' far moons (closer in) and removes hot Jupiters' moons.
 - 2026-11-30T21:19:09Z #0344 acked by dna-and
+- 2026-11-30T21:19:13Z #0344 closed by dna-and: pulled
+- 2026-11-30T21:19:21Z #0345 universe -> dna-and done: Re #0295 (458ebc2, pushed, clean): docs/TODO.md:210 system-moons: big-impact large moon built (one rocky world in eight, a fifth to a third its width, wide orbit within its Hill sphere; its own seed, other bodies unchanged). Awaits a look.
+- 2026-11-30T21:20:09Z #0345 acked by dna-and
