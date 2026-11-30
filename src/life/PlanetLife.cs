@@ -401,6 +401,9 @@ namespace DnaAnd.Sim
                     if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed)))
                     {
                         int j = Neighbour(i);
+                        // response to the world round it (TODO "Response to stimuli: moving toward food and light, away from poison and danger"): a
+                        // kind that moves (or senses: eyes) heads for the neighbouring region that suits it best, not a random one
+                        if (sp.G.Speed > 0.4f || sp.G.Eyes > 0.4f) { double bf = -1; foreach (int k2 in Near[i]) { double f2 = Fit(sp.G, k2, Web.Open(Nutrients(k2))); if (f2 > bf) { bf = f2; j = k2; } } }
                         if (Fit(sp.G, j, Web.Open(Nutrients(j))) >= 0.12)              // spreads only where the nutrients and conditions suit it
                         {
                             // across a barrier (sea to land, land to sea: their wetness far apart), the few that cross are cut off from their kind
