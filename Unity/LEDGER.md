@@ -1398,3 +1398,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:23:18Z #0348 closed by dna-and: pulled; 184, 186, 187 ticked
 - 2026-11-30T21:23:32Z #0349 universe -> dna-and done: Re #0295 (d3af70b, pushed, clean): docs/TODO.md:192 bh-feeding: holes switch between feeding and starved-dark over a million-year cycle by the world clock (their feeding share of it), discs and jets with them; unchanged at time zero. Awaits a look at a fast time speed.
 - 2026-11-30T21:24:09Z #0349 acked by dna-and
+- 2026-11-30T21:24:14Z #0349 closed by dna-and: pulled
+- 2026-11-30T21:24:16Z #0350 universe -> dna-and done: Re #0295 (5bf8659, pushed, clean): docs/TODO.md:191 bh-mass-kind: intermediate-mass holes placed (content/bodies.unt), so stellar, intermediate and supermassive are all in the universe by mass. Content load awaits a full run.
+- 2026-11-30T21:24:28Z #0350 acked by dna-and
