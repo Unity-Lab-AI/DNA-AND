@@ -1,12 +1,12 @@
-# DNA-AND — God Powers
+# DNA-AND — Miracles
 
 > "they all need their usesas and pluses and minuses in some cases raise temp with fire lower with cold add water to flood sun to dry it up solar flare to fuck with tech, ,ect ect ect ect ect ect ectr x100"
 >
 > "think populous form back in the day but gneological twists" / "no direct edit besids using powers to influence things to happen" / gene powers "has differnt outcomes good and bad depending."
 
-**Status: APPROVED** ("Use them as is"). The 100 powers are grouped by type. The ones you named yourself are marked ★. Costs and unlock points are on the [God Powers wiki page](wiki/god-powers.md).
+**Status: APPROVED** ("Use them as is"). The 100 powers are grouped by type. The ones you named yourself are marked ★. Costs and unlock points are on the [Miracles wiki page](wiki/god-powers.md).
 
-📖 Player wiki version, with costs and unlocks: [God Powers](wiki/god-powers.md)
+📖 Player wiki version, with costs and unlocks: [Miracles](wiki/god-powers.md)
 
 ## Heat, cold and weather
 | # | Power | What it does | Plus | Minus |

@@ -667,13 +667,13 @@ namespace DnaAnd.Shell
                 for (int i = _codexFrom; i < files.Count && i < _codexFrom + Rows; i++)
                 {
                     string f = files[i]; int count = 0; foreach (var e in _content.Entries) if (e.File == f) count++;
-                    var l = _codex.Add(new GodLine { Source = () => Path.GetFileNameWithoutExtension(f) + "  (" + count + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16 });
+                    var l = _codex.Add(new GodLine { Source = () => CodexName(f) + "  (" + count + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16 });
                     l.Clicked = w => { _codexFile = f; _codexFrom = 0; BuildCodex(); }; y += 26;
                 }
                 _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + files.Count + " lists)", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
                 return;
             }
-            var back = _codex.Add(new GodLine { Source = () => "< every list   (" + Path.GetFileNameWithoutExtension(_codexFile) + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
+            var back = _codex.Add(new GodLine { Source = () => "< every list   (" + CodexName(_codexFile) + ")", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
             back.Clicked = w => { _codexFile = null; _codexFrom = 0; BuildCodex(); }; y += 30;
             var entries = new List<DnaAnd.Core.ContentEntry>(); foreach (var e in _content.Entries) if (e.File == _codexFile) entries.Add(e);
             _codexFrom = Math.Min(_codexFrom, Math.Max(0, entries.Count - 1));
@@ -685,6 +685,9 @@ namespace DnaAnd.Shell
             }
             _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + entries.Count + ")", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
         }
+        // a list's name in the codex: its file's name, but the god's powers are miracles (the creator: "they are miracles not spells")
+        private static string CodexName(string file) { string n = Path.GetFileNameWithoutExtension(file); return n == "powers" ? "miracles" : n == "machine-powers" ? "machine miracles" : n; }
+
         // one line of the wiki page: its name, its group, then what its content says of it, long lines cut to fit
         private string WikiLine(int k)
         {
