@@ -488,6 +488,25 @@ namespace DnaAnd.Shell
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; _rebuildBars = true; } });
             Ui.Add(new GodTicker { Tick = () => { if (_rebuildBars) { _rebuildBars = false; RebuildBar(); _rebuildJournal = true; } if (_rebuildJournal) { _rebuildJournal = false; BuildJournal(_journalFrom); } } });
             AddSideChoice();
+            // the 99 milestones reached by what life does: each new kind counts in every family whose trait it shows strongly (a new kind,
+            // a body part, a sense, an ability, a way of moving, eating, breathing and skin, a defence, a behaviour, a new place), each family
+            // stepping one milestone a time; a small notice in the hand, the headline keeps its banner
+            World.Events.Hear("species.new", e =>
+            {
+                if (e.Args.Length < 2) return; var life = Life != null ? Life.Get(e.Args[0].Id) : null; if (life == null) return;
+                DnaAnd.Sim.Species sp; if (!life.All.TryGetValue((int)e.Args[1].L, out sp)) return; var g = sp.G;
+                bool[] shows = { true, g.Segs > 0.5f || g.Neck > 0.5f || g.Tail > 0.5f, g.Eyes > 0.5f, g.Size > 2f || g.Head > 0.5f, g.Speed > 0.5f || g.Legs > 0.5f || g.Fins > 0.5f || g.Wings > 0.5f,
+                                 g.Hunt > 0.5f || g.Graze > 0.5f || g.Photo > 0.5f, g.Coat > 0.5f || g.Armour > 0.5f, g.Toxin > 0.5f || g.Defence > 0.5f, g.Upright > 0.5f || sp.Spoke >= 0, life.RegionsWithLife() > _placesSeen };
+                if (shows[9]) _placesSeen = life.RegionsWithLife();
+                int st = Math.Max(1, Game.StageReached); var list = Game.Milestones.Generate(st);
+                for (int f = 0; f < 10; f++)
+                {
+                    if (!shows[f]) continue; int key = st * 100 + f, have; _milestoneSteps.TryGetValue(key, out have);
+                    int most = f == 9 ? 9 : 10; if (have >= most) continue; _milestoneSteps[key] = have + 1;
+                    string m = list[f * 10 + have]; _milestoneNote = "Milestone: " + m;
+                }
+                if (_milestoneNote != null) { LastCast = _milestoneNote; _milestoneNote = null; }
+            });
             // a headline milestone reached: a banner across the top for a few seconds (the screen tidying itself, not a game clock); can be turned off
             _banner = Ui.Add(new GodPanel { Id = "banner", Title = "MILESTONE", Anchor = T, OffsetY = 140, Width = 760, Height = 70, Visible = false });
             _banner.Add(new GodLine { Source = () => _bannerText ?? "", OffsetX = 12, OffsetY = 34, Width = 736, SizePx = 20 });
@@ -498,6 +517,7 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
+        private readonly Dictionary<int, int> _milestoneSteps = new Dictionary<int, int>(); private int _placesSeen; private string _milestoneNote;
         private volatile string _bannerText; private volatile bool _bannerAsk; private DateTime _bannerAt; private bool _milestoneBanners = true;
         // the side choice (the creator: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose
         // which side u want to stick with"): once life and the machines have both been in a galaxy and the machines come to hold most of it,
