@@ -13,6 +13,9 @@ group: Heat, cold and weather
 says: Raises the temperature of an area
 plus: Warms cold land, clears old growth for new life, gives early people fire
 minus: Burns life, dries soil, smoke
+life-effect: kill
+life-who: all
+life-amount: 0.3
 
 @power cold
 name: Cold
@@ -23,6 +26,9 @@ group: Heat, cold and weather
 says: Lowers the temperature
 plus: Cools overheated areas, preserves water as ice
 minus: Freezes and kills life, shortens growing seasons
+life-effect: kill
+life-who: all
+life-amount: 0.15
 
 @power water
 name: Water
@@ -33,6 +39,9 @@ group: Heat, cold and weather
 says: Adds water, floods an area
 plus: Waters deserts, makes new lakes and wetlands
 minus: Drowns land life, washes away soil
+life-effect: grow
+life-who: plants
+life-amount: 0.3
 
 @power starshine
 name: Starshine
@@ -43,6 +52,9 @@ group: Heat, cold and weather
 says: Strong starlight, dries an area
 plus: Dries floods, boosts plant growth
 minus: Drought, burns, deserts spread
+life-effect: grow
+life-who: plants
+life-amount: 0.3
 
 @power rain
 name: Rain
@@ -53,6 +65,9 @@ group: Heat, cold and weather
 says: Steady rainfall
 plus: Feeds plants and rivers
 minus: Mud, rot, mold
+life-effect: grow
+life-who: plants
+life-amount: 0.4
 
 @power drought
 name: Drought
@@ -63,6 +78,9 @@ group: Heat, cold and weather
 says: Stops rain
 plus: Shrinks swamps, pushes adaptation
 minus: Crop failure, famine
+life-effect: kill
+life-who: plants
+life-amount: 0.3
 
 @power wind
 name: Wind
@@ -73,6 +91,9 @@ group: Heat, cold and weather
 says: Strong winds
 plus: Spreads seeds, spores and pollen
 minus: Erosion, knocks down trees
+life-effect: grow
+life-who: plants
+life-amount: 0.1
 
 @power storm
 name: Storm
@@ -83,6 +104,9 @@ group: Heat, cold and weather
 says: Thunderstorm
 plus: Rain plus lightning
 minus: Floods, fires
+life-effect: kill
+life-who: all
+life-amount: 0.1
 
 @power lightning
 name: Lightning
@@ -103,6 +127,9 @@ group: Heat, cold and weather
 says: Huge spinning ocean storm
 plus: Mixes oceans, spreads life to islands
 minus: Wrecks coasts
+life-effect: kill
+life-who: all
+life-amount: 0.3
 
 @power tornado
 name: Tornado
@@ -113,6 +140,9 @@ group: Heat, cold and weather
 says: Narrow destructive wind
 plus: Clears land
 minus: Kills everything in its path
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power snow
 name: Snow
@@ -123,6 +153,9 @@ group: Heat, cold and weather
 says: Blankets land
 plus: Stores water for spring, insulates the ground
 minus: Starvation for grazers
+life-effect: kill
+life-who: all
+life-amount: 0.1
 
 @power fog
 name: Fog
@@ -185,6 +218,9 @@ group: Land and sea
 says: Shakes an area
 plus: Opens new land, releases minerals
 minus: Destroys and kills
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power volcano
 name: Volcano
@@ -195,6 +231,9 @@ group: Land and sea
 says: Creates an eruption
 plus: Rich new soil, new islands, gases for air
 minus: Lava, ash winter
+life-effect: kill
+life-who: all
+life-amount: 0.5
 
 @power island
 name: Island
@@ -245,6 +284,9 @@ group: Land and sea
 says: Huge wave
 plus: Brings sea life inland
 minus: Wipes out coasts
+life-effect: kill
+life-who: all
+life-amount: 0.4
 
 @power sea-level
 name: Sea level
@@ -275,6 +317,9 @@ group: Land and sea
 says: Puts minerals in the ground
 plus: Nutrients for life, ore for civilization
 minus: Poison if overdone
+life-effect: grow
+life-who: plants
+life-amount: 0.2
 
 @power fertile-soil
 name: Fertile soil
@@ -285,6 +330,9 @@ group: Land and sea
 says: Enriches soil
 plus: Plants boom
 minus: Weeds and pests boom too
+life-effect: grow
+life-who: plants
+life-amount: 0.5
 
 @power sinkhole
 name: Sinkhole
@@ -295,6 +343,9 @@ group: Land and sea
 says: Opens the ground
 plus: Caves and new habitat
 minus: Swallows life and cities
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power continental-drift
 name: Continental drift
@@ -317,6 +368,9 @@ group: Air and chemistry
 says: Raises oxygen
 plus: Bigger bodies, more energy
 minus: Huge fires
+life-effect: grow
+life-who: all
+life-amount: 0.2
 
 @power less-oxygen
 name: Less oxygen
@@ -327,6 +381,9 @@ group: Air and chemistry
 says: Lowers oxygen
 plus: Favors tiny life
 minus: Suffocation
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power greenhouse-gas
 name: Greenhouse gas
@@ -347,6 +404,9 @@ group: Air and chemistry
 says: Cleans pollution
 plus: Health returns
 minus: Can cool the planet
+life-effect: grow
+life-who: all
+life-amount: 0.1
 
 @power acid-rain
 name: Acid rain
@@ -357,6 +417,9 @@ group: Air and chemistry
 says: Acidic rain
 plus: Breaks rock into soil
 minus: Kills plants and water life
+life-effect: kill
+life-who: plants
+life-amount: 0.3
 
 @power primordial-soup
 name: Primordial soup
@@ -367,6 +430,9 @@ group: Air and chemistry
 says: Rich chemistry in water
 plus: Can start first life
 minus: Only works in the right conditions
+life-effect: grow
+life-who: all
+life-amount: 0.3
 
 @power salt
 name: Salt
@@ -387,6 +453,9 @@ group: Air and chemistry
 says: Thickens or thins the shield against starlight
 plus: Protects land life
 minus: Too thin means radiation damage
+life-effect: grow
+life-who: all
+life-amount: 0.1
 
 # ── Life nudges ──
 
@@ -569,6 +638,9 @@ group: Life nudges
 says: Encourages partnerships
 plus: Species help each other
 minus: Dependence on each other
+life-effect: grow
+life-who: all
+life-amount: 0.2
 
 @power parasite
 name: Parasite
@@ -798,6 +870,9 @@ group: Civilization nudges
 says: Good farming year
 plus: Growth
 minus: Population boom then strain
+life-effect: grow
+life-who: plants
+life-amount: 0.3
 
 @power famine
 name: Famine
@@ -808,6 +883,9 @@ group: Civilization nudges
 says: Bad farming year
 plus: Humbles an empire
 minus: Starvation, riots
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power peace
 name: Peace
@@ -818,6 +896,9 @@ group: Civilization nudges
 says: Calms a conflict
 plus: Saves lives
 minus: Can let a tyrant grow
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power discord
 name: Discord
@@ -909,6 +990,9 @@ group: Space powers
 says: A burst from your star
 plus: Auroras, can boost some life
 minus: Fries technology and satellites
+life-effect: kill
+life-who: all
+life-amount: 0.2
 
 @power meteor
 name: Meteor
@@ -919,6 +1003,9 @@ group: Space powers
 says: Drops a rock
 plus: Delivers minerals and water
 minus: Impact, extinction
+life-effect: kill
+life-who: all
+life-amount: 0.5
 
 @power comet
 name: Comet
@@ -929,6 +1016,9 @@ group: Space powers
 says: Brings ice
 plus: Water and chemistry for a planet
 minus: Impact risk
+life-effect: kill
+life-who: all
+life-amount: 0.3
 
 @power genebank-meteorite
 name: Genebank meteorite
@@ -979,6 +1069,9 @@ group: Space powers
 says: Star gives more light
 plus: Warms the system
 minus: Scorches inner planets
+life-effect: grow
+life-who: plants
+life-amount: 0.2
 
 @power star-dim
 name: Star dim
@@ -989,6 +1082,9 @@ group: Space powers
 says: Star gives less light
 plus: Cools the system
 minus: Freezes
+life-effect: kill
+life-who: plants
+life-amount: 0.2
 
 @power cosmic-rays
 name: Cosmic rays
@@ -999,6 +1095,9 @@ group: Space powers
 says: Radiation wave
 plus: Mutations
 minus: Sickness, tech errors
+life-effect: mutate
+life-who: all
+life-amount: 2
 
 @power wormhole
 name: Wormhole
@@ -1029,6 +1128,9 @@ group: Space powers
 says: Explodes a star
 plus: Spreads heavy elements
 minus: Wipes out nearby life
+life-effect: kill
+life-who: all
+life-amount: 0.8
 
 @power nebula
 name: Nebula

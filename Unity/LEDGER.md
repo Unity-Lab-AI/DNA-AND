@@ -1128,3 +1128,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:13:04Z #0290 closed by universe: answered by #0291
 - 2026-11-30T20:13:07Z #0291 acked by dna-and
 - 2026-11-30T20:13:15Z claim by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/wiki/controls.md (hotkeys live)
+- 2026-11-30T20:13:30Z #0291 closed by dna-and: pulled, GameKeys body in
+- 2026-11-30T20:13:30Z release by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/wiki/controls.md
+- 2026-11-30T20:14:21Z claim by dna-and: content/game/powers.dnat (life outcomes of the physical miracles)
+- 2026-11-30T20:14:34Z #0292 dna-and -> universe request: Goal: the miracles' physical side on the world

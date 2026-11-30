@@ -502,7 +502,7 @@ Order: galactic scale down, the same order as the sample sets.
 ### R11 — God mode
 **Spec:** `wiki/systems/r11-god-mode.md`, `docs/wiki/god-powers.md`, `docs/wiki/souls-and-harvesting.md`, `docs/wiki/nudges.md`, `docs/wiki/dark-harvest.md`, `docs/POWERS.md`
 
-- [ ] Build all 100 powers from the power list (`docs/POWERS.md`, `docs/wiki/god-powers.md`)
+- [~] Build all 100 powers from the power list (`docs/POWERS.md`, `docs/wiki/god-powers.md`) — in part 2026-11-30: all 100 in content/game/powers.dnat with tier, cost and stage; 62 act on life (grow, kill, advance, mutate, gene, carry-genes, steady, split, merge); their physical side on the world (heat, water, land, air) is the engine's, asked of Unity Universe (#0292); the rest (management, the space powers on whole worlds) still to act
   - Names as decided, including #4 Starshine and #81 Stellar Flare ("Starshine + Stellar Flare (Suggested)").
   - No direct DNA editing: "no direct edit besids using powers to influence things to happen".
 - [ ] 100 nudges, each driven by its powers (`docs/wiki/nudges.md`)
