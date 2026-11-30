@@ -13,6 +13,8 @@ namespace DnaAnd.Game
         public readonly WorldState World;
         public readonly Souls Souls = new Souls();
         public readonly Powers Powers;
+        /// <summary>The 100 planet templates, each opened by the powers its life needs.</summary>
+        public readonly Templates Templates;
         public readonly Milestones Milestones;
         public readonly Score Score;
         /// <summary>The furthest stage of life reached (1-100): it unlocks the powers. No timers (LAW 17): only advancing opens things.</summary>
@@ -34,7 +36,7 @@ namespace DnaAnd.Game
         /// <summary>The game for one world: hears its events from the start.</summary>
         public GameState(WorldState world, ContentLibrary content, Action<string> log)
         {
-            World = world; Powers = new Powers(content); Milestones = new Milestones(content); StageReached = 1;
+            World = world; Powers = new Powers(content); Templates = new Templates(content, Powers); Milestones = new Milestones(content); StageReached = 1;
             Souls.Hear(world.Events, log);
             Milestones.Hear(world.Events);
             Score = new Score(Souls); Score.Hear(world.Events);

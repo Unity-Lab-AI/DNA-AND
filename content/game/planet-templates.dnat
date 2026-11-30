@@ -15,49 +15,49 @@ name: Ocean World
 number: 2
 group: All 100 planet templates
 says: Water from pole to pole, no dry land at all
-needs-powers: water, ocean-current, sea-level
+needs-powers: water, rain, storm
 
 @template desert-world
 name: Desert World
 number: 3
 group: All 100 planet templates
 says: Dry sand and rock, with water hidden underground
-needs-powers: drought, water, fertile-soil
+needs-powers: fire, wind, salt
 
 @template ice-world
 name: Ice World
 number: 4
 group: All 100 planet templates
 says: Frozen solid, with oceans under the ice
-needs-powers: cold, glacier, greenhouse-gas
+needs-powers: cold, water, fog
 
 @template jungle-world
 name: Jungle World
 number: 5
 group: All 100 planet templates
 says: Hot, wet and green from pole to pole
-needs-powers: rain, fertile-soil, bloom
+needs-powers: rain, water, primordial-soup
 
 @template volcanic-world
 name: Volcanic World
 number: 6
 group: All 100 planet templates
 says: Constant eruptions, lava seas, rich minerals
-needs-powers: volcano, fire, clear-air
+needs-powers: fire, minerals, lightning
 
 @template tidally-locked-world
 name: Tidally Locked World
 number: 7
 group: All 100 planet templates
 says: One side always day, one side always night
-needs-powers: wind, season-shift, climate-nudge
+needs-powers: wind, cold, fire
 
 @template gas-giant-moon
 name: Gas Giant Moon
 number: 8
 group: All 100 planet templates
 says: A moon circling a giant, lit by its glow and squeezed by its tides
-needs-powers: starshine, greenhouse-gas, more-oxygen
+needs-powers: cold, lightning, primordial-soup
 
 @template mountain-world
 name: Mountain World
@@ -113,7 +113,7 @@ name: Salt World
 number: 16
 group: All 100 planet templates
 says: Salt flats and brine seas
-needs-powers: salt, water, rain
+needs-powers: salt, water, lake
 
 @template mud-world
 name: Mud World
@@ -288,7 +288,7 @@ name: Ammonia World
 number: 41
 group: All 100 planet templates
 says: Ammonia oceans instead of water
-needs-powers: cold, primordial-soup, spark-of-life
+needs-powers: cold, primordial-soup, decomposers
 
 @template methane-world
 name: Methane World
@@ -309,7 +309,7 @@ name: Carbon World
 number: 44
 group: All 100 planet templates
 says: Diamond rock and tar seas
-needs-powers: minerals, fire, primordial-soup
+needs-powers: minerals, fire, volcano
 
 @template iron-world
 name: Iron World
@@ -323,7 +323,7 @@ name: Silicon World
 number: 46
 group: All 100 planet templates
 says: Rock-based chemistry, glass deserts
-needs-powers: minerals, fire, primordial-soup
+needs-powers: minerals, fire, raise-land
 
 @template radioactive-world
 name: Radioactive World
@@ -421,7 +421,7 @@ name: Primordial World
 number: 60
 group: All 100 planet templates
 says: Oceans rich in the chemistry of life
-needs-powers: primordial-soup, spark-of-life, lightning
+needs-powers: primordial-soup, spark-of-life, lake
 
 @template plant-world
 name: Plant World
@@ -561,7 +561,7 @@ name: Crystal World
 number: 80
 group: All 100 planet templates
 says: Crystal plains and mineral forests
-needs-powers: minerals, salt, water
+needs-powers: minerals, salt, river
 
 @template tidal-world
 name: Tidal World
@@ -631,7 +631,7 @@ name: Lightning World
 number: 90
 group: All 100 planet templates
 says: Lightning so common it powers chemistry
-needs-powers: lightning, storm, primordial-soup
+needs-powers: lightning, storm, acid-rain
 
 @template meteorite-rich-world
 name: Meteorite-Rich World
