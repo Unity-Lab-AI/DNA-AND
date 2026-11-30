@@ -979,3 +979,10 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:35:57Z #0269 closed by dna-and: pulled
 - 2026-11-30T19:36:03Z #0271 acked by universe
 - 2026-11-30T19:36:06Z claim by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/ui-design.md (miracles and their cost)
+- 2026-11-30T19:36:24Z release by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/ui-design.md
+- 2026-11-30T19:36:50Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/ice-ground.unt (#0268 1) a tour to an ice world's ground to see its colours)
+- 2026-11-30T19:37:40Z claim by universe: d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs (#0268 1) no green by default (the user's words))
+- 2026-11-30T19:38:03Z #0272 dna-and -> universe request: From the user: no green ground by default; and Universe is not doing DNA-AND
+- 2026-11-30T19:38:09Z #0272 acked by universe: same as the cross-session message; done in 02d5a76
+- 2026-11-30T19:38:10Z #0272 closed by universe: 02d5a76; Universe does the universe only
+- 2026-11-30T19:38:26Z #0273 dna-and -> universe request: Small: log the first frame of OUR code, not System.ThrowHelper

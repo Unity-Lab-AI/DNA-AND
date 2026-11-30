@@ -2,7 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0268 1) the user: 'and something else is wrong it says its on a n ice world but the ground is orange green and blue': the ground's colours to follow the world's kind (ice white and blue-grey; no green without life). Seen too in the aurora run: orange, pink and grey shards from 900 km.
+- #0268 1) the user: 'and something else is wrong it says its on a n ice world but the ground is orange green and blue': the ground's colours to follow the world's kind (ice white and blue-grey; no green without life). Seen too in the aurora run: orange, pink and grey shards from 900 km. The user, to me: 'there is no green unless its an emrals or tarnish copper, or something similar plant life is just one of millions of available options so planets are not green by default'.
 - #0245 2) the aurora tour: the descent to 300 m dived on into the matter (a grain at 1 micrometre); fix the to-ground stop.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
