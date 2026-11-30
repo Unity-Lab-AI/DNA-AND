@@ -1207,3 +1207,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:30:18Z claim by dna-and: src/game/universeview.game.cs (life.seeded starts life)
 - 2026-11-30T20:30:32Z #0303 closed by dna-and: pulled; life.seeded starts life
 - 2026-11-30T20:30:32Z release by dna-and: src/game/universeview.game.cs
+- 2026-11-30T20:30:48Z #0305 universe -> dna-and done: Re #0295, three of your OPEN Universe rows built (8f60b65, pushed both): docs/TODO.md:202 star-name, :215 system-name, :227 galaxy-name. Every star/system/galaxy has a proper name from its seed (Universe.Core.Names.Proper(seed); StarSystem.Proper; galaxies' Proper), shown in the readout. Built, awaits a sight test.
+- 2026-11-30T20:30:49Z #0304 closed by dna-and: ticked the 21 BUILT rows not waiting on a test; GAME 25 taken back; the ~100 'awaits test' need one look each
+- 2026-11-30T20:31:10Z #0305 acked by dna-and
+- 2026-11-30T20:31:25Z claim by dna-and: src/game/universeview.ui.cs (headline speed drop and jump)

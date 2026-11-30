@@ -199,7 +199,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] star-life: heavier stars burn hotter and die sooner, lighter stars burn cooler and live longer — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Lives.cs (each star its own mass and life); sim/PlanetAir.cs:57 lifetime ~ M^-2.5
   - [x] star-pick: when a galaxy is generated, red dwarfs are by far the most common and blue stars the rarest — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:43-56 share-of-stars weights from stars.unt
   - [ ] star-vary: every generated star picks its values from inside its type's ranges, from the world seed
-  - [ ] star-name: only our own star is called the Sun; every other star is a star
+  - [~] star-name: only our own star is called the Sun; every other star is a star — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 - [ ] Build from `content/solar-systems.dnat`: all 31 entries (Kinds of systems (real), Real examples, Zones a system is built from) and these rules:
   - [ ] system-resonance: young planets often drift into locked resonant chains; most chains later break apart
   - [ ] system-hill-sphere: a moon can only stay with a planet inside that planet's sphere of pull; too far out and the star takes it
@@ -212,7 +212,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] system-multiple-stars: in two- and three-star systems, planets orbit one star or circle the whole group, never in between
   - [ ] system-life-zone: life is most likely in the habitable zone, but ice-shell moons and other strange worlds can hold life too
   - [ ] system-age: young systems still have dust disks and forming planets; old systems have settled orbits
-  - [ ] system-name: only our own system is the Solar System and only our own star is the Sun; generated ones get generated names
+  - [~] system-name: only our own system is the Solar System and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 - [ ] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules:
   - [ ] galaxy-hubble-stage: galaxies run on a scale from smooth ellipticals, to lenticulars, to tight spirals, to loose spirals, to irregulars; any of them can be barred, ringed or peculiar
   - [x] galaxy-seed: every galaxy is generated live from the world seed (LAW 14); nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:2 nothing pre-built, from the seed
@@ -224,7 +224,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] galaxy-neighbors: a world can hold more than one galaxy; extra galaxies sit in pairs, groups or clusters along filaments, with voids between
   - [ ] galaxy-collisions: galaxies that pass close pull out tidal tails, may trigger a starburst, and can merge into one
   - [ ] galaxy-satellites: big galaxies are circled by dwarf and satellite galaxies
-  - [ ] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names
+  - [~] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 
 
 ### R6 — Planet
@@ -525,10 +525,10 @@ Order: galactic scale down, the same order as the sample sets.
 ### R12 — Time
 **Spec:** `wiki/systems/r12-time.md`, `docs/wiki/time.md`, `docs/wiki/milestones.md`
 
-- [ ] Automatic speed jumps at headline milestones only
+- [x] Automatic speed jumps at headline milestones only — done 2026-11-30: a headline drops time to 1× while its banner shows, then time jumps one step faster than it was (time.rate); the other milestones leave time alone; off with the banners (Settings)
 - [~] Milestone generator: 100 milestones per stage, built from the top-100 lists (10 families × 10). Milestone 100 is the headline (`docs/wiki/milestones.md`) — in part 2026-11-30: Milestones.Generate(stage): 99 from the ten families (new kinds, body parts, senses, abilities, moving, eating, breathing and skin, defenses, behaviors and groups, places reached) drawn from the lists, the 100th the headline; the codex shows the current stage's hundred; and reached by what life does (each new kind steps every family whose trait it shows strongly: a sense, a way of moving, a defence...; a new place when life covers more regions), a notice in the hand; kept in the save (milestones v2); still to come: the drop to 1× with the cinematic for the headline
   - "Built from the 100 lists" / "Only each stage's big one (Suggested)"
-  - [~] Drops to 1× with a short cinematic. Can be turned off. — in part 2026-11-30: a headline milestone shows a banner across the top (stage and headline, 8 seconds), turned on or off in Settings; the drop to 1× and the cinematic still to come
+  - [~] Drops to 1× with a short cinematic. Can be turned off. — in part 2026-11-30: a headline milestone shows a banner across the top (stage and headline, 8 seconds), turned on or off in Settings; the drop to 1× built (time.rate); the cinematic still to come
 - [ ] Balancing so a game reaches space in about 4 to 6 hours
   - Each stage has its own years-per-second.
 

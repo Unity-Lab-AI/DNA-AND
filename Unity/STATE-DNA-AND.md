@@ -1,7 +1,7 @@
 # Unity DNA-AND: state
 Updated: 2026-11-30
 Branch: feature/next-dna-and (both remotes)
-Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 588 open (365 not started, 223 part built), 89 done
+Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 587 open (361 not started, 226 part built), 90 done
 Now: the full game's HUD (top goal). Today: the look upgrades by instrument level (gold brackets at 3, an inner edge at 5, a halo at 8; --look-level N checks it), each panel's own size in Settings, layout templates as content (content/game/layouts.dnat). Built; the size and templates not yet seen on screen (no launches on ticks: the user's word).
 Done lately:
 - 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed

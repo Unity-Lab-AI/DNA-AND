@@ -511,12 +511,26 @@ namespace DnaAnd.Shell
             _banner = Ui.Add(new GodPanel { Id = "banner", Title = "MILESTONE", Anchor = T, OffsetY = 140, Width = 760, Height = 70, Visible = false });
             _banner.Add(new GodLine { Source = () => _bannerText ?? "", OffsetX = 12, OffsetY = 34, Width = 736, SizePx = 20 });
             Game.Milestones.HeadlineReached += (st, h) => { _bannerText = "Stage " + st + ": " + h; _bannerAsk = true; };
-            Ui.Add(new GodTicker { Tick = () => { if (_bannerAsk) { _bannerAsk = false; _bannerAt = DateTime.UtcNow; _banner.Visible = _milestoneBanners; } if (_banner.Visible && (DateTime.UtcNow - _bannerAt).TotalSeconds > 8) _banner.Visible = false; } });
+            Ui.Add(new GodTicker { Tick = () =>
+            {
+                if (_bannerAsk)                                                   // a headline: time drops to 1x while it is shown ("Drops to 1x ... Can be turned off")
+                {
+                    _bannerAsk = false; _bannerAt = DateTime.UtcNow; _banner.Visible = _milestoneBanners;
+                    if (_milestoneBanners && !ShowGod) { _rateBefore = World.Laws.TimeStep; TimeRate(1); }
+                }
+                if (_banner.Visible && (DateTime.UtcNow - _bannerAt).TotalSeconds > 8)
+                {
+                    _banner.Visible = false;                                          // then the speed jumps: one step faster than before ("Automatic speed jumps at headline milestones only")
+                    if (_rateBefore >= 0) { TimeRate(Math.Min(World.TimeSpeeds.Length - 1, Math.Max(1, _rateBefore) + 1)); _rateBefore = -1; }
+                }
+            } });
             _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
             AddFront();
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
+        private int _rateBefore = -1;
+        private void TimeRate(int step) { World.Commands.Add(new DnaAnd.Core.Command { Tick = World.Tick, Player = 1, Seq = ++_seq, Kind = "time.rate", Args = new[] { DnaAnd.Core.WorldValue.Of((long)step) } }); }
         private int _placesSeen; private string _milestoneNote;
         private volatile string _bannerText; private volatile bool _bannerAsk; private DateTime _bannerAt; private bool _milestoneBanners = true;
         // the side choice (the creator: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose

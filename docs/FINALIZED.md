@@ -1044,3 +1044,4 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] galaxy-type-pick: the type decides which parts are used; spirals get arms, ellipticals don't, irregulars get patches — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:22,190 parts by type traits (arms from the template)
 
 - [x] Source layout: `src/platform`, `src/core`, `src/render`, `src/gen` and the rest, one folder per system (started: `src/Program.cs`, `src/platform/`) — done (Unity Universe checked it in the code, 2026-11-30): src/platform, src/core, src/render, src/gen, src/sim, src/shell
+- [x] Automatic speed jumps at headline milestones only — done 2026-11-30: a headline drops time to 1× while its banner shows, then time jumps one step faster than it was (time.rate); the other milestones leave time alone; off with the banners (Settings)
