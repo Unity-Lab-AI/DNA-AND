@@ -211,7 +211,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] system-comets-fall: comets from the Oort cloud and Kuiper belt sometimes fall inward, and some hit planets
   - [~] system-multiple-stars: in two- and three-star systems, planets orbit one star or circle the whole group, never in between — built 2026-11-30 (Unity Universe, e5a0739: companions, a third binary, a tenth of those triple, drawn and in the readout); awaits a sight test
   - [ ] system-life-zone: life is most likely in the habitable zone, but ice-shell moons and other strange worlds can hold life too
-  - [ ] system-age: young systems still have dust disks and forming planets; old systems have settled orbits
+  - [~] system-age: young systems still have dust disks and forming planets; old systems have settled orbits — built 2026-11-30 (Unity Universe, b8672f3: each system's age, one in fifty under 50 Myr with its forming disk, drawn and in the readout); awaits a sight test
   - [~] system-name: only our own system is the Solar System and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 - [ ] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules:
   - [ ] galaxy-hubble-stage: galaxies run on a scale from smooth ellipticals, to lenticulars, to tight spirals, to loose spirals, to irregulars; any of them can be barred, ringed or peculiar
@@ -490,7 +490,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] 100 kinds of space objects, generated live (Oort clouds, Kuiper belt, comets, asteroid belts, nebulas, moons and more): "remebr space has all kind sof things for ort clouds to comets and merots hitting planets and astorid belts and nebulas andplanets of all makes ups with temp ranges that need different techs and inter solarystem flt hyperdrives for glaaxy to galaxty ect ect all planed out in all docs"
 - [x] Impacts: comets and meteorites hitting planets, 10 sizes — done (Unity Universe, #0298): src/sim/PlanetImpacts.cs, ten sizes from dust to a planet collision, each with its crater, dust and harm; a meteor or comet miracle strikes at the cast spot (568fe15)
 - [ ] World-condition matrix: 10 conditions × 10 levels, each needing its own tech, per species
-- [ ] 100-step travel ladder: in-system flight → interstellar → hyperdrives → galaxy to galaxy
+- [~] 100-step travel ladder: in-system flight → interstellar → hyperdrives → galaxy to galaxy — in part 2026-11-30: content/game/travel.dnat, the 100 steps in four eras of 25 (in-system flight, interstellar, hyperdrives, galaxy to galaxy), the first nine real; a civilisation climbing it by its tech still to come
 - [ ] 100 space resources
 - [ ] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it"
 

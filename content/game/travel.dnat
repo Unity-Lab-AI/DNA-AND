@@ -1,0 +1,611 @@
+# DNA-AND content · the 100-step travel ladder (TODO: "in-system flight → interstellar → hyperdrives → galaxy to galaxy")
+# Each step climbed by a civilisation's tech, in order; the first steps are real history, the later ones the generators' and hypotheses.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── in-system flight ──
+
+@travel first-rocket-to-the-edge-of-space
+name: First rocket to the edge of space
+step: 1
+era: in-system flight
+real: yes
+
+@travel first-orbit
+name: First orbit
+step: 2
+era: in-system flight
+real: yes
+
+@travel a-crewed-orbit
+name: A crewed orbit
+step: 3
+era: in-system flight
+real: yes
+
+@travel space-station
+name: Space station
+step: 4
+era: in-system flight
+real: yes
+
+@travel reaching-the-moon
+name: Reaching the moon
+step: 5
+era: in-system flight
+real: yes
+
+@travel a-lasting-moon-base
+name: A lasting moon base
+step: 6
+era: in-system flight
+real: yes
+
+@travel reusable-rockets
+name: Reusable rockets
+step: 7
+era: in-system flight
+real: yes
+
+@travel orbital-refuelling
+name: Orbital refuelling
+step: 8
+era: in-system flight
+real: yes
+
+@travel nuclear-thermal-rockets
+name: Nuclear-thermal rockets
+step: 9
+era: in-system flight
+real: yes
+
+@travel ion-drives-for-cargo
+name: Ion drives for cargo
+step: 10
+era: in-system flight
+real: no
+
+@travel mars-landing
+name: Mars landing
+step: 11
+era: in-system flight
+real: no
+
+@travel a-mars-settlement
+name: A Mars settlement
+step: 12
+era: in-system flight
+real: no
+
+@travel asteroid-mining-ships
+name: Asteroid mining ships
+step: 13
+era: in-system flight
+real: no
+
+@travel solar-sails-between-worlds
+name: Solar sails between worlds
+step: 14
+era: in-system flight
+real: no
+
+@travel fusion-torch-drives
+name: Fusion torch drives
+step: 15
+era: in-system flight
+real: no
+
+@travel a-month-to-the-outer-worlds
+name: A month to the outer worlds
+step: 16
+era: in-system flight
+real: no
+
+@travel cyclers-between-planets
+name: Cyclers between planets
+step: 17
+era: in-system flight
+real: no
+
+@travel space-elevators-on-home
+name: Space elevators on home
+step: 18
+era: in-system flight
+real: no
+
+@travel mass-drivers-on-moons
+name: Mass drivers on moons
+step: 19
+era: in-system flight
+real: no
+
+@travel habitats-at-the-lagrange-points
+name: Habitats at the Lagrange points
+step: 20
+era: in-system flight
+real: no
+
+@travel ice-moon-outposts
+name: Ice-moon outposts
+step: 21
+era: in-system flight
+real: no
+
+@travel gas-giant-skimmers
+name: Gas-giant skimmers
+step: 22
+era: in-system flight
+real: no
+
+@travel a-week-to-any-planet
+name: A week to any planet
+step: 23
+era: in-system flight
+real: no
+
+@travel comet-riders
+name: Comet riders
+step: 24
+era: in-system flight
+real: no
+
+@travel the-whole-system-settled
+name: The whole system settled
+step: 25
+era: in-system flight
+real: no
+
+# ── interstellar ──
+
+@travel probes-to-the-next-star
+name: Probes to the next star
+step: 26
+era: interstellar
+real: no
+
+@travel laser-pushed-light-sails
+name: Laser-pushed light sails
+step: 27
+era: interstellar
+real: no
+
+@travel antimatter-catching
+name: Antimatter catching
+step: 28
+era: interstellar
+real: no
+
+@travel antimatter-rockets
+name: Antimatter rockets
+step: 29
+era: interstellar
+real: no
+
+@travel fusion-ramjets
+name: Fusion ramjets
+step: 30
+era: interstellar
+real: no
+
+@travel generation-ships
+name: Generation ships
+step: 31
+era: interstellar
+real: no
+
+@travel sleeper-ships
+name: Sleeper ships
+step: 32
+era: interstellar
+real: no
+
+@travel embryo-seed-ships
+name: Embryo-seed ships
+step: 33
+era: interstellar
+real: no
+
+@travel ten-per-cent-of-light-speed
+name: Ten per cent of light speed
+step: 34
+era: interstellar
+real: no
+
+@travel a-colony-at-the-nearest-star
+name: A colony at the nearest star
+step: 35
+era: interstellar
+real: no
+
+@travel twenty-per-cent-of-light-speed
+name: Twenty per cent of light speed
+step: 36
+era: interstellar
+real: no
+
+@travel self-copying-probes
+name: Self-copying probes
+step: 37
+era: interstellar
+real: no
+
+@travel laser-highways-between-stars
+name: Laser highways between stars
+step: 38
+era: interstellar
+real: no
+
+@travel star-lifted-fuel
+name: Star-lifted fuel
+step: 39
+era: interstellar
+real: no
+
+@travel interstellar-trade-by-sail
+name: Interstellar trade by sail
+step: 40
+era: interstellar
+real: no
+
+@travel a-third-of-light-speed
+name: A third of light speed
+step: 41
+era: interstellar
+real: no
+
+@travel minds-sent-as-data
+name: Minds sent as data
+step: 42
+era: interstellar
+real: no
+
+@travel a-tenth-of-the-galaxy-s-arm-mapped
+name: A tenth of the galaxy's arm mapped
+step: 43
+era: interstellar
+real: no
+
+@travel starship-docks-at-many-stars
+name: Starship docks at many stars
+step: 44
+era: interstellar
+real: no
+
+@travel half-light-speed
+name: Half light speed
+step: 45
+era: interstellar
+real: no
+
+@travel many-star-nations
+name: Many-star nations
+step: 46
+era: interstellar
+real: no
+
+@travel relativistic-ships
+name: Relativistic ships
+step: 47
+era: interstellar
+real: no
+
+@travel near-light-speed
+name: Near light speed
+step: 48
+era: interstellar
+real: no
+
+@travel stars-a-lifetime-apart
+name: Stars a lifetime apart
+step: 49
+era: interstellar
+real: no
+
+@travel the-neighbourhood-settled
+name: The neighbourhood settled
+step: 50
+era: interstellar
+real: no
+
+# ── hyperdrives ──
+
+@travel warp-theory
+name: Warp theory
+step: 51
+era: hyperdrives
+real: no
+
+@travel exotic-matter-made
+name: Exotic matter made
+step: 52
+era: hyperdrives
+real: no
+
+@travel a-warp-bubble-in-the-lab
+name: A warp bubble in the lab
+step: 53
+era: hyperdrives
+real: no
+
+@travel first-warp-flight
+name: First warp flight
+step: 54
+era: hyperdrives
+real: no
+
+@travel faster-than-light-in-system
+name: Faster than light in-system
+step: 55
+era: hyperdrives
+real: no
+
+@travel a-light-year-a-day
+name: A light-year a day
+step: 56
+era: hyperdrives
+real: no
+
+@travel wormhole-theory
+name: Wormhole theory
+step: 57
+era: hyperdrives
+real: no
+
+@travel a-wormhole-held-open
+name: A wormhole held open
+step: 58
+era: hyperdrives
+real: no
+
+@travel wormhole-gates-between-two-stars
+name: Wormhole gates between two stars
+step: 59
+era: hyperdrives
+real: no
+
+@travel a-gate-network
+name: A gate network
+step: 60
+era: hyperdrives
+real: no
+
+@travel a-light-year-an-hour
+name: A light-year an hour
+step: 61
+era: hyperdrives
+real: no
+
+@travel jump-drives
+name: Jump drives
+step: 62
+era: hyperdrives
+real: no
+
+@travel folding-space
+name: Folding space
+step: 63
+era: hyperdrives
+real: no
+
+@travel hyperspace-lanes
+name: Hyperspace lanes
+step: 64
+era: hyperdrives
+real: no
+
+@travel beacons-across-the-arm
+name: Beacons across the arm
+step: 65
+era: hyperdrives
+real: no
+
+@travel crossing-the-galaxy-s-arm
+name: Crossing the galaxy's arm
+step: 66
+era: hyperdrives
+real: no
+
+@travel reaching-the-galactic-core
+name: Reaching the galactic core
+step: 67
+era: hyperdrives
+real: no
+
+@travel crossing-the-whole-galaxy
+name: Crossing the whole galaxy
+step: 68
+era: hyperdrives
+real: no
+
+@travel black-hole-slingshots
+name: Black-hole slingshots
+step: 69
+era: hyperdrives
+real: no
+
+@travel ergosphere-power-for-drives
+name: Ergosphere power for drives
+step: 70
+era: hyperdrives
+real: no
+
+@travel instant-gates-across-the-galaxy
+name: Instant gates across the galaxy
+step: 71
+era: hyperdrives
+real: no
+
+@travel a-galaxy-wide-network
+name: A galaxy-wide network
+step: 72
+era: hyperdrives
+real: no
+
+@travel the-halo-reached
+name: The halo reached
+step: 73
+era: hyperdrives
+real: no
+
+@travel satellite-galaxies-reached
+name: Satellite galaxies reached
+step: 74
+era: hyperdrives
+real: no
+
+@travel the-galaxy-settled
+name: The galaxy settled
+step: 75
+era: hyperdrives
+real: no
+
+# ── galaxy to galaxy ──
+
+@travel ships-between-galaxies
+name: Ships between galaxies
+step: 76
+era: galaxy to galaxy
+real: no
+
+@travel the-nearest-big-galaxy-reached
+name: The nearest big galaxy reached
+step: 77
+era: galaxy to galaxy
+real: no
+
+@travel intergalactic-gates
+name: Intergalactic gates
+step: 78
+era: galaxy to galaxy
+real: no
+
+@travel galaxy-scale-beacons
+name: Galaxy-scale beacons
+step: 79
+era: galaxy to galaxy
+real: no
+
+@travel a-second-galaxy-settled
+name: A second galaxy settled
+step: 80
+era: galaxy to galaxy
+real: no
+
+@travel crossing-the-local-group
+name: Crossing the local group
+step: 81
+era: galaxy to galaxy
+real: no
+
+@travel riding-the-cosmic-web-s-filaments
+name: Riding the cosmic web's filaments
+step: 82
+era: galaxy to galaxy
+real: no
+
+@travel voids-crossed
+name: Voids crossed
+step: 83
+era: galaxy to galaxy
+real: no
+
+@travel superclusters-reached
+name: Superclusters reached
+step: 84
+era: galaxy to galaxy
+real: no
+
+@travel gates-between-superclusters
+name: Gates between superclusters
+step: 85
+era: galaxy to galaxy
+real: no
+
+@travel a-thousand-galaxies-held
+name: A thousand galaxies held
+step: 86
+era: galaxy to galaxy
+real: no
+
+@travel moving-whole-stars
+name: Moving whole stars
+step: 87
+era: galaxy to galaxy
+real: no
+
+@travel moving-galaxies
+name: Moving galaxies
+step: 88
+era: galaxy to galaxy
+real: no
+
+@travel engines-from-black-holes
+name: Engines from black holes
+step: 89
+era: galaxy to galaxy
+real: no
+
+@travel seeding-life-in-other-galaxies
+name: Seeding life in other galaxies
+step: 90
+era: galaxy to galaxy
+real: no
+
+@travel the-cosmic-web-mapped
+name: The cosmic web mapped
+step: 91
+era: galaxy to galaxy
+real: no
+
+@travel edge-of-the-observable-universe
+name: Edge of the observable universe
+step: 92
+era: galaxy to galaxy
+real: no
+
+@travel bubbles-of-other-laws
+name: Bubbles of other laws
+step: 93
+era: galaxy to galaxy
+real: no
+
+@travel leaving-the-universe
+name: Leaving the universe
+step: 94
+era: galaxy to galaxy
+real: no
+
+@travel a-universe-of-your-making
+name: A universe of your making
+step: 95
+era: galaxy to galaxy
+real: no
+
+@travel stepping-between-universes
+name: Stepping between universes
+step: 96
+era: galaxy to galaxy
+real: no
+
+@travel building-new-universes
+name: Building new universes
+step: 97
+era: galaxy to galaxy
+real: no
+
+@travel the-big-crunch-outlived
+name: The big crunch outlived
+step: 98
+era: galaxy to galaxy
+real: no
+
+@travel time-crossed
+name: Time crossed
+step: 99
+era: galaxy to galaxy
+real: no
+
+@travel everywhere-at-once
+name: Everywhere at once
+step: 100
+era: galaxy to galaxy
+real: no

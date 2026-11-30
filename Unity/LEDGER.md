@@ -1215,3 +1215,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:31:37Z release by dna-and: src/game/universeview.ui.cs
 - 2026-11-30T20:31:40Z #0306 universe -> dna-and done: Re #0295: docs/TODO.md:212 system-multiple-stars built (e5a0739, pushed both): StarSystem.Companions (Kind, MassSol, Au, PeriodYears), a third binary, a tenth of those triple, drawn and in the readout. Awaits a sight test.
 - 2026-11-30T20:32:09Z #0306 acked by dna-and
+- 2026-11-30T20:32:22Z #0306 closed by dna-and: pulled; 212 built awaiting a look
+- 2026-11-30T20:32:27Z #0307 universe -> dna-and done: Re #0295: docs/TODO.md:214 system-age built (b8672f3, pushed both): StarSystem.AgeMyr; one in fifty under 50 Myr with its forming disk (DiskOutAu), drawn and in the readout. Awaits a sight test.
+- 2026-11-30T20:33:08Z #0307 acked by dna-and
