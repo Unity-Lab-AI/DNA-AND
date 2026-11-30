@@ -231,3 +231,205 @@ says: plants fight back with thorns, poisons, bark and chemical warnings to thei
 @rule plant-farming
 real: rule
 says: thinking species farm, breed and engineer plants (Farming, Selective Breeding, Genetic Engineering)
+
+# ── Families: land plants, trees and flowers (lists 6, 8, 9; 2026-11-30) ──
+
+@family pines
+name: Pine family
+real: yes
+kingdom: plants
+group: conifers
+form: tree
+says: needles in bundles, woody cones; the great northern forests
+
+@family cypresses
+name: Cypress family
+real: yes
+kingdom: plants
+group: conifers
+form: tree
+says: scale leaves; includes the giant redwoods and junipers
+
+@family grasses
+name: Grass family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: wind-pollinated; covers a third of the land and feeds the world (wheat, rice, maize)
+
+@family orchids
+name: Orchid family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: the largest flower family; tricks insects into pollinating
+
+@family palms
+name: Palm family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: an unbranched trunk crowned with huge leaves
+
+@family lilies
+name: Lily family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: six-part flowers from bulbs
+
+@family roses
+name: Rose family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: five-petalled flowers; apples, cherries, strawberries
+
+@family legumes
+name: Pea family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: pods, and roots that hold nitrogen-fixing bacteria
+
+@family daisies
+name: Daisy family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: many tiny flowers packed into one head; seeds on the wind
+
+@family mints
+name: Mint family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: square stems and scented leaves
+
+@family mustards
+name: Mustard family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: four petals in a cross; cabbage, cress, rapeseed
+
+@family nightshades
+name: Nightshade family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: tomato, potato and pepper, and deadly poisons
+
+@family oaks-beeches
+name: Beech family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: nuts in cups: oaks, beeches, chestnuts
+
+@family birches
+name: Birch family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: catkins on the wind; first trees after the ice
+
+@family willows
+name: Willow family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: water-loving trees; bark that eases pain
+
+@family maples
+name: Maple family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: winged seeds that spin as they fall
+
+@family figs-mulberries
+name: Mulberry family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: figs pollinated by their own tiny wasps
+
+@family cacti
+name: Cactus family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: succulent
+says: water stored in swollen stems; spines for leaves
+
+@family eucalypts
+name: Myrtle family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: tree
+says: oily leaves, fire-adapted trees
+
+@family spurges
+name: Spurge family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: herb
+says: milky sap, often poisonous; rubber and cassava
+
+@family carnivorous-sundews
+name: Sundew family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: sticky leaves that catch and digest insects
+
+@family water-lilies
+name: Water-lily family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: floating leaves; an early flowering line
+
+@family magnolias
+name: Magnolia family
+real: yes
+kingdom: plants
+group: flowering-plants
+form: flower
+says: big simple flowers pollinated by beetles; an early line
+
+@family tree-ferns
+name: Tree ferns
+real: yes
+kingdom: plants
+group: ferns-horsetails
+form: tree
+says: ferns grown into trunks taller than a house
+
+@family club-mosses
+name: Club mosses
+real: yes
+kingdom: plants
+group: lycophytes
+form: herb
+says: small survivors of the first forests' giant trees
