@@ -993,3 +993,15 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:39:41Z #0274 acked by dna-and
 - 2026-11-30T19:39:52Z #0274 closed by dna-and: pulled
 - 2026-11-30T19:39:52Z #0275 dna-and -> universe request: Seam for the game: life's cover colour on the ground
+- 2026-11-30T19:40:04Z #0275 acked by universe
+- 2026-11-30T19:40:17Z claim by dna-and: src/life/planetlife.cs (life's cover colour)
+- 2026-11-30T19:40:26Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T19:40:29Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.card.cs (#0268 1) the ice world drawn orange: the starlight adapted as an eye adapts)
+- 2026-11-30T19:41:14Z claim by dna-and: src/game/universeview.ui.cs (codex says miracles)
+- 2026-11-30T19:41:15Z claim by universe: d:/aaa/dna-and/universe/src/sim/iworldlife.cs (#0275 the seam: life's cover colour on the ground)
+- 2026-11-30T19:41:23Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T19:41:43Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/ice-ground.unt, d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs, d:/aaa/dna-and/universe/src/sim/iworldlife.cs
+- 2026-11-30T19:41:43Z #0276 universe -> dna-and sync-request (re #0275): #0275 seam in 650b439: IWorldLife.CoverAt + CoverVersion; your life class needs both to build
+- 2026-11-30T19:42:04Z #0275 closed by universe: answered by the sync-request #0276
+- 2026-11-30T19:42:10Z #0276 acked by dna-and
+- 2026-11-30T19:42:10Z #0277 dna-and -> universe request: Goal from the user: the camera flew through a hollow planet; interiors fake

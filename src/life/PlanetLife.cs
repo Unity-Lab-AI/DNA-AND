@@ -53,7 +53,7 @@ namespace DnaAnd.Sim
         /// life to encompass a planet and change its color like plant life does on earth but that goes for all types of similar life").
         /// What lives fixed on the ground and spreads over it covers it (plant-like, mats, fungus-like, crusts: whatever feeds where it
         /// stands); a few crowds tint it, a hundred cover it whole. Machine kinds cover in their own colour too.</summary>
-        public double CoverAt(double x, double y, double z, out float r, out float g, out float b)
+        public float CoverAt(double x, double y, double z, out float r, out float g, out float b)
         {
             r = g = b = 0; if (Sparks == 0) return 0;
             double w = 0, sr = 0, sg = 0, sb = 0;
@@ -65,7 +65,7 @@ namespace DnaAnd.Sim
                 }
             if (w <= 0) return 0;
             r = (float)(sr / w); g = (float)(sg / w); b = (float)(sb / w);
-            return Math.Min(1, Math.Log10(1 + w) / 2);                                   // (1 crowd tints a little, about a hundred cover the ground)
+            return (float)Math.Min(1, Math.Log10(1 + w) / 2);                                   // (1 crowd tints a little, about a hundred cover the ground)
         }
 
         public double RegionProducers(int i) { double p = 0; var c = _cells[i]; foreach (int id in Sorted(c)) if (All[id].G.Photo > 0.5f) p += c[id]; return p; }
@@ -209,7 +209,10 @@ namespace DnaAnd.Sim
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>
         /// <summary>Held while the life is stepped or read: the world steps it on its own thread while the screen reads it.</summary>
         public readonly object Gate = new object();
-        public void Step(double years) { lock (Gate) StepLocked(years); }
+        /// <summary>Changes when the life's cover on the ground may look different (every 20 steps), so the ground's colour is read again.</summary>
+        public int CoverVersion { get; private set; }
+        private int _coverSteps;
+        public void Step(double years) { lock (Gate) StepLocked(years); if (Sparks > 0 && ++_coverSteps % 20 == 0) CoverVersion++; }
         private void StepLocked(double years)
         {
             if (Sparks == 0) { Years += years; return; }

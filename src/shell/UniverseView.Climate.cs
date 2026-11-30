@@ -247,6 +247,7 @@ namespace DnaAnd.Shell
         // ── the inside of the world you are at, at work (src/sim/PlanetCore.cs, PlanetPlates.cs, the same as DNA-AND's worlds): its
         // heat, plates or a stagnant lid, its core and magnetic field (flipping now and then), its volcanoes, its plates' edges and their
         // quakes and eruptions, all running with the game's time; the world taken as old as ours, 4.5 billion years, at the start ──
+        private object _coverFor; private int _coverVersion = int.MinValue;
         private DnaAnd.Sim.PlanetImpacts _wImpacts; private int _wCraters; private object _iceFor; private double _iceAt = -1e9; private DnaAnd.Sim.PlanetCore _wCore; private DnaAnd.Sim.PlanetPlates _wPlates; private object _driftFor; private double _driftAt; private int _wFor = int.MinValue; private SpaceGen.StarSystem _wSys;
         private const double WorldAgeAtStart = 4.5e9;
         private void WorldInside()
@@ -288,6 +289,16 @@ namespace DnaAnd.Shell
                 // its seas' level from its weather (water locked in the ice sheets lowers them, 130 m at a full glacial) and its mountains
                 // as its surface has worn and raised them, region by region: the ground remade when the change shows, as the ice is
                 var pw = _wWorld; double drop = pw.Spec.Wet ? -pw.Weather.SeaLevelM / 1000 : 0;
+                // life's cover on its ground (the game's: its own colour by how much it covers), the ground made again whenever it changes
+                {
+                    var lf = pw.Life; int cvv = lf.CoverVersion;
+                    if (!ReferenceEquals(_coverFor, _ground) || cvv != _coverVersion)
+                    {
+                        _coverFor = _ground; _coverVersion = cvv;
+                        _ground.Cover = lf is DnaAnd.Sim.NoLife ? null : (PlanetTerrain.CoverFn)lf.CoverAt;
+                        System.Threading.Interlocked.Increment(ref _ground.Generation);
+                    }
+                }
                 if (!ReferenceEquals(_seaFor, _ground)) { _seaFor = _ground; _ground.SeaDropKm = drop; _ground.MountainScale = (x, y, z) => pw.Surface.Scale(DnaAnd.Sim.PlanetRegions.RegionAt(x, y, z)); _seaAt = _lastDrawTime; System.Threading.Interlocked.Increment(ref _ground.Generation); }
                 else if (Math.Abs(_ground.SeaDropKm - drop) > 1e-3 && GroundMayChange(Math.Abs(_ground.SeaDropKm - drop) * 50, _seaAt)) { _ground.SeaDropKm = drop; _seaAt = _lastDrawTime; System.Threading.Interlocked.Increment(ref _ground.Generation); }   // (a few metres of sea moves a low coast by hundreds: seen as fifty times its height)
             }
@@ -362,7 +373,7 @@ namespace DnaAnd.Shell
             double deg = la * 180 / Math.PI;
             bool dry = deg > 18 && deg < 35, edge = dry && (deg < 22 || deg > 31);    // (the sinking air of the Hadley cells: desert at its heart, steppe at its edges)
             if (dry) return (edge ? "steppe (Koppen BS" : "desert (Koppen BW") + (avg >= 18 ? "h): hot and dry" : "k): cold and dry");
-            if (cold >= 18) return deg < 10 ? "tropical rainforest (Koppen Af): hot, rain all year" : "tropical savanna (Koppen Aw): hot, a dry season";
+            if (cold >= 18) return deg < 10 ? "tropical wet (Koppen Af): hot, rain all year" : "tropical wet and dry (Koppen Aw): hot, a dry season";   // (named by heat and rain, never by plants: life is not a world's default)
             string summerWord = warm >= 22 ? "a hot summer" : "a warm summer";
             if (cold > 0) return "temperate (Koppen C" + (warm >= 22 ? "fa" : "fb") + "): mild winters, " + summerWord;
             return "continental (Koppen D" + (warm >= 22 ? "fa" : warm >= 10 ? "fb" : "fc") + "): cold winters, " + summerWord;

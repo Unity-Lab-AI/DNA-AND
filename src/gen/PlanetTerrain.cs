@@ -356,6 +356,12 @@ namespace DnaAnd.Gen
             x = ox; y = oy; z = oz;
             h = Reshaped(x, y, z, h);                                                // craters and sea level are where they are now
             h = Grains(x, y, z, h, layers, ref r, ref g, ref b, glow);
+            if (Cover != null && h > -0.2 && glow <= 0)
+            {
+                // life's own colour where it covers the ground (land, and shallow sea where it can grow), by how much it covers
+                float cr, cg, cb, cv = Cover(x, y, z, out cr, out cg, out cb);
+                if (cv > 0) { cv = Math.Min(1, cv); r += (cr - r) * cv; g += (cg - g) * cv; b += (cb - b) * cv; }
+            }
             if (ResourceView) ViewColour(LastField, h, ref r, ref g, ref b, ref glow);
             return h;
         }
@@ -434,7 +440,11 @@ namespace DnaAnd.Gen
         /// <summary>How far the seas have fallen (km; ice ages lock water in ice), so the ground stands that much higher against them.</summary>
         public double SeaDropKm = 0;   // (set by the planet view of life, the game's; 0 where none does)
         /// <summary>How tall each place's mountains now stand against how they began (from erosion and uplift); null: unchanged.</summary>
-        public Func<double, double, double, double> MountainScale = null;   // (the same: null, the mountains as they were made)
+        public Func<double, double, double, double> MountainScale = null;
+        /// <summary>Life's cover on the ground (the game's, through IWorldLife.CoverAt): how much of a spot it covers and its colour;
+        /// null, none (the sterile universe). The ground's colour is blended toward it by that much on land and shallow sea.</summary>
+        public delegate float CoverFn(double x, double y, double z, out float r, out float g, out float b);
+        public CoverFn Cover;   // (the same: null, the mountains as they were made)
         /// <summary>Where the ground at a spot came from, as its plate carried it, and where the neighbouring plate's would have
         /// come from (both unit vectors), how much of the spot is its own plate's ground (1 well inside, a half on the edge), how near a plate edge the
         /// spot is (0 on the edge, 1 or more well inside) and what kind of edge (0 spreading, 1 crashing, 2 sliding).</summary>
@@ -959,7 +969,7 @@ namespace DnaAnd.Gen
         // points round the world, one pass along it finding every stretch of sea between its coasts), each sea point's share of the way
         // across its basin from its western shore; a gyre's water heaped against its western shore runs fast and warm poleward there
         // (westward intensification: the Gulf Stream, the Kuroshio), a deep warm blue; along a subtropical eastern shore the deep cold
-        // water rises (Ekman's transport), and at the equator where the trade winds part the water, greener with the life it feeds ──
+        // water rises (Ekman's transport), and at the equator where the trade winds part the water, greener with the life it feeds, once there is life ──
         private float[] _basin; private readonly object _basinLock = new object(); private const int BasinW = 720, BasinH = 360;
         private volatile bool _makingBasins;
         private void MakeBasins()
@@ -992,7 +1002,8 @@ namespace DnaAnd.Gen
             double wbc = la > 15 && la < 45 ? Math.Max(0, 1 - share / 0.1) * Math.Sin((la - 15) / 30 * Math.PI) : 0;
             // the upwellings: the eastmost tenth from 15 to 40 degrees, and within 5 degrees of the equator
             double up = Math.Max(la > 15 && la < 40 ? Math.Max(0, (share - 0.9) / 0.1) : 0, la < 5 ? 1 - la / 5 : 0);
-            r = (float)(r * (1 - 0.3 * wbc)); g = (float)(g * (1 - 0.15 * wbc) + 0.07 * up); b = (float)(b * (1 + 0.25 * wbc) - 0.04 * up);
+            r = (float)(r * (1 - 0.3 * wbc)); double green = LifeHasLived ? up : 0;   // (the upwelling greens only with life to feed: a dead world's sea has none, and green is never a world's default)
+            g = (float)(g * (1 - 0.15 * wbc) + 0.07 * green); b = (float)(b * (1 + 0.25 * wbc) - 0.04 * green);
         }
 
         public double GroundAt(double x, double y, double z, double cellKm) { _cellAtLeast = cellKm; try { return GroundAt(x, y, z); } finally { _cellAtLeast = 0; } }
