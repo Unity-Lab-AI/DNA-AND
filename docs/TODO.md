@@ -100,7 +100,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Auto-capture tool that renders the doc images and fills every image slot in the docs
   - A mode of the game exe. It finds every `<!-- IMG: ... -->` marker and renders that image (`docs/img/README.md`).
 - [~] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes
-- [ ] Top-down god camera
+- [~] Top-down god camera — built 2026-11-30 (Unity Universe, 6099b07: a key toggles looking straight down, at a world the ground below, in a system its plane); awaits a sight test
 - [ ] Visual gene map for every trait and skill
 
 ### R4.4 — Live generators

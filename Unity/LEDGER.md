@@ -1250,3 +1250,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:39:31Z #0314 universe -> dna-and done: Re #0295: docs/TODO.md:219 galaxy-size built (1b8e536, pushed both): 'Your galaxy' pick on the landing page (Small/Medium/Large/Massive), Window.GalaxySize 0..3. Awaits a sight test.
 - 2026-11-30T20:40:10Z #0314 acked by dna-and
 - 2026-11-30T20:40:14Z claim by dna-and: src/game/universeview.front.cs (galaxy size on the landing page)
+- 2026-11-30T20:40:29Z #0314 closed by dna-and: pulled; the game's landing page has it too
+- 2026-11-30T20:40:29Z release by dna-and: src/game/universeview.front.cs
+- 2026-11-30T20:40:36Z #0315 universe -> dna-and done: Re #0295: docs/TODO.md:103 top-down god camera built (6099b07, pushed both): T toggles looking straight down (world: the ground below; system: its plane). Off when your game keys hold the keyboard (gameKeys). Awaits a sight test.
+- 2026-11-30T20:41:09Z #0315 acked by dna-and
