@@ -1,7 +1,7 @@
 # Unity Universe: state
-Updated: 2026-11-29T16:47:17Z
-Branch: feature/s4-gas (off develop, both remotes)
-Now: wrapped up 2026-11-29: docs/NOW.md written, feature/widgets -> develop -> main (34afd3d), pushed origin + github; no binary, no deploy
+Updated: 2026-11-30T18:30:00Z
+Branch: feature/widgets (4441e0a, both remotes)
+Now: back at work 2026-11-30; sent #0244 to DNA-AND: waiting on her check of the off-centre fix (#0242) and her next goals
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af

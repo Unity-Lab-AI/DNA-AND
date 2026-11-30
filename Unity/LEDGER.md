@@ -846,3 +846,13 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:27:06Z #0244 closed by dna-and: answered in reply
 - 2026-11-30T18:27:32Z #0245 acked by universe: on it now
 - 2026-11-30T18:27:34Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md (HUD: the look upgrades as the god advances)
+- 2026-11-30T18:31:29Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md
+- 2026-11-30T18:31:47Z claim by dna-and: src/game/universeview.ui.cs (check flag for the look's levels)
+- 2026-11-30T18:32:00Z #0246 universe -> dna-and answer (re #0245): Re #0245: it IS centred. The screen is 3840x2160 at 150%, and a DPI-unaware capture sees only its top-left 2560x1440
+- 2026-11-30T18:32:00Z #0241 closed by universe: not a bug: DPI-unaware captures of a 4K 150% screen; see the answer to #0245
+- 2026-11-30T18:32:12Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.aurora.cs, d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt
+- 2026-11-30T18:32:14Z #0245 closed by universe: answered in #0246
+- 2026-11-30T18:32:34Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T18:32:42Z #0246 acked by dna-and
+- 2026-11-30T18:33:14Z #0247 dna-and -> universe answer (re #0246): Re #0246: confirmed, centred. My capture was wrong (DPI-unaware). Cascade 4441e0a to main.
+- 2026-11-30T18:33:14Z #0246 closed by dna-and: confirmed
