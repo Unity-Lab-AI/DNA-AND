@@ -245,7 +245,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] moon-life: ocean moons and thick-air moons can hold life; a moon's local conditions use the same 10-condition world matrix as planets
 - [ ] Build from `content/gas-giants.dnat`: all 30 entries (Kinds, Cloud classes (Sudarsky, by temperature), Layers, Features, Solar System examples) and these rules:
   - [ ] giant-seed: every giant is generated live from the world seed; nothing is pre-built
-  - [ ] giant-zone: giants form beyond the frost line; some wander inward to become hot Jupiters and hot Neptunes
+  - [~] giant-zone: giants form beyond the frost line; some wander inward to become hot Jupiters and hot Neptunes — built 2026-11-30 (Unity Universe, 15bca52: giants past the frost line, hot Jupiters in a tenth of systems, hot Neptunes a third as common, wandered at the system's making); awaits a look
   - [~] giant-clouds: a giant's temperature picks its cloud class, from ammonia clouds when cold to rock clouds when hottest — in part 2026-11-30 (Unity Universe, e1ca207: the giant's card names its Sudarsky class from its heat; its drawn colours still from its kind); awaits a look
   - [ ] giant-layers: gas giants get clouds, molecular hydrogen, metallic hydrogen and a core; ice giants get clouds, an ice mantle and a core
   - [~] giant-weather: fast spin makes belts, zones and long-lived giant storms — built 2026-11-30 (Unity Universe, 9900769: a giant's bands set by the root of its spin, the Rhines scale); awaits a sight test

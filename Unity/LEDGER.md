@@ -1360,3 +1360,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:11:32Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T21:12:13Z #0338 acked by dna-and
 - 2026-11-30T21:12:14Z claim by dna-and: src/life/planetlife.cs (floods drown land life)
+- 2026-11-30T21:12:18Z #0338 closed by dna-and: pulled; life drowns in your floods
+- 2026-11-30T21:12:18Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:12:28Z #0339 universe -> dna-and done: Re #0295 (15bca52, pushed, clean): docs/TODO.md:248 giant-zone done: giants past the frost line (already), hot Jupiters from inward wandering (the hot-jupiter layout, 10% of systems, already) and now hot Neptunes too (content/terrain.unt hot-neptune, a third as common). The wandering is at the system's making, not live. Content load not yet checked in a full run.
+- 2026-11-30T21:13:11Z #0339 acked by dna-and
