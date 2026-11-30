@@ -482,3 +482,125 @@ real: yes
 age: 89
 says: a computer that works by the quantum's rules
 
+
+# ── More real and coming seeds (2026-11-30) ──
+
+@invention the-raft
+name: The raft
+real: yes
+age: 8
+says: logs tied together to cross water
+
+@invention the-irrigation-canal
+name: Irrigation
+real: yes
+age: 23
+says: channels that carry a river to the fields
+
+@invention the-brick
+name: The fired brick
+real: yes
+age: 23
+says: mud shaped and baked hard
+
+@invention the-alphabet
+name: The alphabet
+real: yes
+age: 29
+says: a few signs for sounds, so anyone can write
+
+@invention the-aqueduct
+name: The aqueduct
+real: yes
+age: 37
+says: water carried for miles on bridges of stone
+
+@invention the-saddle
+name: The saddle
+real: yes
+age: 37
+says: a seat that makes riding a horse easy
+
+@invention porcelain
+name: Porcelain
+real: yes
+age: 43
+says: fine white pottery fired hotter than any before
+
+@invention the-cannon
+name: The cannon
+real: yes
+age: 54
+says: gunpowder throwing iron balls
+
+@invention the-vaccine
+name: The vaccine
+real: yes
+age: 60
+says: a guard against sickness, given before it comes
+
+@invention the-steamship
+name: The steamship
+real: yes
+age: 63
+says: engines to cross the sea against the wind
+
+@invention the-elevator
+name: The safe elevator
+real: yes
+age: 65
+says: a lift that cannot fall, so towers can rise
+
+@invention the-motor-car
+name: The motor car
+real: yes
+age: 72
+says: a carriage that drives itself on an engine
+
+@invention antibiotic-drugs
+name: Antibiotics
+real: yes
+age: 73
+says: medicines that kill the bacteria of disease
+
+@invention the-helicopter
+name: The helicopter
+real: yes
+age: 76
+says: a machine that rises straight up and hovers
+
+@invention the-contraceptive-pill
+name: The pill
+real: yes
+age: 79
+says: a choice of when to have children
+
+@invention the-world-wide-web
+name: The web
+real: yes
+age: 86
+says: pages linked across every computer on the world
+
+@invention the-electric-car
+name: The electric car
+real: yes
+age: 86
+says: a car run on batteries
+
+@invention lab-grown-meat
+name: Grown meat
+real: yes
+age: 89
+says: meat grown from cells, no animal killed
+
+@invention the-brain-interface
+name: The mind link
+real: no
+age: 91
+says: a machine read and steered by thought
+
+@invention the-warp-drive
+name: The warp drive
+real: no
+age: 98
+says: space bent so a ship crosses it faster than light
