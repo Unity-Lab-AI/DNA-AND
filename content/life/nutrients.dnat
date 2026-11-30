@@ -1,0 +1,514 @@
+# DNA-AND content · life · the top 100 nutrients (TODO 'Top 100 nutrients list')
+# Real: the elements, vitamins, amino acids, sugars, fats and other things living things take in. Spec: docs/CONTENT-FORMAT.md
+
+# ── element ──
+
+@nutrient carbon
+name: Carbon
+real: yes
+group: element
+
+@nutrient hydrogen
+name: Hydrogen
+real: yes
+group: element
+
+@nutrient oxygen
+name: Oxygen
+real: yes
+group: element
+
+@nutrient nitrogen
+name: Nitrogen
+real: yes
+group: element
+
+@nutrient phosphorus
+name: Phosphorus
+real: yes
+group: element
+
+@nutrient sulfur
+name: Sulfur
+real: yes
+group: element
+
+@nutrient calcium
+name: Calcium
+real: yes
+group: element
+
+@nutrient potassium
+name: Potassium
+real: yes
+group: element
+
+@nutrient sodium
+name: Sodium
+real: yes
+group: element
+
+@nutrient chlorine
+name: Chlorine
+real: yes
+group: element
+
+@nutrient magnesium
+name: Magnesium
+real: yes
+group: element
+
+@nutrient iron
+name: Iron
+real: yes
+group: element
+
+@nutrient zinc
+name: Zinc
+real: yes
+group: element
+
+@nutrient copper
+name: Copper
+real: yes
+group: element
+
+@nutrient manganese
+name: Manganese
+real: yes
+group: element
+
+@nutrient iodine
+name: Iodine
+real: yes
+group: element
+
+@nutrient selenium
+name: Selenium
+real: yes
+group: element
+
+@nutrient molybdenum
+name: Molybdenum
+real: yes
+group: element
+
+@nutrient cobalt
+name: Cobalt
+real: yes
+group: element
+
+@nutrient chromium
+name: Chromium
+real: yes
+group: element
+
+@nutrient fluorine
+name: Fluorine
+real: yes
+group: element
+
+@nutrient boron
+name: Boron
+real: yes
+group: element
+
+@nutrient silicon
+name: Silicon
+real: yes
+group: element
+
+@nutrient nickel
+name: Nickel
+real: yes
+group: element
+
+@nutrient vanadium
+name: Vanadium
+real: yes
+group: element
+
+# ── vitamin ──
+
+@nutrient vitamin-a
+name: Vitamin A
+real: yes
+group: vitamin
+
+@nutrient vitamin-b1
+name: Vitamin B1
+real: yes
+group: vitamin
+
+@nutrient vitamin-b2
+name: Vitamin B2
+real: yes
+group: vitamin
+
+@nutrient vitamin-b3
+name: Vitamin B3
+real: yes
+group: vitamin
+
+@nutrient vitamin-b5
+name: Vitamin B5
+real: yes
+group: vitamin
+
+@nutrient vitamin-b6
+name: Vitamin B6
+real: yes
+group: vitamin
+
+@nutrient vitamin-b7
+name: Vitamin B7
+real: yes
+group: vitamin
+
+@nutrient vitamin-b9
+name: Vitamin B9
+real: yes
+group: vitamin
+
+@nutrient vitamin-b12
+name: Vitamin B12
+real: yes
+group: vitamin
+
+@nutrient vitamin-c
+name: Vitamin C
+real: yes
+group: vitamin
+
+@nutrient vitamin-d
+name: Vitamin D
+real: yes
+group: vitamin
+
+@nutrient vitamin-e
+name: Vitamin E
+real: yes
+group: vitamin
+
+@nutrient vitamin-k
+name: Vitamin K
+real: yes
+group: vitamin
+
+@nutrient choline
+name: Choline
+real: yes
+group: vitamin
+
+# ── amino-acid ──
+
+@nutrient glycine
+name: Glycine
+real: yes
+group: amino-acid
+
+@nutrient alanine
+name: Alanine
+real: yes
+group: amino-acid
+
+@nutrient valine
+name: Valine
+real: yes
+group: amino-acid
+
+@nutrient leucine
+name: Leucine
+real: yes
+group: amino-acid
+
+@nutrient isoleucine
+name: Isoleucine
+real: yes
+group: amino-acid
+
+@nutrient proline
+name: Proline
+real: yes
+group: amino-acid
+
+@nutrient phenylalanine
+name: Phenylalanine
+real: yes
+group: amino-acid
+
+@nutrient tyrosine
+name: Tyrosine
+real: yes
+group: amino-acid
+
+@nutrient tryptophan
+name: Tryptophan
+real: yes
+group: amino-acid
+
+@nutrient serine
+name: Serine
+real: yes
+group: amino-acid
+
+@nutrient threonine
+name: Threonine
+real: yes
+group: amino-acid
+
+@nutrient cysteine
+name: Cysteine
+real: yes
+group: amino-acid
+
+@nutrient methionine
+name: Methionine
+real: yes
+group: amino-acid
+
+@nutrient asparagine
+name: Asparagine
+real: yes
+group: amino-acid
+
+@nutrient glutamine
+name: Glutamine
+real: yes
+group: amino-acid
+
+@nutrient aspartate
+name: Aspartate
+real: yes
+group: amino-acid
+
+@nutrient glutamate
+name: Glutamate
+real: yes
+group: amino-acid
+
+@nutrient lysine
+name: Lysine
+real: yes
+group: amino-acid
+
+@nutrient arginine
+name: Arginine
+real: yes
+group: amino-acid
+
+@nutrient histidine
+name: Histidine
+real: yes
+group: amino-acid
+
+# ── sugar ──
+
+@nutrient glucose
+name: Glucose
+real: yes
+group: sugar
+
+@nutrient fructose
+name: Fructose
+real: yes
+group: sugar
+
+@nutrient galactose
+name: Galactose
+real: yes
+group: sugar
+
+@nutrient sucrose
+name: Sucrose
+real: yes
+group: sugar
+
+@nutrient lactose
+name: Lactose
+real: yes
+group: sugar
+
+@nutrient maltose
+name: Maltose
+real: yes
+group: sugar
+
+@nutrient starch
+name: Starch
+real: yes
+group: sugar
+
+@nutrient glycogen
+name: Glycogen
+real: yes
+group: sugar
+
+@nutrient cellulose
+name: Cellulose
+real: yes
+group: sugar
+
+@nutrient chitin
+name: Chitin
+real: yes
+group: sugar
+
+@nutrient ribose
+name: Ribose
+real: yes
+group: sugar
+
+@nutrient deoxyribose
+name: Deoxyribose
+real: yes
+group: sugar
+
+# ── fat ──
+
+@nutrient saturated-fat
+name: Saturated fat
+real: yes
+group: fat
+
+@nutrient unsaturated-fat
+name: Unsaturated fat
+real: yes
+group: fat
+
+@nutrient omega-3
+name: Omega-3
+real: yes
+group: fat
+
+@nutrient omega-6
+name: Omega-6
+real: yes
+group: fat
+
+@nutrient cholesterol
+name: Cholesterol
+real: yes
+group: fat
+
+@nutrient phospholipids
+name: Phospholipids
+real: yes
+group: fat
+
+@nutrient wax
+name: Wax
+real: yes
+group: fat
+
+# ── other ──
+
+@nutrient water
+name: Water
+real: yes
+group: other
+
+@nutrient carbon-dioxide
+name: Carbon dioxide
+real: yes
+group: other
+
+@nutrient sunlight
+name: Sunlight
+real: yes
+group: other
+
+@nutrient ammonia
+name: Ammonia
+real: yes
+group: other
+
+@nutrient nitrate
+name: Nitrate
+real: yes
+group: other
+
+@nutrient phosphate
+name: Phosphate
+real: yes
+group: other
+
+@nutrient sulfate
+name: Sulfate
+real: yes
+group: other
+
+@nutrient hydrogen-sulfide
+name: Hydrogen sulfide
+real: yes
+group: other
+
+@nutrient methane
+name: Methane
+real: yes
+group: other
+
+@nutrient oxygen-gas
+name: Oxygen gas
+real: yes
+group: other
+
+@nutrient fibre
+name: Fibre
+real: yes
+group: other
+
+@nutrient nucleotides
+name: Nucleotides
+real: yes
+group: other
+
+@nutrient atp
+name: ATP
+real: yes
+group: other
+
+@nutrient heme
+name: Heme
+real: yes
+group: other
+
+@nutrient chlorophyll-food
+name: Chlorophyll
+real: yes
+group: other
+
+@nutrient carotene
+name: Carotene
+real: yes
+group: other
+
+@nutrient coenzyme-q10
+name: Coenzyme Q10
+real: yes
+group: other
+
+@nutrient creatine
+name: Creatine
+real: yes
+group: other
+
+@nutrient taurine
+name: Taurine
+real: yes
+group: other
+
+@nutrient carnitine
+name: Carnitine
+real: yes
+group: other
+
+@nutrient lithium
+name: Lithium
+real: yes
+group: element
+
+@nutrient tungsten
+name: Tungsten
+real: yes
+group: element

@@ -381,7 +381,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Tree of life: "option 1, every thing blows up to 100 ,, nutiorents, elements, species, the whoel kingdom philum class gensis species thing is all 100 tracking with the whole lengogy tree of life the circular type ones for the heretitary and the genr tree of lifee palnet or solor sytem or galaxy sortable"
   - A circular family tree (heredity) and a gene tree. Sortable by planet, solar system or galaxy. Extinct branches are kept.
   - Every rank, from domain to species, is tracked to 100: real plus invented.
-- [ ] Top 100 nutrients list
+- [x] Top 100 nutrients list — done 2026-11-30: `content/life/nutrients.dnat` (100: elements, vitamins, amino acids, sugars, fats, others)
 - [ ] Milestones for every stage of life: 100 per stage (10,000), built from the lists (`docs/wiki/milestones.md`)
   - All 100 stages (`docs/wiki/stages-of-life.md`). Each stage is one of the 100 unlock points. Every power unlocks at exactly one stage.
 
