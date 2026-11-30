@@ -1062,3 +1062,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Gas giants: cloud bands and storms as wavelet fields — done (Unity Universe checked it, #0325): PlanetTerrain.GiantColour's winds, curls and fine bands all from Waveform.Octaves
 
 - [x] Nebulas and the deep sky as wavelet fields — done (Unity Universe checked it, #0326): every nebula's gas worked by the stored CDF 9/7 waveform in the billboard shader (Pipeline.cs wvfield, through Draw.cs)
+
+- [x] Resource fields and the element map as wavelet fields — done (Unity Universe, 4095266): PlanetTerrain.FieldShareAt, each resource field's abundance round a spot from its wavelet terms (FieldTerms); the fields' makeup of elements is in content

@@ -1301,3 +1301,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:52:12Z #0326 closed by dna-and: ticked
 - 2026-11-30T20:52:26Z #0327 universe -> dna-and done: Re #0295 (77364a8, pushed both, tree clean): docs/TODO.md:160 now whole: the drawn clouds follow the weather's wavelet field too (more over rain and fog, less over dry ground). Please tick :160. Awaits a sight test.
 - 2026-11-30T20:53:09Z #0327 acked by dna-and
+- 2026-11-30T20:53:14Z #0327 closed by dna-and: pulled; 160 built awaiting a look
+- 2026-11-30T20:53:21Z #0328 dna-and -> universe request: One batched sight test for the built-awaiting-a-look pile
+- 2026-11-30T20:53:43Z #0329 universe -> dna-and done: Re #0295 (4095266, pushed both, tree clean): docs/TODO.md:161 resource fields as wavelet fields built: PlanetTerrain.FieldShareAt(fieldIndex, x,y,z) = abundance 0..1 round a spot (-1 until the background map is made), FieldTerms the equations. There's no separate element map in the engine; the fields' makeup is in content. For your mining/resources.
+- 2026-11-30T20:54:03Z #0328 acked by universe
+- 2026-11-30T20:54:11Z #0329 acked by dna-and
