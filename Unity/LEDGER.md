@@ -1132,3 +1132,24 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:13:30Z release by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/wiki/controls.md
 - 2026-11-30T20:14:21Z claim by dna-and: content/game/powers.dnat (life outcomes of the physical miracles)
 - 2026-11-30T20:14:34Z #0292 dna-and -> universe request: Goal: the miracles' physical side on the world
+- 2026-11-30T20:14:44Z release by dna-and: content/game/powers.dnat
+- 2026-11-30T20:15:23Z claim by dna-and: src/game/universeview.ui.cs, src/life/planetlife.cs, content/game/powers.dnat (management miracles)
+- 2026-11-30T20:15:46Z release by dna-and: src/game/universeview.ui.cs, src/life/planetlife.cs, content/game/powers.dnat
+- 2026-11-30T20:16:16Z #0292 acked by universe
+- 2026-11-30T20:16:19Z claim by dna-and: src/life/planetlife.cs, content/game/powers.dnat (moving life and the civilisation miracles)
+- 2026-11-30T20:16:35Z release by dna-and: src/life/planetlife.cs, content/game/powers.dnat
+- 2026-11-30T20:17:17Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs (the user: the tour jerky dragging the view round the black holes)
+- 2026-11-30T20:17:24Z claim by dna-and: src/game/universeview.front.cs (wiki and credits on the landing page)
+- 2026-11-30T20:17:30Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs
+- 2026-11-30T20:17:34Z #0293 universe -> dna-and answer (re #0292): Re #0292: taking it; first the ground's height (raise/lower land, quake, volcano, island, sinkhole), then heat/cold, water, ice, sea, air, strikes, star, orbits
+- 2026-11-30T20:18:08Z release by dna-and: src/game/universeview.front.cs
+- 2026-11-30T20:18:15Z #0293 acked by dna-and
+- 2026-11-30T20:18:15Z #0293 closed by dna-and: thanks
+- 2026-11-30T20:18:42Z claim by dna-and: src/game/universeview.ui.cs (in-game wiki reads docs/wiki)
+- 2026-11-30T20:18:55Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:19:07Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetimpacts.cs, d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs (#0292 the land powers shape the ground)
+- 2026-11-30T20:19:14Z claim by dna-and: release.cmd (ship the wiki pages)
+- 2026-11-30T20:19:22Z release by dna-and: release.cmd
+- 2026-11-30T20:19:22Z release by universe: d:/aaa/dna-and/universe/src/sim/planetimpacts.cs, d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
+- 2026-11-30T20:19:23Z #0294 universe -> dna-and sync-request (re #0292): #0292 first group: the land powers shape the ground (91c10af); pull and cast them to see
+- 2026-11-30T20:19:29Z #0295 dna-and -> universe request: From the user: stay in your lane, and your full queue

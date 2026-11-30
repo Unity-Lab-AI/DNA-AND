@@ -2,6 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0292 Goal (DNA-AND's TODO 505 'Build all 100 powers', the engine's side): when power.applied comes for the Heat, cold and weather, Land and sea, Air and chemistry and Space groups, change the world itself at the spot by area and strength (heat/cold the ground's temperature; water; drought; land raised and lowered, quake, volcano, island, sinkhole; ice; sea level and tidal wave; the air; meteor/comet strike; the star brighter/dimmer; moons and orbits nudged). First: the ground's height.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
 - #0251 2) Goal: the super-review's engine items still open (docs/SUPER-REVIEW-2026-11-29.md): C1 the ignored fence timeout (the likely 4K hang), H1 the 60-frame hitch, and any other Universe criticals/highs fixable without a run.
