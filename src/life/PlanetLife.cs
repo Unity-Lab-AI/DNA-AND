@@ -338,7 +338,7 @@ namespace DnaAnd.Sim
                 foreach (int id in keys)
                 {
                     if (!cell.ContainsKey(id)) continue;                                // (killed by a machine kind earlier this step)
-                    var sp = All[id]; double n = cell[id];
+                    var sp = All[id]; double n = cell[id]; double n0 = n;
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
@@ -379,7 +379,15 @@ namespace DnaAnd.Sim
                     if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);
                     n *= Math.Exp(Math.Max(-4, Math.Min(4, r * kyr)));
                     if (All.Count == 1 && n < 0.5) n = 0.5;                            // the only life on the world: one long step of hard times can't wipe it out at once (a god's kill or a disaster still can)
-                    if (n < 0.05) { cell.Remove(id); continue; }
+                    if (n < 0.05)
+                    {
+                        // a keystone lost (TODO "Keystone species: some species hold a whole system together; lose them and it collapses"): when the
+                        // region's biggest producer dies out there, the life that leaned on it crashes too
+                        bool keystone = sp.G.Photo > 0.5f && sp.G.Synth == 0; if (keystone) foreach (int kid in keys) if (kid != id && cell.ContainsKey(kid) && All[kid].G.Photo > 0.5f && cell[kid] > n0) { keystone = false; break; }
+                        cell.Remove(id);
+                        if (keystone && n0 > 2) foreach (int kid in new List<int>(cell.Keys)) { if (All[kid].G.Photo > 0.5f || All[kid].G.Synth == 1) continue; double was = cell[kid], take = was * 0.3; cell[kid] = was - take; Died(kid, take); }
+                        continue;
+                    }
                     cell[id] = n;
                     // spreading: a share drifts into a neighbouring region, faster in water
                     if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed)))

@@ -1084,3 +1084,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Sexual selection: mates choose, so displays, songs, horns and colours evolve — done 2026-11-30: lines with nerves and more grow bolder colours and longer display tails, a little more with each new kind (PlanetLife speciation)
 
 - [x] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again — done 2026-11-30: on ground with few producers yet (bare, or cleared by fire or flood) the light-eaters come first and grow fast, grazers and hunters waiting for green (PlanetLife growth)
+
+- [x] Keystone species: some species hold a whole system together; lose them and it collapses — done 2026-11-30: when a region's biggest producer dies out there, the grazers, hunters and the rest that leaned on it lose a third of their crowds at once (PlanetLife)
