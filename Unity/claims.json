@@ -1,8 +1,8 @@
 [
   {
-    "path": "src/life/lifesims.cs",
+    "path": "src/game/universeview.front.cs",
     "by": "dna-and",
-    "why": "colonies cost resources",
-    "at": "2026-11-30T20:39:14Z"
+    "why": "galaxy size on the landing page",
+    "at": "2026-11-30T20:40:14Z"
   }
 ]

@@ -216,7 +216,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules:
   - [ ] galaxy-hubble-stage: galaxies run on a scale from smooth ellipticals, to lenticulars, to tight spirals, to loose spirals, to irregulars; any of them can be barred, ringed or peculiar
   - [x] galaxy-seed: every galaxy is generated live from the world seed (LAW 14); nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:2 nothing pre-built, from the seed
-  - [ ] galaxy-size: the player picks Small, Medium, Large or Massive; size sets how many star systems the galaxy holds, every one fully simulated all the time
+  - [~] galaxy-size: the player picks Small, Medium, Large or Massive; size sets how many star systems the galaxy holds, every one fully simulated all the time — built 2026-11-30 (Unity Universe, 1b8e536: Small, Medium, Large or Massive, Window.GalaxySize; and on the game's landing page, 'Your galaxy', a click to change it); awaits a sight test
   - [x] galaxy-type-pick: the type decides which parts are used; spirals get arms, ellipticals don't, irregulars get patches — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:22,190 parts by type traits (arms from the template)
   - [ ] galaxy-gas: gas-rich galaxies keep forming new stars; gas-poor galaxies hold mostly old stars
   - [ ] galaxy-arms: young blue stars, nebulas and star-forming regions sit in the arms; old red stars sit in the bulge and halo

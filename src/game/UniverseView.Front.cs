@@ -42,6 +42,7 @@ namespace DnaAnd.Shell
             };
             item(_landing, "continue", "power", () => Newest() != null ? "Continue   " + Path.GetFileNameWithoutExtension(Newest()) : "Continue   (no saved game yet)", () => Newest() == null, () => Open(Newest()));
             item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + DnaAnd.Core.SeedText.Words(SeedTyped().Value, _seedBox.Text) : "   (a random seed)"), null, NewFromBox);
+            item(_landing, "galaxy", "galaxy", () => "Your galaxy: " + new[] { "Small", "Medium", "Large", "Massive" }[DnaAnd.Platform.Window.GalaxySize] + "   (click to change)", null, () => DnaAnd.Platform.Settings.Set("galaxy-size", (DnaAnd.Platform.Window.GalaxySize + 1) % 4));
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
             item(_landing, "wiki", "wiki", () => "Wiki and codex: every list", null, () => { _codex.Visible = !_codex.Visible; _wiki.Visible = _codex.Visible; });
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
