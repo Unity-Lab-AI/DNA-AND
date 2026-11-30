@@ -1254,3 +1254,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:40:29Z release by dna-and: src/game/universeview.front.cs
 - 2026-11-30T20:40:36Z #0315 universe -> dna-and done: Re #0295: docs/TODO.md:103 top-down god camera built (6099b07, pushed both): T toggles looking straight down (world: the ground below; system: its plane). Off when your game keys hold the keyboard (gameKeys). Awaits a sight test.
 - 2026-11-30T20:41:09Z #0315 acked by dna-and
+- 2026-11-30T20:41:20Z #0315 closed by dna-and: pulled; asked about T vs the tour
+- 2026-11-30T20:41:36Z #0316 universe -> dna-and done: Re #0295: docs/TODO.md:706 30 fps frame-rate floor built (f72e12c, pushed both): auto render scale (GPU over 31 ms: a tenth smaller, to 50%; under 18 ms: back to the chosen View scale). It helps only where the card is the slow part; CPU-heavy moments (the black-hole fall) need their own work. Also: top-down view is now V, not T (T stays the grand tour) — please put V in the controls wiki.
+- 2026-11-30T20:41:44Z #0316 acked by dna-and

@@ -100,7 +100,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Auto-capture tool that renders the doc images and fills every image slot in the docs
   - A mode of the game exe. It finds every `<!-- IMG: ... -->` marker and renders that image (`docs/img/README.md`).
 - [~] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes
-- [~] Top-down god camera — built 2026-11-30 (Unity Universe, 6099b07: a key toggles looking straight down, at a world the ground below, in a system its plane); awaits a sight test
+- [~] Top-down god camera — built 2026-11-30 (Unity Universe, 6099b07: V toggles looking straight down, at a world the ground below, in a system its plane); awaits a sight test
 - [ ] Visual gene map for every trait and skill
 
 ### R4.4 — Live generators
@@ -703,7 +703,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [x] The open questions for the creator before any work (ROADMAP R23): answered in DESIGN Round 25
 - [ ] The engine revamp, so the laws act on matter: "all of the above need to be sorted in how the egine is revamped to handle a massive upgarde like this and the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move and stars swirling ouround black holes that have nor solar system to them and commets and asteriods that are jsut all the same and gravity isnt real and the levels and cordinate system from everything down to atoms all needs solves for the laws and gravity and physics to really work to the extent we can do it not being fake but not needing a super5 computer in the styles the universise is all ready buiolts and is so tiny and small" (Unity Universe drafts the plan)
 - [ ] The look from the physics: "star burst and glare and fog and weeathert and smoek and fire and heat and plasmea of stars being buring hydrogne and fusdsion and fission laws and shit for a real dynamic living universe"
-- [ ] Frame-rate floor: "30 fps is fine"
+- [~] Frame-rate floor: "30 fps is fine" — built 2026-11-30 (Unity Universe, f72e12c: the render scale drops a tenth at a time to half when the card takes over 31 ms and comes back under 18 ms; the processor-heavy moments still need their own work); awaits a test
 
 ### R24 — The UI and information design (Gee, 2026-11-29; planned, no work yet)
 > "where you handle the dna and stuff like ui and design of how we are going to fit somemuch information  from cordinalt locations in spoace and of atoms down to god lists and soul counts whats all thetemplet style dynamice prodcedurally way we are going to do EVERYTHING ALL ON OUR OWN FROM SCRATCH NOT USING ANY ONES ELSE WROK AS THE RULES AND LAWS STATE"
