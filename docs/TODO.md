@@ -354,8 +354,8 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] virus-not-alive: viruses have no cells and no metabolism; they only copy themselves inside a host
   - [ ] virus-chemistry-ai: viruses run on the chemistry layer of the mini AI only: latch on, inject, copy, burst
   - [ ] virus-mutation: RNA viruses mutate fastest; viruses jump between species when they mutate to fit a new host's cells
-  - [ ] virus-gene-carry: viruses can carry genes from one species into another (Viral Gene Carry power, and natural events)
-  - [ ] virus-host-range: a virus can only infect hosts whose cells its spikes can latch onto
+  - [~] virus-gene-carry: viruses can carry genes from one species into another (Viral Gene Carry power, and natural events) — in part 2026-11-30: natural events built (a virus in the region carries a gene into a new species, Dna.Transfer); the Viral Gene Carry power still to act
+  - [~] virus-host-range: a virus can only infect hosts whose cells its spikes can latch onto — in part (found 2026-11-30): the micro world's viruses infect only microbes whose Surface they match (MicrobeWorld); the planet's life does not model infection yet
   - [ ] virus-plagues: dense populations let viruses spread fast; immunity, isolation and medicine slow them
 
 - [ ] Viruses
@@ -373,9 +373,9 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Galactic mind AI
   - [ ] Bigger steers smaller, and members can rebel, cheat or split off: "Bigger steers smaller (Suggested)"
   - [ ] Each layer appears only when evolution builds the brain or bond it needs
-- [ ] Grouping crowds by area ("1 worm can be 4396 worms")
+- [~] Grouping crowds by area ("1 worm can be 4396 worms") — in part (found 2026-11-30): the planet's life keeps one crowd per species per region (PlanetLife._cells, each a count of crowds); individuals on zoom are drawn from them (LifeDraw)
   - One group per cell and species. A group splits when its genes drift, and individuals appear when you zoom in.
-- [ ] Food chains, disease, extinction, new species
+- [~] Food chains, disease, extinction, new species — in part (found 2026-11-30): food chains (the region's food web, Eaten), extinction (crowds below 0.05 gone, disasters, nudges), new species (speciation from DNA); disease only as the plague nudge
 - [ ] All things flock together, a 100-step grouping ladder for every kind of life: "and all things flock togther meaning intigenct>tirbes>villages>towns>cities wolf>pack>horde>intelligence>humanoioidwolf but more steps with all things do you get what i mean by all things"
   - Steps listed in `docs/wiki/groups-and-flocking.md`. Each kind takes its own path, and groups merge and split.
   - Any line of life can climb to intelligence, not just apes.
