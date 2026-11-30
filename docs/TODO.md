@@ -509,7 +509,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Unlocking powers with points from the amount of life in your galaxies
   - Each power unlocks at exactly one stage. The 5 starters are at stage 1. The table is in `docs/wiki/god-powers.md` and `docs/wiki/stages-of-life.md`.
   - 100 unlock points = the 100 stages of life: "Stages + ranked tiers (Suggested)".
-- [~] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you" — in part (found built): souls come from life's deaths and the god's Reap by hand, and every miracle is paid in souls; thinking life harvesting for you still to come
+- [x] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you" — in part (found built): souls come from life's deaths and the god's Reap by hand, and every miracle is paid in souls; and 2026-11-30 thinking life harvests for you: where a thinking kind lives its hunting, farming and herding take a share of the other life there (up to a twentieth each thousand years), and those deaths pay souls
   - The currency is **Souls**. Cost = tier × area × strength. 100 tiers, T1–T100. T81–T100 have cooldowns.
   - Replaced (LAW 17, DESIGN 774): no cooldowns: "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers"
   - Harvesting is slow and shows as a glow that scares intelligent life. Mass deaths give lots of souls.

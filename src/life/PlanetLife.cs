@@ -255,6 +255,15 @@ namespace DnaAnd.Sim
                 }
                 var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + hm + 1),
                     Grazed = 0.5 * gm / (pm + gm + 1), Hunted = 0.6 * hm / (am + hm + 1) };
+                // thinking life harvests for its god (the creator: "later on u get the intelligent sure intelligences using their powers to harvest
+                // life for you"): where a thinking kind lives, its hunting, farming and herding take a share of the other life there, and those
+                // deaths pay souls as any natural death does; the more of them, the more they take (up to a twentieth a thousand years)
+                double thinkers = 0; foreach (int tid in keys) { var tg = All[tid]; if (tg.Spoke >= 0 && tg.G.Synth == 0) thinkers += cell[tid]; }
+                if (thinkers > 0)
+                {
+                    double share = Math.Min(0.5, 0.05 * (years / 1000.0) * Math.Min(1, thinkers / 10));
+                    foreach (int oid in keys) { var og = All[oid]; if (og.Spoke >= 0 || og.G.Synth == 1 || !cell.ContainsKey(oid)) continue; double was = cell[oid], take = was * share; if (take <= 0) continue; cell[oid] = was - take; Died(oid, take); }
+                }
                 double viruses = 0; foreach (int vid in keys) { var vg = All[vid].G; if (vg.Stage == 0 && vg.Synth == 0) viruses += cell[vid]; }   // (the replicators here: the viruses of the region's life)
                 foreach (int id in keys)
                 {
