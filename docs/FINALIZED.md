@@ -958,3 +958,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] **Life from more than one start:** "ur lighning bolt can start life again too u can start life in more than one place on one planet". The lightning-bolt power can start life again at other spots on one planet, each strike costing Souls ("not as many times as you like powers take life souls"). Each start is its own lineage in the planet's life simulation and on the tree of life. — so (checked 2026-11-30): lightning or spark of life can start life again anywhere on a world, the first spark free and each one after paid in souls (UniverseView.Game.Spark)
 
 - [x] **The strip said "0 years" while life evolved** (found 2026-11-30): the universe's clock stands still while each world keeps its own time; on a world with life the strip now says how long its life has lived ("N years of life")
+
+- [x] Score = life in your galaxy + life harvested: "life in your galaxy and life \"havested\"" — done (found built: src/game/Score.cs, life alive by census plus souls harvested); shown 2026-11-30 in the strip: Score, its two parts and the kinds alive

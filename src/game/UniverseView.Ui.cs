@@ -344,11 +344,12 @@ namespace DnaAnd.Shell
             var BL = DnaAnd.Platform.Anchor.BottomLeft; var B = DnaAnd.Platform.Anchor.Bottom;
 
             // ── the strip (top middle): only what a god needs at a glance ──
-            _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 92, Draggable = true });
+            _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 116, Draggable = true });
             _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
             _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords(), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
             _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
+            _hudPanel.Add(new GodLine { Id = "hud.score", Source = () => "Score " + Big((long)Game.Score.Total) + "   (life in your galaxies " + Big((long)Game.Score.LifeAlive) + " + harvested " + Big((long)Game.Score.Harvested) + ")   " + Big(Game.Score.Species) + " kinds alive", OffsetX = 96, OffsetY = 86, Width = 852, SizePx = 16, Dim = true });   // (the leaderboard's score: "life in your galaxy and life \"havested\"")
 
             // ── the menu: one button, everything else inside it ──
             var menuButton = _menuButton = Ui.Add(new GodPanel { Id = "menubutton", Anchor = TL, OffsetX = 16, OffsetY = 12, Width = 170, Height = 52 });

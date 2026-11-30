@@ -538,7 +538,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] 18+ rating shown on the store/release page, installer and main menu: "this is a 18 plus game"
 - [ ] Open-ended play: "open ended till u resarts to get a new world and galaxy"
 - [ ] Non-intrusive HUD, world fills the screen: "and we havent talked about the hud much but it should be intrusive so the game window is as big as possible and everthing is click to open and click hold drag to move and everything is properly wow type of game paly action bar buiold your own with setting and wiki and you main curancy and coutnes and time at the header and all of that and things like the element tree and abilityis to add things liek them and water and head with painter tools and brush sizes unlockable as time goes on making things like harvest and powers effeect bigger areas as time goes on and life stpreads"
-  - [ ] Header bar: settings, wiki, souls, life, harvested, score, time controls, date
+  - [~] Header bar: settings, wiki, souls, life, harvested, score, time controls, date — in part 2026-11-30: the strip (top middle) holds souls, stage, the years, where, life here, and score with life and harvested; settings and wiki are in the menu; time controls still to come
   - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps (no cooldowns now: LAW 17)
   - [ ] Click-to-open panels, click-hold-drag to move
   - [ ] Element tree panel (periodic table)
@@ -571,7 +571,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Leaderboard service as a swappable side car: "lets keep it as a side car so if needed we can pop something else in there."
   - Its own small program on the same computer.
 - [ ] Sending scores to jsonbin
-- [ ] Score = life in your galaxy + life harvested: "life in your galaxy and life \"havested\""
+- [x] Score = life in your galaxy + life harvested: "life in your galaxy and life \"havested\"" — done (found built: src/game/Score.cs, life alive by census plus souls harvested); shown 2026-11-30 in the strip: Score, its two parts and the kinds alive
 - [ ] Top players uploading a genome to the Genebank
   - The weekly top three ("Genome of the Week").
 - [ ] Bringing a Genebank genome into a world by meteorite
