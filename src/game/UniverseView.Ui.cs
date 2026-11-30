@@ -482,11 +482,30 @@ namespace DnaAnd.Shell
             World.Events.Hear("player.sided", e => { _rebuildJournal = true; });
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; _rebuildBars = true; } });
             Ui.Add(new GodTicker { Tick = () => { if (_rebuildBars) { _rebuildBars = false; RebuildBar(); _rebuildJournal = true; } if (_rebuildJournal) { _rebuildJournal = false; BuildJournal(_journalFrom); } } });
+            AddSideChoice();
             _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
             AddFront();
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats;
+        // the side choice (the creator: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose
+        // which side u want to stick with"): once life and the machines have both been in a galaxy and the machines come to hold most of it,
+        // the god is asked, once, which side to stay with; heard on the world's thread, shown on the screen's
+        private GodPanel _sideAsk; private volatile bool _askSide; private bool _bothSeen, _sideAsked;
+        private void AddSideChoice()
+        {
+            _sideAsk = Ui.Add(new GodPanel { Id = "side", Title = "THE MACHINES HOLD YOUR GALAXY", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 560, Height = 170, Visible = false });
+            _sideAsk.Add(new GodLine { Source = () => "Life and the machines were both here; now the machines hold most of it. Which side do you stay with?", OffsetX = 10, OffsetY = 36, Width = 540, SizePx = 15, Dim = true });
+            _sideAsk.Add(new GodLine { Icon = () => "life-nudges", Source = () => "Stay with life (souls from its deaths)", OffsetX = 10, OffsetY = 70, Width = 540, SizePx = 18 }).Clicked = w => ChooseSide(0);
+            _sideAsk.Add(new GodLine { Icon = () => "power", Source = () => "Side with the machines (power from their stars)", OffsetX = 10, OffsetY = 104, Width = 540, SizePx = 18 }).Clicked = w => ChooseSide(1);
+            World.Events.Hear("imbalance", e => { double share = e.Args.Length > 1 ? e.Args[1].D : 0; if (share > 0 && share < 1) _bothSeen = true; if (_bothSeen && share >= 0.75 && !_sideAsked && Game.Side == 0) { _sideAsked = true; _askSide = true; } });
+            Ui.Add(new GodTicker { Tick = () => { if (_askSide) { _askSide = false; _sideAsk.Visible = true; } } });
+        }
+        private void ChooseSide(int side)
+        {
+            World.Commands.Add(new DnaAnd.Core.Command { Tick = World.Tick, Player = 1, Seq = ++_seq, Kind = "player.side", Args = new[] { DnaAnd.Core.WorldValue.Of(1L), DnaAnd.Core.WorldValue.Of((long)side) } });
+            _sideAsk.Visible = false; LastCast = side == 1 ? "you side with the machines" : "you stay with life";
+        }
         /// <summary>The first toolbar's keys, slot by slot: 1 to 0, then - and = (rebindable: the "keys" line of layout.txt, virtual-key codes).</summary>
         private readonly int[] _barKeys = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xBD, 0xBB };
         /// <summary>A key on the first toolbar's slots picks (or, pressed again, puts down) that slot's miracle; true when one was taken.</summary>
