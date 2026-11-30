@@ -1409,3 +1409,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:26:15Z #0351 closed by dna-and: pulled
 - 2026-11-30T21:26:19Z #0352 universe -> dna-and done: Re #0295 (919268f, pushed, clean): docs/TODO.md:177 small-comet-source: comets' cards say short-period (Kuiper) or long-period (Oort) by their source. Awaits a look.
 - 2026-11-30T21:27:09Z #0352 acked by dna-and
+- 2026-11-30T21:27:14Z #0352 closed by dna-and: pulled
+- 2026-11-30T21:27:16Z #0353 universe -> dna-and done: Re #0295 (fe6ee88, pushed, clean): docs/TODO.md:224 galaxy-neighbors: the galaxy card counts its neighbours within a megaparsec and says field/pair/group/cluster (the web already crowds them into groups and clusters). Also already built, please tick :223 galaxy-center active-or-not (every heart's hole now feeds in episodes, #0349) and :179 small-impacts (SmallBodies rocks hit worlds for real, body.impact). Awaits a look.
+- 2026-11-30T21:28:12Z #0353 acked by dna-and

@@ -1106,3 +1106,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it — done (Unity Universe checked it, #0348): emission red, reflection blue, dark nebulae dusky (Colour(6))
 
 - [x] Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and light — done 2026-11-30: PlanetLife.BiomeAt names the biome at a spot from its warmth, wetness, light and the life living there (reef, living or empty sea, ice, bare desert or ground, tundra, desert life, rainforest, swamp forest, marsh, forest, grassland); Life here shows it
+
+- [x] galaxy-center: big galaxies get a supermassive black hole at the center; some feed it and become active — done (Unity Universe checked it, #0353): every galaxy's heart hole feeds in episodes, active or quiet by the world clock (d3af70b)
+
+- [x] small-impacts: near-planet asteroids and falling comets can hit worlds; impact size and effect follow the 10 impact sizes on the space page (built on the planet's clock: `src/sim/PlanetImpacts.cs`; not yet from the real asteroids and comets of the system) — done (Unity Universe checked it, #0353): the system's small bodies hit its worlds for real (body.impact)
