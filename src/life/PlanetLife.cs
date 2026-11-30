@@ -48,6 +48,26 @@ namespace DnaAnd.Sim
         public int[] Neighbours(int i) { return Near[i]; }
         public void RegionCentre(int i, out double x, out double y, out double z) { Centre(i, out x, out y, out z); }
         /// <summary>Plant-like life in a region (crowds).</summary>
+        /// <summary>How much of the ground at a spot its life covers (0 to 1) and in what colour: the colour of what lives there, mixed by
+        /// how many there are, never green by default (the creator: "if plant like life what ever color ofr needs it needs it s posible for
+        /// life to encompass a planet and change its color like plant life does on earth but that goes for all types of similar life").
+        /// What lives fixed on the ground and spreads over it covers it (plant-like, mats, fungus-like, crusts: whatever feeds where it
+        /// stands); a few crowds tint it, a hundred cover it whole. Machine kinds cover in their own colour too.</summary>
+        public double CoverAt(double x, double y, double z, out float r, out float g, out float b)
+        {
+            r = g = b = 0; if (Sparks == 0) return 0;
+            double w = 0, sr = 0, sg = 0, sb = 0;
+            lock (Gate)
+                foreach (var kv in _cells[RegionAt(x, y, z)])
+                {
+                    var sp = All[kv.Key]; double k = kv.Value * Math.Max(0.1, 1 - sp.G.Speed) * (0.3 + sp.G.Photo + sp.G.Branch * 0.5);   // (what stays put and spreads covers most)
+                    sr += sp.G.R * k; sg += sp.G.G * k; sb += sp.G.B * k; w += k;
+                }
+            if (w <= 0) return 0;
+            r = (float)(sr / w); g = (float)(sg / w); b = (float)(sb / w);
+            return Math.Min(1, Math.Log10(1 + w) / 2);                                   // (1 crowd tints a little, about a hundred cover the ground)
+        }
+
         public double RegionProducers(int i) { double p = 0; var c = _cells[i]; foreach (int id in Sorted(c)) if (All[id].G.Photo > 0.5f) p += c[id]; return p; }
         /// <summary>The surface (soil, river mud), set by the planet each step.</summary>
         public PlanetSurface Surface;
