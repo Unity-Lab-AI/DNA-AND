@@ -114,6 +114,12 @@ namespace DnaAnd.Sim
         // No stage clock (LAW 17, DESIGN 775: "By advancement only"): a line climbs to the next stage only by advancing, when it has
         // made this many new species since it reached its own stage, never because time passed. Starting values, to be balanced.
         //                                     replicators  cells  many-celled  nerves  brains  big-brained  communication
+        /// <summary>Cells take a nucleus halfway up their climb (the creator: "when u start u just have viruses that evolve cells and nucleuses
+        /// and all the way up the chain of life"): a single-celled line is plain cells for its first half, cells with a nucleus after,
+        /// and only those climb to many-celled life (its climb needs all its steps).</summary>
+        public const int NucleusAt = 20;
+        public static bool HasNucleus(Species s) { return s.G.Stage >= 2 || (s.G.Stage == 1 && s.Steps >= NucleusAt); }
+        public static string StageOf(Species s) { return s.G.Stage == 1 && s.Steps >= NucleusAt ? "cells with a nucleus" : StageNames[Math.Max(0, Math.Min(StageNames.Length - 1, s.G.Stage))]; }
         public static readonly int[] StageSteps = { 12,          40,    16,          16,     30,     10,          0 };
         /// <summary>After communication, an intelligent species goes step by step: it lives wild on the land, then forms tribes,
         /// then villages, towns and cities, then goes into space. Each step comes with its line's own advancing (new species made

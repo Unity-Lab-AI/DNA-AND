@@ -138,11 +138,11 @@ namespace DnaAnd.Shell
             var life = Life.Get(_wBody.Id); if (life == null) return "Life here: not on a world";
             if (life.Sparks == 0) return "Life here: none yet (strike with lightning: the first spark is free)";
             double x, y, z; CamFromPlanet(out x, out y, out z); double r = Math.Sqrt(x * x + y * y + z * z); if (r <= 0) return "Life here: -";
-            var here = life.At(x / r, y / r, z / r); int kinds = 0, machines = 0, top = -1, chem = 0; double most = 0;
-            foreach (var kv in here) { if (kv.Key.G.Synth == 1) { machines++; continue; } kinds++; if (kv.Key.G.Stage > top) top = kv.Key.G.Stage; if (kv.Value > most) { most = kv.Value; chem = kv.Key.G.Chem; } }
+            var here = life.At(x / r, y / r, z / r); int kinds = 0, machines = 0, top = -1, chem = 0; double most = 0; Species topSp = null;
+            foreach (var kv in here) { if (kv.Key.G.Synth == 1) { machines++; continue; } kinds++; if (kv.Key.G.Stage > top || (kv.Key.G.Stage == top && topSp != null && kv.Key.Steps > topSp.Steps)) { top = kv.Key.G.Stage; topSp = kv.Key; } if (kv.Value > most) { most = kv.Value; chem = kv.Key.G.Chem; } }
             if (kinds == 0 && machines == 0) return "Life here: none (" + life.Alive + " kinds elsewhere on this world)";
             string t = "Life here: " + kinds + (kinds == 1 ? " kind" : " kinds");
-            if (kinds > 0) t += ", up to " + PlanetLife.StageNames[top] + ", mostly " + PlanetLife.ChemNames[chem];
+            if (kinds > 0) t += ", up to " + PlanetLife.StageOf(topSp) + ", mostly " + PlanetLife.ChemNames[chem];
             if (machines > 0) t += "; " + machines + " machine " + (machines == 1 ? "kind" : "kinds");
             return t;
         }
