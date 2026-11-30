@@ -1,0 +1,402 @@
+# DNA-AND content · 100 space resources (TODO: "100 space resources")
+# What a spacefaring kind takes from space: ices, metals, gases, energy, places, life, stone, gems, and the far exotic. Spec: docs/CONTENT-FORMAT.md
+
+@resource water-ice
+name: Water ice
+number: 1
+
+@resource hydrogen
+name: Hydrogen
+number: 2
+
+@resource helium-3
+name: Helium-3
+number: 3
+
+@resource deuterium
+name: Deuterium
+number: 4
+
+@resource methane-ice
+name: Methane ice
+number: 5
+
+@resource ammonia-ice
+name: Ammonia ice
+number: 6
+
+@resource carbon-dioxide-ice
+name: Carbon dioxide ice
+number: 7
+
+@resource nitrogen-ice
+name: Nitrogen ice
+number: 8
+
+@resource oxygen-from-regolith
+name: Oxygen from regolith
+number: 9
+
+@resource iron
+name: Iron
+number: 10
+
+@resource nickel
+name: Nickel
+number: 11
+
+@resource cobalt
+name: Cobalt
+number: 12
+
+@resource platinum
+name: Platinum
+number: 13
+
+@resource iridium
+name: Iridium
+number: 14
+
+@resource osmium
+name: Osmium
+number: 15
+
+@resource palladium
+name: Palladium
+number: 16
+
+@resource rhodium
+name: Rhodium
+number: 17
+
+@resource gold
+name: Gold
+number: 18
+
+@resource silver
+name: Silver
+number: 19
+
+@resource copper
+name: Copper
+number: 20
+
+@resource titanium
+name: Titanium
+number: 21
+
+@resource aluminium
+name: Aluminium
+number: 22
+
+@resource magnesium
+name: Magnesium
+number: 23
+
+@resource silicon
+name: Silicon
+number: 24
+
+@resource uranium
+name: Uranium
+number: 25
+
+@resource thorium
+name: Thorium
+number: 26
+
+@resource lithium
+name: Lithium
+number: 27
+
+@resource rare-earths
+name: Rare earths
+number: 28
+
+@resource tungsten
+name: Tungsten
+number: 29
+
+@resource chromium
+name: Chromium
+number: 30
+
+@resource carbonaceous-dust
+name: Carbonaceous dust
+number: 31
+
+@resource organics
+name: Organics
+number: 32
+
+@resource phosphates
+name: Phosphates
+number: 33
+
+@resource nitrates
+name: Nitrates
+number: 34
+
+@resource sulfur
+name: Sulfur
+number: 35
+
+@resource salt
+name: Salt
+number: 36
+
+@resource clay
+name: Clay
+number: 37
+
+@resource regolith-for-building
+name: Regolith for building
+number: 38
+
+@resource lunar-glass
+name: Lunar glass
+number: 39
+
+@resource meteoric-iron
+name: Meteoric iron
+number: 40
+
+@resource comet-water
+name: Comet water
+number: 41
+
+@resource ring-ice
+name: Ring ice
+number: 42
+
+@resource volcanic-sulfur
+name: Volcanic sulfur
+number: 43
+
+@resource tholins
+name: Tholins
+number: 44
+
+@resource diamond-from-carbon-worlds
+name: Diamond from carbon worlds
+number: 45
+
+@resource neutronium-dust
+name: Neutronium dust
+number: 46
+
+@resource antimatter
+name: Antimatter
+number: 47
+
+@resource exotic-matter
+name: Exotic matter
+number: 48
+
+@resource dark-matter-clumps
+name: Dark-matter clumps
+number: 49
+
+@resource zero-point-energy
+name: Zero-point energy
+number: 50
+
+@resource solar-wind
+name: Solar wind
+number: 51
+
+@resource sunlight
+name: Sunlight
+number: 52
+
+@resource stellar-mass-star-lifting
+name: Stellar mass (star lifting)
+number: 53
+
+@resource gas-giant-hydrogen
+name: Gas-giant hydrogen
+number: 54
+
+@resource ergosphere-spin-energy
+name: Ergosphere spin energy
+number: 55
+
+@resource hawking-radiation
+name: Hawking radiation
+number: 56
+
+@resource cosmic-rays
+name: Cosmic rays
+number: 57
+
+@resource magnetic-field-energy
+name: Magnetic field energy
+number: 58
+
+@resource tidal-heat
+name: Tidal heat
+number: 59
+
+@resource geothermal-heat
+name: Geothermal heat
+number: 60
+
+@resource orbital-slots
+name: Orbital slots
+number: 61
+
+@resource lagrange-points
+name: Lagrange points
+number: 62
+
+@resource stable-moons
+name: Stable moons
+number: 63
+
+@resource habitable-land
+name: Habitable land
+number: 64
+
+@resource ocean-worlds
+name: Ocean worlds
+number: 65
+
+@resource living-soil
+name: Living soil
+number: 66
+
+@resource seeds-of-life
+name: Seeds of life
+number: 67
+
+@resource genebank-stock
+name: Genebank stock
+number: 68
+
+@resource biomass
+name: Biomass
+number: 69
+
+@resource timber
+name: Timber
+number: 70
+
+@resource stone
+name: Stone
+number: 71
+
+@resource sand
+name: Sand
+number: 72
+
+@resource basalt
+name: Basalt
+number: 73
+
+@resource granite
+name: Granite
+number: 74
+
+@resource obsidian
+name: Obsidian
+number: 75
+
+@resource marble
+name: Marble
+number: 76
+
+@resource glass-sand
+name: Glass sand
+number: 77
+
+@resource quartz
+name: Quartz
+number: 78
+
+@resource beryl
+name: Beryl
+number: 79
+
+@resource corundum
+name: Corundum
+number: 80
+
+@resource emerald
+name: Emerald
+number: 81
+
+@resource ruby
+name: Ruby
+number: 82
+
+@resource sapphire
+name: Sapphire
+number: 83
+
+@resource opal
+name: Opal
+number: 84
+
+@resource turquoise
+name: Turquoise
+number: 85
+
+@resource malachite
+name: Malachite
+number: 86
+
+@resource azurite
+name: Azurite
+number: 87
+
+@resource jade
+name: Jade
+number: 88
+
+@resource amber
+name: Amber
+number: 89
+
+@resource pearl
+name: Pearl
+number: 90
+
+@resource nebula-gas
+name: Nebula gas
+number: 91
+
+@resource dust-lanes
+name: Dust lanes
+number: 92
+
+@resource star-forming-clouds
+name: Star-forming clouds
+number: 93
+
+@resource white-dwarf-carbon
+name: White-dwarf carbon
+number: 94
+
+@resource neutron-star-matter
+name: Neutron-star matter
+number: 95
+
+@resource black-hole-jets
+name: Black-hole jets
+number: 96
+
+@resource quasar-light
+name: Quasar light
+number: 97
+
+@resource cosmic-web-filaments
+name: Cosmic-web filaments
+number: 98
+
+@resource void-cold
+name: Void cold
+number: 99
+
+@resource ancient-light
+name: Ancient light
+number: 100

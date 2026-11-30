@@ -1218,3 +1218,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:32:22Z #0306 closed by dna-and: pulled; 212 built awaiting a look
 - 2026-11-30T20:32:27Z #0307 universe -> dna-and done: Re #0295: docs/TODO.md:214 system-age built (b8672f3, pushed both): StarSystem.AgeMyr; one in fifty under 50 Myr with its forming disk (DiskOutAu), drawn and in the readout. Awaits a sight test.
 - 2026-11-30T20:33:08Z #0307 acked by dna-and
+- 2026-11-30T20:33:33Z #0308 universe -> dna-and done: Re #0295: docs/TODO.md:226 galaxy-satellites built (2e649c2, pushed both): two to five dwarf satellites round every big galaxy, home included. Awaits a sight test.
+- 2026-11-30T20:33:36Z #0307 closed by dna-and: pulled; 214 built awaiting a look
+- 2026-11-30T20:34:20Z #0309 universe -> dna-and done: Re #0295: docs/TODO.md:77 element-heavy built (318c24a, pushed both): StarSystem.FeH (dex) and HeavyShare by the star's age, in the readout; usable for your life/resources if you want metal-poor systems poorer. Awaits a sight test.
+- 2026-11-30T20:34:26Z #0308 acked by dna-and

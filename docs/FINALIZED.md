@@ -1049,3 +1049,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Open-ended play: "open ended till u resarts to get a new world and galaxy" — so (checked 2026-11-30): the game never ends on its own; a new world and galaxy only by A new universe on the landing page (or the Esc menu's landing page)
 
 - [x] The 100 rule at the top level only: "remember the 100 rule but that doesnt go into subcatigories so 100 buildings, doesnt meant 100 windows, that goes for all things" — so (checked 2026-11-30): the lists are 100 at the top level (content/game, content/life: each list's own entries), and no list is filled to 100 inside its entries' parts
+
+- [x] 100 space resources — done 2026-11-30 as content: content/game/space-resources.dnat, 100 (ices, metals, gases, energy, places, life, stone, gems, the far exotic)
+
+- [x] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it" — done 2026-11-30 as content: content/game/colonies.dnat, 100 kinds (mining outposts, prison colonies and all the rest)

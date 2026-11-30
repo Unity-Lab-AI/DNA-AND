@@ -1,0 +1,402 @@
+# DNA-AND content · 100 kinds of colony (the creator: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it")
+# Spec: docs/CONTENT-FORMAT.md
+
+@colony mining-outpost
+name: Mining outpost
+number: 1
+
+@colony prison-colony
+name: Prison colony
+number: 2
+
+@colony research-station
+name: Research station
+number: 3
+
+@colony farm-colony
+name: Farm colony
+number: 4
+
+@colony military-base
+name: Military base
+number: 5
+
+@colony trade-post
+name: Trade post
+number: 6
+
+@colony fuel-depot
+name: Fuel depot
+number: 7
+
+@colony shipyard
+name: Shipyard
+number: 8
+
+@colony refinery
+name: Refinery
+number: 9
+
+@colony water-mine
+name: Water mine
+number: 10
+
+@colony ice-moon-colony
+name: Ice-moon colony
+number: 11
+
+@colony cloud-city
+name: Cloud city
+number: 12
+
+@colony orbital-habitat
+name: Orbital habitat
+number: 13
+
+@colony lagrange-habitat
+name: Lagrange habitat
+number: 14
+
+@colony asteroid-hollow
+name: Asteroid hollow
+number: 15
+
+@colony comet-camp
+name: Comet camp
+number: 16
+
+@colony lava-tube-base
+name: Lava-tube base
+number: 17
+
+@colony polar-base
+name: Polar base
+number: 18
+
+@colony undersea-dome
+name: Undersea dome
+number: 19
+
+@colony floating-raft-city
+name: Floating raft city
+number: 20
+
+@colony desert-dome-city
+name: Desert dome city
+number: 21
+
+@colony jungle-canopy-town
+name: Jungle canopy town
+number: 22
+
+@colony mountain-fortress
+name: Mountain fortress
+number: 23
+
+@colony cave-colony
+name: Cave colony
+number: 24
+
+@colony terraformed-world
+name: Terraformed world
+number: 25
+
+@colony seed-colony
+name: Seed colony
+number: 26
+
+@colony genebank-vault
+name: Genebank vault
+number: 27
+
+@colony sanctuary-world
+name: Sanctuary world
+number: 28
+
+@colony wildlife-preserve
+name: Wildlife preserve
+number: 29
+
+@colony pleasure-world
+name: Pleasure world
+number: 30
+
+@colony monastery-world
+name: Monastery world
+number: 31
+
+@colony exile-world
+name: Exile world
+number: 32
+
+@colony quarantine-station
+name: Quarantine station
+number: 33
+
+@colony hospital-station
+name: Hospital station
+number: 34
+
+@colony school-world
+name: School world
+number: 35
+
+@colony archive-world
+name: Archive world
+number: 36
+
+@colony museum-world
+name: Museum world
+number: 37
+
+@colony capital-world
+name: Capital world
+number: 38
+
+@colony embassy-station
+name: Embassy station
+number: 39
+
+@colony neutral-ground
+name: Neutral ground
+number: 40
+
+@colony pirate-haven
+name: Pirate haven
+number: 41
+
+@colony smuggler-moon
+name: Smuggler moon
+number: 42
+
+@colony frontier-town
+name: Frontier town
+number: 43
+
+@colony boomtown
+name: Boomtown
+number: 44
+
+@colony ghost-colony
+name: Ghost colony
+number: 45
+
+@colony company-town
+name: Company town
+number: 46
+
+@colony penal-mine
+name: Penal mine
+number: 47
+
+@colony refugee-camp
+name: Refugee camp
+number: 48
+
+@colony labour-camp
+name: Labour camp
+number: 49
+
+@colony colony-ship-in-orbit
+name: Colony ship in orbit
+number: 50
+
+@colony generation-ship-town
+name: Generation-ship town
+number: 51
+
+@colony sleeper-ship-landing
+name: Sleeper-ship landing
+number: 52
+
+@colony robot-run-outpost
+name: Robot-run outpost
+number: 53
+
+@colony machine-colony
+name: Machine colony
+number: 54
+
+@colony cyborg-enclave
+name: Cyborg enclave
+number: 55
+
+@colony uploaded-mind-server
+name: Uploaded-mind server
+number: 56
+
+@colony dyson-swarm-worker-habitat
+name: Dyson-swarm worker habitat
+number: 57
+
+@colony star-lifting-platform
+name: Star-lifting platform
+number: 58
+
+@colony ring-world-sector
+name: Ring-world sector
+number: 59
+
+@colony shell-world-interior
+name: Shell-world interior
+number: 60
+
+@colony tidally-locked-twilight-town
+name: Tidally locked twilight town
+number: 61
+
+@colony rogue-planet-bunker
+name: Rogue-planet bunker
+number: 62
+
+@colony gas-giant-skimmer-base
+name: Gas-giant skimmer base
+number: 63
+
+@colony ring-ice-harvesters
+name: Ring-ice harvesters
+number: 64
+
+@colony solar-sail-port
+name: Solar-sail port
+number: 65
+
+@colony gate-station
+name: Gate station
+number: 66
+
+@colony jump-point
+name: Jump point
+number: 67
+
+@colony beacon-station
+name: Beacon station
+number: 68
+
+@colony listening-post
+name: Listening post
+number: 69
+
+@colony watchtower-world
+name: Watchtower world
+number: 70
+
+@colony terraforming-crew-camp
+name: Terraforming crew camp
+number: 71
+
+@colony atmosphere-factory
+name: Atmosphere factory
+number: 72
+
+@colony ocean-seeding-station
+name: Ocean-seeding station
+number: 73
+
+@colony forest-planting-colony
+name: Forest-planting colony
+number: 74
+
+@colony climate-station
+name: Climate station
+number: 75
+
+@colony weather-control-base
+name: Weather control base
+number: 76
+
+@colony volcano-tap
+name: Volcano tap
+number: 77
+
+@colony geothermal-town
+name: Geothermal town
+number: 78
+
+@colony tidal-power-coast
+name: Tidal-power coast
+number: 79
+
+@colony dark-side-observatory
+name: Dark-side observatory
+number: 80
+
+@colony telescope-array
+name: Telescope array
+number: 81
+
+@colony particle-accelerator-ring
+name: Particle accelerator ring
+number: 82
+
+@colony antimatter-factory
+name: Antimatter factory
+number: 83
+
+@colony black-hole-power-station
+name: Black-hole power station
+number: 84
+
+@colony ergosphere-mine
+name: Ergosphere mine
+number: 85
+
+@colony neutron-star-mine
+name: Neutron-star mine
+number: 86
+
+@colony nebula-harvesters
+name: Nebula harvesters
+number: 87
+
+@colony comet-herders
+name: Comet herders
+number: 88
+
+@colony asteroid-movers
+name: Asteroid movers
+number: 89
+
+@colony planet-movers
+name: Planet movers
+number: 90
+
+@colony first-contact-camp
+name: First-contact camp
+number: 91
+
+@colony alien-trade-port
+name: Alien trade port
+number: 92
+
+@colony shared-colony-with-another-species
+name: Shared colony with another species
+number: 93
+
+@colony conquered-world
+name: Conquered world
+number: 94
+
+@colony vassal-colony
+name: Vassal colony
+number: 95
+
+@colony rebel-colony
+name: Rebel colony
+number: 96
+
+@colony independent-colony
+name: Independent colony
+number: 97
+
+@colony lost-colony
+name: Lost colony
+number: 98
+
+@colony colony-gone-wild
+name: Colony gone wild
+number: 99
+
+@colony the-last-colony
+name: The last colony
+number: 100

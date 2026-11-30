@@ -223,7 +223,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] galaxy-center: big galaxies get a supermassive black hole at the center; some feed it and become active
   - [ ] galaxy-neighbors: a world can hold more than one galaxy; extra galaxies sit in pairs, groups or clusters along filaments, with voids between
   - [ ] galaxy-collisions: galaxies that pass close pull out tidal tails, may trigger a starburst, and can merge into one
-  - [ ] galaxy-satellites: big galaxies are circled by dwarf and satellite galaxies
+  - [~] galaxy-satellites: big galaxies are circled by dwarf and satellite galaxies — built 2026-11-30 (Unity Universe, 2e649c2: two to five dwarf satellites round every big galaxy); awaits a sight test
   - [~] galaxy-name: only our own galaxy is the Milky Way and only our own star is the Sun; generated ones get generated names — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 
 
@@ -491,8 +491,8 @@ Order: galactic scale down, the same order as the sample sets.
 - [x] Impacts: comets and meteorites hitting planets, 10 sizes — done (Unity Universe, #0298): src/sim/PlanetImpacts.cs, ten sizes from dust to a planet collision, each with its crater, dust and harm; a meteor or comet miracle strikes at the cast spot (568fe15)
 - [ ] World-condition matrix: 10 conditions × 10 levels, each needing its own tech, per species
 - [~] 100-step travel ladder: in-system flight → interstellar → hyperdrives → galaxy to galaxy — in part 2026-11-30: content/game/travel.dnat, the 100 steps in four eras of 25 (in-system flight, interstellar, hyperdrives, galaxy to galaxy), the first nine real; a civilisation climbing it by its tech still to come
-- [ ] 100 space resources
-- [ ] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it"
+- [x] 100 space resources — done 2026-11-30 as content: content/game/space-resources.dnat, 100 (ices, metals, gases, energy, places, life, stone, gems, the far exotic)
+- [x] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it" — done 2026-11-30 as content: content/game/colonies.dnat, 100 kinds (mining outposts, prison colonies and all the rest)
 
 - [ ] Space travel and reaching other planets
 - [ ] Spreading life and colonies
