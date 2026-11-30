@@ -427,3 +427,125 @@ real: no
 age: 89
 says: a magnetic gun that fires at great speed
 
+
+# ── More real and coming seeds (2026-11-30) ──
+
+@weapon hand-axe
+name: Hand axe
+real: yes
+age: 2
+says: a stone shaped on both faces, for cutting and striking
+
+@weapon throwing-axe
+name: Throwing axe
+real: yes
+age: 43
+says: an axe balanced to be hurled
+
+@weapon javelin
+name: Javelin
+real: yes
+age: 15
+says: a light spear thrown by hand
+
+@weapon sickle-sword
+name: Sickle sword
+real: yes
+age: 26
+says: a hooked bronze blade
+
+@weapon lance
+name: Lance
+real: yes
+age: 43
+says: a long spear held by a charging rider
+
+@weapon caltrops
+name: Caltrops
+real: yes
+age: 33
+says: spikes scattered so one always points up
+
+@weapon ballista
+name: Ballista
+real: yes
+age: 37
+says: a giant crossbow that shoots bolts at walls and men
+
+@weapon katana
+name: Curved steel sword
+real: yes
+age: 46
+says: a folded steel blade, hard at the edge and soft at the back
+
+@weapon grenade
+name: Grenade
+real: yes
+age: 60
+says: a small bomb thrown by hand
+
+@weapon mortar
+name: Mortar
+real: yes
+age: 60
+says: a short gun that lobs shells high over walls
+
+@weapon howitzer
+name: Field artillery
+real: yes
+age: 68
+says: big guns that fire shells far beyond sight
+
+@weapon armoured-car
+name: Armoured car
+real: yes
+age: 72
+says: a motor car clad in steel with a gun
+
+@weapon sniper-rifle
+name: Sniper rifle
+real: yes
+age: 73
+says: a rifle with a scope for a single far shot
+
+@weapon bomber
+name: Bomber
+real: yes
+age: 76
+says: a plane built to drop bombs on cities
+
+@weapon ballistic-missile
+name: Ballistic missile
+real: yes
+age: 79
+says: a rocket that falls on a target half a world away
+
+@weapon stealth-plane
+name: Stealth aircraft
+real: yes
+age: 82
+says: a warplane shaped to vanish from radar
+
+@weapon combat-drone
+name: Combat drone
+real: yes
+age: 87
+says: a flying machine that hunts with no pilot aboard
+
+@weapon body-armour
+name: Body armour
+real: yes
+age: 79
+says: a vest that stops bullets
+
+@weapon emp-weapon
+name: Pulse weapon
+real: yes
+age: 89
+says: a burst that kills every circuit nearby
+
+@weapon orbital-laser
+name: Orbital laser
+real: no
+age: 94
+says: a beam from space that burns a target on the ground
