@@ -165,6 +165,7 @@ namespace DnaAnd.Shell
             foreach (var kv in here) { if (kv.Key.G.Synth == 1) { machines++; continue; } kinds++; if (kv.Key.G.Stage > top || (kv.Key.G.Stage == top && topSp != null && kv.Key.Steps > topSp.Steps)) { top = kv.Key.G.Stage; topSp = kv.Key; } if (kv.Value > most) { most = kv.Value; chem = kv.Key.G.Chem; } }
             if (kinds == 0 && machines == 0) return "Life here: none (" + life.Alive + " kinds elsewhere on this world)";
             string t = "Life here: " + kinds + (kinds == 1 ? " kind" : " kinds");
+            t += " (" + life.BiomeAt(x / r, y / r, z / r) + ")";
             if (kinds > 0) t += ", up to " + PlanetLife.StageOf(topSp) + ", mostly " + PlanetLife.ChemNames[chem];
             if (machines > 0) t += "; " + machines + " machine " + (machines == 1 ? "kind" : "kinds");
             if (topSp != null) { int ts = life.TravelStep(topSp); if (ts > 0) t += "; travel " + ts + "/100: " + TravelName(ts); }

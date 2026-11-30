@@ -153,6 +153,21 @@ namespace DnaAnd.Sim
         /// 200 m, cities 1 km, in space 3 km and more with each step of the travel ladder.</summary>
         public double MiningKm(Species s) { if (s.Spoke < 0) return 0; int c = CivStep(s); return c == 0 ? 0 : c == 1 ? 0.01 : c == 2 ? 0.05 : c == 3 ? 0.2 : c == 4 ? 1 : 3 + TravelStep(s) * 0.1; }
         public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
+        /// <summary>The biome at a spot (TODO "Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and
+        /// light"): from the region's warmth, wetness, light and the life living there (no life, bare ground or empty sea: worlds start dead).</summary>
+        public string BiomeAt(double x, double y, double z)
+        {
+            int i = RegionAt(x, y, z); double warm = WarmthAt(i), wet = _wet[i], plants = 0, big = 0;
+            lock (Gate) foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f) { plants += kv.Value; if (g.Branch > 0.6f && g.Stage >= 2) big += kv.Value; } }
+            bool icy = Weather != null && Weather.Ice != null && Weather.Ice[i] > 0.5;
+            if (wet > 0.8) return plants > 5 && warm > 0.6 && _light[i] > 0.5 ? "reef" : plants > 1 ? "living sea" : "deep, empty sea";
+            if (icy) return "ice";
+            if (plants < 0.5) return wet < 0.2 ? "bare desert" : "bare ground";
+            if (warm < 0.3) return "tundra";
+            if (wet < 0.25) return "desert life";
+            if (wet > 0.6) return big > 1 ? (warm > 0.6 ? "rainforest" : "swamp forest") : "marsh";
+            return big > 1 ? "forest" : "grassland";
+        }
         public int TravelStep(Species s) { int into = (CivSteps.Length - 1) * StepsPerCivStep; return s.Spoke < 0 || s.Steps < into ? 0 : Math.Min(100, 1 + s.Steps - into); }
         public int CivStep(Species s) { return s.Spoke < 0 ? 0 : Math.Min(CivSteps.Length - 1, s.Steps / StepsPerCivStep); }
         /// <summary>The planet's base time speed (years each real second at the first of the player's speeds): the player picks the

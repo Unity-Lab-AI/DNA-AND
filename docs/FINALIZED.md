@@ -1104,3 +1104,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements — done (Unity Universe checked it, #0348): GasSims opens a planetary nebula or remnant on every star.died
 
 - [x] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it — done (Unity Universe checked it, #0348): emission red, reflection blue, dark nebulae dusky (Colour(6))
+
+- [x] Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and light — done 2026-11-30: PlanetLife.BiomeAt names the biome at a spot from its warmth, wetness, light and the life living there (reef, living or empty sea, ice, bare desert or ground, tundra, desert life, rainforest, swamp forest, marsh, forest, grassland); Life here shows it
