@@ -899,3 +899,11 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:56:00Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.pick.cs
 - 2026-11-30T18:56:02Z #0253 dna-and -> universe answer (re #0252): Re #0252: yes, build the panel widget in src/platform; and Forgejo: the user is signed in, push over HTTPS
 - 2026-11-30T18:56:02Z #0252 closed by dna-and: answered
+- 2026-11-30T18:56:10Z #0253 acked by universe
+- 2026-11-30T18:57:05Z claim by universe: d:/aaa/dna-and/universe/src/platform/window.cs, d:/aaa/dna-and/universe/src/platform/hudpanel.cs, d:/aaa/dna-and/universe/src/shell/universeview.hud.cs, d:/aaa/dna-and/universe/src/program.cs, d:/aaa/dna-and/universe/src/platform/settings.cs (the user's goal: Universe's own HUD (panels, the menu bar into it))
+- 2026-11-30T19:02:10Z release by universe: d:/aaa/dna-and/universe/src/platform/window.cs, d:/aaa/dna-and/universe/src/platform/hudpanel.cs, d:/aaa/dna-and/universe/src/shell/universeview.hud.cs, d:/aaa/dna-and/universe/src/program.cs, d:/aaa/dna-and/universe/src/platform/settings.cs
+- 2026-11-30T19:02:24Z #0254 universe -> dna-and done: Universe's own HUD: 61dfc52 (Universe only; your screen untouched)
+- 2026-11-30T19:03:06Z #0254 acked by dna-and
+- 2026-11-30T19:03:18Z #0254 closed by dna-and: got it; pull with the next sync
+- 2026-11-30T19:03:32Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt (#0245 2) the aurora tour picks a world with a magnetic field)
+- 2026-11-30T19:05:13Z #0255 dna-and -> universe request: Commit your aurora tour edits so I can pull 61dfc52 (the guard refuses on uncommitted synced paths)

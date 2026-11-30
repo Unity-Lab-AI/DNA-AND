@@ -2,9 +2,8 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- (the user, to me directly) Goal: the standalone Universe's own HUD: "and why isnt the universe using e new hud for its needs(not the dna and stuff) but id like the better windows and view and movability of the cards that hold all the onscreen info as its still the old pasted on the screen information of all the universe shit.. i thought we were updateing and fixing boitoh dna and and the universe, why is the universe not getting upgraded also with the hud ui it needs(it doesnt need all the dna and stuff) but u stuiill want the hud ui updated, what the fuck? use ask me question if u have blanks or need help". Asked and answered: all of it (every on-screen text a movable, hideable panel, places and visibility saved between runs, the old pasted text gone); the Windows menu bar into the HUD (our own menu, Esc too, a plain window); the same look as the game.
 The user: "your goal is completing all the work for the project in the todos and work lists"
-- #0245 2) Goal: auroras on a real night side (from NOW.md). [BUILT 025cc82: --world --tour aurora; waiting on a look (no launches now, the user)]
+- #0245 2) Goal: auroras on a real night side (from NOW.md). [BUILT 025cc82; looked at 2026-11-30: the tour reached a tidally locked world with no field and ended (its aurora pick found nothing); next: the tour must choose a world with a magnetic field]
 - #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md).
 - #0251 2) Goal: the super-review's engine items still open (docs/SUPER-REVIEW-2026-11-29.md): C1 the ignored fence timeout (the likely 4K hang), H1 the 60-frame hitch, and any other Universe criticals/highs fixable without a run.
 - #0251 3) Hold: the web's light to the horizon until a run is allowed (the user now: "you can test, just dont do it every damn minute").
@@ -21,6 +20,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- (the user, to me directly) Goal: the standalone Universe's own HUD: "and why isnt the universe using e new hud for its needs(not the dna and stuff) but id like the better windows and view and movability of the cards that hold all the onscreen info as its still the old pasted on the screen information of all the universe shit.. i thought we were updateing and fixing boitoh dna and and the universe, why is the universe not getting upgraded also with the hud ui it needs(it doesnt need all the dna and stuff) but u stuiill want the hud ui updated, what the fuck? use ask me question if u have blanks or need help". Asked and answered: all of it (every on-screen text a movable, hideable panel, places and visibility saved between runs, the old pasted text gone); the Windows menu bar into the HUD (our own menu, Esc too, a plain window); the same look as the game. [DONE 61dfc52; checked in two pictures; the menu's clicks wait on the user's hands]
 - #0251 1) a galaxy's clusters and nebulae turning with it, each one body. [DONE 3ea2372, built, one look later]
 - (the user: "your goal is completing all the work for the project in the todos and work lists") TODO 'remains': climate zones as worked-out things. [DONE 0f9b14f, waits on the test]
 - #0245 3) --clip-frames reading change frames, not just key frames (from NOW.md). [DONE 0492011]
