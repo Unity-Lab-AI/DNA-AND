@@ -208,7 +208,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] system-zones: rocky planets mostly form inside the frost line, giants outside it, belts sit in the gaps, and an Oort cloud surrounds it all — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:324 kinds weighted vs habitable zone and frost line; belts SpaceGen.cs:254
   - [ ] system-migration: giant planets can wander inward after forming, making hot Jupiters and scattering smaller planets and comets
   - [ ] system-moons: giants collect many moons; rocky planets have few or none; big impacts can make a large moon
-  - [ ] system-comets-fall: comets from the Oort cloud and Kuiper belt sometimes fall inward, and some hit planets
+  - [~] system-comets-fall: comets from the Oort cloud and Kuiper belt sometimes fall inward, and some hit planets — built 2026-11-30 (Unity Universe, 916aa65: new comets from the Oort cloud every 20 system-years, their hits as body.impact); awaits a sight test
   - [~] system-multiple-stars: in two- and three-star systems, planets orbit one star or circle the whole group, never in between — built 2026-11-30 (Unity Universe, e5a0739: companions, a third binary, a tenth of those triple, drawn and in the readout); awaits a sight test
   - [ ] system-life-zone: life is most likely in the habitable zone, but ice-shell moons and other strange worlds can hold life too
   - [~] system-age: young systems still have dust disks and forming planets; old systems have settled orbits — built 2026-11-30 (Unity Universe, b8672f3: each system's age, one in fifty under 50 Myr with its forming disk, drawn and in the readout); awaits a sight test
@@ -483,7 +483,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] tech-own-image: built things follow the builder species' genes and body plan: an insect species builds insect ships, stations and cities
   - [ ] tech-ladder: what a civilization can build follows its place on the 100-step travel ladder and its tech branches
   - [ ] tech-kardashev: Dyson swarms and spheres mark a stellar (Type II) civilization; galactic megastructures mark Type III
-  - [ ] tech-conditions: colonies need the tech for every condition of their new world (the 10 × 10 world matrix)
+  - [~] tech-conditions: colonies need the tech for every condition of their new world (the 10 × 10 world matrix) — in part 2026-11-30: a colony needs the tech for its new world: a world the kind fits from travel step 11, a hard one from 40, a hostile one from 60, one it cannot live on at all from 80 (LifeSims.Colonies, PlanetLife.BestFit); the 10 × 10 matrix by name still to come
   - [ ] tech-resources: every build costs resources from the 100 space resources; megastructures can strip whole planets
   - [ ] tech-hypothetical: real-but-unbuilt designs are allowed in the game; they unlock late and are marked hypothetical in content
 

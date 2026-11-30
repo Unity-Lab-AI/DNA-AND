@@ -107,6 +107,10 @@ namespace DnaAnd.Sim
                     int ts = kv.Value.Life.TravelStep(sp); if (ts < 11 || _crng.NextDouble() > 0.02) continue;
                     var targets = all.FindAll(o => o.Key != kv.Key && (ts >= 26 || o.Value.System == kv.Value.System));
                     if (targets.Count == 0) continue; var to = targets[_crng.Next(targets.Count)];
+                    // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
+                    // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
+                    double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
+                    if (ts < need) continue;
                     if (!_settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key)) continue;
                     to.Value.Life.Colonise(sp);
                 }

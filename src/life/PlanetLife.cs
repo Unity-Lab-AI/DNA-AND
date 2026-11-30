@@ -235,6 +235,8 @@ namespace DnaAnd.Sim
         // are born suited to it and are judged by it
         private double WarmthAt(int i) { return Weather != null ? 0.62 + (Weather.TempC[i] - 15) / 40.0 : _warm[i] + WarmerK / 60.0; }
 
+        /// <summary>How well a kind could live anywhere on this world (the best region's fit, 0 to about 1): a harsh world needs more tech to settle.</summary>
+        public double BestFit(Genome g) { double best = 0; lock (Gate) for (int i = 0; i < _cells.Length; i++) best = Math.Max(best, Fit(g, i, Web.Open(Nutrients(i)))); return best; }
         private double Fit(Genome g, int i, Web w)
         {
             // other chemistries take the region's crowding as carbon life does, from their own nutrients
