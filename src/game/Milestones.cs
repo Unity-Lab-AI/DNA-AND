@@ -104,21 +104,25 @@ namespace DnaAnd.Game
             return o;
         }
 
+        /// <summary>How far each family has come on each stage (stage * 100 + family): the 99 milestones reached, kept in the save.</summary>
+        public readonly Dictionary<int, int> Steps = new Dictionary<int, int>();
         public IList<Reached> All { get { return _reached.AsReadOnly(); } }
         public bool HasReached(int stage) { return _have.Contains(stage); }
         public Stage StageInfo(int n) { Stage s; return _stages.TryGetValue(n, out s) ? s : null; }
 
         public void Write(BinaryWriter o)
         {
-            o.Write(1); o.Write(_reached.Count); foreach (var r in _reached) { o.Write(r.Stage); o.Write(r.Tick); }
+            o.Write(2); o.Write(_reached.Count); foreach (var r in _reached) { o.Write(r.Stage); o.Write(r.Tick); }
             o.Write(Counts.Count); foreach (var kv in Counts) { o.Write(kv.Key); o.Write(kv.Value); }
+            var keys = new List<int>(Steps.Keys); keys.Sort(); o.Write(keys.Count); foreach (var k in keys) { o.Write(k); o.Write(Steps[k]); }
         }
         public void Read(BinaryReader r)
         {
-            int v = r.ReadInt32(); if (v != 1) throw new InvalidDataException("milestones version " + v);
-            _reached.Clear(); _have.Clear(); Counts.Clear();
+            int v = r.ReadInt32(); if (v < 1 || v > 2) throw new InvalidDataException("milestones version " + v);
+            _reached.Clear(); _have.Clear(); Counts.Clear(); Steps.Clear();
             int n = r.ReadInt32(); for (int i = 0; i < n; i++) { var x = new Reached { Stage = r.ReadInt32(), Tick = r.ReadInt64() }; _reached.Add(x); _have.Add(x.Stage); }
             int c = r.ReadInt32(); for (int i = 0; i < c; i++) Counts[r.ReadString()] = r.ReadInt64();
+            if (v >= 2) { int m = r.ReadInt32(); for (int i = 0; i < m; i++) { int k = r.ReadInt32(); Steps[k] = r.ReadInt32(); } }
         }
     }
 }

@@ -501,8 +501,8 @@ namespace DnaAnd.Shell
                 int st = Math.Max(1, Game.StageReached); var list = Game.Milestones.Generate(st);
                 for (int f = 0; f < 10; f++)
                 {
-                    if (!shows[f]) continue; int key = st * 100 + f, have; _milestoneSteps.TryGetValue(key, out have);
-                    int most = f == 9 ? 9 : 10; if (have >= most) continue; _milestoneSteps[key] = have + 1;
+                    if (!shows[f]) continue; int key = st * 100 + f, have; Game.Milestones.Steps.TryGetValue(key, out have);
+                    int most = f == 9 ? 9 : 10; if (have >= most) continue; Game.Milestones.Steps[key] = have + 1;
                     string m = list[f * 10 + have]; _milestoneNote = "Milestone: " + m;
                 }
                 if (_milestoneNote != null) { LastCast = _milestoneNote; _milestoneNote = null; }
@@ -517,7 +517,7 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
-        private readonly Dictionary<int, int> _milestoneSteps = new Dictionary<int, int>(); private int _placesSeen; private string _milestoneNote;
+        private int _placesSeen; private string _milestoneNote;
         private volatile string _bannerText; private volatile bool _bannerAsk; private DateTime _bannerAt; private bool _milestoneBanners = true;
         // the side choice (the creator: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose
         // which side u want to stick with"): once life and the machines have both been in a galaxy and the machines come to hold most of it,
