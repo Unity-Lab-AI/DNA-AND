@@ -128,6 +128,9 @@ namespace DnaAnd.Sim
         /// since it began to speak), never with time.</summary>
         public static readonly string[] CivSteps = { "living wild on the land", "tribes", "villages", "towns", "cities", "into space" };
         public const int StepsPerCivStep = 4;
+        /// <summary>A spacefaring kind's step on the 100-step travel ladder (content/game/travel.dnat): 0 until it reaches space, then one
+        /// more for every step of its line after that (helped by the god's miracles as every step is), up to 100.</summary>
+        public int TravelStep(Species s) { int into = (CivSteps.Length - 1) * StepsPerCivStep; return s.Spoke < 0 || s.Steps < into ? 0 : Math.Min(100, 1 + s.Steps - into); }
         public int CivStep(Species s) { return s.Spoke < 0 ? 0 : Math.Min(CivSteps.Length - 1, s.Steps / StepsPerCivStep); }
         /// <summary>The planet's base time speed (years each real second at the first of the player's speeds): the player picks the
         /// speed; it is never stretched to fit a stage (DESIGN 775). A starting value, to be balanced.</summary>

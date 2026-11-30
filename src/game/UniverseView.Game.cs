@@ -139,6 +139,12 @@ namespace DnaAnd.Shell
         }
 
         // what lives where you stand, from the world's own life (LifeSims): how many kinds, the most advanced, what they are made of
+        private List<string> _travel;
+        private string TravelName(int step)
+        {
+            if (_travel == null) { _travel = new List<string>(); foreach (var e in _content.OfKind("travel.dnat", "travel")) _travel.Add(e.Name); }
+            return step >= 1 && step <= _travel.Count ? _travel[step - 1] : "step " + step;
+        }
         private string LifeHere()
         {
             if (_wBody == null || _planet < 0 || Life == null) return "Life here: not on a world";
@@ -151,6 +157,7 @@ namespace DnaAnd.Shell
             string t = "Life here: " + kinds + (kinds == 1 ? " kind" : " kinds");
             if (kinds > 0) t += ", up to " + PlanetLife.StageOf(topSp) + ", mostly " + PlanetLife.ChemNames[chem];
             if (machines > 0) t += "; " + machines + " machine " + (machines == 1 ? "kind" : "kinds");
+            if (topSp != null) { int ts = life.TravelStep(topSp); if (ts > 0) t += "; travel " + ts + "/100: " + TravelName(ts); }
             return t;
         }
     }

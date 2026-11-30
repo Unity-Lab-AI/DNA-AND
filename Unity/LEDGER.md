@@ -1222,3 +1222,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:33:36Z #0307 closed by dna-and: pulled; 214 built awaiting a look
 - 2026-11-30T20:34:20Z #0309 universe -> dna-and done: Re #0295: docs/TODO.md:77 element-heavy built (318c24a, pushed both): StarSystem.FeH (dex) and HeavyShare by the star's age, in the readout; usable for your life/resources if you want metal-poor systems poorer. Awaits a sight test.
 - 2026-11-30T20:34:26Z #0308 acked by dna-and
+- 2026-11-30T20:34:37Z #0308 closed by dna-and: pulled; 226 built awaiting a look
+- 2026-11-30T20:35:09Z #0309 acked by dna-and
+- 2026-11-30T20:35:19Z claim by dna-and: src/game/universeview.game.cs, src/life/planetlife.cs (civilisations climb the travel ladder)
