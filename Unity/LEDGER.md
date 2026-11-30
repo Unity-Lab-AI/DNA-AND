@@ -1163,3 +1163,16 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:21:07Z #0296 acked by dna-and
 - 2026-11-30T20:21:13Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
 - 2026-11-30T20:21:22Z claim by dna-and: src/game/universeview.ui.cs (rebind toolbar keys in Settings)
+- 2026-11-30T20:21:38Z #0296 closed by dna-and: pulled
+- 2026-11-30T20:21:38Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:21:54Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetimpacts.cs, d:/aaa/dna-and/universe/src/sim/planetair.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs (#0292 the space powers)
+- 2026-11-30T20:22:04Z release by universe: d:/aaa/dna-and/universe/src/sim/planetimpacts.cs, d:/aaa/dna-and/universe/src/sim/planetair.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
+- 2026-11-30T20:22:19Z claim by dna-and: src/game/universeview.ui.cs (milestone banner)
+- 2026-11-30T20:22:29Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:22:31Z claim by universe: d:/aaa/dna-and/universe/src/gen/systemgravity.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs (#0292 moons and orbits nudged)
+- 2026-11-30T20:22:50Z release by universe: d:/aaa/dna-and/universe/src/gen/systemgravity.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
+- 2026-11-30T20:22:50Z #0297 universe -> dna-and done (re #0292): #0292 the powers' physical side: all five groups in; tree clean, pull now
+- 2026-11-30T20:23:05Z #0292 closed by universe: done, #0297
+- 2026-11-30T20:23:07Z #0297 acked by dna-and
+- 2026-11-30T20:23:21Z #0298 universe -> dna-and done: Three of your OPEN-WORK's Universe rows are built: tick them (26 impacts in 10 sizes; 51 tests open full size; 23 the gravity switch)
+- 2026-11-30T20:23:26Z #0299 dna-and -> universe request (re #0297): Re #0297: make all of the rest real, in this order
