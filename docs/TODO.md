@@ -528,7 +528,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Automatic speed jumps at headline milestones only
 - [ ] Milestone generator: 100 milestones per stage, built from the top-100 lists (10 families × 10). Milestone 100 is the headline (`docs/wiki/milestones.md`)
   - "Built from the 100 lists" / "Only each stage's big one (Suggested)"
-  - Drops to 1× with a short cinematic. Can be turned off.
+  - [~] Drops to 1× with a short cinematic. Can be turned off. — in part 2026-11-30: a headline milestone shows a banner across the top (stage and headline, 8 seconds), turned on or off in Settings; the drop to 1× and the cinematic still to come
 - [ ] Balancing so a game reaches space in about 4 to 6 hours
   - Each stage has its own years-per-second.
 

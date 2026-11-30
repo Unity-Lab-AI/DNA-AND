@@ -380,7 +380,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 17 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 18 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -471,6 +471,8 @@ namespace DnaAnd.Shell
             }
             _settings.Add(new GodLine { Source = () => _rebind >= 0 ? "Press the key for slot " + (_rebind + 1) + " of " + _barKeys.Length + "   (Esc: stop)" : "Toolbar keys: " + KeyNames() + "   (click to rebind)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _rebind = 0; };
             sy += 32;
+            _settings.Add(new GodLine { Source = () => "Milestone banners: " + (_milestoneBanners ? "on" : "off") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _milestoneBanners = !_milestoneBanners; SaveLayout(); };
+            sy += 32;
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
@@ -486,11 +488,17 @@ namespace DnaAnd.Shell
             int seenStage = Game.StageReached; World.Events.Hear("stage.reached", e => { if (Game.StageReached / 10 != seenStage / 10) { seenStage = Game.StageReached; _rebuildBars = true; } });
             Ui.Add(new GodTicker { Tick = () => { if (_rebuildBars) { _rebuildBars = false; RebuildBar(); _rebuildJournal = true; } if (_rebuildJournal) { _rebuildJournal = false; BuildJournal(_journalFrom); } } });
             AddSideChoice();
+            // a headline milestone reached: a banner across the top for a few seconds (the screen tidying itself, not a game clock); can be turned off
+            _banner = Ui.Add(new GodPanel { Id = "banner", Title = "MILESTONE", Anchor = T, OffsetY = 140, Width = 760, Height = 70, Visible = false });
+            _banner.Add(new GodLine { Source = () => _bannerText ?? "", OffsetX = 12, OffsetY = 34, Width = 736, SizePx = 20 });
+            Game.Milestones.HeadlineReached += (st, h) => { _bannerText = "Stage " + st + ": " + h; _bannerAsk = true; };
+            Ui.Add(new GodTicker { Tick = () => { if (_bannerAsk) { _bannerAsk = false; _bannerAt = DateTime.UtcNow; _banner.Visible = _milestoneBanners; } if (_banner.Visible && (DateTime.UtcNow - _bannerAt).TotalSeconds > 8) _banner.Visible = false; } });
             _hudPanel.Moved = _journal.Moved = _wiki.Moved = _codex.Moved = _settings.Moved = _hand.Moved = SaveLayout;
             AddFront();
         }
 
-        private GodPanel _menu, _hand, _menuButton, _sysStats;
+        private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
+        private volatile string _bannerText; private volatile bool _bannerAsk; private DateTime _bannerAt; private bool _milestoneBanners = true;
         // the side choice (the creator: "option 1, wehn ever one side is left after both being in play u get the option as a god to choose
         // which side u want to stick with"): once life and the machines have both been in a galaxy and the machines come to hold most of it,
         // the god is asked, once, which side to stay with; heard on the world's thread, shown on the screen's
@@ -864,6 +872,7 @@ namespace DnaAnd.Shell
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
                 { var sb = new System.Text.StringBuilder("stats"); foreach (var b in _statOn) sb.Append(b ? " 1" : " 0"); lines.Add(sb.ToString()); }
                 lines.Add("keys " + string.Join(",", Array.ConvertAll(_barKeys, k => k.ToString())));
+                lines.Add("banners " + (_milestoneBanners ? 1 : 0));
                 lines.Add("size " + GodLook.UserScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
@@ -889,6 +898,7 @@ namespace DnaAnd.Shell
                         if (f.Length >= 7 && float.TryParse(f[6], System.Globalization.NumberStyles.Float, ci, out v)) ((GodPanel)w).SizeK = Math.Max(0.7f, Math.Min(1.5f, v));
                     }
                     else if (f.Length >= 2 && f[0] == "keys") { var ks = f[1].Split(','); for (int k = 0; k < ks.Length && k < _barKeys.Length; k++) { int v; if (int.TryParse(ks[k], out v)) _barKeys[k] = v; } }
+                    else if (f.Length >= 2 && f[0] == "banners") _milestoneBanners = f[1] != "0";
                     else if (f[0] == "stats") { for (int k = 0; k + 1 < f.Length && k < _statOn.Length; k++) _statOn[k] = f[k + 1] == "1"; }
                     else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
                     else if (f.Length >= 2 && f[0] == "size") { float us; if (float.TryParse(f[1], System.Globalization.NumberStyles.Float, ci, out us)) GodLook.UserScale = Math.Max(0.8f, Math.Min(1.5f, us)); }
