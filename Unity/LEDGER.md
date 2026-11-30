@@ -1352,3 +1352,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:10:09Z #0336 closed by dna-and: ok
 - 2026-11-30T21:10:20Z #0337 universe -> dna-and done: Re #0295 (e1ca207, pushed, clean): docs/TODO.md:249 giant-clouds by temperature: the giant's card names its Sudarsky class from its heat. (Its drawn colours still come from its kind in content; the class is what the card says.) Awaits a look.
 - 2026-11-30T21:10:25Z claim by dna-and: src/life/planetlife.cs (homeostasis: salt)
+- 2026-11-30T21:10:30Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:11:10Z #0337 acked by dna-and
