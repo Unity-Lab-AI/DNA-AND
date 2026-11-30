@@ -163,7 +163,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Nebulas and the deep sky as wavelet fields
 - [~] (built in part: the star's surface and its plasma dived into) Stars up close: surface plasma as a wavelet field with mode-E detail
 - [x] Gas giants: cloud bands and storms as wavelet fields — done (Unity Universe checked it, #0325): PlanetTerrain.GiantColour's winds, curls and fine bands all from Waveform.Octaves
-- [ ] Life on the ground: where each species lives (population density) as wavelet fields per planet
+- [~] Life on the ground: where each species lives (population density) as wavelet fields per planet — built 2026-11-30: PlanetLife.DensityAt, each kind's crowds by region made a smooth CDF 9/7 field over the world (the weather's WeatherField), remade as the cover changes; the Watcher miracle reads it at the spot; drawing life by it still to come
 - [ ] Microbes and the micro world: the soil and water seen at microbe size from mode-E detail
 - [ ] Bodies of creatures and builds: surface detail and colour as small wavelet fields
 - [ ] Doc pictures and clips: stored as wavelet equations, not images, where that is smaller

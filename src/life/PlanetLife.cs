@@ -46,6 +46,24 @@ namespace DnaAnd.Sim
         public double WarmerK, Oxygen = 0.21;
         /// <summary>The regions' weather, set by the planet's weather each step: rain (1 = average) and ice cover (0 to 1).</summary>
         public PlanetWeather Weather;
+        /// <summary>The world's regions (for smooth fields over them).</summary>
+        public PlanetRegions RegionMap;
+        // where each kind lives as a smooth wavelet field over the world (TODO "Life on the ground: where each species lives (population
+        // density) as wavelet fields per planet"): its crowds by region, made smooth by the weather's own CDF 9/7 field, remade when the
+        // life's cover changes (CoverVersion)
+        private readonly Dictionary<int, WeatherField> _density = new Dictionary<int, WeatherField>(); private int _densityAt = -1;
+        /// <summary>How many crowds of a kind live at a spot (a unit direction), read from its smooth field; 0 where it isn't.</summary>
+        public double DensityAt(int species, double x, double y, double z)
+        {
+            if (RegionMap == null) { lock (Gate) { double n; return _cells[RegionAt(x, y, z)].TryGetValue(species, out n) ? n : 0; } }
+            lock (Gate)
+            {
+                if (_densityAt != CoverVersion) { _density.Clear(); _densityAt = CoverVersion; }
+                WeatherField f;
+                if (!_density.TryGetValue(species, out f)) { var per = new double[_cells.Length]; for (int i = 0; i < per.Length; i++) { double n; _cells[i].TryGetValue(species, out n); per[i] = n; } _density[species] = f = WeatherField.From(RegionMap, per); }
+                return Math.Max(0, f.At(x, y, z));
+            }
+        }
         public double RegionY(int i) { return PY[i]; }
         public int[] Neighbours(int i) { return Near[i]; }
         public void RegionCentre(int i, out double x, out double y, out double z) { Centre(i, out x, out y, out z); }
