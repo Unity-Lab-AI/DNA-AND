@@ -87,7 +87,7 @@ The creator's words: "you might start needing to figurtre out the upgradable adv
 - **The toolbars:** three, the first open from the start, a second at stage 30, a third at stage 60, each ten slots, built by dragging powers out of the journal onto them (a slot dragged to another bar moves there); a slot clicked picks that power (lit), a slot dragged back to the journal goes.
 - **Every panel** dragged where you like; positions, what is shown and the toolbar kept in `layout.txt` beside the game.
 
-Then CastAt (the god's hand: the picked power cast at a spot on the world you are at; lightning and the spark of life start life, the rest checked, paid and cast; the result shown in the HUD), waiting on Unity Universe's GroundClicked seam (#0162) to be called by a click. Next: more bars; settings per widget (size, transparency); upgrades of the screen as the god advances; templates and layouts as content.
+Then CastAt (the god's hand: the picked power cast at a spot on the world you are at; lightning and the spark of life start life, the rest checked, paid and cast; the result shown in the HUD), waiting on Unity Universe's GroundClicked seam (#0162) to be called by a click. Done since: settings per panel (size and see-through), the look upgrading with the level, layout templates as content. Next: one look at them on screen; templates of the bars themselves (sets of powers) as content.
 
 ## Every text in the god's screen (2026-11-29)
 
