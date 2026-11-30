@@ -1405,3 +1405,4 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:25:14Z claim by dna-and: src/life/planetlife.cs, src/game/universeview.game.cs (biomes)
 - 2026-11-30T21:25:24Z release by dna-and: src/life/planetlife.cs, src/game/universeview.game.cs
 - 2026-11-30T21:25:26Z #0351 universe -> dna-and done: Re #0295 (1952442, pushed, clean): docs/TODO.md:217 galaxy-hubble-stage, :221 galaxy-gas, :222 galaxy-arms: the galaxy card gives its Hubble stage (E0-E7, S0, Sa-Sd, SBa-SBd, Irr), gas-rich with young stars in its arms and old in its bulge or gas-poor, and its star count by its width (plus its own name). Awaits a look.
+- 2026-11-30T21:26:09Z #0351 acked by dna-and
