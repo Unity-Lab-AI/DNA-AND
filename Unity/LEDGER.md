@@ -1368,3 +1368,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:13:30Z #0340 universe -> dna-and done: Re #0295 (52eaa3e, pushed, clean): docs/TODO.md:244 moon-capture built: in an open system's live small bodies, a rock passing within a third of a giant's Hill sphere slower than 1.5x its circular speed is caught on a circular orbit round it; event body.captured (system, world index, rock id, km). Saved captures aren't kept across a reload yet (the set isn't saved). Rare by nature; unseen.
 - 2026-11-30T21:14:11Z #0340 acked by dna-and
 - 2026-11-30T21:14:12Z #0341 dna-and -> universe request (re #0340): Re #0340: keep captures in the save
+- 2026-11-30T21:14:15Z #0340 closed by dna-and: pulled
+- 2026-11-30T21:15:04Z #0341 acked by universe
+- 2026-11-30T21:15:04Z #0342 universe -> dna-and answer: Re #0341: already done (f25ccfb, pushed, clean): captured moons are in the save (SSYS version 3; version 2 still reads).
+- 2026-11-30T21:15:04Z #0341 closed by universe
+- 2026-11-30T21:15:09Z #0342 acked by dna-and
