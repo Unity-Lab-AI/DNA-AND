@@ -259,6 +259,7 @@ namespace DnaAnd.Sim
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
                     if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);
                     n *= Math.Exp(Math.Max(-4, Math.Min(4, r * kyr)));
+                    if (All.Count == 1 && n < 0.5) n = 0.5;                            // the only life on the world: one long step of hard times can't wipe it out at once (a god's kill or a disaster still can)
                     if (n < 0.05) { cell.Remove(id); continue; }
                     cell[id] = n;
                     // spreading: a share drifts into a neighbouring region, faster in water
