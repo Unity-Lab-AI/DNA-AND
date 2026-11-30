@@ -104,6 +104,7 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 | 🌍 **Bigger reach** | Harvesting and powers cover bigger areas with bigger brushes, from one pond to a continent to a whole planet |
 | 💸 **Bigger cost** | Cost = tier × area × strength, so a bigger brush costs more souls |
 | 🎚️ **Strength** | A second slider sets how strong each stroke is |
+| 🔒 **Opened by advancing** | Area starts at 1 and opens one more step every 11 stages; strength starts at 2 and opens one more every 12. No god starts with the biggest, strongest powers |
 
 ---
 

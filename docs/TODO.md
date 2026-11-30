@@ -955,7 +955,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 
 ### From the creator, 2026-11-30 (evening)
 
-- [ ] **"and area size and stren of powers should also be unlockable and gated not just make the buiiggest badestt versions of spells right out the gate"**
+- [x] **"and area size and stren of powers should also be unlockable and gated not just make the buiiggest badestt versions of spells right out the gate"** — done 2026-11-30: area 1 at first, +1 every 11 stages; strength 2 at first, +1 every 12; locked steps drawn empty; casts clamped (UniverseView.Ui.cs, unlocks.dnat)
 - [ ] **"and there should be a setting on the dna and game to toggle on system stats and which ones under that" / "like cpu gpu and fps"**
 - [ ] **"and something else is wrong it says its on a n ice world but the ground is orange green and blue"** (Unity Universe: the ground's colours must follow the world's kind)
 - [ ] With life sparked (--ground), "Collection was modified" in the 2D layer and the universe scene's drawing: a list read while the world's thread changes it; the life's own step and At are now locked (PlanetLife.Gate), the rest still to find (the log needs the exception's place)

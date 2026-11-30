@@ -119,3 +119,15 @@ when: instruments level 5 (stage 40)
 name: The god's halo
 says: a standing gold glow round every panel
 when: instruments level 8 (stage 70)
+
+# ── The powers' reach and force (the creator: "and area size and stren of powers should also be unlockable and gated not just make the buiiggest badestt versions of spells right out the gate") ──
+
+@unlock power-area
+name: A power's area
+says: area 1 at first, one more step every 11 stages, all 10 by stage 99
+when: every 11 stages
+
+@unlock power-strength
+name: A power's strength
+says: strength 2 at first, one more step every 12 stages, all 10 by stage 96
+when: every 12 stages

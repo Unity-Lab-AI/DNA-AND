@@ -202,6 +202,8 @@ namespace DnaAnd.Shell
     internal sealed class GodMeter : Widget
     {
         public string Label = ""; public Func<int> Value; public Action<int> Set; public int Most = 10;
+        /// <summary>How many of its steps are open now (the rest drawn locked); null: all.</summary>
+        public Func<int> Open;
         private bool _based; private float _bx, _by, _bw;
         protected override void Measure(Ui2D ui)
         {
@@ -215,7 +217,8 @@ namespace DnaAnd.Shell
             float segW = (Width - lw) / Most;
             for (int i = 0; i < Most; i++)
             {
-                bool on = i < v; float x = X + lw + i * segW;
+                bool on = i < v, locked = Open != null && i >= Open(); float x = X + lw + i * segW;
+                if (locked) { ui.RoundRectLine(x + 1 * sc, Y + 6 * sc, segW - 3 * sc, 18 * sc, 2 * sc, 1f * sc, 1, 1, 1, 0.12f * alpha); continue; }   // (not open yet: an empty outline)
                 ui.Quad(x + 1 * sc, Y + 6 * sc, segW - 3 * sc, 18 * sc, on ? GodLook.EdgeR : 1f, on ? GodLook.EdgeG : 1f, on ? GodLook.EdgeB : 1f, (on ? 0.75f : 0.12f) * alpha);
             }
         }
@@ -326,6 +329,10 @@ namespace DnaAnd.Shell
         /// 10 stages, all 10 by stage 70.</summary>
         public int SlotsOpen { get { return Math.Min(BarSlots, 3 + Game.StageReached / 10); } }
         public int InstrumentLevel { get { return 1 + Game.StageReached / 10; } }
+        /// <summary>The powers' reach and force open as the god advances (by stage, never a clock), not the biggest from the start:
+        /// area 1 at first and one more step every 11 stages (all 10 by stage 99); strength 2 at first, one more every 12 (10 by 96).</summary>
+        public int AreaOpen { get { return Math.Min(Powers.MaxStep, 1 + Game.StageReached / 11); } }
+        public int StrengthOpen { get { return Math.Min(Powers.MaxStep, 2 + Game.StageReached / 12); } }
 
         private void AddGameUi()
         {
@@ -392,8 +399,8 @@ namespace DnaAnd.Shell
                 m.MakeSegments(); m.Wheeled = (w, n) => m.Set(Math.Max(1, Math.Min(Powers.MaxStep, m.Value() + (int)Math.Round(n))));
                 return m;
             };
-            meter(520, "Area", () => _area, v => _area = v);
-            meter(790, "Strength", () => _strength, v => _strength = v);
+            meter(520, "Area", () => _area = Math.Min(_area, AreaOpen), v => _area = Math.Max(1, Math.Min(AreaOpen, v))).Open = () => AreaOpen;
+            meter(790, "Strength", () => _strength = Math.Min(_strength, StrengthOpen), v => _strength = Math.Max(1, Math.Min(StrengthOpen, v))).Open = () => StrengthOpen;
 
             // ── the toolbars (bottom middle), stacked ──
             for (int b = 0; b < Bars; b++)
@@ -595,7 +602,7 @@ namespace DnaAnd.Shell
         private static bool IsTool(string id) { foreach (var t in HandTools) if (t[0] == id) return true; return false; }
         private bool IsMachinePower(string id) { return id != null && id.StartsWith("mp.") && _machineCost.ContainsKey(id.Substring(3)); }
         private long _seq;
-        private int _area = 1, _strength = 5;                                 // the picked power's area and strength, 1 to 10 (set in the HUD)
+        private int _area = 1, _strength = 2;                                 // the picked power's area and strength, 1 to 10 (set in the HUD)
         /// <summary>The last thing the god's hand did, or why it could not (shown in the HUD).</summary>
         public string LastCast { get { return _lastCast; } private set { _lastCast = value; _lastCastAt = DateTime.UtcNow; } }
         private string _lastCast; private DateTime _lastCastAt;
@@ -611,6 +618,7 @@ namespace DnaAnd.Shell
         {
             if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
             if (_wBody == null || _planet < 0) { LastCast = "you are not at a world"; return; }
+            _area = Math.Max(1, Math.Min(_area, AreaOpen)); _strength = Math.Max(1, Math.Min(_strength, StrengthOpen));   // (never past what is open)
             string why;
             if (IsMachinePower(PickedPower)) why = CastMachine(PickedPower.Substring(3), _wBody.Id, x, y, z, _area, 1, ++_seq);
             else if (PickedPower == "reap") why = Reap(_wBody.Id, x, y, z, Math.Min(8, _area + 1), 1, ++_seq);
