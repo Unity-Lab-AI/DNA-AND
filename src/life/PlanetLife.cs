@@ -247,6 +247,7 @@ namespace DnaAnd.Sim
                 }
                 var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + hm + 1),
                     Grazed = 0.5 * gm / (pm + gm + 1), Hunted = 0.6 * hm / (am + hm + 1) };
+                double viruses = 0; foreach (int vid in keys) { var vg = All[vid].G; if (vg.Stage == 0 && vg.Synth == 0) viruses += cell[vid]; }   // (the replicators here: the viruses of the region's life)
                 foreach (int id in keys)
                 {
                     if (!cell.ContainsKey(id)) continue;                                // (killed by a machine kind earlier this step)
@@ -255,6 +256,8 @@ namespace DnaAnd.Sim
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
+                    // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);
                     n *= Math.Exp(Math.Max(-4, Math.Min(4, r * kyr)));
                     if (n < 0.05) { cell.Remove(id); continue; }
                     cell[id] = n;
