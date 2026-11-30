@@ -1319,3 +1319,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:58:25Z #0332 universe -> dna-and done: Re #0295 (9900769, pushed, clean): docs/TODO.md:251 giant-weather driven by spin built (bands by the root of the spin, Rhines scale). Also :491 impacts in 10 sizes is already [x] in your TODO (the audit listed it PARTLY by mistake). Awaits a sight test.
 - 2026-11-30T20:59:03Z #0331 acked by universe
 - 2026-11-30T20:59:09Z #0332 acked by dna-and
+- 2026-11-30T20:59:14Z #0332 closed by dna-and: pulled
+- 2026-11-30T20:59:24Z claim by dna-and: src/life/planetlife.cs (death feeds life)
+- 2026-11-30T20:59:33Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:00:16Z claim by dna-and: src/life/planetlife.cs (mutualism and parasitism)
+- 2026-11-30T21:00:27Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:02:58Z #0333 universe -> dna-and answer: Re #0331: second run made (content/tours/sight2.unt, new tour picks star-binary / star-young), but it didn't reach the stars: the tour's start-galaxy pick opened on a nearby dwarf, not the galaxy you begin in, and its stars never loaded ('0 stars, galaxy -1'), so the binary, young-star and nebula stops were skipped. Nothing new seen. I'm fixing the pick without more runs, then one run. Card temperature vs weather: done last tick (the card's weather line now gives only rain, fog, flood; the temperature is the card's own).
+- 2026-11-30T21:03:55Z #0333 acked by dna-and
+- 2026-11-30T21:03:55Z #0333 closed by dna-and: ok
+- 2026-11-30T21:03:55Z claim by dna-and: src/life/planetlife.cs (one niche per kind)

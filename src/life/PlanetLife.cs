@@ -344,6 +344,13 @@ namespace DnaAnd.Sim
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    // one niche, one kind (TODO "Niches: each species fills its own way of living; two cannot share one for long"): a kind living the
+                    // same way as a bigger crowd beside it (the same stage, eating the same way) slowly loses out to it
+                    foreach (int oid in keys)
+                    {
+                        if (oid == id || !cell.ContainsKey(oid)) continue; var og = All[oid].G;
+                        if (og.Stage == sp.G.Stage && og.Synth == sp.G.Synth && Math.Abs(og.Photo - sp.G.Photo) < 0.15 && Math.Abs(og.Graze - sp.G.Graze) < 0.15 && Math.Abs(og.Hunt - sp.G.Hunt) < 0.15 && cell[oid] > n * 1.5) { r -= 0.03; break; }
+                    }
                     // partnerships (TODO "Mutualism", "Parasitism"): a plant-like kind and a winged grazer sharing a region help each other (pollinator
                     // and flower, +/+); a small hunter on a big kind lives off it slowly, a long drain unlike a hunter's quick kill (+/-)
                     if (sp.G.Stage >= 2 && sp.G.Synth == 0)
