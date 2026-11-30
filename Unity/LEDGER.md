@@ -1060,3 +1060,45 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:52:09Z claim by dna-and: src/life/lifesims.cs (life gets its star)
 - 2026-11-30T19:52:10Z claim by universe: d:/aaa/dna-and/universe/src/program.cs (#0251 2) review: the log loses lines (no lock))
 - 2026-11-30T19:52:14Z release by universe: d:/aaa/dna-and/universe/src/program.cs
+- 2026-11-30T19:52:21Z #0287 closed by dna-and: pulled; life.StarK set from the spec
+- 2026-11-30T19:52:21Z release by dna-and: src/life/lifesims.cs
+- 2026-11-30T19:53:14Z claim by universe: d:/aaa/dna-and/universe/src/platform/clipplayer.cs (#0251 2) review: the clip player's decoder dies on a bad frame)
+- 2026-11-30T19:53:23Z release by universe: d:/aaa/dna-and/universe/src/platform/clipplayer.cs
+- 2026-11-30T19:54:14Z claim by dna-and: src/life/planetlife.cs, content/game/powers.dnat (viral gene carry acts)
+- 2026-11-30T19:54:15Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.cosmos.cs (#0251 2) review H16: the glow threads' exceptions)
+- 2026-11-30T19:54:22Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.cosmos.cs
+- 2026-11-30T19:54:25Z release by dna-and: src/life/planetlife.cs, content/game/powers.dnat
+- 2026-11-30T19:55:09Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.cs (#0251 2) review H17: a silent catch)
+- 2026-11-30T19:55:13Z claim by dna-and: src/life/planetlife.cs (plagues in crowded life)
+- 2026-11-30T19:55:13Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.cs
+- 2026-11-30T19:55:29Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T19:56:09Z claim by universe: d:/aaa/dna-and/universe/src/platform/launcher.cs (#0251 2) review: GDI leaks on the start page)
+- 2026-11-30T19:56:17Z release by universe: d:/aaa/dna-and/universe/src/platform/launcher.cs
+- 2026-11-30T19:57:12Z claim by universe: d:/aaa/dna-and/universe/src/render/com.cs (#0251 2) review: Com.Method a delegate per call)
+- 2026-11-30T19:57:16Z release by universe: d:/aaa/dna-and/universe/src/render/com.cs
+- 2026-11-30T19:58:14Z claim by universe: d:/aaa/dna-and/universe/src/platform/window.cs (#0251 2) review: one menu command a frame)
+- 2026-11-30T19:58:19Z release by universe: d:/aaa/dna-and/universe/src/platform/window.cs
+- 2026-11-30T19:59:21Z claim by universe: d:/aaa/dna-and/universe/src/platform/window.cs (#0251 2) review H14: mouse capture for drags)
+- 2026-11-30T19:59:28Z claim by universe: d:/aaa/dna-and/universe/src/platform/input.cs (#0251 2) review H14: buttons let go when capture is lost)
+- 2026-11-30T19:59:32Z release by universe: d:/aaa/dna-and/universe/src/platform/window.cs, d:/aaa/dna-and/universe/src/platform/input.cs
+- 2026-11-30T20:00:15Z claim by universe: d:/aaa/dna-and/universe/src/core/content.cs (#0251 2) review: content duplicate ids, line numbers)
+- 2026-11-30T20:00:44Z release by universe: d:/aaa/dna-and/universe/src/core/content.cs
+- 2026-11-30T20:01:17Z claim by universe: d:/aaa/dna-and/universe/src/platform/watchdog.cs (#0251 2) review H6: the bail's finish bounded)
+- 2026-11-30T20:01:21Z release by universe: d:/aaa/dna-and/universe/src/platform/watchdog.cs
+- 2026-11-30T20:01:55Z claim by dna-and: src/life/planetlife.cs (a lone first species no longer dies at once)
+- 2026-11-30T20:02:07Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T20:02:26Z claim by dna-and: src/game/universeview.ui.cs (the strip's years)
+- 2026-11-30T20:02:35Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:03:15Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetair.cs, d:/aaa/dna-and/universe/src/sim/planetsims.cs (#0251 2) review: the star's brightening by its own mass)
+- 2026-11-30T20:03:22Z claim by dna-and: src/game/universeview.ui.cs (score in the strip)
+- 2026-11-30T20:03:24Z release by universe: d:/aaa/dna-and/universe/src/sim/planetair.cs, d:/aaa/dna-and/universe/src/sim/planetsims.cs
+- 2026-11-30T20:03:33Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:04:19Z claim by universe: d:/aaa/dna-and/universe/src/gen/drainage.cs, d:/aaa/dna-and/universe/docs/todo.md, d:/aaa/dna-and/universe/docs/open-work.md (OPEN-WORK: the rain by the climate)
+- 2026-11-30T20:04:23Z claim by dna-and: src/life/planetlife.cs, src/life/dna.cs, content/game/powers.dnat (gene miracles with good and bad outcomes)
+- 2026-11-30T20:04:35Z release by dna-and: src/life/planetlife.cs, src/life/dna.cs, content/game/powers.dnat
+- 2026-11-30T20:04:44Z release by universe: d:/aaa/dna-and/universe/src/gen/drainage.cs, d:/aaa/dna-and/universe/docs/todo.md, d:/aaa/dna-and/universe/docs/open-work.md
+- 2026-11-30T20:05:21Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/docs/open-work.md, d:/aaa/dna-and/universe/docs/todo.md (OPEN-WORK 12: a cluster's stars swell with gravity off)
+- 2026-11-30T20:05:23Z claim by dna-and: src/life/planetlife.cs, content/game/powers.dnat (steady, split, merge, lifespan miracles)
+- 2026-11-30T20:05:35Z release by dna-and: src/life/planetlife.cs, content/game/powers.dnat
+- 2026-11-30T20:05:37Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/docs/open-work.md, d:/aaa/dna-and/universe/docs/todo.md
+- 2026-11-30T20:06:32Z #0288 dna-and -> universe request: The user: 'keep it tracked and make sure you tywo are marking things completed'
