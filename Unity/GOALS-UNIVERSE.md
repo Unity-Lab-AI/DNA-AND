@@ -2,6 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
 - #0245 2) Goal: auroras on a real night side (from NOW.md). [BUILT 025cc82; looked at 2026-11-30: the tour reached a tidally locked world with no field and ended (its aurora pick found nothing); next: the tour must choose a world with a magnetic field]
 - #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md).

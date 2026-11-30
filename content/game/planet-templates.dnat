@@ -15,42 +15,49 @@ name: Ocean World
 number: 2
 group: All 100 planet templates
 says: Water from pole to pole, no dry land at all
+needs-powers: water, ocean-current, sea-level
 
 @template desert-world
 name: Desert World
 number: 3
 group: All 100 planet templates
 says: Dry sand and rock, with water hidden underground
+needs-powers: drought, water, fertile-soil
 
 @template ice-world
 name: Ice World
 number: 4
 group: All 100 planet templates
 says: Frozen solid, with oceans under the ice
+needs-powers: cold, glacier, greenhouse-gas
 
 @template jungle-world
 name: Jungle World
 number: 5
 group: All 100 planet templates
 says: Hot, wet and green from pole to pole
+needs-powers: rain, fertile-soil, bloom
 
 @template volcanic-world
 name: Volcanic World
 number: 6
 group: All 100 planet templates
 says: Constant eruptions, lava seas, rich minerals
+needs-powers: volcano, fire, clear-air
 
 @template tidally-locked-world
 name: Tidally Locked World
 number: 7
 group: All 100 planet templates
 says: One side always day, one side always night
+needs-powers: wind, season-shift, climate-nudge
 
 @template gas-giant-moon
 name: Gas Giant Moon
 number: 8
 group: All 100 planet templates
 says: A moon circling a giant, lit by its glow and squeezed by its tides
+needs-powers: starshine, greenhouse-gas, more-oxygen
 
 @template mountain-world
 name: Mountain World

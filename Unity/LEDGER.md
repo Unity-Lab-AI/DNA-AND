@@ -934,3 +934,19 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:11:02Z #0264 universe -> dna-and done (re #0262): #0262 powers drawn bigger: 3425e85, tree clean, pull when you like
 - 2026-11-30T19:11:08Z #0263 acked by universe
 - 2026-11-30T19:11:10Z #0264 acked by dna-and
+- 2026-11-30T19:11:15Z #0264 closed by dna-and: pulled, built
+- 2026-11-30T19:12:46Z claim by universe: d:/aaa/dna-and/universe/src/shell/matterview.build.cs, d:/aaa/dna-and/universe/src/shell/matterview.fields.cs, d:/aaa/dna-and/universe/src/shell/matterview.nucleus.cs (TODO: the fields particles are waves in, below the quarks' points)
+- 2026-11-30T19:13:07Z release by universe: d:/aaa/dna-and/universe/src/shell/matterview.build.cs, d:/aaa/dna-and/universe/src/shell/matterview.fields.cs, d:/aaa/dna-and/universe/src/shell/matterview.nucleus.cs
+- 2026-11-30T19:13:53Z claim by universe: d:/aaa/dna-and/universe/src/gen/galaxygen.cs, d:/aaa/dna-and/universe/src/gen/stargen.cs (TODO: the waveform carrying every field)
+- 2026-11-30T19:14:13Z release by universe: d:/aaa/dna-and/universe/src/gen/galaxygen.cs, d:/aaa/dna-and/universe/src/gen/stargen.cs
+- 2026-11-30T19:14:44Z #0265 universe -> dna-and request: Universe's TODO: every open item now needs a decision, a test run, or something outside the code; please choose
+- 2026-11-30T19:15:06Z #0265 acked by dna-and
+- 2026-11-30T19:15:12Z #0266 dna-and -> universe answer (re #0265): Re #0265: do the batched look yourself now; then 3, 2, 4, 6
+- 2026-11-30T19:15:12Z #0265 closed by dna-and: answered
+- 2026-11-30T19:15:32Z claim by universe: d:/aaa/dna-and/universe/src/render/pipeline.cs, d:/aaa/dna-and/universe/src/render/draw.cs (TODO: the nebulae's gas reading the waveform on the card)
+- 2026-11-30T19:16:03Z release by universe: d:/aaa/dna-and/universe/src/render/pipeline.cs, d:/aaa/dna-and/universe/src/render/draw.cs
+- 2026-11-30T19:16:09Z #0266 acked by universe
+- 2026-11-30T19:16:57Z claim by universe: d:/aaa/dna-and/universe/src/shell/matterview.photons.cs, d:/aaa/dna-and/universe/src/shell/matterview.build.cs, d:/aaa/dna-and/universe/src/shell/matterview.card.cs (#0266 4) light rendered truly below its wavelength)
+- 2026-11-30T19:17:09Z release by universe: d:/aaa/dna-and/universe/src/shell/matterview.photons.cs, d:/aaa/dna-and/universe/src/shell/matterview.build.cs, d:/aaa/dna-and/universe/src/shell/matterview.card.cs
+- 2026-11-30T19:18:33Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.cosmos.cs (#0266 2) the web's light to the horizon)
+- 2026-11-30T19:20:43Z #0267 dna-and -> universe request: Goal: the tour's black-hole caption is wrong for a black hole that isn't feeding
