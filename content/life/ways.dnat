@@ -308,3 +308,268 @@ says: going still until the hunter loses interest
 name: Safety in numbers
 real: yes
 says: living in a crowd where few are caught
+
+# ── behavior (2026-11-30) ──
+
+@behavior migration
+name: Migration
+real: yes
+says: travelling far with the seasons
+
+@behavior hibernation
+name: Hibernation
+real: yes
+says: sleeping through the cold, the body slowed
+
+@behavior nest-building
+name: Nest building
+real: yes
+says: making a safe place for the young
+
+@behavior courtship
+name: Courtship
+real: yes
+says: dances, songs and colours to win a mate
+
+@behavior territory
+name: Holding territory
+real: yes
+says: driving rivals from a patch of ground
+
+@behavior parental-care
+name: Caring for young
+real: yes
+says: feeding and guarding the young
+
+@behavior tool-use
+name: Tool use
+real: yes
+says: using sticks and stones to get food
+
+@behavior play
+name: Play
+real: yes
+says: the young practising by playing
+
+@behavior hoarding
+name: Hoarding
+real: yes
+says: storing food for later
+
+@behavior swarming
+name: Swarming
+real: yes
+says: many moving as one
+
+@behavior homing
+name: Homing
+real: yes
+says: finding the way home over great distances
+
+@behavior grooming
+name: Grooming
+real: yes
+says: cleaning one another, binding the group
+
+# ── disease (2026-11-30) ──
+
+@disease infection-bacterial
+name: Bacterial infection
+real: yes
+says: bacteria growing inside the body
+
+@disease viral-infection
+name: Viral infection
+real: yes
+says: a virus taking over the body's cells
+
+@disease fungal-infection
+name: Fungal infection
+real: yes
+says: fungus growing in skin, lungs or blood
+
+@disease parasite-worms
+name: Worms inside
+real: yes
+says: parasitic worms in the gut or blood
+
+@disease cancer
+name: Cancer
+real: yes
+says: the body's own cells growing without stop
+
+@disease prion-disease
+name: Prion disease
+real: yes
+says: misfolded proteins spreading through the brain
+
+@disease plague
+name: Plague
+real: yes
+says: a deadly sickness spread by fleas
+
+@disease blight-plant
+name: Plant blight
+real: yes
+says: a mould that rots a crop in days
+
+@disease coral-bleaching
+name: Bleaching
+real: yes
+says: corals losing their algae in hot water
+
+@disease famine-sickness
+name: Starvation
+real: yes
+says: the body eating itself for want of food
+
+# ── mutation (2026-11-30) ──
+
+@mutation point
+name: One letter changed
+real: yes
+says: a single letter of DNA swapped for another
+
+@mutation insertion
+name: Letters added
+real: yes
+says: extra letters put into a gene
+
+@mutation deletion
+name: Letters lost
+real: yes
+says: letters cut out of a gene
+
+@mutation duplication
+name: A gene copied
+real: yes
+says: a gene doubled, the copy free to change
+
+@mutation inversion
+name: A piece flipped
+real: yes
+says: a stretch of DNA turned backwards
+
+@mutation translocation
+name: A piece moved
+real: yes
+says: a stretch moved to another chromosome
+
+@mutation whole-genome
+name: The whole genome doubled
+real: yes
+says: every gene copied at once, common in plants
+
+@mutation jumping-gene
+name: A jumping gene
+real: yes
+says: a piece of DNA that copies itself elsewhere
+
+@mutation horizontal
+name: Genes from another
+real: yes
+says: genes taken from another living thing, as bacteria do
+
+# ── role (2026-11-30) ──
+
+@role producer
+name: Producer
+real: yes
+says: makes its own food from light or chemicals
+
+@role grazer
+name: Grazer
+real: yes
+says: eats producers
+
+@role hunter
+name: Hunter
+real: yes
+says: eats other animals
+
+@role top-hunter
+name: Top hunter
+real: yes
+says: hunted by nothing
+
+@role scavenger
+name: Scavenger
+real: yes
+says: eats the dead
+
+@role decomposer
+name: Decomposer
+real: yes
+says: turns the dead back into soil
+
+@role filter
+name: Filterer
+real: yes
+says: eats what drifts
+
+@role parasite
+name: Parasite
+real: yes
+says: lives off a host
+
+@role pollinator
+name: Pollinator
+real: yes
+says: carries pollen between flowers
+
+@role seed-carrier
+name: Seed carrier
+real: yes
+says: spreads seeds in its droppings or fur
+
+# ── partnership (2026-11-30) ──
+
+@partnership mutualism
+name: Both gain
+real: yes
+says: two kinds that help each other
+
+@partnership lichen
+name: Lichen
+real: yes
+says: a fungus and an alga living as one
+
+@partnership mycorrhiza
+name: Root fungus
+real: yes
+says: fungi on roots trading minerals for sugar
+
+@partnership gut-flora
+name: Gut microbes
+real: yes
+says: microbes that digest for their host
+
+@partnership cleaner
+name: Cleaners
+real: yes
+says: small fish that clean big ones' mouths
+
+@partnership nitrogen-fixers
+name: Nitrogen fixers
+real: yes
+says: bacteria in roots that feed the plant nitrogen
+
+@partnership commensal
+name: One gains
+real: yes
+says: one gains, the other doesn't mind
+
+@partnership hitchhiker
+name: Hitchhikers
+real: yes
+says: riding on another to travel
+
+@partnership parasitism-partnership
+name: One takes
+real: yes
+says: one feeds, the other is harmed
+
+@partnership ant-acacia
+name: Ant guards
+real: yes
+says: ants that live in a tree and fight for it
