@@ -255,7 +255,10 @@ namespace DnaAnd.Sim
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
-                        g = Dna.Write(g).Replicate(_rng, 0.005).Read(g);                  // ...and the strand they are written on is copied with real mistakes (a letter swapped, a stretch flipped, doubled, lost or added)
+                        var strand = Dna.Write(g).Replicate(_rng, 0.005);
+                        if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in
+                            foreach (int vid in cell.Keys) { var v = All[vid]; if (v.G.Stage == 0 && vid != id) { strand.Transfer(Dna.Write(v.G), _rng); break; } }
+                        g = strand.Read(g);
                         // now and then a lineage climbs one step up the ladder of life; never skipping a step
                         int steps = sp.Steps + 1;                                         // this new species is one more step of its line
                         if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)

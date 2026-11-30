@@ -116,6 +116,9 @@ namespace DnaAnd.Sim
             return c;
         }
 
+        /// <summary>A virus carrying a gene in: one gene of the donor's written over the same gene of this strand (horizontal transfer).</summary>
+        public void Transfer(Dna donor, Rng r) { var gene = MapList[r.Below(MapList.Count)]; for (int i = gene.At; i < gene.At + gene.Len && i < _n && i < donor._n; i++) this[i] = donor[i]; }
+
         /// <summary>How many letters differ: the distance between two strands (kin are close, strangers far).</summary>
         public static int Distance(Dna a, Dna b) { int n = Math.Min(a._n, b._n), d = Math.Abs(a._n - b._n); for (int i = 0; i < n; i++) if (a[i] != b[i]) d++; return d; }
 

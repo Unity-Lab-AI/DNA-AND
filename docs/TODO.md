@@ -295,12 +295,12 @@ Order: galactic scale down, the same order as the sample sets.
 ### R7 — Genomes
 **Spec:** `wiki/systems/r07-genome.md`, `docs/wiki/genes-and-dna.md`
 
-- [ ] Real-style DNA format
+- [~] Real-style DNA format — built 2026-11-30: src/life/Dna.cs (A, C, G, T at 2 bits a letter, packed), each new species' strand copied from its parent's
   - 2 bits per letter (A, C, G, T).
 - [ ] How DNA builds a body and its behavior
-- [ ] Mutation and breeding, with and without sex
-- [ ] Viruses changing genes
-- [ ] Map of gene pieces to traits ("breathing air to walking upright to photosynethesiis")
+- [~] Mutation and breeding, with and without sex — in part 2026-11-30: Dna.Replicate (a letter swapped, a stretch flipped, doubled, lost or added) used at every new species; Dna.Cross (two parents) built, not yet used
+- [~] Viruses changing genes — in part 2026-11-30: at a new species, one time in ten a virus living in the same region carries one of its genes in (Dna.Transfer)
+- [~] Map of gene pieces to traits ("breathing air to walking upright to photosynethesiis") — in part 2026-11-30: Dna.Map, each trait's stretch of letters (27 genes); content/game/genes.dnat names the real genes behind each trait
 
 ### R8 — Life
 **Spec:** `wiki/systems/r08-life-sim.md`, `docs/wiki/stages-of-life.md`, `docs/wiki/milestones.md`, `docs/wiki/groups-and-flocking.md`, `docs/wiki/tree-of-life.md`
