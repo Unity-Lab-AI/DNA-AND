@@ -357,7 +357,7 @@ namespace DnaAnd.Shell
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
             Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
-            item("journal", () => Open(_journal) + "Journal: the powers", () => Drawer(_journal));
+            item("journal", () => Open(_journal) + "Journal: the miracles", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
             item("settings", () => Open(_settings) + "Settings", () => Drawer(_settings));
@@ -369,7 +369,7 @@ namespace DnaAnd.Shell
             _menu.Height = my + 62;
 
             // ── the drawer (right): the journal, the codex or the settings, one at a time; the wiki beside it ──
-            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's powers", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
+            _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's miracles", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
             _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false, SlideX = 80 });
@@ -385,7 +385,7 @@ namespace DnaAnd.Shell
 
             // ── the hand (bottom middle, above the toolbars): the power picked, its area and strength, what the last cast did ──
             _hand = Ui.Add(new GodPanel { Id = "hand", Anchor = B, OffsetY = -16 - Bars * 52, Width = BarSlots * 104 + 12, Height = 64, Draggable = true });
-            _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a power on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) || Game.Free ? "   free" + (Game.Free && !IsTool(PickedPower) ? " (god mode)" : "") : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
+            _hand.Add(new GodLine { Id = "hand.power", Source = () => PickedPower == null ? "Pick a miracle on a toolbar (drag one from the journal)" : PowerName(PickedPower) + (IsTool(PickedPower) || Game.Free ? "   free" + (Game.Free && !IsTool(PickedPower) ? " (god mode)" : "") : IsMachinePower(PickedPower) ? "   " + Big(_machineCost[PickedPower.Substring(3)]) + " power" : "   " + Big(Game.Powers.Cost(PickedPower, _area, _strength)) + " souls"), OffsetX = 10, OffsetY = 6, Width = 560, SizePx = 18 });
             _hand.Add(new GodLine { Id = "hand.cast", Source = CastLine, OffsetX = 10, OffsetY = 34, Width = 560, SizePx = 14, Dim = true });
             Action<float, Func<string>, Action, Action> knob = (x, src, less, more) =>
             {
@@ -553,7 +553,7 @@ namespace DnaAnd.Shell
             foreach (var c in new List<Widget>(_journal.Children)) if (!(c is GodLine && ((GodLine)c).Tag == "close")) _journal.Remove(c);
             _journalFrom = Math.Max(0, Math.Min(from, Math.Max(0, Game.Powers.All.Count - 1)));
             float y = 34; string group = null; int shown = 0;
-            var filter = _journal.Add(new GodLine { Source = () => "Powers not yet open: " + (_showLocked ? "shown" : "hidden"), OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
+            var filter = _journal.Add(new GodLine { Source = () => "Miracles not yet open: " + (_showLocked ? "shown" : "hidden"), OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16 });
             filter.Clicked = w => { _showLocked = !_showLocked; BuildJournal(0); SaveLayout(); }; y += 26;
             if (_journalFrom == 0)
             {
@@ -562,7 +562,7 @@ namespace DnaAnd.Shell
             }
             if (_journalFrom == 0 && Game.Side == 1)
             {
-                _journal.Add(new GodLine { Source = () => "Machine god powers (power from their stars)", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
+                _journal.Add(new GodLine { Source = () => "Machine god miracles (paid in power from their stars)", OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24;
                 foreach (var e in _content.OfKind("machine-powers.dnat", "machine-power"))
                 {
                     if (!_machineCost.ContainsKey(e.Id) || y > _journal.Height / 2) continue;
@@ -576,7 +576,7 @@ namespace DnaAnd.Shell
                 if (g != group) { group = g; string gg = g; _journal.Add(new GodLine { Icon = () => GroupIcon(gg), Source = () => gg, OffsetX = 6, OffsetY = y, Width = 408, SizePx = 16, Dim = true }); y += 24; }
                 var pid = p.Id; bool open = p.UnlocksAtStage <= Game.StageReached;
                 if (!open && !_showLocked) continue;
-                var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Icon = () => IconOf(pid), Source = () => PowerName(pid) + "  T" + Game.Powers.Get(pid).Tier + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
+                var line = _journal.Add(new GodLine { Id = "journal." + pid, Tag = "power:" + pid, Icon = () => IconOf(pid), Source = () => PowerName(pid) + "  " + Big(Game.Powers.Cost(pid, _area, _strength)) + " souls" + (Game.Powers.Get(pid).UnlocksAtStage > Game.StageReached ? "  (stage " + Game.Powers.Get(pid).UnlocksAtStage + ")" : ""), OffsetX = 14, OffsetY = y, Width = 396, Dim = !open, Draggable = true, Snaps = true });
                 line.HomeX = line.OffsetX; line.HomeY = line.OffsetY; line.Clicked = w => ShowWiki(pid); y += 26; shown++;
             }
             _journal.Add(new GodLine { Source = () => "wheel: more  (" + (_journalFrom + 1) + " of " + Game.Powers.All.Count + ")", OffsetX = 6, OffsetY = _journal.Height - 28, Width = 408, SizePx = 14, Dim = true });
@@ -642,7 +642,7 @@ namespace DnaAnd.Shell
 
         public void CastAt(double x, double y, double z)
         {
-            if (PickedPower == null) { LastCast = "pick a power on the toolbar first"; return; }
+            if (PickedPower == null) { LastCast = "pick a miracle on the toolbar first"; return; }
             if (_wBody == null || _planet < 0) { LastCast = "you are not at a world"; return; }
             _area = Math.Max(1, Math.Min(_area, AreaOpen)); _strength = Math.Max(1, Math.Min(_strength, StrengthOpen));   // (never past what is open)
             string why;
@@ -694,7 +694,7 @@ namespace DnaAnd.Shell
                 foreach (var kv in we.Props) if (kv.Key != "name") wl.Add(kv.Key + ": " + kv.Value);
                 if (k >= wl.Count) return ""; string ln = wl[k]; return ln.Length > 46 ? ln.Substring(0, 45) + "..." : ln;
             }
-            if (_wikiOf == null) return k == 0 ? "click a power or tool in the journal, or an entry in the codex" : "";
+            if (_wikiOf == null) return k == 0 ? "click a miracle or tool in the journal, or an entry in the codex" : "";
             if (IsTool(_wikiOf))
             {
                 string[] t = { PowerName(_wikiOf), "Hand tool", "Free, always open", "Reaps the life at the spot and the rings round it", "Its deaths pay souls: reaping by hand is a big part of the game" };

@@ -92,7 +92,7 @@ namespace DnaAnd.Shell
             }
             if (!_noGrains && !_space && !Enclosed && s < FocusRad * 1.5) SurfaceThings(solid, glow, mesh, s);   // (inside the rock nothing lies on a face: no silt, no film, no life)
             AirAbove(glow, s);                                                               // the world's air over the ground, molecule by molecule
-            if (!overlay) Photons(glow, s, time);                                            // the matter's own light, by its temperature (MatterView.Photons.cs)
+            if (!overlay) { Photons(glow, s, time); if (!_space) LightWaves(glow, s, time); }   // (and below light's wavelength, the light itself as its wave: MatterView.Photons.cs)                                            // the matter's own light, by its temperature (MatterView.Photons.cs)
             if (overlay) return;                                                        // over the ground: only its grains so far
             // the focus grain's surface: detail at every size, fixed in place (cells of powers of ten, two at a time, blended),
             // in the grain's colour; its finest cells take on the colours of its atoms
@@ -292,6 +292,14 @@ namespace DnaAnd.Shell
                         if (close) { int nb = _bodies.Count; AddBody(4, qi, q[qi] == 'u' ? 1 : 0, qx, qy, qz, Nucleon * 0.3, s); if (_bodies.Count > nb) { _bodies[nb].Sym = q[qi] == 'u' ? "up" : "down"; _bodies[nb].Key = k + 1; } }
                     }
                     if (s > Nucleon * 0.6) { int nb = _bodies.Count; AddBody(5, k, proton ? 1 : 0, nx, ny, nz, Nucleon, s); if (_bodies.Count > nb) _bodies[nb].Sym = proton ? "proton" : "neutron"; }   // the nucleon itself, picked as one, down to where its quarks are picked instead
+                }
+                // below a fiftieth of a nucleon, the fields the quarks are waves in (MatterView.Fields.cs): round the quark you picked (or the
+                // view's middle), its packet in its colour charge and the vacuum's flicker, the same at every size on down
+                if (s < Nucleon * 0.02)
+                {
+                    double fqx = _fx, fqy = _fy - _yOff, fqz = _fz; int fch = 0;
+                    if (_picked != null && _picked.Kind == 4) { fqx = _picked.X; fqy = _picked.Y - _yOff; fqz = _picked.Z; fch = (int)_picked.I; }
+                    QuarkField(glow, s, time, fqx, fqy, fqz, fch);
                 }
             }
         }

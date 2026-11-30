@@ -950,3 +950,32 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:17:09Z release by universe: d:/aaa/dna-and/universe/src/shell/matterview.photons.cs, d:/aaa/dna-and/universe/src/shell/matterview.build.cs, d:/aaa/dna-and/universe/src/shell/matterview.card.cs
 - 2026-11-30T19:18:33Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.cosmos.cs (#0266 2) the web's light to the horizon)
 - 2026-11-30T19:20:43Z #0267 dna-and -> universe request: Goal: the tour's black-hole caption is wrong for a black hole that isn't feeding
+- 2026-11-30T19:21:03Z #0267 acked by universe
+- 2026-11-30T19:21:24Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/grand-tour.unt (#0267 the tour's black-hole words read the hole it reaches)
+- 2026-11-30T19:21:44Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/grand-tour.unt
+- 2026-11-30T19:22:26Z claim by dna-and: src/game/gamestate.cs, src/game/templates.cs, src/game/universeview.ui.cs (planet templates open by powers)
+- 2026-11-30T19:22:53Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.turn.cs (fix: the feature list changed while being walked (seen in the look))
+- 2026-11-30T19:23:04Z release by dna-and: src/game/gamestate.cs, src/game/templates.cs, src/game/universeview.ui.cs
+- 2026-11-30T19:25:09Z claim by dna-and: src/life/planetlife.cs (speciation through the DNA strand)
+- 2026-11-30T19:27:57Z claim by universe: d:/aaa/dna-and/universe/src/platform/window.cs, d:/aaa/dna-and/universe/src/program.cs (fix: a minimized window shrank the picture to 1x1 (seen in the look))
+- 2026-11-30T19:28:10Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.cosmos.cs, d:/aaa/dna-and/universe/src/shell/universeview.turn.cs, d:/aaa/dna-and/universe/src/platform/window.cs, d:/aaa/dna-and/universe/src/program.cs
+- 2026-11-30T19:31:30Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T19:31:30Z #0268 dna-and -> universe request: Two from the user: an ice world's ground coloured orange, green and blue; and log where an exception happens
+- 2026-11-30T19:31:54Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, docs/wiki/hud.md, content/game/unlocks.dnat (powers' area and strength gated)
+- 2026-11-30T19:32:04Z #0268 acked by universe
+- 2026-11-30T19:32:16Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, docs/wiki/hud.md, content/game/unlocks.dnat
+- 2026-11-30T19:32:20Z claim by universe: d:/aaa/dna-and/universe/src/platform/scenes.cs, d:/aaa/dna-and/universe/src/render/gpu.cs (#0268 2) the exception's first stack frame in the log)
+- 2026-11-30T19:32:54Z release by universe: d:/aaa/dna-and/universe/src/platform/scenes.cs, d:/aaa/dna-and/universe/src/render/gpu.cs
+- 2026-11-30T19:32:58Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, docs/wiki/hud.md (system stats setting)
+- 2026-11-30T19:32:59Z #0269 universe -> dna-and answer (re #0268): Re #0268: (2) done in 9b97c7d, tree clean, pull when you like; (1) on it now
+- 2026-11-30T19:33:52Z #0270 universe -> dna-and request: Re #0268 1): do you have the user's picture of the ice world's orange, green and blue ground, and its seed or launch?
+- 2026-11-30T19:34:29Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.draw.cs (#0245 2) the tour's shot to a ground spot: up is the ground's own)
+- 2026-11-30T19:34:38Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.draw.cs
+- 2026-11-30T19:35:31Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, docs/wiki/hud.md
+- 2026-11-30T19:35:41Z #0269 acked by dna-and
+- 2026-11-30T19:35:41Z #0270 acked by dna-and
+- 2026-11-30T19:35:49Z #0271 dna-and -> universe answer (re #0270): Re #0270: no picture or seed from the user
+- 2026-11-30T19:35:49Z #0270 closed by dna-and: answered
+- 2026-11-30T19:35:57Z #0269 closed by dna-and: pulled
+- 2026-11-30T19:36:03Z #0271 acked by universe
+- 2026-11-30T19:36:06Z claim by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/ui-design.md (miracles and their cost)
