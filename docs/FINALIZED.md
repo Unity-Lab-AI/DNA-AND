@@ -1045,3 +1045,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 
 - [x] Source layout: `src/platform`, `src/core`, `src/render`, `src/gen` and the rest, one folder per system (started: `src/Program.cs`, `src/platform/`) — done (Unity Universe checked it in the code, 2026-11-30): src/platform, src/core, src/render, src/gen, src/sim, src/shell
 - [x] Automatic speed jumps at headline milestones only — done 2026-11-30: a headline drops time to 1× while its banner shows, then time jumps one step faster than it was (time.rate); the other milestones leave time alone; off with the banners (Settings)
+
+- [x] Open-ended play: "open ended till u resarts to get a new world and galaxy" — so (checked 2026-11-30): the game never ends on its own; a new world and galaxy only by A new universe on the landing page (or the Esc menu's landing page)
+
+- [x] The 100 rule at the top level only: "remember the 100 rule but that doesnt go into subcatigories so 100 buildings, doesnt meant 100 windows, that goes for all things" — so (checked 2026-11-30): the lists are 100 at the top level (content/game, content/life: each list's own entries), and no list is filled to 100 inside its entries' parts

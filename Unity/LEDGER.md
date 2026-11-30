@@ -1211,3 +1211,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:30:49Z #0304 closed by dna-and: ticked the 21 BUILT rows not waiting on a test; GAME 25 taken back; the ~100 'awaits test' need one look each
 - 2026-11-30T20:31:10Z #0305 acked by dna-and
 - 2026-11-30T20:31:25Z claim by dna-and: src/game/universeview.ui.cs (headline speed drop and jump)
+- 2026-11-30T20:31:37Z #0305 closed by dna-and: pulled; 202, 215, 227 marked built awaiting a look
+- 2026-11-30T20:31:37Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:31:40Z #0306 universe -> dna-and done: Re #0295: docs/TODO.md:212 system-multiple-stars built (e5a0739, pushed both): StarSystem.Companions (Kind, MassSol, Au, PeriodYears), a third binary, a tenth of those triple, drawn and in the readout. Awaits a sight test.
+- 2026-11-30T20:32:09Z #0306 acked by dna-and
