@@ -53,6 +53,21 @@ namespace DnaAnd.Sim
         /// life to encompass a planet and change its color like plant life does on earth but that goes for all types of similar life").
         /// What lives fixed on the ground and spreads over it covers it (plant-like, mats, fungus-like, crusts: whatever feeds where it
         /// stands); a few crowds tint it, a hundred cover it whole. Machine kinds cover in their own colour too.</summary>
+        /// <summary>The surface temperature of this world's star (kelvin); the Sun's until the engine says (the creator: "yeah make sure stars light is a factor").</summary>
+        public double StarK = 5772;
+        /// <summary>Light-eating life drifts toward the colour its star's light makes best: under a cool red star dark, almost black, to
+        /// catch every bit of weak red light; under a hot blue-white star pale, reflecting what it cannot use; under a sun-like star the
+        /// genes choose (never green by default).</summary>
+        private void StarColour(ref Genome g)
+        {
+            if (g.Photo <= 0.5f) return;
+            float tr, tg, tb, pull;
+            if (StarK < 4000) { tr = 0.12f; tg = 0.07f; tb = 0.12f; pull = 0.35f; }
+            else if (StarK > 7500) { tr = 0.85f; tg = 0.85f; tb = 0.9f; pull = 0.3f; }
+            else return;
+            g.R += (tr - g.R) * pull; g.G += (tg - g.G) * pull; g.B += (tb - g.B) * pull;
+        }
+
         public float CoverAt(double x, double y, double z, out float r, out float g, out float b)
         {
             r = g = b = 0; if (Sparks == 0) return 0;
@@ -266,6 +281,7 @@ namespace DnaAnd.Sim
                         if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)
                         { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; steps = 0; }   // a climb starts the count again
                         g.R = Math.Max(0.1f, Math.Min(1, sp.G.R + _rng.Range(-0.2f, 0.2f))); g.G = Math.Max(0.1f, Math.Min(1, sp.G.G + _rng.Range(-0.2f, 0.2f))); g.B = Math.Max(0.1f, Math.Min(1, sp.G.B + _rng.Range(-0.2f, 0.2f)));
+                        StarColour(ref g);                                                // (light-eating life takes the colour its star's light gives it)
                         int nid = _nextId++;
                         if (Events != null) Events.Emit(EventTick, "species.new", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)id));
                         All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = g, Born = Years, Steps = steps, Spoke = sp.G.Stage >= StageNames.Length - 1 ? sp.Spoke : g.Stage >= StageNames.Length - 1 ? Years : -1 });
