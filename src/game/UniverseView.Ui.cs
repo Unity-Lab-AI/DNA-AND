@@ -21,6 +21,8 @@ namespace DnaAnd.Shell
         public static float S = 1;
         /// <summary>The player's own size for the whole screen, 0.8 to 1.5 (Settings), on top of the screen's scale.</summary>
         public static float UserScale = 1;
+        /// <summary>The screen's scale before a panel's own size (S is this times the panel being laid out or drawn).</summary>
+        public static float Base = 1;
         /// <summary>The instruments' level (1 + stage / 10): the look itself upgrades as the god advances, never by a clock.</summary>
         public static int Level = 1;
         public static void Frame(Ui2D ui, float x, float y, float w, float h, float a, float glow)
@@ -57,16 +59,18 @@ namespace DnaAnd.Shell
         public float BaseX, BaseY, BaseW, BaseH; private bool _based;
         /// <summary>How far it slides in from when it opens (pixels at 1080 high): the drawer from the right, the menu from above.</summary>
         public float SlideX, SlideY;
+        /// <summary>Its own size, 0.7 to 1.5 (Settings), on top of the screen's: everything inside it grows or shrinks with it.</summary>
+        public float SizeK = 1;
         private float _shown = 1; private bool _wasVisible = true;
         private static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew(); private double _last;
         public void SetBase(float x, float y) { Based(); BaseX = x; BaseY = y; }
         private void Based() { if (_based) return; _based = true; BaseX = OffsetX; BaseY = OffsetY; BaseW = Width; BaseH = Height; }
-        internal override void DragBy(float dx, float dy) { Based(); BaseX += dx / GodLook.S; BaseY += dy / GodLook.S; base.DragBy(dx, dy); if (Moved != null) Moved(); }
+        internal override void DragBy(float dx, float dy) { Based(); BaseX += dx / GodLook.Base; BaseY += dy / GodLook.Base; base.DragBy(dx, dy); if (Moved != null) Moved(); }
         protected override void Measure(Ui2D ui)
         {
             Based();
-            if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.S = Math.Max(0.4f, Math.Min(4f, Parent.Height / 1080f * GodLook.UserScale));
-            float sc = GodLook.S; OffsetX = BaseX * sc; OffsetY = BaseY * sc;
+            if (Parent != null && Parent.Parent == null && Parent.Height > 0) GodLook.Base = Math.Max(0.4f, Math.Min(4f, Parent.Height / 1080f * GodLook.UserScale));
+            GodLook.S = GodLook.Base * SizeK; float sc = GodLook.S; OffsetX = BaseX * GodLook.Base; OffsetY = BaseY * GodLook.Base;
             foreach (var c in Children) { var blk = c as GodBlock; if (blk != null) { float bw, bh; blk.SizeFor(ui, out bw, out bh); BaseW = bw / sc + 24; BaseH = bh / sc + 40; Empty = blk.IsEmpty; } }   // (a readout panel fits its text before it is placed)
             Width = BaseW * sc; Height = BaseH * sc;
             // never past the screen's edges: wherever its anchor, size or a drag puts it, it is pulled back inside (16 px margin)
@@ -87,6 +91,7 @@ namespace DnaAnd.Shell
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
+            GodLook.S = GodLook.Base * SizeK;                                    // (its children are drawn at its own size)
             if (Empty) return;
             GodLook.Frame(ui, X, Y, Width, Height, alpha, 1);
             if (Title.Length > 0) ui.Text(X + 12 * GodLook.S, Y + 8 * GodLook.S, Title, 15 * GodLook.S, GodLook.GoldR, GodLook.GoldG, GodLook.GoldB, alpha, UiWeight.Bold, 1.5f * GodLook.S);
@@ -365,7 +370,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 5 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 8 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -408,6 +413,17 @@ namespace DnaAnd.Shell
                 var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }); more.Clicked = w => { t.Alpha = Math.Min(1f, t.Alpha + 0.1f); if (t == _journal) _codex.Alpha = _settings.Alpha = t.Alpha; SaveLayout(); };
                 sy += 32;
             }
+            // each one's own size, 70% to 150%
+            foreach (var target in new GodPanel[] { _hudPanel, _journal, _bars[0] })
+            {
+                var t = target; string name = t.Id == "hud" ? "The strip" : t.Id == "journal" ? "The drawer" : "The toolbars";
+                Func<GodPanel[]> group = () => t == _journal ? new[] { _journal, _codex, _wiki } : t == _bars[0] ? new[] { _bars[0], _bars[1], _bars[2], _hand } : new[] { t };
+                Action<float> step = d => { foreach (var g in group()) g.SizeK = (float)Math.Round(Math.Max(0.7f, Math.Min(1.5f, t.SizeK + d)), 1); SaveLayout(); };
+                _settings.Add(new GodLine { Source = () => name + ": size " + (int)Math.Round(t.SizeK * 100) + "%", OffsetX = 8, OffsetY = sy, Width = 300 });
+                var less = _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }); less.Clicked = w => step(-0.1f);
+                var more = _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }); more.Clicked = w => step(0.1f);
+                sy += 32;
+            }
 
             // the whole screen's size
             _settings.Add(new GodLine { Source = () => "Size of the screen: " + (int)Math.Round(GodLook.UserScale * 100) + "%", OffsetX = 8, OffsetY = sy, Width = 300 });
@@ -428,7 +444,7 @@ namespace DnaAnd.Shell
 
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = new Dictionary<Widget, float[]>(); foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
-            reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); kv.Key.Alpha = 1; } SaveLayout(); };
+            reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
             LoadLayout();
             if (ShowGod) Ui.Add(new GodTicker { Tick = DirectShow });
             if (ShowGod) { Game.GodMode(); _barSlots[0].Clear(); foreach (var pw in new[] { "lightning", "reap", "bloom", "plague", "fire", "cure", "fertility", "blight" }) if (Game.Powers.Get(pw) != null || IsTool(pw)) _barSlots[0].Add(pw); }
@@ -650,7 +666,7 @@ namespace DnaAnd.Shell
                 var lines = new List<string>();
                 var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex, _hand }; all.AddRange(_bars); all.AddRange(_readoutPanels);
                 foreach (var w in all)
-                { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
+                { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.SizeK.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
                 lines.Add("size " + GodLook.UserScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
@@ -674,6 +690,7 @@ namespace DnaAnd.Shell
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
+                        if (f.Length >= 7 && float.TryParse(f[6], System.Globalization.NumberStyles.Float, ci, out v)) ((GodPanel)w).SizeK = Math.Max(0.7f, Math.Min(1.5f, v));
                     }
                     else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
                     else if (f.Length >= 2 && f[0] == "size") { float us; if (float.TryParse(f[1], System.Globalization.NumberStyles.Float, ci, out us)) GodLook.UserScale = Math.Max(0.8f, Math.Min(1.5f, us)); }

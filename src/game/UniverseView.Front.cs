@@ -61,7 +61,7 @@ namespace DnaAnd.Shell
 
             _loadList = Ui.Add(new GodPanel { Id = "loads", Title = "SAVED GAMES", Anchor = C, OffsetX = 560, Width = 460, Height = 10, Visible = false });
 
-            Ui.Add(new GodTicker { Tick = () => { float k = GodLook.S; _seedBox.OffsetX = 120 * k; _seedBox.OffsetY = 64 * k; _seedBox.Width = 420 * k; _seedBox.SizePx = 20 * k; _seedBox.Height = 32 * k; } });   // (the seed box sized with the screen, as the god's widgets are)
+            Ui.Add(new GodTicker { Tick = () => { float k = GodLook.Base; _seedBox.OffsetX = 120 * k; _seedBox.OffsetY = 64 * k; _seedBox.Width = 420 * k; _seedBox.SizePx = 20 * k; _seedBox.Height = 32 * k; } });   // (the seed box sized with the screen, as the god's widgets are)
             Ui.Add(new GodTicker { Tick = () => { if (_landing.Visible || _pause.Visible) foreach (var w in _inPlay) if (w.Visible && (_landing.Visible || w == _menu)) w.Visible = false; } });   // (nothing of play shows over the landing page, whatever a saved layout says)
             if (Showcase) Ui.Add(new GodTicker { Tick = DirectShowcase });
             if (_goIn) { _goIn = false; Enter(); if (Showcase) { ShowClock.Restart(); StartTour("grand-tour"); } } else if (FrontDoor) ShowLanding();
