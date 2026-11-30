@@ -1,0 +1,298 @@
+# DNA-AND OPEN-WORK rows marked Universe, checked against the engine (2026-11-30)
+
+Source: D:\AAA\DNA-AND\docs\OPEN-WORK.md (rows whose last column is Universe). Evidence paths are under Universe/src unless they say content/ or reference/. "(awaits test)" = the row says built, waiting on the creator's test; the named code exists.
+
+- BUILT: 137
+- PARTLY: 79
+- OPEN: 35
+- GAME: 25
+- total: 276
+
+## BUILT
+
+- row 25 · docs/TODO.md:777 · The gravity switch · core/Engine.cs:19 laws gravity off/on; shell/UniverseView.Cosmos.cs:24 swell over free-fall (awaits test)
+- row 29 · docs/TODO.md:796 · Tour's feeding hole, photon ring · gen/SpaceGen.cs:191 photon ring; SpaceGen.cs:197-201 disc and jets; UniverseView.Tour.cs (awaits test)
+- row 31 · docs/TODO.md:808 · Lattice clouds bright, hand-overs · shell/MatterView.Build.cs:233 brightness at picometre; MatterView.Electrons.cs (awaits test)
+- row 32 · docs/TODO.md:826 · Faces before glows, lattice not black · shell/MatterView.Draw.cs, MatterView.Crystals.cs (awaits test)
+- row 34 · docs/TODO.md:835 · Small body drawn from precise offset · shell/UniverseView.Worlds.cs, UniverseView.Pick.cs (awaits test)
+- row 35 · docs/TODO.md:837 · Dive onto a small body fires · shell/UniverseView.Pick.cs, UniverseView.Tour.cs (awaits test)
+- row 38 · docs/TODO.md:854 · Atom drawn/pickable in gas or plasma · shell/MatterView.Air.cs:247, UniverseView.Stars.cs:394 plasma (awaits test)
+- row 39 · docs/TODO.md:863 · Nebula clouds within six radii · shell/UniverseView.Gas.cs, gen/NebulaGas.cs (awaits test)
+- row 42 · docs/TODO.md:884 · .cdf97w version 8 dyadic · core/Wavelet97.cs:60 dyadic layout; render/WaveletCoder.cs (awaits test)
+- row 43 · docs/TODO.md:887 · H15 step 1 universe clip recorded · render/UniverseClip.cs; core/Replay.cs (awaits test)
+- row 45 · docs/TODO.md:899 · Tour stuck at 1.5 km fixed · shell/UniverseView.Tour.cs (awaits test)
+- row 47 · docs/TODO.md:906 · Clip size dropdown back · platform/Launcher.cs, platform/Settings.cs (awaits test)
+- row 55 · docs/TODO.md:952 · Front door landing page · platform/Launcher.cs:1 the landing page (awaits test)
+- row 14 · docs/TODO.md:241 · moon-count · gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured
+- row 29 · docs/TODO.md:256 · planet-size-air · sim/PlanetAir.cs:2-7 air escaping, faster on small hot worlds
+- row 30 · docs/TODO.md:257 · planet-zone · gen/SpaceGen.cs:285-287 frost line and habitable zone; SpaceGen.cs:324 kinds weighted by them
+- row 31 · docs/TODO.md:258 · planet-interior · sim/PlanetCore.cs:2 core, mantle, crust, heat; UniverseView.Climate.cs:248 plates or stagnant lid
+- row 51 · docs/TODO.md:775 · Own clock vs far clocks · shell/UniverseView.Card.cs:180-181 pull on clocks, satellite gain (awaits test)
+- row 53 · docs/TODO.md:785 · Spots on the face, ridden electron · shell/MatterView.Electrons.cs, MatterView.Surface.cs (awaits test)
+- row 55 · docs/TODO.md:789 · Star surface not a lattice of dots · gen/StarGen.cs:3 granulation and spots (awaits test)
+- row 57 · docs/TODO.md:816 · Electron shells at lattice level · shell/MatterView.Electrons.cs (awaits test)
+- row 58 · docs/TODO.md:825 · Tour's supernova logged · shell/UniverseView.Supernovae.cs, UniverseView.Tour.cs (awaits test)
+- row 59 · docs/TODO.md:827 · Atom picked in focus, proton/quark stops · shell/MatterView.Pick.cs, MatterView.Nucleus.cs (awaits test)
+- row 60 · docs/TODO.md:830 · Orbit lines continuous · gen/SpaceGen.cs:257 orbit lines (awaits test)
+- row 61 · docs/TODO.md:831 · Asteroid's dive, supernova with remnant · UniverseView.Tour.cs, UniverseView.Supernovae.cs (awaits test)
+- row 62 · docs/TODO.md:832 · Comet dived like planet · UniverseView.Tour.cs, gen/BodyLayers.cs:76 (awaits test)
+- row 63 · docs/TODO.md:838 · Ghost discs gone · shell/UniverseView.Draw.cs (awaits test)
+- row 64 · docs/TODO.md:839 · Near plane not past a body · shell/UniverseView.Depth.cs (awaits test)
+- row 65 · docs/TODO.md:841 · Asteroid/comet descents in layers · gen/BodyLayers.cs:76, UniverseView.Layers.cs (awaits test)
+- row 66 · docs/TODO.md:842 · One zoom chain on every body · UniverseView.Tour.cs, UniverseView.Layers.cs (awaits test)
+- row 68 · docs/TODO.md:845 · Crash on first zoom to asteroid fixed · UniverseView.Worlds.cs (awaits test)
+- row 69 · docs/TODO.md:848 · Small body's ground by distance · UniverseView.Worlds.cs, gen/PlanetTerrain.cs (awaits test)
+- row 70 · docs/TODO.md:851 · Spot picked at height nothing · shell/UniverseView.Pick.cs (awaits test)
+- row 71 · docs/TODO.md:852 · All bodies' tour chains · UniverseView.Tour.cs, UniverseView.Stars.cs:394 (awaits test)
+- row 73 · docs/TODO.md:856 · Ground under camera kept · gen/PlanetTerrain.cs (awaits test)
+- row 75 · docs/TODO.md:861 · Ice lattice crash fixed · shell/MatterView.Crystals.cs (awaits test)
+- row 76 · docs/TODO.md:865 · Things on the face bounded · shell/MatterView.SurfaceThings.cs (awaits test)
+- row 77 · docs/TODO.md:867 · Uni Vs Matics pulled into reference/ · reference/univsmatics/ present
+- row 78 · docs/TODO.md:907 · Clip at 1.21 GB, rate control · render/ClipWriter.cs, render/WaveletCoder.cs (awaits test)
+- row 79 · docs/TODO.md:908 · Tour held at 100 um fixed · shell/UniverseView.Tour.cs (awaits test)
+- row 80 · docs/TODO.md:918 · Front man's equations refined · render/Vp9Writer.cs, render/CardVp9.cs (awaits test)
+- row 3 · docs/TODO.md:73 · element-protons · shell/MatterView.cs:9 nucleus from element's most common isotope; MatterView.Build.cs:240 NucleonsOf
+- row 10 · docs/TODO.md:80 · physics-elements · content/elements.unt (all elements); MatterView.Decay.cs + MatterView.Build.cs:158 unstable decay to daughters
+- row 11 · docs/TODO.md:81 · physics-gravity-air · sim/PlanetAir.cs:2-7 air escaping faster on small worlds
+- row 12 · docs/TODO.md:82 · physics-interior · sim/PlanetCore.cs:2 core, mantle, crust; heat from inside
+- row 13 · docs/TODO.md:83 · physics-dynamo · shell/UniverseView.Climate.cs:248 core and magnetic field flipping now and then (sim/PlanetCore.cs)
+- row 15 · docs/TODO.md:85 · physics-greenhouse · gen/Climate.cs:2 greenhouse; sim/PlanetAir.cs:2,7 runaway greenhouse
+- row 76 · docs/TODO.md:176 · small-makeup-by-distance · shell/UniverseView.Worlds.cs:210 stony inside, carbon-rich outside
+- row 90 · docs/TODO.md:190 · bh-seed · gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
+- row 98 · docs/TODO.md:198 · star-color · gen/GalaxyGen.cs:63 colour from surface temperature
+- row 99 · docs/TODO.md:199 · star-life · shell/UniverseView.Lives.cs (each star its own mass and life); sim/PlanetAir.cs:57 lifetime ~ M^-2.5
+- row 100 · docs/TODO.md:200 · star-pick · gen/GalaxyGen.cs:43-56 share-of-stars weights from stars.unt
+- row 107 · docs/TODO.md:207 · system-star-first · gen/SpaceGen.cs:285-287 star's zones scaled from it
+- row 108 · docs/TODO.md:208 · system-zones · gen/SpaceGen.cs:324 kinds weighted vs habitable zone and frost line; belts SpaceGen.cs:254
+- row 118 · docs/TODO.md:218 · galaxy-seed · gen/GalaxyGen.cs:2 nothing pre-built, from the seed
+- row 120 · docs/TODO.md:220 · galaxy-type-pick · gen/GalaxyGen.cs:22,190 parts by type traits (arms from the template)
+- row 131 · docs/TODO.md:612 · Gravity off: card given seconds since · core/Engine.cs:19; render/Pipeline.cs:220-223 (awaits test)
+- row 132 · docs/TODO.md:613 · Stars swell with gravity off · shell/UniverseView.Cosmos.cs:24 swell over free-fall (awaits test)
+- row 133 · docs/TODO.md:614 · Stars carry straight on · shell/UniverseView.Gravity.cs:92 peculiar motions (awaits test)
+- row 134 · docs/TODO.md:615 · Belt rubble on its tangent · shell/UniverseView.Gravity.cs (awaits test)
+- row 135 · docs/TODO.md:616 · Gas giant swells by free-fall time · shell/UniverseView.Cosmos.cs (awaits test)
+- row 136 · docs/TODO.md:619 · Ferrihydrite clusters · shell/MatterView.SurfaceThings.cs (awaits test)
+- row 137 · docs/TODO.md:622 · No cross-fade, galaxies to one distance · shell/UniverseView.Draw.cs (awaits test)
+- row 138 · docs/TODO.md:623 · Planets' fade-in gone, apparent brightness · shell/UniverseView.Draw.cs (awaits test)
+- row 139 · docs/TODO.md:624 · Apparent magnitude on one scale · shell/UniverseView.Draw.cs (awaits test)
+- row 140 · docs/TODO.md:625 · Glow only until ground ready · shell/UniverseView.Worlds.cs (awaits test)
+- row 141 · docs/TODO.md:626 · Every nebula drawn at every distance · shell/UniverseView.Gas.cs (awaits test)
+- row 142 · docs/TODO.md:627 · Sky at every size · shell/UniverseView.Draw.cs (awaits test)
+- row 144 · docs/TODO.md:629 · Each atom its electron density on the card · shell/MatterView.Card.cs (awaits test)
+- row 146 · docs/TODO.md:633 · Page Down/Up through a world's layers · shell/UniverseView.Layers.cs (awaits test)
+- row 147 · docs/TODO.md:638 · A world's drainage · gen/Drainage.cs:12 (awaits test)
+- row 148 · docs/TODO.md:639 · Lakes fill to spill · gen/Drainage.cs:3 priority flood (awaits test)
+- row 149 · docs/TODO.md:640 · Day's swing held down by ground warmth · shell/UniverseView.Climate.cs (awaits test)
+- row 150 · docs/TODO.md:643 · Gravity a live force in the system · gen/SystemGravity.cs:4,115 (awaits test)
+- row 151 · docs/TODO.md:644 · Disc galaxies turn · shell/UniverseView.Turn.cs:6, UniverseView.Cosmos.cs:23 rim speed (awaits test)
+- row 152 · docs/TODO.md:645 · Novae and kilonovae · shell/UniverseView.Lives.cs:93 (awaits test)
+- row 153 · docs/TODO.md:648 · Atoms one record each on the card · shell/MatterView.Card.cs (awaits test)
+- row 156 · docs/TODO.md:659 · LocalDrainage 256x256 · gen/LocalDrainage.cs (awaits test)
+- row 157 · docs/TODO.md:660 · Each world's ice line from its climate · gen/Climate.cs:20 IceLineSin (awaits test)
+- row 158 · docs/TODO.md:661 · Galaxy collisions near you · shell/UniverseView.Collision.cs:16 (awaits test)
+- row 159 · docs/TODO.md:662 · Main-sequence stars' lives · shell/UniverseView.Lives.cs (awaits test)
+- row 162 · docs/TODO.md:665 · Tour's first galaxy · shell/UniverseView.Tour.cs (awaits test)
+- row 173 · docs/TODO.md:774 · Well a complete dilation cone · shell/UniverseView.Bodies.cs:80 (awaits test)
+- row 174 · docs/TODO.md:779 · Star's layers to heavy core · gen/BodyLayers.cs (stars.unt layers), UniverseView.Stars.cs:394 (awaits test)
+- row 176 · docs/TODO.md:782 · Clip text scaled to clip size · render/ClipWriter.cs, render/UiFont.cs (awaits test)
+- row 177 · docs/TODO.md:790 · Way into a hole, forty tenfolds · shell/UniverseView.Hole.cs (awaits test)
+- row 178 · docs/TODO.md:792 · Cone fixed in view, travelled down · shell/UniverseView.Hole.cs (awaits test)
+- row 179 · docs/TODO.md:793 · Horizon to singularity by mass · shell/MatterView.Card.cs:33 fall readout; content/black-holes.unt (awaits test)
+- row 184 · docs/TODO.md:800 · Sheet rings and spokes · shell/UniverseView.Hole.cs (awaits test)
+- row 185 · docs/TODO.md:802 · Tour pans eased · platform/Ease.cs, UniverseView.Tour.cs (awaits test)
+- row 186 · docs/TODO.md:805 · Supernova fireball as star's face · shell/UniverseView.Supernovae.cs (awaits test)
+- row 187 · docs/TODO.md:807 · Zoom up from rest, crawl on approach · platform/Ease.cs (awaits test)
+- row 188 · docs/TODO.md:809 · Every zoom ending at a crawl · platform/Ease.cs, UniverseView.Tour.cs (awaits test)
+- row 189 · docs/TODO.md:811 · Supernova's remnant from the blast · shell/UniverseView.Supernovae.cs, gen/NebulaGas.cs:89 (awaits test)
+- row 190 · docs/TODO.md:815 · Protons/neutrons as three quarks · shell/MatterView.Build.cs:237 (awaits test)
+- row 191 · docs/TODO.md:817 · Fall's card measured down the funnel · shell/MatterView.Card.cs:33 (awaits test)
+- row 193 · docs/TODO.md:824 · Asteroid's dive to a quark · UniverseView.Tour.cs, MatterView.Nucleus.cs (awaits test)
+- row 194 · docs/TODO.md:834 · Spot on small body picked by click · shell/UniverseView.Pick.cs (awaits test)
+- row 195 · docs/TODO.md:836 · Pick's aim at precise offset · shell/UniverseView.Pick.cs (awaits test)
+- row 196 · docs/TODO.md:840 · Young supernova's ejecta · shell/UniverseView.Supernovae.cs (awaits test)
+- row 197 · docs/TODO.md:846 · Every small body its own size and shape · shell/UniverseView.Worlds.cs:210 (awaits test)
+- row 198 · docs/TODO.md:849 · Tour's supernova at a real star · UniverseView.Supernovae.cs / Tour.cs (awaits test)
+- row 199 · docs/TODO.md:855 · Shot's pace eased both ends · platform/Ease.cs (awaits test)
+- row 201 · docs/TODO.md:859 · Open system's star as target · shell/UniverseView.Stars.cs (awaits test)
+- row 202 · docs/TODO.md:860 · Tour back to what it was · content/tours/grand-tour.unt, UniverseView.Tour.cs (awaits test)
+- row 203 · docs/TODO.md:862 · Zoom below hand-over ends in the matter · UniverseView.Tour.cs, MatterView.cs (awaits test)
+- row 204 · docs/TODO.md:868 · Clip as .cdf97w, picked on start page · render/ClipWriter.cs, platform/Launcher.cs (awaits test)
+- row 206 · docs/TODO.md:870 · Front man MP4 with private box · render/H264Writer.cs:32 (awaits test)
+- row 208 · docs/TODO.md:874 · Review MEDIUM/LOW batch · various (awaits test)
+- row 209 · docs/TODO.md:877 · .cdf97w version 5 · core/Wavelet97.cs, render/WaveletCoder.cs (awaits test)
+- row 210 · docs/TODO.md:878 · .cdf97w made on the card · render/CardClip.cs (awaits test)
+- row 211 · docs/TODO.md:879 · Clip as the universe itself (v1 for tours) · render/UniverseClip.cs, core/Replay.cs (awaits test)
+- row 212 · docs/TODO.md:880 · .cdf97w as one media file · render/WebmFile.cs, render/Vp9Writer.cs (awaits test)
+- row 213 · docs/TODO.md:882 · Full 4K kept, v7 · render/WaveletCoder.cs (awaits test)
+- row 214 · docs/TODO.md:885 · Every doc re-measured · docs (done; awaits test)
+- row 218 · docs/TODO.md:902 · .cdf97w feeds our VP9 encoder · render/CardVp9.cs, Vp9Writer.cs (awaits test)
+- row 219 · docs/TODO.md:903 · Front man's stars at quality 30 · render/Vp9Writer.cs (awaits test)
+- row 220 · docs/TODO.md:904 · Front man under 850 MB/10 min 4K · render/ClipWriter.cs (awaits test)
+- row 221 · docs/TODO.md:909 · Atoms on the pull-out from the quark · shell/MatterView.cs (awaits test)
+- row 222 · docs/TODO.md:911 · Front man compared side by side · shell/FrontmanCompare.cs (awaits test)
+- row 223 · docs/TODO.md:912 · H15 steps 2 and 3 playback · platform/ClipPlayer.cs:42, render/UniverseClip.cs (awaits test)
+- row 224 · docs/TODO.md:913 · Clips named name.cdf97w.webm · render/WebmFile.cs, platform/ClipPlayer.cs:148 (awaits test)
+- row 225 · docs/TODO.md:916 · Clip finished on its own thread · render/ClipWriter.cs, platform/Watchdog.cs (awaits test)
+- row 226 · docs/TODO.md:917 · Back-out from the quark · shell/MatterView.cs (awaits test)
+- row 227 · docs/TODO.md:920 · Front man's motion from the equations · render/Vp9Track.cs, render/CardTrack.cs (awaits test)
+- row 1 · docs/TODO.md:55 · Source layout one folder per system · src/platform, src/core, src/render, src/gen, src/sim, src/shell
+- row 6 · docs/TODO.md:799 · Disc's far side bent over the shadow · render/Pipeline.cs hole disc, UniverseView.Hole.cs (awaits test)
+- row 8 · docs/TODO.md:803 · Well's grid gone outside the hole · shell/UniverseView.Hole.cs (awaits test)
+- row 10 · docs/TODO.md:812 · Every belt/Kuiper/Oort body on its Kepler orbit · core/Kepler.cs, gen/SpaceGen.cs:254 (awaits test)
+- row 13 · docs/TODO.md:821 · Singularity five hundred glows · shell/UniverseView.Hole.cs (awaits test)
+- row 17 · docs/TODO.md:844 · Dive's looks 3-6 s each · UniverseView.Tour.cs (awaits test)
+- row 21 · docs/TODO.md:876 · .cdf97w on the card, packing on every core · render/CardClip.cs, render/WaveletCoder.cs (awaits test)
+- row 22 · docs/TODO.md:881 · Full size keeping up, 16 strips · render/ClipWriter.cs:86 strips (awaits test)
+- row 24 · docs/TODO.md:889 · Our own H.264 front man v0 · render/H264Writer.cs:32 (awaits test)
+- row 25 · docs/TODO.md:890 · Our own VP9 front man · render/Vp9Writer.cs, render/WebmFile.cs (awaits test)
+- row 26 · docs/TODO.md:891 · Our own AV1 front man · render/Av1Writer.cs (awaits test)
+- row 28 · docs/TODO.md:893 · H.264 chroma AC · render/H264Writer.cs (awaits test)
+
+## PARTLY
+
+- row 23 · docs/TODO.md:769 · Gravity switch (open item) · Engine.cs:19 GravityOffYear/GravityOnYear, UniverseView.Cosmos.cs:24; DESIGN 519 open part not confirmed
+- row 49 · docs/TODO.md:938 · Upgradable godly high-tech HUD for the full game · platform/HudPanel.cs:1, platform/Widgets.cs (feature/widgets) exist; the full game's HUD content not built
+- row 56 · docs/TODO.md:954 · HUD MIA / tour not doing anything · platform/HudPanel.cs, UniverseView.Hud.cs exist; [~] fix awaits confirmation
+- row 25 · docs/TODO.md:490 · 100 kinds of space objects, live · gen/SpaceGen.cs:254-257 belts, Kuiper, Oort; comets, nebulas, moons, holes generated; not 100 kinds
+- row 26 · docs/TODO.md:491 · Impacts, 10 sizes · sim/PlanetImpacts.cs (StrikeAt; craters PlanetTerrain.cs:454); 10 named size classes not found
+- row 33 · docs/TODO.md:499 · Dyson spheres · gen/DysonGen.cs (shells, rings, swarms; habitable shell PlanetTerrain.cs:51); building them is game
+- row 6 · docs/TODO.md:233 · deposit-geology · PlanetTerrain.cs:765-777 reads resource-fields.unt deposits/fields; placement not driven by magma/plate edges
+- row 10 · docs/TODO.md:237 · field-space · gen/ElementGen.cs:77 space fields referenced; per-body space fields not placed
+- row 12 · docs/TODO.md:239 · Build from moons (18 entries) · content/moons.unt; gen/SpaceGen.cs:344 moon kinds from templates; all 18 rules not verified
+- row 17 · docs/TODO.md:244 · moon-capture · captured moons placed at generation (SpaceGen.cs:231); no live capture of passing bodies
+- row 21 · docs/TODO.md:248 · giant-zone · SpaceGen.cs:285-324 frost line; SpaceGen.cs:307 hot-jupiter layout; no inward wandering sim
+- row 22 · docs/TODO.md:249 · giant-clouds by temperature · content/gas-giants.unt; SpaceGen.cs:42 ammonia etc.; cloud class by temperature not verified
+- row 23 · docs/TODO.md:250 · giant-layers · gen/BodyLayers.cs:33 reads gas-giants.unt layers; UniverseView.Stars.cs:394 dive by layer
+- row 24 · docs/TODO.md:251 · giant-weather · gen/PlanetTerrain.cs:139,193 Bands, GreatStorm from content; not driven by spin
+- row 27 · docs/TODO.md:254 · Build from planets (27 entries) · content/planets.unt used by SpaceGen WorldKind; all 27 not verified
+- row 36 · docs/TODO.md:268 · Ground, plates, mountains, oceans, rivers, ice · sim/PlanetPlates.cs, gen/Drainage.cs, gen/Climate.cs:20 ice line; not complete
+- row 37 · docs/TODO.md:269 · Planet interiors · sim/PlanetCore.cs, sim/PlanetPlates.cs; magma/convection partial
+- row 38 · docs/TODO.md:270 · Atmospheres · sim/PlanetAir.cs (greenhouse, runaway, escape); layers partial
+- row 39 · docs/TODO.md:271 · Air, weather, climate, seasons · sim/PlanetWeather.cs, gen/Climate.cs; partial
+- row 41 · docs/TODO.md:280 · Mantle convection drives everything · sim/PlanetCore.cs heat drives plates; no explicit convection model
+- row 43 · docs/TODO.md:288 · Landslides, floods, sinkholes, moving coasts · UniverseView.Powers.cs:63 sinkhole power; sea level moves coasts; no landslides/floods
+- row 47 · docs/TODO.md:755 · Ground follows the living planet · PlanetTerrain.BakeChanges, sim/PlanetImpacts.cs; [~]
+- row 48 · docs/TODO.md:762 · Remove separate views and handoffs · GalaxiesView/PlanetView gone; shell/DeepView.cs still present
+- row 49 · docs/TODO.md:763 · Engine uses GPU properly · render/Gpu.cs, MatterView.Card.cs, CardClip.cs; [~]
+- row 50 · docs/TODO.md:764 · Everything on the GPU · card paths exist (MatterView.Card.cs, CardVp9.cs); CPU still heavy (see R-scale row 161)
+- row 81 · docs/TODO.md:960 · Ice world ground orange/green/blue · shell/UniverseView.Card.cs:57-59 ground tinted by its star's light; row still [ ], unconfirmed
+- row 1 · docs/TODO.md:70 · Physics core: four forces drive the sim · gravity live (gen/SystemGravity.cs, Engine.cs:19); strong force only a readout (MatterView.Card.cs:112); EM/weak not driving sim
+- row 6 · docs/TODO.md:76 · element-abundance · gen/NebulaGas.cs:1,183 measured abundances; gen/BodyLayers.cs make-up; rule not general
+- row 8 · docs/TODO.md:78 · Build from physics (49 entries) · content/physics.unt used by sim/PlanetCore.cs:2, PlanetAir; not all 49
+- row 9 · docs/TODO.md:79 · physics-forces · as R3 row 1 (TODO:70)
+- row 14 · docs/TODO.md:84 · physics-tectonics · sim/PlanetPlates.cs; trenches/volcano chains/crust recycling not all verified
+- row 17 · docs/TODO.md:88 · Giant data arrays · core/MathCore.cs:150 BigArray<T>; started
+- row 18 · docs/TODO.md:90 · Multithreading · core/Jobs.cs:46 worker pool; not everywhere
+- row 19 · docs/TODO.md:92 · Save/load format · core/SaveFile.cs:1 versioned chunks; partial
+- row 20 · docs/TODO.md:96 · Full resolution scaling and range · clip sizes up to 4K (Launcher/Settings), render/HdrTarget.cs; not stated complete
+- row 22 · docs/TODO.md:100 · Auto-capture tool for doc images · --shot captures exist (Program.cs, render/PngWriter.cs); no tool filling doc image slots
+- row 35 · docs/TODO.md:118 · Galaxy & system generator · gen/GalaxyGen.cs, gen/SpaceGen.cs built; [~] rest of the row
+- row 39 · docs/TODO.md:124 · Art sample sets, galactic down · shell/SampleViewer.cs; sets of game things are DNA-AND's
+- row 59 · docs/TODO.md:148 · Style samples 3x3 · shell/SampleViewer.cs; [~]
+- row 61 · docs/TODO.md:158 · Wavelet engine everywhere (living planet) · PlanetTerrain.BakeChanges built; rest open
+- row 67 · docs/TODO.md:164 · Stars up close as wavelet field · star surface and plasma dive built (StarGen.cs, UniverseView.Stars.cs); not as wavelet terms
+- row 70 · docs/TODO.md:167 · Microbes and the micro world · core/ModeE.cs endless detail; PlanetTerrain.cs:31 depth to micro; gen/GrainField.cs; microbe life itself is game
+- row 72 · docs/TODO.md:169 · Doc pictures/clips as wavelet equations · clips as .cdf97w (render/ClipWriter.cs); doc pictures not
+- row 74 · docs/TODO.md:174 · Build from small-bodies (39 entries) · content/small-bodies.unt via gen/BodyLayers.cs:33; not all 39 verified
+- row 77 · docs/TODO.md:177 · small-comet-source · Kuiper/Oort placed (SpaceGen.cs:254,442-447); short/long period by source not verified
+- row 78 · docs/TODO.md:178 · small-comet-tails · coma, ion tail away from star, curved dust tail (UniverseView.Supernovae.cs:535-536, Draw.cs:962); only-near-star not verified
+- row 79 · docs/TODO.md:179 · small-impacts · sim/PlanetImpacts.cs StrikeAt by size; random near-planet hits not verified
+- row 82 · docs/TODO.md:182 · Build from nebulas (12 entries) · gen/NebulaGas.cs emission/planetary/remnant/reflection; not all 12
+- row 84 · docs/TODO.md:184 · nebula-light · gen/NebulaGas.cs:88 emission, :162 reflection (bluer); dark nebula not found
+- row 86 · docs/TODO.md:186 · nebula-death · planetary nebula (NebulaGas.cs:184), supernova remnants (UniverseView.Supernovae.cs); not tied to every star's death
+- row 87 · docs/TODO.md:187 · nebula-place (in spiral arms) · young clusters in arms (UniverseView.Card.cs:231), star-forming-rate (SpaceGen.cs:87); nebula placement by arm not verified
+- row 89 · docs/TODO.md:189 · Build from black-holes (35 entries) · gen/SpaceGen.cs:162-201, sim/HoleSims.cs, UniverseView.Hole.cs; not all 35
+- row 91 · docs/TODO.md:191 · bh-mass-kind · supermassive core hole (SpaceGen.cs:162); stellar/intermediate kinds by mass not verified
+- row 92 · docs/TODO.md:192 · bh-feeding · disk and jets (SpaceGen.cs:166,197-201); starved-dark switching not verified
+- row 95 · docs/TODO.md:195 · bh-danger · torn star stream render/Pipeline.cs:258; ships/jets sterilizing not built
+- row 97 · docs/TODO.md:197 · Build from stars (34 entries) · gen/StarGen.cs, gen/GalaxyGen.cs:43 from stars.unt; not all 34 verified
+- row 101 · docs/TODO.md:201 · star-vary · kinds picked by seed; values within type ranges not verified
+- row 104 · docs/TODO.md:204 · system-resonance · gen/SystemGravity.cs:4 live gravity gives resonances; no generated resonant chains
+- row 105 · docs/TODO.md:205 · system-hill-sphere · Oort size by star pull vs galaxy tide (SpaceGen.cs:447); moon limit by planet's Hill sphere not found
+- row 109 · docs/TODO.md:209 · system-migration · hot-jupiter layout (SpaceGen.cs:307), stirred systems (:309); no wandering
+- row 110 · docs/TODO.md:210 · system-moons · SpaceGen.cs:336 counts per kind; big-impact large moon not built
+- row 116 · docs/TODO.md:216 · Build from galaxies (47 entries) · gen/GalaxyGen.cs:21 templates by traits; not all 47
+- row 117 · docs/TODO.md:217 · galaxy-hubble-stage · GalaxyGen.cs:130-190 elliptical, irregular, spiral, barred-spiral; full stage scale not verified
+- row 121 · docs/TODO.md:221 · galaxy-gas · star-forming-rate trait (SpaceGen.cs:87); gas-rich vs gas-poor population not verified
+- row 122 · docs/TODO.md:222 · galaxy-arms · young clusters in arms (UniverseView.Card.cs:231); old stars in bulge not verified
+- row 123 · docs/TODO.md:223 · galaxy-center · supermassive hole (SpaceGen.cs:162); active-or-not feeding partial
+- row 124 · docs/TODO.md:224 · galaxy-neighbors · many galaxies (UniverseView _galaxies, Bookmarks.cs:94); pairs/groups/clusters not verified
+- row 125 · docs/TODO.md:225 · galaxy-collisions · shell/UniverseView.Collision.cs:16 merger; tidal tails/starburst partial
+- row 143 · docs/TODO.md:628 · No hand-overs left in the matter · MatterView.Card.cs electron density; [~] row still lists open parts
+- row 145 · docs/TODO.md:630 · Card's cut at seven fade distances · MatterView.Card.cs; row notes a remaining "but"
+- row 154 · docs/TODO.md:651 · Set 5: stated to be in the universe · climate, air, seas, tides, currents, rivers, lakes, core, plates built (Set 4); the rest of the set open
+- row 160 · docs/TODO.md:663 · Small streams, ice ages, galaxy collisions and the like · gen/LocalDrainage.cs streams, gen/Climate.cs:25 ice ages, UniverseView.Collision.cs; "other things like it" open-ended
+- row 161 · docs/TODO.md:664 · CPU frame time cut · [~] perf work; CPU 194-516 ms/frame reported; not verified solved
+- row 169 · docs/TODO.md:705 · Look from the physics (burst, glare, fog, smoke, fire, plasma) · render/HdrTarget.cs:3,73 glare and starburst; PlanetTerrain.cs:1451 fog; smoke/fire not
+- row 172 · docs/TODO.md:768 · Every body landed on, real make-up · gen/BodyLayers.cs:2,76 make-up by element; [~]
+- row 215 · docs/TODO.md:886 · H15 clip as the universe's own equations · render/UniverseClip.cs + platform/ClipPlayer.cs:42, steps 1-3 built; the full H15 aim open
+- row 216 · docs/TODO.md:888 · Our own H.264/VP9/AV1 measured · render/H264Writer.cs, Vp9Writer.cs, Av1Writer.cs, shell/FrontmanCompare.cs exist; the measured verdict open
+- row 2 · docs/TODO.md:60 · Windows: window, keyboard, mouse, sound, files, clock, threads, network · platform/Win32.cs, Window.cs, Input.cs, core/Jobs.cs; no sound, no network
+- row 23 · docs/TODO.md:883 · C1 rejected (no other people's code) · rejected by the creator; our own writers stand in (H264Writer.cs, Vp9Writer.cs, Av1Writer.cs); nothing to build unless reopened
+
+## OPEN
+
+- row 51 · docs/TODO.md:944 · Tests stop opening in 1/16-size screens · window size for test runs/--shot: Program.cs arg handling + platform/Window.cs open at full screen size
+- row 8 · docs/TODO.md:235 · deposit-tectonics · scale deposit count by tectonics: PlanetTerrain.cs field placement using sim/PlanetPlates.cs
+- row 45 · docs/TODO.md:292 · Resource fields change with geology over time · fields are static; needs a sim (new in sim/, from PlanetCore/PlanetPlates) re-laying PlanetTerrain fields
+- row 46 · docs/TODO.md:747 · Stuck at deepest zoom inside the Dyson sphere · fix zoom floor inside shell worlds: shell/UniverseView.Depth.cs + gen/DysonGen.cs
+- row 7 · docs/TODO.md:77 · element-heavy (stars make heavy elements, young galaxies fewer) · no metallicity anywhere: add to gen/GalaxyGen.cs/StarGen.cs and feed BodyLayers
+- row 24 · docs/TODO.md:103 · Top-down god camera · no such camera: new mode in shell/UniverseView.cs + platform/Input.cs
+- row 60 · docs/TODO.md:152 · Side-by-side comparison sheet · a sheet view in shell/SampleViewer.cs
+- row 62 · docs/TODO.md:159 · Planet saves as wavelet terms · save PlanetTerrain's change terms as a SaveFile chunk (core/SaveFile.cs, gen/PlanetTerrain.cs); today the shapes are saved (PlanetImpacts)
+- row 63 · docs/TODO.md:160 · Clouds/weather/air as wavelet fields · sim/PlanetWeather.cs fields through core/Wavelet97.cs / Waveform.cs
+- row 64 · docs/TODO.md:161 · Resource fields and element map as wavelet fields · gen/PlanetTerrain.cs fields through core/Wavelet97.cs
+- row 65 · docs/TODO.md:162 · Galaxies' density and gas as wavelet fields · gen/GalaxyGen.cs through core/Wavelet97.cs, zoom reading finer levels
+- row 66 · docs/TODO.md:163 · Nebulas and deep sky as wavelet fields · gen/NebulaGas.cs / UniverseView.Gas.cs through Wavelet97
+- row 68 · docs/TODO.md:165 · Gas giants' bands/storms as wavelet fields · gen/PlanetTerrain.cs giant path (Bands, GreatStorm) through Wavelet97
+- row 73 · docs/TODO.md:170 · Sound: master music equation · no audio anywhere in src: new sound output in src/platform + core/Waveform.cs coefficients to tones
+- row 85 · docs/TODO.md:185 · nebula-birth · no collapse of clouds into new stars over time: sim/GasSims.cs + gen/SpaceGen.cs
+- row 93 · docs/TODO.md:193 · bh-view-angle (blazar/quasar/Seyfert) · no view-angle classes: gen/SpaceGen.cs hole + UniverseView.Hole.cs look/readout by angle to the jet
+- row 96 · docs/TODO.md:196 · bh-hypothetical primordial · no primordial holes: gen/SpaceGen.cs, marked hypothetical
+- row 102 · docs/TODO.md:202 · star-name (only ours the Sun) · no naming rule found: gen/PlanetGen.cs / SpaceGen.cs StarName
+- row 111 · docs/TODO.md:211 · system-comets-fall · no infalling comets over time: sim/SmallBodySims.cs + sim/PlanetImpacts.cs
+- row 112 · docs/TODO.md:212 · system-multiple-stars · no binary/triple systems (only a "second star" stir, SpaceGen.cs:309): gen/SpaceGen.cs
+- row 114 · docs/TODO.md:214 · system-age · no young dust disks or forming planets: gen/SpaceGen.cs by system age
+- row 115 · docs/TODO.md:215 · system-name · no Solar System/Sun naming rule: gen/SpaceGen.cs
+- row 119 · docs/TODO.md:219 · galaxy-size (Small/Medium/Large/Massive pick) · no player size pick: platform/Launcher.cs option + gen/GalaxyGen.cs star count
+- row 126 · docs/TODO.md:226 · galaxy-satellites · no dwarf/satellite galaxies: gen/GalaxyGen.cs + UniverseView.Cosmos.cs
+- row 127 · docs/TODO.md:227 · galaxy-name · no Milky Way naming rule: gen/GalaxyGen.cs
+- row 155 · docs/TODO.md:652 · Fields particles are waves in; light below wavelength; waveform · not built: shell/MatterView.Fields.cs + MatterView.Photons.cs
+- row 163 · docs/TODO.md:698 · R23 visual upgrade: space · planned, no work: UniverseView.Draw.cs / Gas.cs / Stars.cs + render/Pipeline.cs shaders
+- row 164 · docs/TODO.md:699 · R23 visual upgrade: planets from orbit · planned: gen/PlanetTerrain.cs + render/MeshPipeline.cs
+- row 165 · docs/TODO.md:700 · R23 visual upgrade: the ground (not vegetation/life) · planned: gen/PlanetTerrain.cs ground shading, render/MeshPipeline.cs
+- row 166 · docs/TODO.md:701 · R23 visual upgrade: camera and effects · planned: render/HdrTarget.cs, shell/UniverseView.cs camera
+- row 168 · docs/TODO.md:704 · Engine revamp so laws act on matter · planned: core/Physics.cs + sim/*
+- row 170 · docs/TODO.md:706 · Frame-rate floor 30 fps · no floor/adaptive quality found: shell/UniverseView.cs + platform/Stats.cs
+- row 171 · docs/TODO.md:767 · Light truly below its wavelength (later) · deferred: shell/MatterView.Photons.cs
+- row 3 · docs/TODO.md:66 · (Later) Mac · a platform layer beside src/platform (Win32.cs) for macOS
+- row 4 · docs/TODO.md:67 · (Later) Linux · a platform layer beside src/platform for Linux
+
+## GAME
+
+- row 2 · docs/TODO.md:539 · Open-ended play till restart · game shell (R13), the game's loop
+- row 142 · docs/TODO.md:963 · Plant-like life encompassing a planet · life (DNA-AND src/life); engine hook only via sim/IWorldLife.cs
+- row 6 · docs/TODO.md:464 · city-terrain · cities, game
+- row 22 · docs/TODO.md:486 · tech-conditions · colonies/tech, game
+- row 23 · docs/TODO.md:487 · tech-resources · resources/tech, game
+- row 24 · docs/TODO.md:488 · tech-hypothetical · tech tree, game
+- row 28 · docs/TODO.md:493 · 100-step travel ladder · game
+- row 29 · docs/TODO.md:494 · 100 space resources · game
+- row 30 · docs/TODO.md:495 · 100 kinds of colony · game
+- row 31 · docs/TODO.md:497 · Space travel · game
+- row 34 · docs/TODO.md:500 · War across galaxies · game
+- row 61 · docs/TODO.md:692 · The 100 rule at top level · game list rule
+- row 9 · docs/TODO.md:236 · deposit-depth (mining tech) · mining tech, game
+- row 32 · docs/TODO.md:259 · planet-conditions (10 world conditions) · the 10x10 world matrix for colonies, game
+- row 34 · docs/TODO.md:262 · Earth template, top-100 lists · game lists
+- row 35 · docs/TODO.md:264 · Unlockable planet templates · game unlocks
+- row 16 · docs/TODO.md:86 · physics-tech (civilizations climb forces) · game tech
+- row 40 · docs/TODO.md:126 · Set 7 stations, colonies, ships · game things
+- row 41 · docs/TODO.md:127 · Set 8 cities · game things
+- row 42 · docs/TODO.md:128 · Set 9 intelligent creatures · game things
+- row 71 · docs/TODO.md:168 · Bodies of creatures and builds · creatures/builds, game (gen/BodyGen.cs only serves samples)
+- row 88 · docs/TODO.md:188 · nebula-travel · travel/resources, game
+- row 94 · docs/TODO.md:194 · bh-spin-energy (civilizations tap ergosphere) · game (ergosphere readout exists UniverseView.Worlds.cs:271)
+- row 128 · docs/TODO.md:528 · Speed jumps at headline milestones · game milestones (engine time.rate exists, Engine.cs:23)
+- row 130 · docs/TODO.md:532 · Balancing to reach space in 4-6 hours · game
+

@@ -42,6 +42,13 @@ namespace DnaAnd.Shell
             }
             if (!World.Commands.Knows("machine.cast")) World.Commands.Register("machine.cast", ApplyMachine, WorldValue.Kinds.Text, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
             if (!World.Commands.Knows("harvest.reap")) World.Commands.Register("harvest.reap", ApplyReap, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Long);
+            // a meteorite that carries life (the genebank meteorite, life seed: Unity Universe's life.seeded): life starts where it lands, as a spark does
+            World.Events.Hear("life.seeded", e =>
+            {
+                if (e.Args.Length < 4) return; var life = Life.Get(e.Args[0].Id); if (life == null) return;
+                life.EventTick = e.Tick + 1;
+                if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
+            });
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
         }
 

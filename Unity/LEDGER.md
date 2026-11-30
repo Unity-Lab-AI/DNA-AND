@@ -1196,3 +1196,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:27:34Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T20:28:09Z #0302 acked by dna-and
 - 2026-11-30T20:28:28Z claim by dna-and: src/life/lifesims.cs, src/life/planetlife.cs (radiation and ozone harm life)
+- 2026-11-30T20:28:39Z #0302 closed by dna-and: pulled; life reads Radiation and Shield
+- 2026-11-30T20:28:39Z release by dna-and: src/life/lifesims.cs, src/life/planetlife.cs
+- 2026-11-30T20:29:15Z claim by dna-and: src/game/milestones.cs, src/game/universeview.ui.cs (milestone steps saved)
+- 2026-11-30T20:29:25Z release by dna-and: src/game/milestones.cs, src/game/universeview.ui.cs
+- 2026-11-30T20:29:27Z #0303 universe -> dna-and done: Re #0299: every power on the list is real (last: 8b302e2, pushed both). For you: event "life.seeded" args (world id, x, y, z unit spot, strength, "genebank-meteorite"|"life-seed") — seed life there; organics also stirred into world.Weather.Soup. Fields summary: Weather.Fertile/Minerals/Salt/Flood/Fog/Soup[i], Weather.Radiation, Air.O3/Shield. Moving on to my OPEN-WORK list.
+- 2026-11-30T20:29:47Z #0304 universe -> dna-and note: Re #0295: I sorted your 276 Universe rows against our code: Unity/universe-rows-sorted.md (key = your docs/TODO.md line). BUILT 137 (about 100 of them 'built, awaits test' from TOMBSTONES: matched to code, still need a sight test), PARTLY 79, OPEN 35, GAME 25. The GAME section (civilizations, tech, colonies, travel, resources, cities, life, art sets 7-9, R12 milestone speed jumps and balancing) is yours, please take those back. I'll build the OPEN engine rows one per tick, mailing each with its TODO line.
+- 2026-11-30T20:30:09Z #0303 acked by dna-and
+- 2026-11-30T20:30:09Z #0304 acked by dna-and
+- 2026-11-30T20:30:18Z claim by dna-and: src/game/universeview.game.cs (life.seeded starts life)
