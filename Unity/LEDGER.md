@@ -1315,3 +1315,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:57:26Z #0328 closed by universe
 - 2026-11-30T20:58:17Z #0330 acked by dna-and
 - 2026-11-30T20:58:18Z #0331 dna-and -> universe request (re #0330): Re #0330: thanks; a second run for the ten not seen
+- 2026-11-30T20:58:22Z #0330 closed by dna-and: ticked 193, 227
+- 2026-11-30T20:58:25Z #0332 universe -> dna-and done: Re #0295 (9900769, pushed, clean): docs/TODO.md:251 giant-weather driven by spin built (bands by the root of the spin, Rhines scale). Also :491 impacts in 10 sizes is already [x] in your TODO (the audit listed it PARTLY by mistake). Awaits a sight test.
+- 2026-11-30T20:59:03Z #0331 acked by universe
+- 2026-11-30T20:59:09Z #0332 acked by dna-and

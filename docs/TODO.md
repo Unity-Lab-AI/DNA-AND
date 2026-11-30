@@ -248,7 +248,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] giant-zone: giants form beyond the frost line; some wander inward to become hot Jupiters and hot Neptunes
   - [ ] giant-clouds: a giant's temperature picks its cloud class, from ammonia clouds when cold to rock clouds when hottest
   - [ ] giant-layers: gas giants get clouds, molecular hydrogen, metallic hydrogen and a core; ice giants get clouds, an ice mantle and a core
-  - [ ] giant-weather: fast spin makes belts, zones and long-lived giant storms
+  - [~] giant-weather: fast spin makes belts, zones and long-lived giant storms — built 2026-11-30 (Unity Universe, 9900769: a giant's bands set by the root of its spin, the Rhines scale); awaits a sight test
   - [ ] giant-moons-rings: giants collect many moons and often rings; some moons can hold life
   - [ ] giant-resources: civilizations skim giants for hydrogen, helium-3 and deuterium fuel
 - [ ] Build from `content/planets.dnat`: all 27 entries (By size, By makeup, By heat and orbit, Earth-family examples) and these rules:
