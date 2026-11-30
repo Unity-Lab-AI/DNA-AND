@@ -347,7 +347,9 @@ namespace DnaAnd.Sim
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
-                    double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
+                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = f * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care);
+                    // parental care (TODO "Parental care: from none (millions of eggs) to long care (few young), set by the genes"): big-bodied,
+                    // big-headed kinds raise fewer young but lose far fewer of them; small simple ones breed fast and lose most
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
                     // succession (TODO "Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again"): on
                     // ground with few producers yet, the light-eaters come first and grow fast; grazers and hunters wait until there is green to eat
