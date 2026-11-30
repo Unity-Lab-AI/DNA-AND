@@ -370,7 +370,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 9 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 10 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -445,6 +445,8 @@ namespace DnaAnd.Shell
             // a layout template from the content (content/game/layouts.dnat), the next one each click
             _settings.Add(new GodLine { Source = () => "Layout: " + (_layoutName ?? "your own") + "   (click: the next template)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => NextLayout();
             sy += 32;
+            _settings.Add(new GodLine { Source = () => "Toolbar set: " + (_barSetName ?? "your own") + "   (click: the next set)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => NextBarSet();
+            sy += 32;
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
@@ -463,6 +465,21 @@ namespace DnaAnd.Shell
         private GodPanel _menu, _hand, _menuButton;
         private readonly Dictionary<Widget, float[]> _homes = new Dictionary<Widget, float[]>();
         private string _layoutName; private int _layoutAt = -1;
+        private string _barSetName; private int _barSetAt = -1;
+        // the next toolbar set from the content: the first toolbar filled with its powers that are open now, in its order
+        private void NextBarSet()
+        {
+            var all = new List<DnaAnd.Core.ContentEntry>(_content.OfKind("layouts.dnat", "bar-set")); if (all.Count == 0) return;
+            _barSetAt = (_barSetAt + 1) % all.Count; var e = all[_barSetAt]; _barSetName = e.Name;
+            _barSlots[0].Clear();
+            foreach (var raw in e.Get("powers", "").Split(','))
+            {
+                string id = raw.Trim(); if (id.Length == 0 || _barSlots[0].Count >= SlotsOpen || _barSlots[0].Contains(id)) continue;
+                var p = Game.Powers.Get(id); if (IsTool(id) || (p != null && p.UnlocksAtStage <= Game.StageReached)) _barSlots[0].Add(id);
+            }
+            if (PickedPower != null && !_barSlots[0].Contains(PickedPower) && !_barSlots[1].Contains(PickedPower) && !_barSlots[2].Contains(PickedPower)) PickedPower = null;
+            RebuildBar(); SaveLayout();
+        }
         // the next layout template: every panel home, then the template's sizes, how much is seen and what is hidden
         private void NextLayout()
         {

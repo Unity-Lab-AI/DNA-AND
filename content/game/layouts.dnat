@@ -27,3 +27,26 @@ size-bars: 1.3
 name: Clear sky
 says: only the toolbars and the hand; the strip hidden (the menu brings it back)
 hide: strip
+
+# ── Toolbar sets: the first toolbar filled from a list (Settings' "Toolbar set" line); only the powers open now and the slots
+# open now are filled, in this order ──
+
+@bar-set first-life
+name: First life
+says: start life and help it grow
+powers: lightning, spark-of-life, reap, bloom, rain, starshine, fertile-soil, primordial-soup, water, more-oxygen
+
+@bar-set weather
+name: Weather
+says: the sky in your hand
+powers: rain, wind, storm, lightning, snow, fog, hurricane, tornado, drought, cold
+
+@bar-set shaping
+name: Shaping the land
+says: raise, sink and break the ground
+powers: raise-land, lower-land, earthquake, volcano, island, river, lake, glacier, tidal-wave, sinkhole
+
+@bar-set wrath
+name: Wrath
+says: the god's anger, and the souls it pays
+powers: reap, fire, lightning, plague, blight, volcano, tidal-wave, drought, acid-rain, earthquake
