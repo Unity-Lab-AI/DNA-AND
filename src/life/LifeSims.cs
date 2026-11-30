@@ -89,6 +89,15 @@ namespace DnaAnd.Sim
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
                 l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }
+            // mining: a world's thinking life digs what its tech reaches, laying the minerals it brings up into its world's stock (Weather.Minerals),
+            // the deeper its reach the more (placers and surface ores first); its colonies spend from that stock
+            foreach (var kv in _lives)
+            {
+                var world = _worlds.Get(kv.Key); if (world == null || world.Weather == null || world.Weather.Minerals == null) continue;
+                double reach = kv.Value.Life.MiningKmHere(); if (reach <= 0) continue;
+                double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100));
+                for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
+            }
             Colonies();
             Balance(w, tick);
         }

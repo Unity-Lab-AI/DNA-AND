@@ -148,6 +148,11 @@ namespace DnaAnd.Sim
         public const int StepsPerCivStep = 4;
         /// <summary>A spacefaring kind's step on the 100-step travel ladder (content/game/travel.dnat): 0 until it reaches space, then one
         /// more for every step of its line after that (helped by the god's miracles as every step is), up to 100.</summary>
+        /// <summary>How deep a thinking kind can mine (km), by how far it has climbed (TODO "deposit-depth: deeper deposits need better
+        /// mining tech; placers and surface ores come first"): wild life none, tribes the surface (placers, 10 m), villages 50 m, towns
+        /// 200 m, cities 1 km, in space 3 km and more with each step of the travel ladder.</summary>
+        public double MiningKm(Species s) { if (s.Spoke < 0) return 0; int c = CivStep(s); return c == 0 ? 0 : c == 1 ? 0.01 : c == 2 ? 0.05 : c == 3 ? 0.2 : c == 4 ? 1 : 3 + TravelStep(s) * 0.1; }
+        public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
         public int TravelStep(Species s) { int into = (CivSteps.Length - 1) * StepsPerCivStep; return s.Spoke < 0 || s.Steps < into ? 0 : Math.Min(100, 1 + s.Steps - into); }
         public int CivStep(Species s) { return s.Spoke < 0 ? 0 : Math.Min(CivSteps.Length - 1, s.Steps / StepsPerCivStep); }
         /// <summary>The planet's base time speed (years each real second at the first of the player's speeds): the player picks the
