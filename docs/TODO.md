@@ -39,7 +39,7 @@ LAW #0 reminder: every task description preserves the user's verbatim words.
 **Spec:** `docs/CONTENT-FORMAT.md`, `docs/LISTS.md`, `wiki/systems/r04b-generators.md`
 
 Order: galactic scale down, the same order as the sample sets.
-- [ ] Then: seeds and rules for the rest of the 100 categories: 31 not seeded and 42 partly seeded (see "Seeded in" in `docs/LISTS.md`)
+- [ ] Then: seeds and rules for the rest of the 100 categories: 31 not seeded and 42 partly seeded (see "Seeded in" in `docs/LISTS.md`) — progress 2026-11-30: 57 seeded (✅), 43 partly, none unseeded
 
 ### Lists
 **Spec:** `docs/LISTS.md`

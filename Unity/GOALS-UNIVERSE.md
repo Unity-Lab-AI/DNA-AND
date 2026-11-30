@@ -2,6 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0262 Goal (DNA-AND's NOW.md 'Next'): 'The powers' effects on the ground drawn bigger (strikes, fire, storms seen, not only counted)': each cast plainly visible from the height a god plays at; one batched run to check.
 The user: "your goal is completing all the work for the project in the todos and work lists"
 - #0245 2) Goal: auroras on a real night side (from NOW.md). [BUILT 025cc82; looked at 2026-11-30: the tour reached a tidally locked world with no field and ended (its aurora pick found nothing); next: the tour must choose a world with a magnetic field]
 - #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md).
