@@ -281,7 +281,8 @@ namespace DnaAnd.Sim
             double ice = Weather != null && g.Chem != 1 ? 1 - Weather.Ice[i] * (_wet[i] > 0.6 ? 0.4 : 0.85) : 1;   // (the cold kind lives in the ice)          // ice: hard on land, sea life lives on under it
             double breath = g.Stage >= 3 ? Math.Min(1, 0.05 + Oxygen / 0.02) : 1;      // animals with nerves and more need oxygen in the air
             double salt = Weather != null && Weather.Salt != null && _wet[i] < 0.6 ? 1 - Weather.Salt[i] * (1 - g.Coat) * 0.8 : 1;   // homeostasis: salt draws the water out of a body on land, a tough coat holds it in
-            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt);
+            double flood = Weather != null && Weather.Flood != null && _wet[i] < 0.6 ? 1 - Weather.Flood[i] * (1 - g.Fins) * 0.7 : 1;   // a flood on land drowns what can't swim
+            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood);
         }
 
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>

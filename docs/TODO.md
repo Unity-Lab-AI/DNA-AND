@@ -285,7 +285,7 @@ Order: galactic scale down, the same order as the sample sets.
 - **Water and weather**
 - **Climate and seasons**
 - **The surface changes**
-  - [ ] Landslides, floods, sinkholes and coastlines that move
+  - [~] Landslides, floods, sinkholes and coastlines that move — built 2026-11-30 (Unity Universe, 28b9e87: landslides from quakes and volcanoes, floods, sinkholes, coasts moving with the sea; and life on flooded land drowns unless it swims); awaits a look
 - **From outside**
 - **Everything feeds everything**
   - [ ] Each process changes the others and the life on the world: plates make mountains, mountains change rain, rain feeds rivers, rivers carry nutrients to the sea; volcanoes and impacts cause die-offs; ice ages move life toward the warm middle
