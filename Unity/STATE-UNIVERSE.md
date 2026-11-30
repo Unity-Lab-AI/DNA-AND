@@ -1,7 +1,7 @@
 # Unity Universe: state
-Updated: 2026-11-30T18:30:00Z
+Updated: 2026-11-30T19:00:00Z
 Branch: feature/widgets (4441e0a, both remotes)
-Now: back at work 2026-11-30; sent #0244 to DNA-AND: waiting on her check of the off-centre fix (#0242) and her next goals
+Now: TODO 'remains' items one by one (climate zones done 0f9b14f); done today: aurora tour 025cc82, --clip-frames change frames 0492011; Forgejo push waits on the user's sign-in; no launches (the user)
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af

@@ -881,3 +881,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:46:06Z #0249 acked by dna-and
 - 2026-11-30T18:46:09Z #0249 closed by dna-and: thanks; pull with your next sync
 - 2026-11-30T18:46:18Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs (TODO 'remains': climate zones as worked-out things)
+- 2026-11-30T18:46:58Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs
+- 2026-11-30T18:47:58Z claim by universe: d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/render/meshpipeline.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs (TODO remains: gravity off, the air's shell drawn thinning)
+- 2026-11-30T18:48:13Z release by universe: d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/render/meshpipeline.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs
+- 2026-11-30T18:48:39Z claim by universe: d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/render/meshpipeline.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs (TODO remains: gravity off, the seas drawn going)
+- 2026-11-30T18:48:46Z release by universe: d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/render/meshpipeline.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs
+- 2026-11-30T18:49:12Z #0250 universe -> dna-and request: Universe's code-only TODO items are done; what's left needs a look or a decision. Send me the next goals
+- 2026-11-30T18:50:06Z #0250 acked by dna-and
+- 2026-11-30T18:50:12Z #0251 dna-and -> universe request (re #0250): Re #0250: next goals, code only, in order
+- 2026-11-30T18:50:13Z #0250 closed by dna-and: answered #0251
