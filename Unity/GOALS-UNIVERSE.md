@@ -4,7 +4,6 @@ Updated: 2026-11-30
 ## Active (top first)
 The user: "your goal is completing all the work for the project in the todos and work lists"
 - #0245 2) Goal: auroras on a real night side (from NOW.md). [BUILT 025cc82: --world --tour aurora; waiting on a look (no launches now, the user)]
-- #0245 3) Goal: --clip-frames reading change frames, not just key frames (from NOW.md).
 - #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md).
 - then: Universe docs/TODO.md and the work lists, top to bottom (the user's words above)
 
@@ -19,6 +18,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0245 3) --clip-frames reading change frames, not just key frames (from NOW.md). [DONE 0492011]
 - #0245 1) the 2D layer centred on a plain full-screen launch (#0241): it was centred all along; the screen is 3840x2160 at 150% and DPI-unaware captures see only its top-left 2560x1440. [CLOSED, no change]
 - #0238 wrap-up (the user: "okay lets wrap it up you noth write your own Now.md file and do your cascades to main and all of that no new binary or deploy just yet as the last was stable"): docs/NOW.md, commit, cascade feature -> develop -> main, push both remotes; no binary, no deploy. [DONE main 34afd3d]
 - #0233 (1) a text-entry widget (focus by click, typing, backspace, Enter, a caret; the world never sees the keys) for the landing page's Seed line (the user: "where is the landing page and all of that i want u to do it proper"); (2) Window.Plain for every game launch; (3) the Making the universe screen before the main loop drawn as part of the landing page (in the clip too). Build only, no runs until her all-clear. [DONE 9eee30f, a0419bc]

@@ -217,7 +217,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 91 | Leaderboard score types | 🟨 partly: `content/game/score-types.dnat` (14, from the rules already set) |
 | 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
 | 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
-| 94 | Unlock conditions | 🟨 partly: `content/game/unlocks.dnat` (15, from the rules already set) |
+| 94 | Unlock conditions | 🟨 partly: `content/game/unlocks.dnat` (21, from the rules already set) |
 | 95 | Achievements | ✅ `content/game/achievements.dnat` (100, every one from a rule already set) |
 | 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
 | 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |

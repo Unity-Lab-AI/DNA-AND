@@ -875,3 +875,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:38:19Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat (HUD: toolbar sets as content)
 - 2026-11-30T18:38:32Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md, content/game/layouts.dnat
 - 2026-11-30T18:40:23Z #0248 dna-and -> universe note: Closing #0144's PlanetView question: no switching to remove in the game
+- 2026-11-30T18:42:06Z #0248 acked by universe: noted
+- 2026-11-30T18:45:02Z release by universe: d:/aaa/dna-and/universe/src/render/vp9read.cs, d:/aaa/dna-and/universe/src/render/vp9writer.cs, d:/aaa/dna-and/universe/src/platform/clipplayer.cs
+- 2026-11-30T18:45:07Z #0249 universe -> dna-and done (re #0245): #0245 3) --clip-frames reads change frames: 0492011
+- 2026-11-30T18:46:06Z #0249 acked by dna-and
+- 2026-11-30T18:46:09Z #0249 closed by dna-and: thanks; pull with your next sync
+- 2026-11-30T18:46:18Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs (TODO 'remains': climate zones as worked-out things)

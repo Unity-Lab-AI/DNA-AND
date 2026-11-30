@@ -1,20 +1,14 @@
 [
   {
-    "path": "d:/aaa/dna-and/universe/src/render/vp9read.cs",
+    "path": "d:/aaa/dna-and/universe/src/shell/universeview.climate.cs",
     "by": "universe",
-    "why": "#0245 3) --clip-frames reading change frames",
-    "at": "2026-11-30T18:33:52Z"
+    "why": "TODO 'remains': climate zones as worked-out things",
+    "at": "2026-11-30T18:46:18Z"
   },
   {
-    "path": "d:/aaa/dna-and/universe/src/render/vp9writer.cs",
+    "path": "d:/aaa/dna-and/universe/src/shell/universeview.card.cs",
     "by": "universe",
-    "why": "#0245 3) --clip-frames reading change frames",
-    "at": "2026-11-30T18:33:52Z"
-  },
-  {
-    "path": "d:/aaa/dna-and/universe/src/platform/clipplayer.cs",
-    "by": "universe",
-    "why": "#0245 3) --clip-frames reading change frames",
-    "at": "2026-11-30T18:33:52Z"
+    "why": "TODO 'remains': climate zones as worked-out things",
+    "at": "2026-11-30T18:46:18Z"
   }
 ]

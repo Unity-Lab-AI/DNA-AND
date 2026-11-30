@@ -87,3 +87,35 @@ name: Harvest by civilizations
 says: intelligent life starts harvesting for you, in 6 steps
 when: its harvest steps
 
+
+# ── The god's instruments (the HUD goal: "upgradable ... ui hud", upgrading as the god advances; docs/UI-DESIGN.md) ──
+
+@unlock toolbar-slots
+name: Toolbar slots
+says: 3 slots at the start, one more every 10 stages, all 10 by stage 70
+when: every 10 stages
+
+@unlock second-toolbar
+name: A second toolbar
+says: another bar of ten slots for more powers at hand
+when: stage 30
+
+@unlock third-toolbar
+name: A third toolbar
+says: the last bar of ten slots
+when: stage 60
+
+@unlock instruments-gold
+name: Gold on the instruments
+says: gold marks at every panel's corners
+when: instruments level 3 (stage 20)
+
+@unlock instruments-inner-edge
+name: A second edge
+says: a second, inner edge on every panel
+when: instruments level 5 (stage 40)
+
+@unlock instruments-halo
+name: The god's halo
+says: a standing gold glow round every panel
+when: instruments level 8 (stage 70)
