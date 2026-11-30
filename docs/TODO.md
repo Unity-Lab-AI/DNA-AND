@@ -264,7 +264,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [~] Unlockable other planet templates and what unlocks them
   - 100 templates. The first to unlock are Ocean, Desert, Ice, Jungle, Volcanic, Tidally locked and Gas-giant moon. Stages and ages can come in their own order on these.
   - The creator, 2026-11-30: "unlocking powers opf the hununundred or so we have allow u to make life  better able to live depending what type of life it is needs diffent things"
-  - Started 2026-11-30: each template's `needs-powers:` in `content/game/planet-templates.dnat` (the powers that make life able to live on that world; the template opens when they are open): templates 2-8 done, 9-100 next
+  - Started 2026-11-30: each template's `needs-powers:` in `content/game/planet-templates.dnat` (the powers that make life able to live on that world; the template opens when they are open): all 99 after Earth done (each 3 real powers); the code that opens them next
 - [~] (built in part: see R6b) Ground, plates, mountains, oceans, rivers, ice
 - [~] (built in part: `PlanetCore`, `PlanetPlates`; see R6b) Planet interiors: core, mantle, crust, magma, convection, plate tectonics or stagnant lid, volcanoes, geodynamo and magnetic field, magnetosphere and auroras
 - [~] (built in part: `PlanetAir`; see R6b) Atmospheres: layers, pressure, makeup, greenhouse and runaway greenhouse, and air escaping (thermal, hydrodynamic, non-thermal)

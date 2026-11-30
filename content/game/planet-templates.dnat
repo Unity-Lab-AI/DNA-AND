@@ -64,550 +64,642 @@ name: Mountain World
 number: 9
 group: All 100 planet templates
 says: Huge peaks, thin air, deep valleys
+needs-powers: raise-land, more-oxygen, cold
 
 @template fog-world
 name: Fog World
 number: 10
 group: All 100 planet templates
 says: Thick clouds, dim light, endless mist
+needs-powers: fog, starshine, rain
 
 @template storm-world
 name: Storm World
 number: 11
 group: All 100 planet templates
 says: Never-ending storms and lightning
+needs-powers: storm, lightning, clear-air
 
 @template wind-world
 name: Wind World
 number: 12
 group: All 100 planet templates
 says: Howling winds that never stop
+needs-powers: wind, trade-wind, fertile-soil
 
 @template tundra-world
 name: Tundra World
 number: 13
 group: All 100 planet templates
 says: Cold plains, short summers, permafrost
+needs-powers: cold, season-shift, fertile-soil
 
 @template grassland-world
 name: Grassland World
 number: 14
 group: All 100 planet templates
 says: Endless plains and herds
+needs-powers: rain, fertile-soil, migration
 
 @template barren-rock
 name: Barren Rock
 number: 15
 group: All 100 planet templates
 says: No air, no water. Everything has to be built
+needs-powers: water, more-oxygen, primordial-soup
 
 @template salt-world
 name: Salt World
 number: 16
 group: All 100 planet templates
 says: Salt flats and brine seas
+needs-powers: salt, water, rain
 
 @template mud-world
 name: Mud World
 number: 17
 group: All 100 planet templates
 says: Swamps and wetlands everywhere
+needs-powers: water, decomposers, fertile-soil
 
 @template forest-world
 name: Forest World
 number: 18
 group: All 100 planet templates
 says: Endless forests, top to bottom
+needs-powers: rain, bloom, fertile-soil
 
 @template archipelago-world
 name: Archipelago World
 number: 19
 group: All 100 planet templates
 says: Thousands of small islands
+needs-powers: island, sea-level, migration
 
 @template super-continent-world
 name: Super-Continent World
 number: 20
 group: All 100 planet templates
 says: One giant landmass, one giant ocean
+needs-powers: continental-drift, rain, river
 
 @template hot-world
 name: Hot World
 number: 21
 group: All 100 planet templates
 says: Close to its star, scorching days
+needs-powers: cold, clear-air, water
 
 @template cold-world
 name: Cold World
 number: 22
 group: All 100 planet templates
 says: Far from its star, long dark winters
+needs-powers: greenhouse-gas, starshine, fire
 
 @template fast-spinning-world
 name: Fast-Spinning World
 number: 23
 group: All 100 planet templates
 says: Days only a few hours long
+needs-powers: wind, season-shift, climate-nudge
 
 @template slow-spinning-world
 name: Slow-Spinning World
 number: 24
 group: All 100 planet templates
 says: Days that last months
+needs-powers: climate-nudge, season-shift, starshine
 
 @template tilted-world
 name: Tilted World
 number: 25
 group: All 100 planet templates
 says: Knocked on its side, with extreme seasons
+needs-powers: season-shift, climate-nudge, migration
 
 @template ringed-world
 name: Ringed World
 number: 26
 group: All 100 planet templates
 says: Rings across the sky, falling ring dust
+needs-powers: meteor, minerals, ozone
 
 @template moonless-world
 name: Moonless World
 number: 27
 group: All 100 planet templates
 says: No tides, no moon
+needs-powers: moon-shift, ocean-current, sea-level
 
 @template many-moon-world
 name: Many-Moon World
 number: 28
 group: All 100 planet templates
 says: Several moons and wild tides
+needs-powers: tidal-wave, sea-level, moon-shift
 
 @template two-star-world
 name: Two-Star World
 number: 29
 group: All 100 planet templates
 says: Two stars in the sky, two shadows
+needs-powers: orbit-nudge, climate-nudge, star-dim
 
 @template three-star-world
 name: Three-Star World
 number: 30
 group: All 100 planet templates
 says: A sky with three stars and chaotic seasons
+needs-powers: orbit-nudge, season-shift, climate-nudge
 
 @template red-dwarf-world
 name: Red Dwarf World
 number: 31
 group: All 100 planet templates
 says: Dim red light, frequent flares
+needs-powers: ozone, star-brighten, steady-genes
 
 @template orange-star-world
 name: Orange Star World
 number: 32
 group: All 100 planet templates
 says: Steady warm light, long-lived star
+needs-powers: starshine, bloom, fertility
 
 @template blue-star-world
 name: Blue Star World
 number: 33
 group: All 100 planet templates
 says: Fierce blue light, short-lived star
+needs-powers: ozone, star-dim, steady-genes
 
 @template white-dwarf-world
 name: White Dwarf World
 number: 34
 group: All 100 planet templates
 says: Orbiting a dead star's glowing core
+needs-powers: star-brighten, greenhouse-gas, fire
 
 @template pulsar-world
 name: Pulsar World
 number: 35
 group: All 100 planet templates
 says: Blasted by a spinning dead star's beams
+needs-powers: ozone, immunity, steady-genes
 
 @template galactic-core-world
 name: Galactic Core World
 number: 36
 group: All 100 planet templates
 says: Crowded skies, high radiation
+needs-powers: ozone, immunity, steady-genes
 
 @template black-hole-world
 name: Black Hole World
 number: 37
 group: All 100 planet templates
 says: Circling a black hole, time bends
+needs-powers: orbit-nudge, ozone, immunity
 
 @template nebula-world
 name: Nebula World
 number: 38
 group: All 100 planet templates
 says: Inside a glowing gas cloud
+needs-powers: nebula, starshine, primordial-soup
 
 @template rogue-planet
 name: Rogue Planet
 number: 39
 group: All 100 planet templates
 says: No star at all, warmed only from inside
+needs-powers: fire, volcano, greenhouse-gas
 
 @template comet-struck-world
 name: Comet-Struck World
 number: 40
 group: All 100 planet templates
 says: Bombarded by comets, water-rich
+needs-powers: comet, water, life-seed
 
 @template ammonia-world
 name: Ammonia World
 number: 41
 group: All 100 planet templates
 says: Ammonia oceans instead of water
+needs-powers: cold, primordial-soup, spark-of-life
 
 @template methane-world
 name: Methane World
 number: 42
 group: All 100 planet templates
 says: Methane lakes and rain, very cold
+needs-powers: cold, greenhouse-gas, primordial-soup
 
 @template sulfur-world
 name: Sulfur World
 number: 43
 group: All 100 planet templates
 says: Sulfur volcanoes and yellow skies
+needs-powers: volcano, acid-rain, decomposers
 
 @template carbon-world
 name: Carbon World
 number: 44
 group: All 100 planet templates
 says: Diamond rock and tar seas
+needs-powers: minerals, fire, primordial-soup
 
 @template iron-world
 name: Iron World
 number: 45
 group: All 100 planet templates
 says: A huge metal core, heavy and dense
+needs-powers: minerals, earthquake, size
 
 @template silicon-world
 name: Silicon World
 number: 46
 group: All 100 planet templates
 says: Rock-based chemistry, glass deserts
+needs-powers: minerals, fire, primordial-soup
 
 @template radioactive-world
 name: Radioactive World
 number: 47
 group: All 100 planet templates
 says: High radiation, fast mutation
+needs-powers: radiation-burst, immunity, steady-genes
 
 @template magnetic-world
 name: Magnetic World
 number: 48
 group: All 100 planet templates
 says: Huge auroras and a strong magnetic shield
+needs-powers: ozone, cosmic-rays, senses
 
 @template no-shield-world
 name: No-Shield World
 number: 49
 group: All 100 planet templates
 says: No magnetic field, star storms strip the air
+needs-powers: ozone, clear-air, more-oxygen
 
 @template greenhouse-world
 name: Greenhouse World
 number: 50
 group: All 100 planet templates
 says: Thick air that traps heat
+needs-powers: clear-air, cold, less-oxygen
 
 @template thin-air-world
 name: Thin-Air World
 number: 51
 group: All 100 planet templates
 says: Barely any air
+needs-powers: more-oxygen, greenhouse-gas, pressure
 
 @template thick-air-world
 name: Thick-Air World
 number: 52
 group: All 100 planet templates
 says: Air so dense that flying is easy
+needs-powers: clear-air, wind, pressure
 
 @template heavy-world
 name: Heavy World
 number: 53
 group: All 100 planet templates
 says: Strong gravity, short and strong life
+needs-powers: size, pressure, lifespan
 
 @template light-world
 name: Light World
 number: 54
 group: All 100 planet templates
 says: Weak gravity, tall and fragile life
+needs-powers: size, wind, lifespan
 
 @template young-world
 name: Young World
 number: 55
 group: All 100 planet templates
 says: Freshly formed, still cooling
+needs-powers: cold, volcano, primordial-soup
 
 @template old-world
 name: Old World
 number: 56
 group: All 100 planet templates
 says: Billions of years old, worn flat
+needs-powers: raise-land, minerals, fertile-soil
 
 @template dying-world
 name: Dying World
 number: 57
 group: All 100 planet templates
 says: Its star is swelling or fading
+needs-powers: star-brighten, migration, sanctuary
 
 @template scarred-world
 name: Scarred World
 number: 58
 group: All 100 planet templates
 says: Covered in ancient impact craters
+needs-powers: meteor, fertile-soil, water
 
 @template resurfaced-world
 name: Resurfaced World
 number: 59
 group: All 100 planet templates
 says: Fresh lava plains cover the old ground
+needs-powers: volcano, fertile-soil, rain
 
 @template primordial-world
 name: Primordial World
 number: 60
 group: All 100 planet templates
 says: Oceans rich in the chemistry of life
+needs-powers: primordial-soup, spark-of-life, lightning
 
 @template plant-world
 name: Plant World
 number: 61
 group: All 100 planet templates
 says: Conditions favor plants over animals
+needs-powers: bloom, fertile-soil, starshine
 
 @template fungus-world
 name: Fungus World
 number: 62
 group: All 100 planet templates
 says: Damp and dim, conditions favor fungi
+needs-powers: decomposers, fog, symbiosis
 
 @template insect-world
 name: Insect World
 number: 63
 group: All 100 planet templates
 says: Rich oxygen favors insects
+needs-powers: more-oxygen, swarm, bloom
 
 @template reef-world
 name: Reef World
 number: 64
 group: All 100 planet templates
 says: Warm shallow seas where reefs can grow
+needs-powers: sea-level, ocean-current, symbiosis
 
 @template giant-world
 name: Giant World
 number: 65
 group: All 100 planet templates
 says: Rich air and weak gravity let life grow huge
+needs-powers: size, more-oxygen, fertility
 
 @template hive-world
 name: Hive World
 number: 66
 group: All 100 planet templates
 says: Harsh seasons favor hive life
+needs-powers: swarm, instinct, season-shift
 
 @template deep-ocean-world
 name: Deep Ocean World
 number: 67
 group: All 100 planet templates
 says: Miles-deep oceans, life around vents
+needs-powers: pressure, ocean-current, minerals
 
 @template ice-shell-moon
 name: Ice-Shell Moon
 number: 68
 group: All 100 planet templates
 says: A frozen crust over a hidden ocean
+needs-powers: cold, pressure, primordial-soup
 
 @template lava-moon
 name: Lava Moon
 number: 69
 group: All 100 planet templates
 says: A moon torn by tides into volcanoes
+needs-powers: volcano, cold, minerals
 
 @template dusty-moon
 name: Dusty Moon
 number: 70
 group: All 100 planet templates
 says: Airless dust plains
+needs-powers: water, more-oxygen, greenhouse-gas
 
 @template mini-neptune
 name: Mini-Neptune
 number: 71
 group: All 100 planet templates
 says: A thick-aired world between rock and gas
+needs-powers: pressure, clear-air, wind
 
 @template super-earth
 name: Super-Earth
 number: 72
 group: All 100 planet templates
 says: Bigger than Earth, stronger gravity
+needs-powers: size, pressure, raise-land
 
 @template mini-earth
 name: Mini-Earth
 number: 73
 group: All 100 planet templates
 says: Smaller than Earth, weaker gravity
+needs-powers: size, greenhouse-gas, more-oxygen
 
 @template hothouse-world
 name: Hothouse World
 number: 74
 group: All 100 planet templates
 says: Tropical everywhere, even at the poles
+needs-powers: rain, bloom, decomposers
 
 @template snowball-world
 name: Snowball World
 number: 75
 group: All 100 planet templates
 says: Ice to the equator
+needs-powers: greenhouse-gas, fire, volcano
 
 @template twilight-ring-world
 name: Twilight Ring World
 number: 76
 group: All 100 planet templates
 says: Life only on the strip between day and night
+needs-powers: wind, climate-nudge, migration
 
 @template hot-spot-world
 name: Hot-Spot World
 number: 77
 group: All 100 planet templates
 says: Volcanic chains and geysers
+needs-powers: volcano, minerals, fertile-soil
 
 @template canyon-world
 name: Canyon World
 number: 78
 group: All 100 planet templates
 says: Huge canyons and river gorges
+needs-powers: river, lower-land, rain
 
 @template cave-world
 name: Cave World
 number: 79
 group: All 100 planet templates
 says: Life deep in cave systems
+needs-powers: lower-land, senses, decomposers
 
 @template crystal-world
 name: Crystal World
 number: 80
 group: All 100 planet templates
 says: Crystal plains and mineral forests
+needs-powers: minerals, salt, water
 
 @template tidal-world
 name: Tidal World
 number: 81
 group: All 100 planet templates
 says: Monster tides that sweep the coasts
+needs-powers: tidal-wave, moon-shift, sea-level
 
 @template mirror-earth
 name: Mirror Earth
 number: 82
 group: All 100 planet templates
 says: An Earth with different continents
+needs-powers: continental-drift, rain, bloom
 
 @template shallow-sea-world
 name: Shallow Sea World
 number: 83
 group: All 100 planet templates
 says: Ankle-deep seas everywhere
+needs-powers: sea-level, starshine, ocean-current
 
 @template dust-storm-world
 name: Dust-Storm World
 number: 84
 group: All 100 planet templates
 says: Planet-wide dust storms
+needs-powers: wind, rain, clear-air
 
 @template highland-world
 name: Highland World
 number: 85
 group: All 100 planet templates
 says: Plateaus and mesas
+needs-powers: raise-land, river, fertile-soil
 
 @template coastline-world
 name: Coastline World
 number: 86
 group: All 100 planet templates
 says: Endless coasts, little interior
+needs-powers: sea-level, island, migration
 
 @template polar-world
 name: Polar World
 number: 87
 group: All 100 planet templates
 says: Huge ice caps, a narrow living belt
+needs-powers: cold, glacier, season-shift
 
 @template backward-spinning-world
 name: Backward-Spinning World
 number: 88
 group: All 100 planet templates
 says: Its star rises in the west
+needs-powers: climate-nudge, season-shift, wind
 
 @template eclipse-world
 name: Eclipse World
 number: 89
 group: All 100 planet templates
 says: Constant eclipses from close moons
+needs-powers: moon-shift, starshine, senses
 
 @template lightning-world
 name: Lightning World
 number: 90
 group: All 100 planet templates
 says: Lightning so common it powers chemistry
+needs-powers: lightning, storm, primordial-soup
 
 @template meteorite-rich-world
 name: Meteorite-Rich World
 number: 91
 group: All 100 planet templates
 says: Constant meteorites bring new minerals
+needs-powers: meteor, minerals, genebank-meteorite
 
 @template vent-world
 name: Vent World
 number: 92
 group: All 100 planet templates
 says: Hot vents everywhere on the sea floor
+needs-powers: minerals, pressure, primordial-soup
 
 @template twin-world
 name: Twin World
 number: 93
 group: All 100 planet templates
 says: A double planet, two worlds circling each other
+needs-powers: orbit-nudge, tidal-wave, migration
 
 @template geyser-world
 name: Geyser World
 number: 94
 group: All 100 planet templates
 says: Geysers and hot springs everywhere
+needs-powers: volcano, water, minerals
 
 @template glacier-world
 name: Glacier World
 number: 95
 group: All 100 planet templates
 says: Rivers of ice carving the land
+needs-powers: glacier, cold, river
 
 @template rift-world
 name: Rift World
 number: 96
 group: All 100 planet templates
 says: A planet splitting along giant rifts
+needs-powers: earthquake, continental-drift, volcano
 
 @template aurora-world
 name: Aurora World
 number: 97
 group: All 100 planet templates
 says: Endless auroras across the sky
+needs-powers: ozone, cosmic-rays, senses
 
 @template intergalactic-world
 name: Intergalactic World
 number: 98
 group: All 100 planet templates
 says: Drifting between galaxies
+needs-powers: fire, greenhouse-gas, sanctuary
 
 @template floating-island-world
 name: Floating-Island World
 number: 99
 group: All 100 planet templates
 says: Pumice rafts and drifting islands on a global sea
+needs-powers: island, ocean-current, volcano
 
 @template hot-spring-world
 name: Hot-Spring World
 number: 100
 group: All 100 planet templates
 says: Warm pools and mineral springs everywhere
+needs-powers: water, minerals, decomposers
 
