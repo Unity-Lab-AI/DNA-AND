@@ -35,6 +35,7 @@
 | **1 – 5** (Universe) | Time speeds (1×, 10×, 100×, 1,000×, max); in the game the numbers are the toolbar's, so time is set with **, .** |
 | **H** | The scale bar and the information cards, on or off |
 | **V** | Look straight down, on or off: at a world the ground below, in a star system its plane (the god's view) |
+| **N** | Sound on or off: the universe sings its own waveform (the master music equation) |
 | **T** / **R** | The grand tour, from the cosmic web to a quark, ending with how much of the universe it reached: start or carry on / start again |
 | **B** | Among atoms: glide across the bond to the next atom |
 | **F12** / **F9** | A screenshot / start or stop a clip (Clip size on the landing page or under View; a smaller clip's text is drawn larger, so it reads) |

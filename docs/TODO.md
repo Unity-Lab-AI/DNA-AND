@@ -167,7 +167,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Microbes and the micro world: the soil and water seen at microbe size from mode-E detail
 - [ ] Bodies of creatures and builds: surface detail and colour as small wavelet fields
 - [ ] Doc pictures and clips: stored as wavelet equations, not images, where that is smaller
-- [ ] Sound: the master music equation (each field sings its own coefficients), as in Uni Vs Matics
+- [~] Sound: the master music equation (each field sings its own coefficients), as in Uni Vs Matics — built 2026-11-30 (Unity Universe, 4057cf2: Sound.Sing(coefficients, rootHz), the universe singing its waveform octaves, N toggles, setting sound); awaits a listen
 
 ### R5 — Universe
 **Spec:** `wiki/systems/r05-universe.md`, `docs/wiki/space-and-dyson-spheres.md`
