@@ -948,3 +948,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] **"and the seed for both apps should be able to be letters as well for eacy remmbering seeds and passing them easier than long numbers but all are available to use"** — done 2026-11-30: a seed is a number or any words (src/core/SeedText.cs: digits are that number, other text a fixed 64-bit hash, the same on every machine); --seed, both start pages and the log line use it
 
 - [x] **"yeah make sure stars light is a factor"** / **"so if it was orange becasue of that then so be it"** — done 2026-11-30: the ground lit by its star's own colour (Universe, 565e174); each world's life knows its star (PlanetSpec.StarK) and light-eating life drifts dark under a cool red star, pale under a hot blue-white one
+
+- [x] **virus-gene-carry: viruses can carry genes from one species into another (Viral Gene Carry power, and natural events)** — done 2026-11-30: natural (a virus in the region carries a gene into a new species) and the Viral Gene Carry miracle (each kind in its reach takes one gene from a kind beside it, good or bad)

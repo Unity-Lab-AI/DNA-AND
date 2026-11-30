@@ -354,7 +354,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] virus-not-alive: viruses have no cells and no metabolism; they only copy themselves inside a host
   - [ ] virus-chemistry-ai: viruses run on the chemistry layer of the mini AI only: latch on, inject, copy, burst
   - [ ] virus-mutation: RNA viruses mutate fastest; viruses jump between species when they mutate to fit a new host's cells
-  - [~] virus-gene-carry: viruses can carry genes from one species into another (Viral Gene Carry power, and natural events) — in part 2026-11-30: natural events built (a virus in the region carries a gene into a new species, Dna.Transfer); the Viral Gene Carry power still to act
+  - [x] virus-gene-carry: viruses can carry genes from one species into another (Viral Gene Carry power, and natural events) — in part 2026-11-30: natural events built (a virus in the region carries a gene into a new species, Dna.Transfer); the Viral Gene Carry miracle acts (life-effect: carry-genes: each kind in its reach takes one gene from another kind living beside it, good or bad)
   - [~] virus-host-range: a virus can only infect hosts whose cells its spikes can latch onto — in part (found 2026-11-30): the micro world's viruses infect only microbes whose Surface they match (MicrobeWorld); the planet's life does not model infection yet
   - [ ] virus-plagues: dense populations let viruses spread fast; immunity, isolation and medicine slow them
 

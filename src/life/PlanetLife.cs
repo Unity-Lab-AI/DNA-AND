@@ -421,7 +421,7 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes")) return;
             lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
         }
         private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
@@ -437,6 +437,14 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "carry-genes")                                       // a virus moves genes between the kinds living here: each takes one gene from another, good or bad ("different outcomes good and bad")
+                        {
+                            if (cell.Count < 2 || !helped.Add(id)) continue;
+                            int other = -1, pick = _rng.Below(cell.Count - 1), n = 0; foreach (int o in cell.Keys) if (o != id && n++ == pick) { other = o; break; }
+                            if (other < 0 || All[other].G.Synth != g.Synth) continue;
+                            var strand = Dna.Write(g); strand.Transfer(Dna.Write(All[other].G), _rng); All[id].G = strand.Read(g);
+                            continue;
+                        }
                         if (effect == "advance")                                           // the helping miracles (inspiration, wisdom, a golden age...): a thinking kind climbs its steps
                         { if ((All[id].Spoke >= 0 || (who == "minds" && g.Stage >= 4)) && helped.Add(id)) All[id].Steps += Math.Max(1, (int)Math.Round(a)); continue; }
                         double was = cell[id];

@@ -614,6 +614,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: A virus moves genes between species
 plus: Shares useful traits
 minus: Spreads bad traits and disease
+life-effect: carry-genes
+life-who: all
+life-amount: 1
 
 @power pressure
 name: Pressure
