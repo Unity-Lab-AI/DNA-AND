@@ -973,3 +973,23 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] **Full ecology: spread, prey, predators, herbivores:** "life need s top spread too if nutrtients and conditions are favoriable with actual prey peditor herbavor type shit effecting the life outcomes in full ecologoical like game, so when u start u just have viruses that evolve cells and nucleuses and all the way up the chain of life". Built: a food web per region (producers, grazers, hunters, nutrients) and spreading only where nutrients and conditions suit (`src/sim/PlanetLife.cs`). And the nucleus step, 2026-11-30: a single-celled line is plain cells for its first 20 steps and cells with a nucleus after, and only those climb to many-celled life (PlanetLife.NucleusAt, StageOf; the HUD's Life here says "cells with a nucleus").
 
 - [x] Paying for powers by harvesting life: "maybe u have to harvet life and later on u get the intelligent sure intelligences using their powers to harvest life for you" — in part (found built): souls come from life's deaths and the god's Reap by hand, and every miracle is paid in souls; and 2026-11-30 thinking life harvests for you: where a thinking kind lives its hunting, farming and herding take a share of the other life there (up to a twentieth each thousand years), and those deaths pay souls
+
+- [x] Heredity: offspring carry their parents' genes, with mutation — done (checked against the code 2026-11-30): PlanetLife: a new species takes its parent's genome with drift and its DNA strand copied with mistakes (Dna.Replicate)
+
+- [x] Carrying capacity: each place holds only so much life; boom and crash when food comes and goes — done (checked against the code 2026-11-30): PlanetLife: Room 200 crowds a region, crowds over it cut back, growth by the region's food web
+
+- [x] Hybrids: close species can cross; sometimes a new species comes of it — done (checked against the code 2026-11-30): PlanetLife: a new many-celled species is crossed with a close kind (Dna.Cross); the merge miracle too
+
+- [x] Click-to-open panels, click-hold-drag to move — done (checked against the code 2026-11-30): UniverseView.Ui.cs: the menu opens every panel, each drags by its body and has a close mark, kept in layout.txt
+
+- [x] Brush sizes unlocking as time goes on and life spreads, with bigger areas for harvest and powers — done (checked against the code 2026-11-30): area opens one step every 11 stages, strength every 12; reaping reaches one ring further
+
+- [x] Souls read right in the build: "only natural death gives powers to gods" / "life need to thrive and die naturall off of old age to feed you vilence doesnt give god power" / "natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" / "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" / "Thinking killers only (Recommended)" — done (checked against the code 2026-11-30): Souls.cs: natural deaths (old age, eaten, sickness, starving, disaster, reaping) pay a soul each, murder none
+
+- [x] Movable hotbars and toolbars: "fully customizable and moiveabr hotbars and tool bars" — done (checked against the code 2026-11-30): up to 3 draggable toolbars built from the journal, each sized in Settings, toolbar sets
+
+- [x] The journal: "a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please" — done (checked against the code 2026-11-30): the journal lists miracles by group; dragged onto a bar, dragged back off
+
+- [x] **Life evolves from the primordial ooze:** "and dont forget the whole dna thing.. life evolves we dont start with trees and animals, from the primordial ooze like". Already how the planet life sim works (one spark of simple replicators; everything else evolves); keep it so in every system. — done (checked against the code 2026-11-30): a world starts dead; a spark makes the first replicators, and everything after evolves
+
+- [x] **"you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully"** (docs/UI-DESIGN.md is the plan; built on Unity Universe's widgets, #0148). — done (checked against the code 2026-11-30): the journal and wiki list, toolbars built by dragging, every panel movable, toggleable and settable, layouts and templates saved, the look upgrading with the level (seen in pictures)

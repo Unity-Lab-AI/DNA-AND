@@ -399,7 +399,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Growth and development: life grows from small to adult, and its body is built step by step from its genes (embryo, young, adult)
   - [ ] Response to stimuli: life senses and reacts: moving toward food and light, away from poison and danger (chemotaxis, phototropism), up to eyes, ears, smell and electric senses
   - [ ] Reproduction: with and without sex, each line's own way and rate (splitting, budding, spores, seeds, eggs, live birth)
-  - [ ] Heredity: offspring carry their parents' genes, with mutation
+  - [x] Heredity: offspring carry their parents' genes, with mutation — done (checked against the code 2026-11-30): PlanetLife: a new species takes its parent's genome with drift and its DNA strand copied with mistakes (Dna.Replicate)
   - [ ] Adaptation and evolution: populations change over generations by natural selection; one living thing never "adapts" its genes in its own lifetime
 - **Life cycles, ageing and death**
   - [ ] Life cycles: eggs, larvae, metamorphosis (caterpillar to butterfly), seeds and seedlings, spores, alternation of generations in plants
@@ -417,7 +417,7 @@ Order: galactic scale down, the same order as the sample sets.
 - **Ecosystems**
   - [ ] Trophic levels: producers, grazers, hunters, top hunters, scavengers and decomposers, with energy lost at each step so there are always fewer hunters than prey
   - [ ] Nutrient cycles: carbon, nitrogen, phosphorus and water cycle through air, sea, rock and life (`content` top-100 nutrients list)
-  - [ ] Carrying capacity: each place holds only so much life; boom and crash when food comes and goes
+  - [x] Carrying capacity: each place holds only so much life; boom and crash when food comes and goes — done (checked against the code 2026-11-30): PlanetLife: Room 200 crowds a region, crowds over it cut back, growth by the region's food web
   - [ ] Niches: each species fills its own way of living; two cannot share one for long
   - [ ] Keystone species: some species hold a whole system together; lose them and it collapses
   - [ ] Invasive species: life carried to a new place can take over where nothing eats it
@@ -430,7 +430,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Genetic drift: in small groups, genes change by chance
   - [ ] Gene flow: groups that meet mix their genes
   - [ ] Speciation: groups cut off by seas, mountains or distance become new species (allopatric), or split in one place
-  - [ ] Hybrids: close species can cross; sometimes a new species comes of it
+  - [x] Hybrids: close species can cross; sometimes a new species comes of it — done (checked against the code 2026-11-30): PlanetLife: a new many-celled species is crossed with a close kind (Dna.Cross); the merge miracle too
   - [ ] Convergence and arms races: the same answers evolve again (wings, eyes); hunters and prey, parasites and hosts push each other
   - [ ] Mass extinction and recovery: after a die-off, survivors spread into the emptied world
 - **Bodies, behaviour and minds**
@@ -540,10 +540,10 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Non-intrusive HUD, world fills the screen: "and we havent talked about the hud much but it should be intrusive so the game window is as big as possible and everthing is click to open and click hold drag to move and everything is properly wow type of game paly action bar buiold your own with setting and wiki and you main curancy and coutnes and time at the header and all of that and things like the element tree and abilityis to add things liek them and water and head with painter tools and brush sizes unlockable as time goes on making things like harvest and powers effeect bigger areas as time goes on and life stpreads"
   - [~] Header bar: settings, wiki, souls, life, harvested, score, time controls, date — in part 2026-11-30: the strip (top middle) holds souls, stage, the years, where, life here, and score with life and harvested; settings and wiki are in the menu; time controls still to come
   - [ ] Build-your-own WoW-style action bar, drag-to-slot, rebindable hotkeys, cooldown sweeps (no cooldowns now: LAW 17)
-  - [ ] Click-to-open panels, click-hold-drag to move
+  - [x] Click-to-open panels, click-hold-drag to move — done (checked against the code 2026-11-30): UniverseView.Ui.cs: the menu opens every panel, each drags by its body and has a close mark, kept in layout.txt
   - [ ] Element tree panel (periodic table)
   - [ ] Painter tools: element, water, heat, cold, gene, power, harvest brushes
-  - [ ] Brush sizes unlocking as time goes on and life spreads, with bigger areas for harvest and powers
+  - [x] Brush sizes unlocking as time goes on and life spreads, with bigger areas for harvest and powers — done (checked against the code 2026-11-30): area opens one step every 11 stages, strength every 12; reaping reaches one ring further
 - [ ] Main screen
   - New World, Continue/Load, Multiplayer, Genebank + Leaderboard, Wiki, Settings, Credits, Quit.
 - [ ] In-game wiki of everything
@@ -685,7 +685,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] Top-100 list: 100 machine goals and wants
 - [ ] Top-100 list: 100 machine god powers
 - [ ] Top-100 list: 100 synthetic tech lines
-- [ ] Souls read right in the build: "only natural death gives powers to gods" / "life need to thrive and die naturall off of old age to feed you vilence doesnt give god power" / "natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" / "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" / "Thinking killers only (Recommended)"
+- [x] Souls read right in the build: "only natural death gives powers to gods" / "life need to thrive and die naturall off of old age to feed you vilence doesnt give god power" / "natural death is gods power( even a bad death is power, ie prey kill dinner or predator killling diner) but when two intelligent lifes kill each other thats \"murder\" so that doesnt give god power" / "only intelligent life murder doesnt pay "reeping ur life is a big part of the game/simulation" / "Thinking killers only (Recommended)" — done (checked against the code 2026-11-30): Souls.cs: natural deaths (old age, eaten, sickness, starving, disaster, reaping) pay a soul each, murder none
 - [ ] The one rule read right in the build: "that rulle is a mis read you can effect life with your powers i just meant u cant tell them what to do liek with controlling them they do their own thing but a volcano in their town with deffinately effect them and varied as liek a rain shower could water crops in the summers and also flood if too many showers"
 - [x] Life by advancement only, no stage clock (DESIGN 775, LAW 17; done: StageYears and StageMinutes gone, a line climbs by its own new species, StageSteps): "By advancement only (Recommended)" / "new law, no timers in game, i hate them and they just wast time its consective advadncment not timers" (PlanetLife's StageYears and StageMinutes go; stages open by their headline milestones; time at the player's speed)
 - [x] A lone first species can die out at once, so a world's first spark sometimes leaves no life (seeds 11 and 33 in a --set4 --planet 0 --evolve run, before and after the lineage fix): found while checking the life fixes — fixed 2026-11-30: while it is the world's only kind, growth alone can't take its crowd below half (PlanetLife), so a first spark always leaves life; a god's kill or a disaster still can end it
@@ -711,8 +711,8 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] One template system for every list, panel and view, dynamic and procedural
 - [ ] Fitting everything: coordinates and scale from space to atoms, god lists, both currencies, counters, time, the sides and the other players
 - [x] What stays on screen (ROADMAP R24): answered in DESIGN Round 25
-- [ ] Movable hotbars and toolbars: "fully customizable and moiveabr hotbars and tool bars"
-- [ ] The journal: "a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please"
+- [x] Movable hotbars and toolbars: "fully customizable and moiveabr hotbars and tool bars" — done (checked against the code 2026-11-30): up to 3 draggable toolbars built from the journal, each sized in Settings, toolbar sets
+- [x] The journal: "a journal like wikei wher u can drag out powers and tool alike widgets and buttons to use as u please" — done (checked against the code 2026-11-30): the journal lists miracles by group; dragged onto a bar, dragged back off
 - [x] Everything toggleable and draggable: "all toggleable on off with click like and draggable" — done (checked 2026-11-30): every panel drags by any part and is shown or hidden from the menu, Settings or its close mark, kept in layout.txt (UniverseView.Ui.cs)
 - [x] Layout settings: "setting for all kind of things like transpacny placemet templets saves of layouts" — done 2026-11-30: Settings holds each panel's see-through amount, each panel's size, the layout templates (content/game/layouts.dnat), toolbar sets, system stats and Reset; every place and choice saved in layout.txt
 - [ ] Still open: how the sides and the other gods show in multiplayer
@@ -749,7 +749,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [ ] **Elements into the in-game wiki:** "looks good that can go in the wiki once we flush it out with tool tips throughought and propelry gate it all off for balanced play and leveling". This needs tooltips throughout, and gating of everything for balanced play and levelling.
 - [x] **Life from more than one start:** "ur lighning bolt can start life again too u can start life in more than one place on one planet". The lightning-bolt power can start life again at other spots on one planet, each strike costing Souls ("not as many times as you like powers take life souls"). Each start is its own lineage in the planet's life simulation and on the tree of life. — so (checked 2026-11-30): lightning or spark of life can start life again anywhere on a world, the first spark free and each one after paid in souls (UniverseView.Game.Spark)
 - [ ] **Powers and abilities unlocked by the tech of life:** "like for example u shouldnt be able to use add elements and such until unlocked by life... so alot needs to go into the tech of life and how it all unlocks your powers and abilities". Decided: day one is Fire, cold, water and lightning only; each element unlocks once living things first use it. Still to design and build: what unlocks Add Genes, the Spark of Life power and every other power and ability, and the element-use tracking in the life sim.
-- [ ] **Life evolves from the primordial ooze:** "and dont forget the whole dna thing.. life evolves we dont start with trees and animals, from the primordial ooze like". Already how the planet life sim works (one spark of simple replicators; everything else evolves); keep it so in every system.
+- [x] **Life evolves from the primordial ooze:** "and dont forget the whole dna thing.. life evolves we dont start with trees and animals, from the primordial ooze like". Already how the planet life sim works (one spark of simple replicators; everything else evolves); keep it so in every system. — done (checked against the code 2026-11-30): a world starts dead; a spark makes the first replicators, and everything after evolves
 - [x] **Full ecology: spread, prey, predators, herbivores:** "life need s top spread too if nutrtients and conditions are favoriable with actual prey peditor herbavor type shit effecting the life outcomes in full ecologoical like game, so when u start u just have viruses that evolve cells and nucleuses and all the way up the chain of life". Built: a food web per region (producers, grazers, hunters, nutrients) and spreading only where nutrients and conditions suit (`src/sim/PlanetLife.cs`). And the nucleus step, 2026-11-30: a single-celled line is plain cells for its first 20 steps and cells with a nucleus after, and only those climb to many-celled life (PlanetLife.NucleusAt, StageOf; the HUD's Life here says "cells with a nucleus").
 - [ ] **Life waits for the genome, Genebank and heredity charts:** "well i wouldnt wory about the life just yet we havent built out all the gene bank and shit for the game and how creaturtes evolave and tthe fulll aspect of life and all the genology and heretitanc graphing and tables and charts". Do not tune or judge life outcomes until R7 (genomes), the Genebank, evolution, and the genealogy and heredity graphs, tables and charts are built.
 - [~] **The ground you see follows the living planet:** seas, mountain heights, drifting continents and great craters, shown as a whole-planet swap at big moments under a short fade ("Whole-planet swap"; `PlanetTerrain.SwapGround`, `PlanetView.ReshapeGround`); ground pieces split by their size in pixels. Still to do: plate edges are straight lines that cut coasts straight (they should wind and break); new volcanic land; ice sheets drawn; old craters wearing away.
@@ -935,7 +935,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 
 - [x] **Souls balance:** on the world, one sparked planet pays about 4.3 million souls in 30 million years of its own deaths (one soul per crowd that dies, DESIGN Round 24). Set how fast souls come against the powers' costs in powers.dnat.
 
-- [ ] **"you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully"** (docs/UI-DESIGN.md is the plan; built on Unity Universe's widgets, #0148).
+- [x] **"you might start needing to figurtre out the upgradable advanced godly high tech GUIO ui hud for the full game as i described brfore with custgomizable movable dragable toggale buildable settablew tool bars from a dragable menu/wiki list design beautifully"** (docs/UI-DESIGN.md is the plan; built on Unity Universe's widgets, #0148). — done (checked against the code 2026-11-30): the journal and wiki list, toolbars built by dragging, every panel movable, toggleable and settable, layouts and templates saved, the look upgrading with the level (seen in pictures)
 
 - [x] **"as yall build the hud ui remmenber all the old lists and text and stuff need to plug into the beterr formated and fonmted and styled for 4k ui hud not leave all the tour stuff platered across the screen unable to see anthing double layered shit"** Every piece of text the view draws by itself (the frame and CPU readouts, the scale bar, where you are, the tour's captions, making the universe) goes into the god's screen: its own toggleable, draggable panels in the one style, scaled for 4K, nothing drawn twice or under the panels.
 
