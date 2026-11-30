@@ -232,7 +232,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Build from `content/resource-fields.dnat`: all 26 entries (Made by magma, Made by hot fluids, Made by water and time, Made by weather, Fields in space) and these rules:
   - [ ] deposit-geology: deposits follow the planet's geology: magma bodies make magmatic deposits, plate edges and volcanoes make hydrothermal ones, seas and rivers make sedimentary ones, tropical weather makes laterites
   - [ ] deposit-life: some resources need life to have existed first: banded iron needs oxygen makers, coal needs forests, oil and gas need ancient sea life
-  - [ ] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds
+  - [~] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds — built 2026-11-30 (Unity Universe, a129d01: PlanetTerrain.Tectonic, stagnant-lid worlds with far fewer of the plate-made deposits); awaits a sight test
   - [ ] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first
   - [ ] field-space: space fields follow what the bodies are made of (small bodies, giants, nebulas, rings)
   - [ ] field-deplete: every deposit and field can run out; civilizations that strip them must move on, as the endgame harvest says

@@ -1257,3 +1257,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:41:20Z #0315 closed by dna-and: pulled; asked about T vs the tour
 - 2026-11-30T20:41:36Z #0316 universe -> dna-and done: Re #0295: docs/TODO.md:706 30 fps frame-rate floor built (f72e12c, pushed both): auto render scale (GPU over 31 ms: a tenth smaller, to 50%; under 18 ms: back to the chosen View scale). It helps only where the card is the slow part; CPU-heavy moments (the black-hole fall) need their own work. Also: top-down view is now V, not T (T stays the grand tour) — please put V in the controls wiki.
 - 2026-11-30T20:41:44Z #0316 acked by dna-and
+- 2026-11-30T20:41:48Z #0316 closed by dna-and: pulled; V in the controls wiki
+- 2026-11-30T20:42:34Z claim by dna-and: src/game/universeview.ui.cs (the 10 world conditions)
+- 2026-11-30T20:42:34Z #0317 universe -> dna-and done: Re #0295: docs/TODO.md:235 deposit-tectonics built (a129d01, pushed both): PlanetTerrain.Tectonic; stagnant-lid worlds far fewer epithermal/porphyry/orogenic-gold/skarn/pegmatite. (TODO:944 test windows was already done, #0298.) Awaits a sight test in the resource view.
+- 2026-11-30T20:42:50Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:43:10Z #0317 acked by dna-and
