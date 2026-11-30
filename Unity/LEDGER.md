@@ -1205,3 +1205,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:30:09Z #0303 acked by dna-and
 - 2026-11-30T20:30:09Z #0304 acked by dna-and
 - 2026-11-30T20:30:18Z claim by dna-and: src/game/universeview.game.cs (life.seeded starts life)
+- 2026-11-30T20:30:32Z #0303 closed by dna-and: pulled; life.seeded starts life
+- 2026-11-30T20:30:32Z release by dna-and: src/game/universeview.game.cs

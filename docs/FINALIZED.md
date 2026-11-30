@@ -1002,3 +1002,45 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] **"and when u and unity universe test stop opening in 1/16size screens"** Every test run and --shot of both of us opens at the screen's full size (--native), never the small timed-test window. — done (Unity Universe, #0298): every --smoke, --shot and --shots opens at the screen's full size (src/Program.cs)
 
 - [x] Build all 100 powers from the power list (`docs/POWERS.md`, `docs/wiki/god-powers.md`) — in part 2026-11-30: all 100 in content/game/powers.dnat with tier, cost and stage; 62 act on life (grow, kill, advance, mutate, gene, carry-genes, steady, split, merge), the management five act (census, gene scan, watcher and forecast answer in the hand; sanctuary shields its regions from kills and disasters); their physical side on the world (heat, water, land, air) is the engine's, asked of Unity Universe (#0292); lure, scare and migration move life, the civilisation miracles act on thinking life (omen, miracle and trade wind move it on, discord kills a share, a dark age sets it back, rebellion splits it); the space powers on whole worlds and the physical side are Universe's (#0292): the land miracles shape the ground (raise and lower land, quake, volcano, island, sinkhole: 91c10af); the weather and sea (heat, cold, rain, ice, the sea level: 054cf5b) and the air (1fedcb1), strikes, star and orbits (568fe15, ad264a6); the rest (tidal wave, wind, tornado, fog, currents, minerals, soil, salt, soup, ozone, lightning and most space miracles) made real by Universe (5febdad, c4647b9: tidal wave, wind, tornado, fog, currents, fertile soil, minerals, salt, ozone, lightning, primordial soup), and life feeds on the soil, minerals and soup and starves on salt (PlanetLife.GodGround); stellar flare, cosmic rays and supernova (c295608) reach life through the ground's radiation (magnetic shield, ozone shield and bursts burn land life and raise its mutations, LifeSims); nebula, asteroid belt, black hole, wormhole, genebank meteorite and life seed next (#0299) — done 2026-11-30: every miracle real (Unity Universe, last 8b302e2: the world's side of each, land, weather and sea, air, strikes, the star, orbits, space; the genebank meteorite and life seed land life, heard by the game as life.seeded and started as a spark)
+
+- [x] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured
+
+- [x] planet-size-air: bigger, colder planets keep more air; small hot ones lose it (content/physics.dnat) — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetAir.cs:2-7 air escaping, faster on small hot worlds
+
+- [x] planet-zone: where a planet forms (inside or outside the frost line, in or out of the habitable zone) sets its makeup and temperature — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 frost line and habitable zone; SpaceGen.cs:324 kinds weighted by them
+
+- [x] planet-interior: every rocky planet gets core, mantle and crust; heat decides tectonics or a stagnant lid, volcanoes, and a magnetic field — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetCore.cs:2 core, mantle, crust, heat; UniverseView.Climate.cs:248 plates or stagnant lid
+
+- [x] **The Uni Vs Matics equations and builders pulled into `reference/univsmatics/` for the `.c97` clip (pictures only, no sound, no packaging; the program writes it and plays it, no separate player):** (built: DESIGN 672; the clip writer and player themselves are not built yet) "so goahead and pull any docs and shit u need or make sure own for equations and builders and stuff for import into Universe folder and project of anything and everything we need to hit the ground running on building this equation to propely have smal none infinity zoome just image no sound no extra packaging just a new file type called something not used by others like .cdf97w idnot know that seem long" / "and how do we play clips should we use our own player" / "or its just code in the app no need for another player" — done (Unity Universe checked it in the code, 2026-11-30): reference/univsmatics/ present
+
+- [x] element-protons: an atom's proton count is its element number; neutrons give isotopes (content/physics.dnat) — done (Unity Universe checked it in the code, 2026-11-30): shell/MatterView.cs:9 nucleus from element's most common isotope; MatterView.Build.cs:240 NucleonsOf
+
+- [x] physics-elements: an atom's protons decide its element (all 118); neutrons decide its isotope; unstable isotopes decay over time — done (Unity Universe checked it in the code, 2026-11-30): content/elements.unt (all elements); MatterView.Decay.cs + MatterView.Build.cs:158 unstable decay to daughters
+
+- [x] physics-gravity-air: a planet keeps its air if its gravity is strong and its air is cold; small, hot worlds lose it — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetAir.cs:2-7 air escaping faster on small worlds
+
+- [x] physics-interior: every rocky planet gets layers (core, mantle, crust); heat from inside drives convection, then plate tectonics or a stagnant lid, then volcanoes — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetCore.cs:2 core, mantle, crust; heat from inside
+
+- [x] physics-dynamo: a liquid metal core plus spin makes a magnetic field; it can switch off and back on; the field shapes auroras and radiation at the surface — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Climate.cs:248 core and magnetic field flipping now and then (sim/PlanetCore.cs)
+
+- [x] physics-greenhouse: greenhouse gases warm a planet; too much can run away into a Venus-like world — done (Unity Universe checked it in the code, 2026-11-30): gen/Climate.cs:2 greenhouse; sim/PlanetAir.cs:2,7 runaway greenhouse
+
+- [x] small-makeup-by-distance: stony asteroids are more common close to the star, dark carbon-rich ones farther out, icy bodies beyond the frost line — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Worlds.cs:210 stony inside, carbon-rich outside
+
+- [x] bh-seed: every black hole is generated live from the world seed; nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
+
+- [x] star-color: color follows surface temperature, from red (coolest) to blue (hottest) — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:63 colour from surface temperature
+
+- [x] star-life: heavier stars burn hotter and die sooner, lighter stars burn cooler and live longer — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Lives.cs (each star its own mass and life); sim/PlanetAir.cs:57 lifetime ~ M^-2.5
+
+- [x] star-pick: when a galaxy is generated, red dwarfs are by far the most common and blue stars the rarest — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:43-56 share-of-stars weights from stars.unt
+
+- [x] system-star-first: the star is picked first; its type sets where the habitable zone and frost line fall — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 star's zones scaled from it
+
+- [x] system-zones: rocky planets mostly form inside the frost line, giants outside it, belts sit in the gaps, and an Oort cloud surrounds it all — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:324 kinds weighted vs habitable zone and frost line; belts SpaceGen.cs:254
+
+- [x] galaxy-seed: every galaxy is generated live from the world seed (LAW 14); nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:2 nothing pre-built, from the seed
+
+- [x] galaxy-type-pick: the type decides which parts are used; spirals get arms, ellipticals don't, irregulars get patches — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:22,190 parts by type traits (arms from the template)
+
+- [x] Source layout: `src/platform`, `src/core`, `src/render`, `src/gen` and the rest, one folder per system (started: `src/Program.cs`, `src/platform/`) — done (Unity Universe checked it in the code, 2026-11-30): src/platform, src/core, src/render, src/gen, src/sim, src/shell

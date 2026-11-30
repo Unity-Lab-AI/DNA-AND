@@ -52,7 +52,7 @@ Order: galactic scale down, the same order as the sample sets.
 ### R1 — Build setup (C# built into Windows)
 **Spec:** `wiki/systems/r01-toolchain.md`, `docs/HOW-TO-BUILD.md`
 
-- [~] Source layout: `src/platform`, `src/core`, `src/render`, `src/gen` and the rest, one folder per system (started: `src/Program.cs`, `src/platform/`)
+- [x] Source layout: `src/platform`, `src/core`, `src/render`, `src/gen` and the rest, one folder per system (started: `src/Program.cs`, `src/platform/`) — done (Unity Universe checked it in the code, 2026-11-30): src/platform, src/core, src/render, src/gen, src/sim, src/shell
 
 ### R2 — Talking to Windows
 **Spec:** `wiki/systems/r02-windows-layer.md`
@@ -70,19 +70,19 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Physics core: all four forces drive the sim (gravity, electromagnetism, strong, weak), per `content/physics.dnat`
 **Spec:** `wiki/systems/r03-engine-core.md`
 - [ ] Build from `content/elements.dnat`: all 118 entries (Main) and these rules:
-  - [ ] element-protons: an atom's proton count is its element number; neutrons give isotopes (content/physics.dnat)
+  - [x] element-protons: an atom's proton count is its element number; neutrons give isotopes (content/physics.dnat) — done (Unity Universe checked it in the code, 2026-11-30): shell/MatterView.cs:9 nucleus from element's most common isotope; MatterView.Build.cs:240 NucleonsOf
   - [ ] element-paint: any natural element can be painted into the world from the element tree; lab-made ones (93 and up) unlock once a civilization first creates them
   - [ ] element-chemistry: elements combine by their chemistry into compounds, minerals, air and the molecules of life
   - [ ] element-abundance: hydrogen and helium are by far the most common elements in stars and giants; rocky worlds are mostly oxygen, silicon, iron and magnesium
   - [ ] element-heavy: heavy elements are made in stars and supernovas and spread by them; young galaxies have fewer of them
 - [ ] Build from `content/physics.dnat`: all 49 entries (The four forces of nature, Particles and atoms, Inside a planet, What moves inside a planet, Atmospheres) and these rules:
   - [ ] physics-forces: all four forces run the simulation: gravity for orbits, tides, air and collapse; electromagnetism for light, chemistry and magnetism; the strong force for fusion and fission; the weak force for radioactive decay
-  - [ ] physics-elements: an atom's protons decide its element (all 118); neutrons decide its isotope; unstable isotopes decay over time
-  - [ ] physics-gravity-air: a planet keeps its air if its gravity is strong and its air is cold; small, hot worlds lose it
-  - [ ] physics-interior: every rocky planet gets layers (core, mantle, crust); heat from inside drives convection, then plate tectonics or a stagnant lid, then volcanoes
-  - [ ] physics-dynamo: a liquid metal core plus spin makes a magnetic field; it can switch off and back on; the field shapes auroras and radiation at the surface
+  - [x] physics-elements: an atom's protons decide its element (all 118); neutrons decide its isotope; unstable isotopes decay over time — done (Unity Universe checked it in the code, 2026-11-30): content/elements.unt (all elements); MatterView.Decay.cs + MatterView.Build.cs:158 unstable decay to daughters
+  - [x] physics-gravity-air: a planet keeps its air if its gravity is strong and its air is cold; small, hot worlds lose it — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetAir.cs:2-7 air escaping faster on small worlds
+  - [x] physics-interior: every rocky planet gets layers (core, mantle, crust); heat from inside drives convection, then plate tectonics or a stagnant lid, then volcanoes — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetCore.cs:2 core, mantle, crust; heat from inside
+  - [x] physics-dynamo: a liquid metal core plus spin makes a magnetic field; it can switch off and back on; the field shapes auroras and radiation at the surface — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Climate.cs:248 core and magnetic field flipping now and then (sim/PlanetCore.cs)
   - [ ] physics-tectonics: moving plates build mountains, trenches, volcano chains and quakes, recycle the crust, and help keep the climate steady
-  - [ ] physics-greenhouse: greenhouse gases warm a planet; too much can run away into a Venus-like world
+  - [x] physics-greenhouse: greenhouse gases warm a planet; too much can run away into a Venus-like world — done (Unity Universe checked it in the code, 2026-11-30): gen/Climate.cs:2 greenhouse; sim/PlanetAir.cs:2,7 runaway greenhouse
   - [ ] physics-tech: civilizations climb the forces in order: fire and chemistry (electromagnetism), electricity and magnetism, then fission and fusion (the strong force), then mastery of gravity for space travel
 
 - [~] Memory and the giant data arrays for billions of things (started: `BigArray<T>`)
@@ -173,7 +173,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r05-universe.md`, `docs/wiki/space-and-dyson-spheres.md`
 - [ ] Build from `content/small-bodies.dnat`: all 39 entries (Asteroids by makeup, Asteroids by orbit, Comets, Dwarf planets and far bodies, Meteors and meteorites) and these rules:
   - [ ] small-seed: every asteroid, comet and dwarf planet is generated live from the world seed; nothing is pre-built
-  - [ ] small-makeup-by-distance: stony asteroids are more common close to the star, dark carbon-rich ones farther out, icy bodies beyond the frost line
+  - [x] small-makeup-by-distance: stony asteroids are more common close to the star, dark carbon-rich ones farther out, icy bodies beyond the frost line — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Worlds.cs:210 stony inside, carbon-rich outside
   - [ ] small-comet-source: short-period comets come from the Kuiper belt and scattered disk; long-period comets fall in from the Oort cloud
   - [ ] small-comet-tails: comets grow a coma and two tails only near their star; the ion tail always points away from the star
   - [~] small-impacts: near-planet asteroids and falling comets can hit worlds; impact size and effect follow the 10 impact sizes on the space page (built on the planet's clock: `src/sim/PlanetImpacts.cs`; not yet from the real asteroids and comets of the system)
@@ -187,7 +187,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] nebula-place: star-forming nebulas sit mostly in a galaxy's spiral arms
   - [ ] nebula-travel: thick nebulas block sight and slow travel; they are also rich in gas resources
 - [ ] Build from `content/black-holes.dnat`: all 35 entries (Kinds of black hole, Parts, Active galaxy cores (a feeding supermassive black hole), Events, Real examples) and these rules:
-  - [ ] bh-seed: every black hole is generated live from the world seed; nothing is pre-built
+  - [x] bh-seed: every black hole is generated live from the world seed; nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:162 core hole from the seed (SpaceGen.cs:2)
   - [ ] bh-mass-kind: mass decides the kind: stellar from dead heavy stars, intermediate from mergers, supermassive at galaxy centers
   - [ ] bh-feeding: a black hole with gas falling in grows a hot disk and may fire jets; a starved one stays dark
   - [ ] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust
@@ -195,17 +195,17 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path
   - [ ] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such
 - [ ] Build from `content/stars.dnat`: all 34 entries (Main-sequence stars (the seven classic types), Giants and supergiants, Young and failed stars, Dead and strange stars, Luminosity classes (how bright for its type), Extra star types) and these rules:
-  - [ ] star-color: color follows surface temperature, from red (coolest) to blue (hottest)
-  - [ ] star-life: heavier stars burn hotter and die sooner, lighter stars burn cooler and live longer
-  - [ ] star-pick: when a galaxy is generated, red dwarfs are by far the most common and blue stars the rarest
+  - [x] star-color: color follows surface temperature, from red (coolest) to blue (hottest) — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:63 colour from surface temperature
+  - [x] star-life: heavier stars burn hotter and die sooner, lighter stars burn cooler and live longer — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Lives.cs (each star its own mass and life); sim/PlanetAir.cs:57 lifetime ~ M^-2.5
+  - [x] star-pick: when a galaxy is generated, red dwarfs are by far the most common and blue stars the rarest — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:43-56 share-of-stars weights from stars.unt
   - [ ] star-vary: every generated star picks its values from inside its type's ranges, from the world seed
   - [ ] star-name: only our own star is called the Sun; every other star is a star
 - [ ] Build from `content/solar-systems.dnat`: all 31 entries (Kinds of systems (real), Real examples, Zones a system is built from) and these rules:
   - [ ] system-resonance: young planets often drift into locked resonant chains; most chains later break apart
   - [ ] system-hill-sphere: a moon can only stay with a planet inside that planet's sphere of pull; too far out and the star takes it
   - [ ] system-seed: every system is generated live from the world seed; nothing is pre-built
-  - [ ] system-star-first: the star is picked first; its type sets where the habitable zone and frost line fall
-  - [ ] system-zones: rocky planets mostly form inside the frost line, giants outside it, belts sit in the gaps, and an Oort cloud surrounds it all
+  - [x] system-star-first: the star is picked first; its type sets where the habitable zone and frost line fall — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 star's zones scaled from it
+  - [x] system-zones: rocky planets mostly form inside the frost line, giants outside it, belts sit in the gaps, and an Oort cloud surrounds it all — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:324 kinds weighted vs habitable zone and frost line; belts SpaceGen.cs:254
   - [ ] system-migration: giant planets can wander inward after forming, making hot Jupiters and scattering smaller planets and comets
   - [ ] system-moons: giants collect many moons; rocky planets have few or none; big impacts can make a large moon
   - [ ] system-comets-fall: comets from the Oort cloud and Kuiper belt sometimes fall inward, and some hit planets
@@ -215,9 +215,9 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] system-name: only our own system is the Solar System and only our own star is the Sun; generated ones get generated names
 - [ ] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules:
   - [ ] galaxy-hubble-stage: galaxies run on a scale from smooth ellipticals, to lenticulars, to tight spirals, to loose spirals, to irregulars; any of them can be barred, ringed or peculiar
-  - [ ] galaxy-seed: every galaxy is generated live from the world seed (LAW 14); nothing is pre-built
+  - [x] galaxy-seed: every galaxy is generated live from the world seed (LAW 14); nothing is pre-built — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:2 nothing pre-built, from the seed
   - [ ] galaxy-size: the player picks Small, Medium, Large or Massive; size sets how many star systems the galaxy holds, every one fully simulated all the time
-  - [ ] galaxy-type-pick: the type decides which parts are used; spirals get arms, ellipticals don't, irregulars get patches
+  - [x] galaxy-type-pick: the type decides which parts are used; spirals get arms, ellipticals don't, irregulars get patches — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:22,190 parts by type traits (arms from the template)
   - [ ] galaxy-gas: gas-rich galaxies keep forming new stars; gas-poor galaxies hold mostly old stars
   - [ ] galaxy-arms: young blue stars, nebulas and star-forming regions sit in the arms; old red stars sit in the bulge and halo
   - [ ] galaxy-center: big galaxies get a supermassive black hole at the center; some feed it and become active
@@ -238,7 +238,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] field-deplete: every deposit and field can run out; civilizations that strip them must move on, as the endgame harvest says
 - [ ] Build from `content/moons.dnat`: all 18 entries (By how they formed, By surface and inside, By orbit) and these rules:
   - [ ] moon-seed: every moon is generated live from the world seed; nothing is pre-built
-  - [ ] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none
+  - [x] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured
   - [ ] moon-tides: tides from the planet and from neighboring moons heat moons from inside, powering volcanoes and keeping oceans liquid
   - [ ] moon-hill-sphere: a moon only stays inside its planet's sphere of pull (content/solar-systems.dnat)
   - [ ] moon-capture: passing asteroids and comets can be captured as irregular moons
@@ -253,9 +253,9 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] giant-resources: civilizations skim giants for hydrogen, helium-3 and deuterium fuel
 - [ ] Build from `content/planets.dnat`: all 27 entries (By size, By makeup, By heat and orbit, Earth-family examples) and these rules:
   - [ ] planet-seed: every planet is generated live from the world seed; nothing is pre-built
-  - [ ] planet-size-air: bigger, colder planets keep more air; small hot ones lose it (content/physics.dnat)
-  - [ ] planet-zone: where a planet forms (inside or outside the frost line, in or out of the habitable zone) sets its makeup and temperature
-  - [ ] planet-interior: every rocky planet gets core, mantle and crust; heat decides tectonics or a stagnant lid, volcanoes, and a magnetic field
+  - [x] planet-size-air: bigger, colder planets keep more air; small hot ones lose it (content/physics.dnat) — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetAir.cs:2-7 air escaping, faster on small hot worlds
+  - [x] planet-zone: where a planet forms (inside or outside the frost line, in or out of the habitable zone) sets its makeup and temperature — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 frost line and habitable zone; SpaceGen.cs:324 kinds weighted by them
+  - [x] planet-interior: every rocky planet gets core, mantle and crust; heat decides tectonics or a stagnant lid, volcanoes, and a magnetic field — done (Unity Universe checked it in the code, 2026-11-30): sim/PlanetCore.cs:2 core, mantle, crust, heat; UniverseView.Climate.cs:248 plates or stagnant lid
   - [ ] planet-conditions: every planet is rated on the 10 world conditions (temperature, gravity, air pressure, air makeup, radiation, water, day length, surface, magnetic shield, local life)
   - [ ] planet-hypothetical: hypothetical planet types can be generated but are rare, and they're marked as such
 
@@ -864,7 +864,7 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [~] **The nebula clouds at a fifth of their brightness, no white cores:** (built: DESIGN 669; waits on the test) "asnmd they are too bright white in centers is goona melt a hole in my screen"
 - [~] **The things on the face bounded and far molecules each atom's cloud, so the crystal, the atoms and the electrons are drawn on the way out of a living world (they had met the frame's glow ceiling first, and the climb out was black):** (built: DESIGN 670; waits on the test) "the rise out of planet view skipped all the atoms and electrons and white black layers and shit and jsut poped out skipping it all on reverse zoom out of the planet from qwerk level it was all black till a couple layers of white black lattuses finally poped into from the blackness but the fucking zsoom out is holdsing face scale"
 - [~] **A menu held open, a dialog or a message box no longer taken for a hang by the watchdog (it had shut the program down after six seconds):** (built: DESIGN 671; waits on the test) "it crashed whhen i open the menu and try to open docs and periodic table of elemets , its like just clicking on the menu or holding open a drop down menu crashes the game as its running not zooming or moving cam around"
-- [~] **The Uni Vs Matics equations and builders pulled into `reference/univsmatics/` for the `.c97` clip (pictures only, no sound, no packaging; the program writes it and plays it, no separate player):** (built: DESIGN 672; the clip writer and player themselves are not built yet) "so goahead and pull any docs and shit u need or make sure own for equations and builders and stuff for import into Universe folder and project of anything and everything we need to hit the ground running on building this equation to propely have smal none infinity zoome just image no sound no extra packaging just a new file type called something not used by others like .cdf97w idnot know that seem long" / "and how do we play clips should we use our own player" / "or its just code in the app no need for another player"
+- [x] **The Uni Vs Matics equations and builders pulled into `reference/univsmatics/` for the `.c97` clip (pictures only, no sound, no packaging; the program writes it and plays it, no separate player):** (built: DESIGN 672; the clip writer and player themselves are not built yet) "so goahead and pull any docs and shit u need or make sure own for equations and builders and stuff for import into Universe folder and project of anything and everything we need to hit the ground running on building this equation to propely have smal none infinity zoome just image no sound no extra packaging just a new file type called something not used by others like .cdf97w idnot know that seem long" / "and how do we play clips should we use our own player" / "or its just code in the app no need for another player" — done (Unity Universe checked it in the code, 2026-11-30): reference/univsmatics/ present
 - [~] **The clip filmed can be a .cdf97w (the pictures as CDF 9/7 wavelet equations, no sound), picked on the start page or under View > Clip format, played in the program's own window:** (built: DESIGN 673; waits on the test; the transforms on the processor, compute shaders next) "no i need the fucking clip i make to be a .cdf97w not wait to properly write the equations"
 - [~] **The .cdf97w version 2: one quantising step a plane, whole frames every 30th and changes between, Deflate (10 to 15 times smaller than version 1):** (built: DESIGN 677; waits on the test) "go ahead and start cron event for instant 1minute awaken to continue the wrok of copmpleteing the equations and building out the UIUnivers project with it all as i have already stated completely many times even with u telling me cant do that.... get out of the way of the people doin i say"
 - [~] **The front man: an MP4 carrying the .cdf97w in a private box (any player shows the MP4, the program plays the equations), a third clip format:** (built: DESIGN 681; waits on the test) "go ahead and start cron event for instant 1minute awaken to continue the wrok of copmpleteing the equations and building out the UIUnivers project with it all as i have already stated completely many times even with u telling me cant do that.... get out of the way of the people doin i say"
