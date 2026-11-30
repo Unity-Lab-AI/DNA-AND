@@ -361,6 +361,8 @@ namespace DnaAnd.Sim
                         if (oid == id || !cell.ContainsKey(oid)) continue; var og = All[oid].G;
                         if (og.Stage == sp.G.Stage && og.Synth == sp.G.Synth && Math.Abs(og.Photo - sp.G.Photo) < 0.15 && Math.Abs(og.Graze - sp.G.Graze) < 0.15 && Math.Abs(og.Hunt - sp.G.Hunt) < 0.15 && cell[oid] > n * 1.5) { r -= 0.03; break; }
                     }
+                    // amensalism (-/0, TODO "a mould's poison killing bacteria"): a poisonous many-celled kind beside single cells harms them for nothing
+                    if (sp.G.Stage <= 1 && sp.G.Synth == 0) foreach (int oid in keys) { if (oid != id && cell.ContainsKey(oid) && All[oid].G.Stage >= 2 && All[oid].G.Toxin > 0.5f) { r -= 0.03 * (1 - sp.G.Defence); break; } }
                     // partnerships (TODO "Mutualism", "Parasitism"): a plant-like kind and a winged grazer sharing a region help each other (pollinator
                     // and flower, +/+); a small hunter on a big kind lives off it slowly, a long drain unlike a hunter's quick kill (+/-)
                     if (sp.G.Stage >= 2 && sp.G.Synth == 0)
@@ -370,6 +372,7 @@ namespace DnaAnd.Sim
                         {
                             if (oid == id || !cell.ContainsKey(oid)) continue; var og = All[oid].G; if (og.Synth == 1 || og.Stage < 2) continue;
                             if ((plant && og.Wings > 0.4f && og.Graze > 0.4f) || (flier && og.Photo > 0.5f)) { r += 0.03; break; }
+                            if (plant && sp.G.Branch < 0.3f && sp.G.Size < 1f && og.Photo > 0.5f && og.Branch > 0.6f) { r += 0.02; break; }   // commensal (+/0): small plants growing on big branching ones, the tree untouched
                             if (small && og.Size > 1.6f) { r += 0.02; break; }                                         // the parasite gains
                             if (og.Hunt > 0.5f && og.Size < 0.8f && sp.G.Size > 1.6f) { r -= 0.02 * (1 - sp.G.Defence); break; }   // the host is drained
                         }

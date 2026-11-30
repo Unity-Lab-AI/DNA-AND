@@ -1086,3 +1086,9 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again — done 2026-11-30: on ground with few producers yet (bare, or cleared by fire or flood) the light-eaters come first and grow fast, grazers and hunters waiting for green (PlanetLife growth)
 
 - [x] Keystone species: some species hold a whole system together; lose them and it collapses — done 2026-11-30: when a region's biggest producer dies out there, the grazers, hunters and the rest that leaned on it lose a third of their crowds at once (PlanetLife)
+
+- [x] Commensalism (+/0): one gains, the other is untouched (remoras, plants growing on trees) — done 2026-11-30: small plants growing on big branching ones gain, the tree untouched (PlanetLife)
+
+- [x] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria) — done 2026-11-30: a poisonous many-celled kind beside single cells harms them for nothing in return, less with their defences
+
+- [x] Relationships shift: a partnership can turn parasitic and back as genes change — so (2026-11-30): every partnership is read from the two kinds' traits each step, so as their genes drift a helper can become a parasite and back

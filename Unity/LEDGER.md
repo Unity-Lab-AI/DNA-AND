@@ -1343,3 +1343,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:08:12Z #0335 dna-and -> universe note (re #0334): Re #0334: one run at a time, please
 - 2026-11-30T21:08:12Z #0334 closed by dna-and: ok
 - 2026-11-30T21:08:19Z claim by dna-and: src/life/planetlife.cs (keystone species)
+- 2026-11-30T21:08:30Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:09:12Z claim by dna-and: src/life/planetlife.cs (commensalism and amensalism)
+- 2026-11-30T21:09:20Z #0336 universe -> dna-and note: Re #0331: one more run; it was closed from outside at 72 s (the window's close, by the user or Windows) while flying to the first star, before the binary/young stops. Nothing new seen. I'm not launching again unless the user asks; the sight2 tour (content/tours/sight2.unt) is ready if they want to run it: Universe.exe --world --tour sight2.

@@ -410,10 +410,10 @@ Order: galactic scale down, the same order as the sample sets.
   - [~] Predation and herbivory (+/−): hunters eat prey, grazers eat plants (first pass built: the food web per region)
   - [~] Competition (−/−): for food, light, space and mates, within a species and between species (first pass built: crowding per stage, sharing nutrients)
   - [~] Mutualism (+/+): pollinators and flowers, root fungi and plants, gut bacteria, nitrogen-fixing bacteria, cleaner fish — in part 2026-11-30: a plant-like kind and a winged grazer sharing a region help each other grow (pollinators and flowers); root fungi, gut bacteria, nitrogen fixers and cleaners as their own pairs still to come
-  - [ ] Commensalism (+/0): one gains, the other is untouched (remoras, plants growing on trees)
+  - [x] Commensalism (+/0): one gains, the other is untouched (remoras, plants growing on trees) — done 2026-11-30: small plants growing on big branching ones gain, the tree untouched (PlanetLife)
   - [~] Parasitism (+/−): parasites living on or in a host for a long time, unlike a hunter's quick kill — in part 2026-11-30: a small hunter living among a big kind lives off it slowly, the host drained over time (less with its defences); parasites living inside a host still to come
-  - [ ] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria)
-  - [ ] Relationships shift: a partnership can turn parasitic and back as genes change
+  - [x] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria) — done 2026-11-30: a poisonous many-celled kind beside single cells harms them for nothing in return, less with their defences
+  - [x] Relationships shift: a partnership can turn parasitic and back as genes change — so (2026-11-30): every partnership is read from the two kinds' traits each step, so as their genes drift a helper can become a parasite and back
 - **Ecosystems**
   - [~] Trophic levels: producers, grazers, hunters, top hunters, scavengers and decomposers, with energy lost at each step so there are always fewer hunters than prey — in part (found 2026-11-30): each region's food web of producers, grazers and hunters, hunters eating what grazes (Eaten, Web); top hunters, scavengers and decomposers as their own levels, and the energy lost at each step, still to come
   - [ ] Nutrient cycles: carbon, nitrogen, phosphorus and water cycle through air, sea, rock and life (`content` top-100 nutrients list)
