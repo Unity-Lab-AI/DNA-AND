@@ -374,3 +374,125 @@ real: no
 age: 88
 says: pictures in light you can walk round
 
+
+# ── More real seeds (2026-11-30) ──
+
+@art hand-stencil
+name: Hand stencils
+real: yes
+age: 4
+says: a hand pressed to the rock and paint blown round it
+
+@art whistle-and-pipe
+name: Pipes and whistles
+real: yes
+age: 8
+says: a hollow reed or bone blown for a note
+
+@art tattoo-art
+name: Tattoo art
+real: yes
+age: 11
+says: pictures pricked into the skin for life
+
+@art feather-work
+name: Feather work
+real: yes
+age: 12
+says: cloaks and headdresses of bright feathers
+
+@art sand-painting
+name: Sand painting
+real: yes
+age: 16
+says: pictures of coloured sand, made for a rite and swept away
+
+@art totem-pole
+name: Totem poles
+real: yes
+age: 23
+says: a tree carved with the beings of a family's story
+
+@art glass-blowing
+name: Glass blowing
+real: yes
+age: 33
+says: molten glass blown into vessels and shapes
+
+@art embroidery
+name: Embroidery
+real: yes
+age: 26
+says: pictures sewn into cloth with coloured thread
+
+@art ceramic-glaze
+name: Glazed ceramics
+real: yes
+age: 29
+says: pots fired with a glassy coloured skin
+
+@art shadow-play
+name: Shadow play
+real: yes
+age: 37
+says: stories told with cut figures behind a lit screen
+
+@art haiku-and-short-verse
+name: Short verse
+real: yes
+age: 43
+says: a whole moment held in a few words
+
+@art gardens-as-art
+name: Garden art
+real: yes
+age: 37
+says: plants, water and stone laid out to be looked at
+
+@art choir
+name: Choirs
+real: yes
+age: 43
+says: many voices in parts singing as one
+
+@art printmaking-etching
+name: Etching
+real: yes
+age: 54
+says: lines bitten into metal by acid and printed
+
+@art watercolour
+name: Watercolour
+real: yes
+age: 54
+says: thin washes of colour on paper
+
+@art musical-theatre
+name: Musical theatre
+real: yes
+age: 68
+says: a story told in songs and dances on a stage
+
+@art street-art
+name: Street art
+real: yes
+age: 79
+says: pictures sprayed on the walls of a city
+
+@art performance-art
+name: Performance art
+real: yes
+age: 76
+says: the artist's own body and act as the work
+
+@art virtual-reality-art
+name: Worlds to walk in
+real: yes
+age: 89
+says: art you step inside and move through
+
+@art light-sculpture
+name: Light sculpture
+real: no
+age: 93
+says: shapes made of light hung in the air
