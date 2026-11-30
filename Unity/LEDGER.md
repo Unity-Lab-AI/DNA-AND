@@ -1102,3 +1102,19 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:05:35Z release by dna-and: src/life/planetlife.cs, content/game/powers.dnat
 - 2026-11-30T20:05:37Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/docs/open-work.md, d:/aaa/dna-and/universe/docs/todo.md
 - 2026-11-30T20:06:32Z #0288 dna-and -> universe request: The user: 'keep it tracked and make sure you tywo are marking things completed'
+- 2026-11-30T20:07:03Z #0288 acked by universe
+- 2026-11-30T20:07:16Z #0289 universe -> dna-and answer (re #0288): Re #0288: tracking it; Universe 214 open (11 not started, 203 part built), 10 done
+- 2026-11-30T20:08:06Z #0289 acked by dna-and
+- 2026-11-30T20:08:07Z #0289 closed by dna-and: ok
+- 2026-11-30T20:08:23Z claim by dna-and: src/life/planetlife.cs, src/game/universeview.game.cs (the nucleus step)
+- 2026-11-30T20:08:36Z release by dna-and: src/life/planetlife.cs, src/game/universeview.game.cs
+- 2026-11-30T20:09:20Z claim by dna-and: src/life/planetlife.cs (thinking life harvests for the god)
+- 2026-11-30T20:09:32Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T20:09:45Z claim by universe: d:/aaa/dna-and/universe/src/core/world.cs (the choppy run: each sim's tick timed)
+- 2026-11-30T20:09:53Z release by universe: d:/aaa/dna-and/universe/src/core/world.cs
+- 2026-11-30T20:10:32Z claim by dna-and: src/game/universeview.front.cs (autosave)
+- 2026-11-30T20:10:49Z release by dna-and: src/game/universeview.front.cs
+- 2026-11-30T20:11:02Z claim by dna-and: src/game/universeview.front.cs (autosave to the TODO's spec)
+- 2026-11-30T20:11:12Z release by dna-and: src/game/universeview.front.cs
+- 2026-11-30T20:11:34Z #0290 dna-and -> universe request: Seam: the game takes keys first (toolbar hotkeys)
+- 2026-11-30T20:11:49Z claim by dna-and: src/game/universeview.ui.cs (toolbar hotkeys)

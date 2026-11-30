@@ -487,6 +487,20 @@ namespace DnaAnd.Shell
         }
 
         private GodPanel _menu, _hand, _menuButton, _sysStats;
+        /// <summary>The first toolbar's keys, slot by slot: 1 to 0, then - and = (rebindable: the "keys" line of layout.txt, virtual-key codes).</summary>
+        private readonly int[] _barKeys = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xBD, 0xBB };
+        /// <summary>A key on the first toolbar's slots picks (or, pressed again, puts down) that slot's miracle; true when one was taken.</summary>
+        internal bool BarKeys(DnaAnd.Platform.Input input)
+        {
+            if (input.IsDown(0x10) || input.IsDown(0x11) || input.IsDown(0x12)) return false;            // (with Shift, Ctrl or Alt the keys are the view's)
+            for (int i = 0; i < _barKeys.Length && i < BarSlots; i++)
+            {
+                if (_barKeys[i] == 0 || !input.WasPressed(_barKeys[i])) continue;
+                if (i >= SlotsOpen || i >= _barSlots[0].Count) return true;                              // (a locked or empty slot: the key is still the bar's)
+                string pid = _barSlots[0][i]; PickedPower = PickedPower == pid ? null : pid; RebuildBarLit(); return true;
+            }
+            return false;
+        }
         // the strip's time: on a world with life, how long its life has lived (the world keeps its own time); else the universe's clock
         private string YearsWords()
         {
@@ -760,6 +774,7 @@ namespace DnaAnd.Shell
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.SizeK.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
                 { var sb = new System.Text.StringBuilder("stats"); foreach (var b in _statOn) sb.Append(b ? " 1" : " 0"); lines.Add(sb.ToString()); }
+                lines.Add("keys " + string.Join(",", Array.ConvertAll(_barKeys, k => k.ToString())));
                 lines.Add("size " + GodLook.UserScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
@@ -784,6 +799,7 @@ namespace DnaAnd.Shell
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                         if (f.Length >= 7 && float.TryParse(f[6], System.Globalization.NumberStyles.Float, ci, out v)) ((GodPanel)w).SizeK = Math.Max(0.7f, Math.Min(1.5f, v));
                     }
+                    else if (f.Length >= 2 && f[0] == "keys") { var ks = f[1].Split(','); for (int k = 0; k < ks.Length && k < _barKeys.Length; k++) { int v; if (int.TryParse(ks[k], out v)) _barKeys[k] = v; } }
                     else if (f[0] == "stats") { for (int k = 0; k + 1 < f.Length && k < _statOn.Length; k++) _statOn[k] = f[k + 1] == "1"; }
                     else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
                     else if (f.Length >= 2 && f[0] == "size") { float us; if (float.TryParse(f[1], System.Globalization.NumberStyles.Float, ci, out us)) GodLook.UserScale = Math.Max(0.8f, Math.Min(1.5f, us)); }
