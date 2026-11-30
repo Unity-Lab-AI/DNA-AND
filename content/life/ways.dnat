@@ -1,0 +1,310 @@
+# DNA-AND content · life · ways of living: breathing, eating, moving, reproducing, coverings, defences (lists 27-32)
+# Real seeds from standard biology. Every world's life picks and mixes these by its genes; the generators invent the rest of the 100.
+# Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md
+
+# ── breathing ──
+
+@breathing gills
+name: Gills
+real: yes
+says: feathery folds that take oxygen from water
+
+@breathing lungs
+name: Lungs
+real: yes
+says: sacs inside the body that air is pumped through
+
+@breathing air-sacs
+name: Air sacs
+real: yes
+says: birds' one-way flow of air through lungs and sacs, the best on land
+
+@breathing tracheae
+name: Air tubes
+real: yes
+says: insects' tiny tubes carrying air straight to every cell
+
+@breathing book-lungs
+name: Book lungs
+real: yes
+says: spiders' stacked leaves of breathing tissue
+
+@breathing skin-breathing
+name: Through the skin
+real: yes
+says: oxygen soaked in through thin wet skin, as frogs and worms do
+
+@breathing stomata
+name: Leaf pores
+real: yes
+says: plants open and close pores to trade gases
+
+@breathing anaerobic
+name: Without oxygen
+real: yes
+says: energy from food with no oxygen at all, as many microbes live
+
+@breathing labyrinth-organ
+name: Air-gulping organ
+real: yes
+says: fish that gulp air at the surface to live in stale water
+
+# ── eating ──
+
+@eating photosynthesis
+name: Making food from light
+real: yes
+says: sunlight, water and carbon dioxide into sugar
+
+@eating chemosynthesis
+name: Making food from chemicals
+real: yes
+says: energy from vent chemicals, no light
+
+@eating grazing
+name: Grazing
+real: yes
+says: cropping plants
+
+@eating predation
+name: Hunting
+real: yes
+says: catching and killing other animals
+
+@eating filter-feeding
+name: Filter feeding
+real: yes
+says: straining tiny food out of water
+
+@eating scavenging
+name: Scavenging
+real: yes
+says: eating what is already dead
+
+@eating decomposing
+name: Decomposing
+real: yes
+says: breaking down dead matter into soil
+
+@eating parasitism
+name: Feeding on a host
+real: yes
+says: living on or in another and feeding from it
+
+@eating fluid-feeding
+name: Drinking fluids
+real: yes
+says: nectar, sap or blood through a tube or tongue
+
+@eating absorbing
+name: Absorbing
+real: yes
+says: fungi soak up food through their threads
+
+# ── moving ──
+
+@moving flagellum
+name: Whip tail
+real: yes
+says: a spinning tail that pushes a cell
+
+@moving cilia
+name: Hairs that beat
+real: yes
+says: rows of tiny hairs rowing in time
+
+@moving amoeboid
+name: Flowing
+real: yes
+says: the body flows forward into its own arm
+
+@moving crawling
+name: Crawling
+real: yes
+says: a muscular foot or belly gripping the ground
+
+@moving swimming
+name: Swimming
+real: yes
+says: fins, tails or paddles pushing water
+
+@moving jet
+name: Jet
+real: yes
+says: water squeezed out to shoot forward
+
+@moving walking
+name: Walking
+real: yes
+says: legs stepping on land
+
+@moving burrowing
+name: Burrowing
+real: yes
+says: digging through soil or sand
+
+@moving flying
+name: Flying
+real: yes
+says: wings beating or gliding on air
+
+@moving drifting
+name: Drifting
+real: yes
+says: carried by current or wind, as plankton and seeds are
+
+# ── reproducing ──
+
+@reproducing division
+name: Splitting in two
+real: yes
+says: one cell becomes two
+
+@reproducing budding
+name: Budding
+real: yes
+says: a new one grows off the side of the parent
+
+@reproducing spores
+name: Spores
+real: yes
+says: tiny cells sent out on wind or water
+
+@reproducing seeds
+name: Seeds
+real: yes
+says: a young plant packed with food in a coat
+
+@reproducing eggs
+name: Eggs
+real: yes
+says: young grow outside the mother in a shell or jelly
+
+@reproducing live-birth
+name: Live birth
+real: yes
+says: young grow inside the mother and are born
+
+@reproducing sexual
+name: Two parents
+real: yes
+says: genes from two parents mixed in each young
+
+@reproducing cloning
+name: Cloning
+real: yes
+says: young copies of one parent
+
+@reproducing alternation
+name: Alternating generations
+real: yes
+says: plants switch between a spore-making and a sex-cell-making form
+
+@reproducing metamorphosis
+name: Metamorphosis
+real: yes
+says: young unlike the adult, remade in between
+
+# ── covering ──
+
+@covering bare-skin
+name: Bare skin
+real: yes
+says: thin, wet or tough skin and nothing else
+
+@covering scales
+name: Scales
+real: yes
+says: overlapping plates of keratin or bone
+
+@covering feathers
+name: Feathers
+real: yes
+says: keratin branches for warmth and flight
+
+@covering fur
+name: Fur
+real: yes
+says: hair that holds warm air
+
+@covering shell
+name: Shell
+real: yes
+says: a hard case of chalk or bone
+
+@covering exoskeleton
+name: Exoskeleton
+real: yes
+says: a jointed outer skeleton of chitin, moulted to grow
+
+@covering bark
+name: Bark
+real: yes
+says: dead layers that guard a tree
+
+@covering cell-wall
+name: Cell wall
+real: yes
+says: a stiff wall round a plant, fungus or bacterium
+
+@covering blubber
+name: Blubber
+real: yes
+says: a thick layer of fat under the skin against the cold
+
+@covering slime
+name: Slime
+real: yes
+says: a coat of mucus that keeps skin wet
+
+# ── defence ──
+
+@defence camouflage
+name: Camouflage
+real: yes
+says: looking like the background
+
+@defence mimicry
+name: Mimicry
+real: yes
+says: looking like something dangerous
+
+@defence warning-colours
+name: Warning colours
+real: yes
+says: bright colours that say 'I'm poison'
+
+@defence venom
+name: Venom
+real: yes
+says: poison injected by a bite or sting
+
+@defence poison
+name: Poison
+real: yes
+says: poison in the body for any who eat it
+
+@defence spines
+name: Spines and thorns
+real: yes
+says: sharp points that hurt
+
+@defence armour
+name: Armour
+real: yes
+says: plates too hard to bite
+
+@defence ink
+name: Ink
+real: yes
+says: a dark cloud to vanish behind
+
+@defence playing-dead
+name: Playing dead
+real: yes
+says: going still until the hunter loses interest
+
+@defence herd
+name: Safety in numbers
+real: yes
+says: living in a crowd where few are caught

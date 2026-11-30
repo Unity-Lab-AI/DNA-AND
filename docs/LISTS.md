@@ -150,12 +150,12 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 24 | Abilities | ✅ `content/life/intelligent.dnat` |
 | 25 | Body parts and organs | 🟨 partly: `content/life/animals.dnat`, `content/life/plants.dnat` |
 | 26 | Body plans (shapes life can take) | 🟨 partly: `content/life/animals.dnat` |
-| 27 | Ways of breathing | 🟨 partly: `content/physics.dnat` |
-| 28 | Ways of eating | 🟨 partly: `content/life/bacteria.dnat` |
-| 29 | Ways of moving | 🟨 partly: `content/life/protists.dnat` |
-| 30 | Ways of reproducing | 🟨 partly: `content/life/plants.dnat`, `content/life/bacteria.dnat` |
-| 31 | Skins, shells, scales, fur and feathers | 🟨 partly: `content/life/animals.dnat` |
-| 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat` |
+| 27 | Ways of breathing | 🟨 partly: `content/physics.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 28 | Ways of eating | 🟨 partly: `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 29 | Ways of moving | 🟨 partly: `content/life/protists.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 30 | Ways of reproducing | 🟨 partly: `content/life/plants.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 31 | Skins, shells, scales, fur and feathers | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat` |
 | 34 | Diseases | 🟨 partly: `content/life/viruses.dnat` |
 | 35 | Genes and what they do | ✅ `content/game/genes.dnat` (106 real genes, each with the trait it builds; moves to content/life with life) |
