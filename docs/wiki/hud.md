@@ -107,6 +107,22 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 
 ---
 
+## 🎛️ Make the screen yours (Settings)
+
+| | |
+|--|--|
+| 👁️ **See-through** | Each panel from 20% to 100% seen |
+| 📏 **Size** | The strip, the drawer and the toolbars each from 70% to 150%, and the whole screen 80% to 150% |
+| 🗂️ **Layout** | Click to step through ready layouts: Standard, Wide view, Big screen, Clear sky |
+| 🧰 **Toolbar set** | Click to fill your first toolbar with a ready set of powers: First life, Weather, Shaping the land, Wrath (only the powers you have opened) |
+| ↩️ **Reset** | Every panel back where it began |
+
+### ✨ Your instruments grow with you
+
+Every ten stages of life your instruments rise a level: more toolbar slots open, and the panels themselves grow grander: gold corner marks at level 3, a second inner edge at level 5, a gold glow at level 8. Never by a clock: only by how far life has come.
+
+---
+
 ## 🔗 See also
 
 [Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [Menus & Settings](menus-and-settings.md "Main menu, saving and settings") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Elements](elements.md "All 118 elements and what they do") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)
