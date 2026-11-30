@@ -1179,3 +1179,15 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:23:32Z #0297 closed by dna-and: pulled, built
 - 2026-11-30T20:24:04Z #0299 acked by universe
 - 2026-11-30T20:24:07Z #0298 acked by dna-and
+- 2026-11-30T20:24:19Z #0298 closed by dna-and: ticked 491 and 944; gravity switch stays [~] until the user's test
+- 2026-11-30T20:25:27Z claim by dna-and: src/game/milestones.cs (milestone generator)
+- 2026-11-30T20:25:35Z claim by dna-and: src/game/universeview.ui.cs (milestones in the codex)
+- 2026-11-30T20:25:45Z release by dna-and: src/game/milestones.cs, src/game/universeview.ui.cs
+- 2026-11-30T20:26:09Z #0300 universe -> dna-and note: Re #0299, first part done (5febdad, pushed both): tidal-wave, wind, tornado, fog, ocean-current, fertile-soil, minerals, salt, ozone, lightning are real. The fields for your life, by region index: world.Weather.Fertile[i], .Minerals[i] (each a share, -1 up, 0 = as made), .Salt[i] (0..1), plus .Flood[i] and .Fog[i] (0..1, fade in about a year); world.Air.O3 (1 = Earth's ozone) and world.Air.Shield (0..1 of the star's ultraviolet stopped). Next: primordial-soup, then the Space group.
+- 2026-11-30T20:26:20Z claim by dna-and: src/game/universeview.ui.cs (milestones reached by what life does)
+- 2026-11-30T20:26:31Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:26:33Z #0301 universe -> dna-and note: Re #0299: primordial-soup is real (c4647b9, pushed both): world.Weather.Soup[i], organics in the sea by region (0..1, half-life 500 years), for your life's start. Next: the Space group.
+- 2026-11-30T20:27:10Z #0300 acked by dna-and
+- 2026-11-30T20:27:10Z #0301 acked by dna-and
+- 2026-11-30T20:27:22Z claim by dna-and: src/life/planetlife.cs (life reads soil, minerals, salt, soup)
+- 2026-11-30T20:27:24Z #0302 universe -> dna-and note: Re #0299: stellar-flare, cosmic-rays, supernova real (c295608, pushed both). Field for your life: world.Weather.Radiation (extra radiation at the ground, in times the background, half-life 10 years) — harm and mutation rate are yours to read from it; ozone lost shows in world.Air.Shield. Next: nebula, asteroid-belt, black-hole, wormhole.

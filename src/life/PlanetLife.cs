@@ -185,7 +185,16 @@ namespace DnaAnd.Sim
         }
 
         // the nutrients a region holds: water and warmth wash minerals loose; deep cold or dry ground holds little
-        private double Nutrients(int i) { return Math.Max(0.05, Math.Min(1, 0.2 + _wet[i] * 0.5 + _warm[i] * 0.4 + (Weather != null ? Weather.Upwelling[i] : 0) + (Surface != null ? (_wet[i] > 0.6 ? Surface.RiverMud[i] : Math.Min(0.3, Surface.SoilM[i] / 10)) : 0))); }   // soil on land, river mud in the sea   // upwelling currents add more
+        private double Nutrients(int i) { return Math.Max(0.05, Math.Min(1.5, (0.2 + _wet[i] * 0.5 + _warm[i] * 0.4 + (Weather != null ? Weather.Upwelling[i] : 0) + (Surface != null ? (_wet[i] > 0.6 ? Surface.RiverMud[i] : Math.Min(0.3, Surface.SoilM[i] / 10)) : 0)) * GodGround(i))); }   // soil on land, river mud in the sea   // upwelling currents add more
+        // the god's own changes to the ground and sea (Unity Universe's PlanetWeather): fertile soil and minerals feed life, salt starves
+        // it (except in the sea), the sea's soup of organics feeds the first life
+        private double GodGround(int i)
+        {
+            if (Weather == null || Weather.Fertile == null) return 1;
+            double f = 1 + 0.6 * Weather.Fertile[i] + 0.3 * Weather.Minerals[i] - (_wet[i] > 0.6 ? 0 : 0.7 * Weather.Salt[i]);
+            if (Weather.Soup != null) f += 0.8 * Weather.Soup[i];
+            return Math.Max(0.1, f);
+        }
 
         // how fast it is eaten: plant-like life by grazers, animal life by hunters; defences, speed, armour and a tough coat help
         private static double Eaten(Genome g, Web w)

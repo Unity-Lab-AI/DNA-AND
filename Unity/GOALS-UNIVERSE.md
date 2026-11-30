@@ -2,6 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0299 (the user wants every item done) the rest of the powers made real, each a real model, in order: tidal-wave, wind and tornado, fog, ocean-current, minerals and fertile-soil and salt (fields for life), primordial-soup, ozone, lightning; then the Space group: stellar-flare, cosmic-rays, supernova, nebula, asteroid-belt, black-hole, wormhole, genebank-meteorite and life-seed. Then OPEN-WORK.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
