@@ -171,3 +171,65 @@ says: thinking species get the species AI layer, and can later grow a galactic m
 @rule mind-spark
 real: rule
 says: the Spark of Mind power pushes a species toward intelligence, but only works on one already close to it
+
+# ── Body plans for thinking species (list 22, 2026-11-30): the human plan is real; the rest are the plans real clever animals point to ──
+
+@body-plan upright-biped
+name: Upright two-legged
+real: yes
+says: two legs to walk on, two hands free; the human plan
+
+@body-plan four-legged-handed
+name: Four legs and two hands
+real: no
+says: a horse-like body with an upright chest and arms
+
+@body-plan tentacled
+name: Tentacled
+real: no
+says: many soft arms for fine work, as an octopus might grow
+
+@body-plan winged-handed
+name: Winged with hands
+real: no
+says: wings for flight and claws at the wing's bend for tools
+
+@body-plan trunk-handed
+name: Trunk-handed
+real: no
+says: a long nose that grasps, as an elephant's
+
+@body-plan beaked-climber
+name: Beaked climber
+real: no
+says: a strong beak and grasping feet, as clever birds use
+
+@body-plan swimmer-finned
+name: Finned swimmer
+real: no
+says: a sea mind that shapes with its mouth and fins
+
+@body-plan six-limbed
+name: Six-limbed
+real: no
+says: four legs to walk and two arms to work
+
+@body-plan hive-mind
+name: Hive
+real: no
+says: many small bodies sharing one mind
+
+@body-plan plant-mind
+name: Rooted mind
+real: no
+says: a slow mind in a rooted body, reaching through roots
+
+@body-plan colonial-swarm
+name: Swarm body
+real: no
+says: a body that is a crowd of animals, coming apart and back
+
+@body-plan machine-shell
+name: Machine shell
+real: no
+says: a living mind that has moved into a built body
