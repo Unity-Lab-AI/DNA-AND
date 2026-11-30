@@ -491,3 +491,145 @@ real: yes
 says: red and yellow colour from food
 builds: R, G, B
 
+
+# ── More real seeds (2026-11-30) ──
+
+@gene insulin
+name: Insulin
+symbol: INS
+real: yes
+says: tells the body's cells to take in sugar from the blood
+builds: Graze
+
+@gene leptin
+name: Leptin
+symbol: LEP
+real: yes
+says: the fat's signal that the body has eaten enough
+builds: Size
+
+@gene melanopsin
+name: Melanopsin
+symbol: OPN4
+real: yes
+says: a light sensor that sets the body's day and night
+builds: Eyes
+
+@gene clock-gene
+name: Clock
+symbol: CLOCK
+real: yes
+says: keeps the inner day running about 24 hours
+builds: lifespan
+
+@gene ucp1
+name: Uncoupling protein 1
+symbol: UCP1
+real: yes
+says: burns fat for heat instead of work: brown fat
+builds: Warm
+
+@gene wnt
+name: Wnt
+symbol: WNT
+real: yes
+says: signals that set where limbs, fins and body parts grow
+builds: Legs
+
+@gene fgf8
+name: FGF8
+symbol: FGF8
+real: yes
+says: drives a limb bud to grow outward
+builds: LegLen
+
+@gene bmp4-beak
+name: BMP4 (beaks)
+symbol: BMP4
+real: yes
+says: shapes how deep and wide a beak grows
+builds: Head
+
+@gene tyrosinase
+name: Tyrosinase
+symbol: TYR
+real: yes
+says: makes melanin, the dark pigment; broken, the albino
+builds: R, G, B
+
+@gene hair-keratin
+name: Hair keratins
+symbol: KRT
+real: yes
+says: the hard proteins of hair, wool and fur
+builds: Coat
+
+@gene chitin-synthase
+name: Chitin synthase
+symbol: CHS
+real: yes
+says: builds chitin, the shell of insects and the wall of fungi
+builds: Armour
+
+@gene lignin
+name: Lignin genes
+symbol: CAD
+real: yes
+says: stiffen wood so a plant can stand tall
+builds: Branch
+
+@gene auxin
+name: Auxin genes
+symbol: YUC
+real: yes
+says: make the hormone that bends a plant toward the light
+builds: Photo
+
+@gene c4-pathway
+name: C4 photosynthesis
+symbol: PEPC
+real: yes
+says: a second carbon pump for hot, dry, bright places
+builds: Photo
+
+@gene cyp450
+name: Cytochrome P450
+symbol: CYP
+real: yes
+says: breaks down poisons eaten with food
+builds: Defence
+
+@gene perforin
+name: Perforin
+symbol: PRF1
+real: yes
+says: killer cells punch holes in infected cells
+builds: Defence
+
+@gene titin
+name: Titin
+symbol: TTN
+real: yes
+says: the giant spring of a muscle
+builds: Speed
+
+@gene actn3
+name: ACTN3
+symbol: ACTN3
+real: yes
+says: fast muscle fibres for sprinting
+builds: Speed
+
+@gene echolocation-prestin
+name: Prestin
+symbol: SLC26A5
+real: yes
+says: tunes the ear's hair cells; sharpened in echolocating bats and whales
+builds: Hunt
+
+@gene gills-foxi
+name: Gill genes
+symbol: FOXI
+real: yes
+says: build gill slits and the tissue that breathes water
+builds: Fins

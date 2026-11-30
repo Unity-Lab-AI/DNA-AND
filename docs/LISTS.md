@@ -158,7 +158,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat` |
 | 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat` |
 | 34 | Diseases | 🟨 partly: `content/life/viruses.dnat` |
-| 35 | Genes and what they do | 🟨 partly: `content/game/genes.dnat` (66 real genes, each with the trait it builds; moves to content/life with life) |
+| 35 | Genes and what they do | 🟨 partly: `content/game/genes.dnat` (86 real genes, each with the trait it builds; moves to content/life with life) |
 | 36 | Mutation types | 🟨 partly: `content/life/viruses.dnat` |
 | 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat` |
 | 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | 🟨 partly: `content/life/bacteria.dnat` |
