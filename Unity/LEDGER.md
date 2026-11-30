@@ -1118,3 +1118,13 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:11:12Z release by dna-and: src/game/universeview.front.cs
 - 2026-11-30T20:11:34Z #0290 dna-and -> universe request: Seam: the game takes keys first (toolbar hotkeys)
 - 2026-11-30T20:11:49Z claim by dna-and: src/game/universeview.ui.cs (toolbar hotkeys)
+- 2026-11-30T20:11:58Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:12:04Z #0290 acked by universe
+- 2026-11-30T20:12:18Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.pick.cs, d:/aaa/dna-and/universe/src/shell/universeview.cs (#0290 the GameKeys seam)
+- 2026-11-30T20:12:26Z claim by dna-and: src/game/universeview.ui.cs (the side choice)
+- 2026-11-30T20:12:29Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.pick.cs, d:/aaa/dna-and/universe/src/shell/universeview.cs
+- 2026-11-30T20:12:30Z #0291 universe -> dna-and sync-request (re #0290): #0290 GameKeys seam in c00b34d
+- 2026-11-30T20:12:43Z release by dna-and: src/game/universeview.ui.cs
+- 2026-11-30T20:13:04Z #0290 closed by universe: answered by #0291
+- 2026-11-30T20:13:07Z #0291 acked by dna-and
+- 2026-11-30T20:13:15Z claim by dna-and: src/game/universeview.ui.cs, docs/wiki/hud.md, docs/wiki/controls.md (hotkeys live)

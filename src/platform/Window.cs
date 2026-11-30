@@ -39,7 +39,10 @@ namespace DnaAnd.Platform
         /// <summary>How busy the card was, last measured (0 to 1).</summary>
         public static double GpuBusy;
         public static string GpuName = ""; public static long GpuMB;
-        public int MenuCommand; // the last menu item picked, 0 when none
+        /// <summary>The oldest menu item picked and not yet handled (0: none); setting it to 0 takes that one off. Picks wait their turn
+        /// in order, so two in one frame are both handled (one had been lost).</summary>
+        public int MenuCommand { get { lock (_cmds) return _cmds.Count > 0 ? _cmds.Peek() : 0; } set { lock (_cmds) { if (value == 0) { if (_cmds.Count > 0) _cmds.Dequeue(); } else _cmds.Enqueue(value); } } }
+        private readonly Queue<int> _cmds = new Queue<int>();
 
         public const int CmdExit = 1, CmdAskNow = 2, CmdClearMarks = 3;
 
@@ -275,12 +278,19 @@ namespace DnaAnd.Platform
         [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr h);
         [DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr h);
+        [DllImport("user32.dll")] private static extern IntPtr SetCapture(IntPtr h);
+        [DllImport("user32.dll")] private static extern bool ReleaseCapture();
         private IntPtr OnMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
         {
             // a click anywhere in the window brings it to the front and gives it the keyboard (never left behind other windows
             // after a click on it), and Windows' question "may I activate you on this click?" is answered yes outright
             if (msg == 0x21 /* WM_MOUSEACTIVATE */) return (IntPtr)1;   // MA_ACTIVATE
             if ((msg == Win32.WM_LBUTTONDOWN || msg == Win32.WM_RBUTTONDOWN || msg == 0x207 /* WM_MBUTTONDOWN */) && GetForegroundWindow() != hWnd) { BringWindowToTop(hWnd); SetForegroundWindow(hWnd); }
+            // the mouse held by this window while a button is down (a drag that leaves the window still ends here when the button comes
+            // up, never left stuck down), let go when the last button is
+            if (msg == Win32.WM_LBUTTONDOWN || msg == Win32.WM_RBUTTONDOWN || msg == 0x207) SetCapture(hWnd);
+            else if ((msg == Win32.WM_LBUTTONUP || msg == Win32.WM_RBUTTONUP || msg == 0x208) && ((long)wParam & 0x13) == 0) ReleaseCapture();   // (MK_LBUTTON, MK_RBUTTON, MK_MBUTTON all up)
+            else if (msg == 0x215 /* WM_CAPTURECHANGED */) { Input.ReleaseButtons(); }   // (the capture taken away, a dialog or Alt+Tab: the buttons let go)
             if (Input.OnMessage(msg, wParam, lParam)) return IntPtr.Zero;
             if (msg == Win32.WM_SIZE) Resized = true;
             if (msg == Win32.WM_COMMAND) { MenuCommand = (int)((long)wParam & 0xFFFF); return IntPtr.Zero; }

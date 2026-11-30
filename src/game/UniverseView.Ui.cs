@@ -509,6 +509,7 @@ namespace DnaAnd.Shell
         /// <summary>The first toolbar's keys, slot by slot: 1 to 0, then - and = (rebindable: the "keys" line of layout.txt, virtual-key codes).</summary>
         private readonly int[] _barKeys = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xBD, 0xBB };
         /// <summary>A key on the first toolbar's slots picks (or, pressed again, puts down) that slot's miracle; true when one was taken.</summary>
+        partial void GameKeys(DnaAnd.Platform.Input input, ref bool handled) { if (_bars[0] != null && (_landing == null || !_landing.Visible) && BarKeys(input)) handled = true; }   // (the view's own keys wait: with Shift the numbers stay the bookmarks')
         internal bool BarKeys(DnaAnd.Platform.Input input)
         {
             if (input.IsDown(0x10) || input.IsDown(0x11) || input.IsDown(0x12)) return false;            // (with Shift, Ctrl or Alt the keys are the view's)

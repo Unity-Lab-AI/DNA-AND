@@ -672,8 +672,10 @@ namespace DnaAnd
         /// <summary>A new world from a seed with the engine's commands registered (S1: the one world the views show).</summary>
         private static DnaAnd.Core.WorldState NewWorld(ulong seed) { var w = new DnaAnd.Core.WorldState(seed); DnaAnd.Core.Engine.Register(w); return w; }
 
+        private static readonly object LogLock = new object();
         internal static void WriteLog(string line)
         {
+            lock (LogLock)   // (one line at a time: many threads write here, and two at once had lost one of them or thrown)
             try
             {
                 System.IO.Directory.CreateDirectory(LogDir);

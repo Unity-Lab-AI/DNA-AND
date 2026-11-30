@@ -76,6 +76,9 @@ namespace DnaAnd.Shell
         /// <summary>Where whatever rides the world (the game's state and life) hears it, made once with the world (the world is never
         /// made again in a view). Universe has no body for it.</summary>
         partial void GameAttach();
+        /// <summary>The game's keys, each frame before the view's own (its toolbar's hotkeys, 1 to 0, - and =): set handled and the view
+        /// leaves its own keys (the bookmarks' 1 to 9, the paused tour's R and Backspace) for that frame. The game's body; none in Universe.</summary>
+        partial void GameKeys(DnaAnd.Platform.Input input, ref bool handled);
         /// <summary>On the drawing thread, just before the widgets are laid out each frame (Universe's HUD is made there, never on the
         /// thread making the universe while the screen draws).</summary>
         partial void BeforeUi();
@@ -188,7 +191,7 @@ namespace DnaAnd.Shell
         {
             if (_bodiesPerStar >= 0) return _bodiesPerStar; if (_kinds == null || _kinds.Count == 0) return _bodiesPerStar = 10;
             double sum = 0; int n = 0;
-            for (int k = 0; k < 24; k++) { try { var sy = SpaceGen.System(_content, _kinds[(k * 7) % _kinds.Count], 0x9E3779B97F4A7C15UL * (ulong)(k + 1)); sum += sy.Bodies.Count; n++; } catch { } }
+            for (int k = 0; k < 24; k++) { try { var sy = SpaceGen.System(_content, _kinds[(k * 7) % _kinds.Count], 0x9E3779B97F4A7C15UL * (ulong)(k + 1)); sum += sy.Bodies.Count; n++; } catch (Exception ex) { if (k == 0 || n == 0) DnaAnd.Program.WriteLog("a sample star system would not make (broken content?): " + ex.GetType().Name + ": " + ex.Message + " · at " + DnaAnd.Platform.Scenes.FirstFrame(ex)); } }   // (never silent: broken content says so in the log)
             return _bodiesPerStar = n > 0 ? sum / n : 10;
         }
         // the body the tour is at, for a caption: its kind and its own minerals (an S-type asteroid: forsterite 31%, enstatite 24%...),

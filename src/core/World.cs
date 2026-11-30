@@ -202,7 +202,12 @@ namespace DnaAnd.Core
         {
             Commands.Apply(Tick, Events);
             double ypt = YearsPerTick; Years += ypt;                                        // (the time control as it stands after this tick's commands)
-            foreach (var sim in _sims) sim.Tick(this, Tick, ypt);                           // (the world's simulations, by the tick: never by frame time)
+            foreach (var sim in _sims)
+            {
+                long t0 = DnaAnd.Platform.Stats.Now();
+                sim.Tick(this, Tick, ypt);                                                  // (the world's simulations, by the tick: never by frame time)
+                DnaAnd.Platform.Stats.Part("tick: " + sim.GetType().Name, t0);           // (each one's own time in the frame's parts, so a slow one is named)
+            }
             foreach (var f in All()) f.ProperTime += f.Rate;
             var done = Events.EndTick();
             Tick++;
