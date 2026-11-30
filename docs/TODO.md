@@ -548,7 +548,7 @@ Order: galactic scale down, the same order as the sample sets.
   - New World, Continue/Load, Multiplayer, Genebank + Leaderboard, Wiki, Settings, Credits, Quit.
 - [~] In-game wiki of everything — in part 2026-11-30: the codex opens "The wiki: N pages" (docs/wiki beside the game or above its build folder), a page read in the wiki panel as plain text, the wheel turning it; every list in the codex; the release ships docs/wiki beside the exe; still to do: links between pages
   - Reads the same pages as `docs/wiki/`.
-- [~] Settings — in part 2026-11-30: each panel's see-through and size, the screen's size, layouts, toolbar sets, system stats, and the toolbar keys rebound from Settings (click, then press each key; Esc stops); the Graphics, Sound, Online and Accessibility tabs still to come
+- [~] Settings — in part 2026-11-30: each panel's see-through and size, the screen's size, layouts, toolbar sets, system stats, and the toolbar keys rebound from Settings (click, then press each key; Esc stops); and sound on or off (2026-11-30); the Graphics, Online and Accessibility tabs still to come
   - Graphics, Sound, Controls (every key can be rebound), Gameplay, Online, Accessibility.
 - [x] Save, load and quit — done 2026-11-30: Save, Load and Quit on the landing page and the Esc menu, one file a save in saves/ (GameSave, a CRC on every chunk), Continue opens the newest, and autosave every ten minutes of play and at every headline milestone, each a new file (unlimited slots), never on the landing page, the pause menu or a show run
   - [x] Autosave every 10 minutes and at every headline milestone. Unlimited slots.

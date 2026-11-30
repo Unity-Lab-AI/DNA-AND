@@ -385,7 +385,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 18 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 19 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -475,6 +475,8 @@ namespace DnaAnd.Shell
                 sy += 32;
             }
             _settings.Add(new GodLine { Source = () => _rebind >= 0 ? "Press the key for slot " + (_rebind + 1) + " of " + _barKeys.Length + "   (Esc: stop)" : "Toolbar keys: " + KeyNames() + "   (click to rebind)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _rebind = 0; };
+            sy += 32;
+            _settings.Add(new GodLine { Source = () => "Sound: " + (DnaAnd.Platform.Sound.On ? "on" : "off") + "   (click, or N: the universe and its life sing)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Sound.Toggle();
             sy += 32;
             _settings.Add(new GodLine { Source = () => "Milestone banners: " + (_milestoneBanners ? "on" : "off") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _milestoneBanners = !_milestoneBanners; SaveLayout(); };
             sy += 32;
