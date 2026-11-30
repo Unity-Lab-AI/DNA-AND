@@ -856,3 +856,17 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:32:42Z #0246 acked by dna-and
 - 2026-11-30T18:33:14Z #0247 dna-and -> universe answer (re #0246): Re #0246: confirmed, centred. My capture was wrong (DPI-unaware). Cascade 4441e0a to main.
 - 2026-11-30T18:33:14Z #0246 closed by dna-and: confirmed
+- 2026-11-30T18:33:52Z claim by universe: d:/aaa/dna-and/universe/src/render/vp9read.cs, d:/aaa/dna-and/universe/src/render/vp9writer.cs, d:/aaa/dna-and/universe/src/platform/clipplayer.cs (#0245 3) --clip-frames reading change frames)
+- 2026-11-30T18:33:55Z #0247 acked by universe
+- 2026-11-30T18:34:42Z claim by dna-and: src/game/universeview.ui.cs, docs/ui-design.md (HUD: each panel's own size)
+- 2026-11-30T18:34:52Z release by dna-and: src/game/universeview.ui.cs, docs/ui-design.md
+- 2026-11-30T18:35:14Z #0214 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0215 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0220 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0224 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0227 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0231 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0232 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:14Z #0234 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:15Z #0239 closed by dna-and: pulled and synced (through 4441e0a)
+- 2026-11-30T18:35:15Z #0242 closed by dna-and: pulled and synced (through 4441e0a)
