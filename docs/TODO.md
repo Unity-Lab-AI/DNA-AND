@@ -157,7 +157,7 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [~] (built in part: the living planet's changes as wavelet terms over the six faces, `PlanetTerrain.BakeChanges`) Planet ground: the height and colour fields of each planet as wavelet equations per cube face; the living planet's changes (drift, erosion, craters, sea level) written as term edits; ground pieces rebuilt from the level that fits their size (fixes the coarse, blocky ground seen from orbit at native resolution)
 - [ ] Planet saves: the changed ground saved as its wavelet terms
-- [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; the drawn clouds still to move onto them
+- [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; and the drawn clouds follow it (77364a8: more over rain and fog, less over dry ground); all built, awaiting a sight test
 - [ ] Resource fields and the element map as wavelet fields
 - [x] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels — done (Unity Universe checked it, #0325): GalaxyGen draws star density and gas from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom
 - [x] Nebulas and the deep sky as wavelet fields — done (Unity Universe checked it, #0326): every nebula's gas worked by the stored CDF 9/7 waveform in the billboard shader (Pipeline.cs wvfield, through Draw.cs)

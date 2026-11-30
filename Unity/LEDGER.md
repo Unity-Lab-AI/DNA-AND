@@ -1298,3 +1298,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:51:36Z claim by dna-and: src/game/universeview.ui.cs (watcher reads density)
 - 2026-11-30T20:51:40Z release by dna-and: src/life/planetlife.cs, src/life/lifesims.cs, src/game/universeview.ui.cs
 - 2026-11-30T20:52:10Z #0326 acked by dna-and
+- 2026-11-30T20:52:12Z #0326 closed by dna-and: ticked
+- 2026-11-30T20:52:26Z #0327 universe -> dna-and done: Re #0295 (77364a8, pushed both, tree clean): docs/TODO.md:160 now whole: the drawn clouds follow the weather's wavelet field too (more over rain and fog, less over dry ground). Please tick :160. Awaits a sight test.
+- 2026-11-30T20:53:09Z #0327 acked by dna-and
