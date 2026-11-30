@@ -421,7 +421,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] Niches: each species fills its own way of living; two cannot share one for long — in part (found 2026-11-30): each stage competes with its own kind for a region's room, so kinds living the same way crowd each other out; and (2026-11-30) one niche per kind: a kind living the same way as a bigger crowd beside it (same stage, same diet) slowly loses out to it
   - [ ] Keystone species: some species hold a whole system together; lose them and it collapses
   - [x] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; and (2026-11-30) a newly arrived small crowd where no hunter lives grows unchecked and takes over
-  - [ ] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again
+  - [x] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again — done 2026-11-30: on ground with few producers yet (bare, or cleared by fire or flood) the light-eaters come first and grow fast, grazers and hunters waiting for green (PlanetLife growth)
   - [ ] Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and light
   - [ ] Seasons, day and night: life times its breeding, growing, sleeping, hibernating and migrating to them
 - **How species change and split**

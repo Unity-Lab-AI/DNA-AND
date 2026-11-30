@@ -344,6 +344,13 @@ namespace DnaAnd.Sim
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    // succession (TODO "Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again"): on
+                    // ground with few producers yet, the light-eaters come first and grow fast; grazers and hunters wait until there is green to eat
+                    if (sp.G.Stage >= 2)
+                    {
+                        double prod = 0; foreach (int pid in keys) if (cell.ContainsKey(pid) && All[pid].G.Photo > 0.5f) prod += cell[pid];
+                        if (prod < 2) r += sp.G.Photo > 0.5f ? 0.05 : -0.04;
+                    }
                     // invasive (TODO "Invasive species: life carried to a new place can take over where nothing eats it"): a kind newly arrived from
                     // elsewhere (settlers, life lured or migrating, a crowd that just spread in: still a small crowd here) where no hunter lives grows unchecked
                     if (n < 1 && sp.G.Stage >= 2 && web.Hunted < 0.05 && Sorted(cell).Count > 1) r += 0.05;

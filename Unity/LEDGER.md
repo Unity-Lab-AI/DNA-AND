@@ -1334,3 +1334,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:05:09Z claim by dna-and: src/life/planetlife.cs (genetic drift)
 - 2026-11-30T21:05:21Z release by dna-and: src/life/planetlife.cs
 - 2026-11-30T21:06:10Z claim by dna-and: src/life/planetlife.cs (sexual selection)
+- 2026-11-30T21:06:20Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:07:12Z claim by dna-and: src/life/planetlife.cs (succession)

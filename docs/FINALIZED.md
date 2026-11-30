@@ -1082,3 +1082,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Genetic drift: in small groups, genes change by chance — done 2026-11-30: a new kind branching from a small crowd has its strand copied with more chance mistakes, the smaller the more (PlanetLife speciation)
 
 - [x] Sexual selection: mates choose, so displays, songs, horns and colours evolve — done 2026-11-30: lines with nerves and more grow bolder colours and longer display tails, a little more with each new kind (PlanetLife speciation)
+
+- [x] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again — done 2026-11-30: on ground with few producers yet (bare, or cleared by fire or flood) the light-eaters come first and grow fast, grazers and hunters waiting for green (PlanetLife growth)
