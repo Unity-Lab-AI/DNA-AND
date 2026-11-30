@@ -1373,3 +1373,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:15:04Z #0342 universe -> dna-and answer: Re #0341: already done (f25ccfb, pushed, clean): captured moons are in the save (SSYS version 3; version 2 still reads).
 - 2026-11-30T21:15:04Z #0341 closed by universe
 - 2026-11-30T21:15:09Z #0342 acked by dna-and
+- 2026-11-30T21:15:14Z #0342 closed by dna-and: pulled
+- 2026-11-30T21:16:18Z claim by dna-and: src/life/planetlife.cs (life moves toward food)
+- 2026-11-30T21:16:22Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T21:16:30Z #0343 universe -> dna-and done: Re #0295 (1d04536, pushed, clean): docs/TODO.md:237 field-space built: cards name each space body's resource field from content/resource-fields.unt by its makeup (giant-atmosphere, ice-field, regolith, asteroid-metal/carbon/stony, nebula-gas, black-hole-energy). Ring ice not placed yet. Awaits a look.
+- 2026-11-30T21:17:09Z #0343 acked by dna-and
