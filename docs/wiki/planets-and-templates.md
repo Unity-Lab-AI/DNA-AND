@@ -31,7 +31,7 @@ Reach certain points on Earth and you unlock new planet [templates](glossary.md#
 
 > 🧬 On Earth, life follows the [100 stages of life](stages-of-life.md) in order. **On other templates, life can evolve in other orders.**
 
-🔓 **The first to unlock** after Earth are templates 2–8: Ocean, Desert, Ice, Jungle, Volcanic, Tidally locked and Gas giant moon.
+🔓 **The first to unlock** after Earth are templates 2–8: Ocean, Desert, Ice, Hot Wet, Volcanic, Tidally locked and Gas giant moon.
 
 ### 🪐 All 100 planet templates
 
@@ -41,7 +41,7 @@ Reach certain points on Earth and you unlock new planet [templates](glossary.md#
 | 2 | 🌊 | **Ocean World** | Water from pole to pole, no dry land at all |
 | 3 | 🏜️ | **Desert World** | Dry sand and rock, with water hidden underground |
 | 4 | 🧊 | **Ice World** | Frozen solid, with oceans under the ice |
-| 5 | 🌴 | **Jungle World** | Hot, wet and green from pole to pole |
+| 5 | 🌧️ | **Hot Wet World** | Hot and wet from pole to pole, warm rain on bare rock |
 | 6 | 🌋 | **Volcanic World** | Constant eruptions, lava seas, rich minerals |
 | 7 | 🌗 | **Tidally Locked World** | One side always day, one side always night |
 | 8 | 🪐 | **Gas Giant Moon** | A moon circling a giant, lit by its glow and squeezed by its tides |
@@ -50,11 +50,11 @@ Reach certain points on Earth and you unlock new planet [templates](glossary.md#
 | 11 | 🌧️ | **Storm World** | Never-ending storms and lightning |
 | 12 | 🌪️ | **Wind World** | Howling winds that never stop |
 | 13 | 🍂 | **Tundra World** | Cold plains, short summers, permafrost |
-| 14 | 🌾 | **Grassland World** | Endless plains and herds |
+| 14 | 🏜️ | **Plains World** | Endless flat plains under a dry sky |
 | 15 | 🪨 | **Barren Rock** | No air, no water. Everything has to be built |
 | 16 | 🧂 | **Salt World** | Salt flats and brine seas |
-| 17 | 🟤 | **Mud World** | Swamps and wetlands everywhere |
-| 18 | 🌲 | **Forest World** | Endless forests, top to bottom |
+| 17 | 🟤 | **Mud World** | Shallow water over mud and silt everywhere |
+| 18 | 🌦️ | **Rain World** | Mild and rainy, top to bottom |
 | 19 | 🏝️ | **Archipelago World** | Thousands of small islands |
 | 20 | 🌐 | **Super-Continent World** | One giant landmass, one giant ocean |
 | 21 | 🔥 | **Hot World** | Close to its star, scorching days |
@@ -96,14 +96,14 @@ Reach certain points on Earth and you unlock new planet [templates](glossary.md#
 | 57 | 💀 | **Dying World** | Its star is swelling or fading |
 | 58 | 🌑 | **Scarred World** | Covered in ancient impact craters |
 | 59 | ♻️ | **Resurfaced World** | Fresh lava plains cover the old ground |
-| 60 | 🦠 | **Primordial World** | Oceans rich in the chemistry of life |
-| 61 | 🌿 | **Plant World** | Conditions favor plants over animals |
-| 62 | 🍄 | **Fungus World** | Damp and dim, conditions favor fungi |
-| 63 | 🐛 | **Insect World** | Rich oxygen favors insects |
-| 64 | 🐠 | **Reef World** | Warm shallow seas where reefs can grow |
-| 65 | 🦕 | **Giant World** | Rich air and weak gravity let life grow huge |
-| 66 | 🐜 | **Hive World** | Harsh seasons favor hive life |
-| 67 | 🌊 | **Deep Ocean World** | Miles-deep oceans, life around vents |
+| 60 | 🧪 | **Primordial World** | Warm seas full of the chemistry life could start from, but nothing living yet |
+| 61 | ☀️ | **Bright World** | Strong light, mild air and wet ground |
+| 62 | 🌫️ | **Dim World** | Damp and dim under a heavy sky |
+| 63 | 💨 | **Oxygen World** | Air far richer in oxygen than Earth's |
+| 64 | 🏝️ | **Lagoon World** | Warm, clear shallow seas over sunlit sand |
+| 65 | 🎈 | **Rich Air World** | Dense rich air and weak gravity |
+| 66 | 🌡️ | **Harsh Season World** | Seasons that swing from scorching to frozen |
+| 67 | 🌊 | **Deep Ocean World** | Miles-deep oceans with hot vents on the floor |
 | 68 | 🧊 | **Ice-Shell Moon** | A frozen crust over a hidden ocean |
 | 69 | 🌋 | **Lava Moon** | A moon torn by tides into volcanoes |
 | 70 | 🌕 | **Dusty Moon** | Airless dust plains |

@@ -1,6 +1,7 @@
 # DNA-AND content · the 100 planet templates (Earth first, the rest unlocked)
 # From docs/wiki/planets-and-templates.md (the 100 already written there), so the game reads the same
 # list the players read. Spec: docs/CONTENT-FORMAT.md · docs/LISTS.md (list 62)
+# Every world starts dead (the creator: "everything is dead until a god acts"): a template names the world, never the life on it.
 
 # ── All 100 planet templates ──
 
@@ -31,11 +32,11 @@ group: All 100 planet templates
 says: Frozen solid, with oceans under the ice
 needs-powers: cold, water, fog
 
-@template jungle-world
-name: Jungle World
+@template hot-wet-world
+name: Hot Wet World
 number: 5
 group: All 100 planet templates
-says: Hot, wet and green from pole to pole
+says: Hot and wet from pole to pole, warm rain on bare rock
 needs-powers: rain, water, primordial-soup
 
 @template volcanic-world
@@ -94,11 +95,11 @@ group: All 100 planet templates
 says: Cold plains, short summers, permafrost
 needs-powers: cold, season-shift, fertile-soil
 
-@template grassland-world
-name: Grassland World
+@template plains-world
+name: Plains World
 number: 14
 group: All 100 planet templates
-says: Endless plains and herds
+says: Endless flat plains under a dry sky
 needs-powers: rain, fertile-soil, migration
 
 @template barren-rock
@@ -119,14 +120,14 @@ needs-powers: salt, water, lake
 name: Mud World
 number: 17
 group: All 100 planet templates
-says: Swamps and wetlands everywhere
+says: Shallow water over mud and silt everywhere
 needs-powers: water, decomposers, fertile-soil
 
-@template forest-world
-name: Forest World
+@template rain-world
+name: Rain World
 number: 18
 group: All 100 planet templates
-says: Endless forests, top to bottom
+says: Mild and rainy, top to bottom
 needs-powers: rain, bloom, fertile-soil
 
 @template archipelago-world
@@ -420,56 +421,56 @@ needs-powers: volcano, fertile-soil, rain
 name: Primordial World
 number: 60
 group: All 100 planet templates
-says: Oceans rich in the chemistry of life
+says: Warm seas full of the chemistry life could start from, but nothing living yet
 needs-powers: primordial-soup, spark-of-life, lake
 
-@template plant-world
-name: Plant World
+@template bright-world
+name: Bright World
 number: 61
 group: All 100 planet templates
-says: Conditions favor plants over animals
+says: Strong light, mild air and wet ground
 needs-powers: bloom, fertile-soil, starshine
 
-@template fungus-world
-name: Fungus World
+@template dim-world
+name: Dim World
 number: 62
 group: All 100 planet templates
-says: Damp and dim, conditions favor fungi
+says: Damp and dim under a heavy sky
 needs-powers: decomposers, fog, symbiosis
 
-@template insect-world
-name: Insect World
+@template oxygen-world
+name: Oxygen World
 number: 63
 group: All 100 planet templates
-says: Rich oxygen favors insects
+says: Air far richer in oxygen than Earth's
 needs-powers: more-oxygen, swarm, bloom
 
-@template reef-world
-name: Reef World
+@template lagoon-world
+name: Lagoon World
 number: 64
 group: All 100 planet templates
-says: Warm shallow seas where reefs can grow
+says: Warm, clear shallow seas over sunlit sand
 needs-powers: sea-level, ocean-current, symbiosis
 
-@template giant-world
-name: Giant World
+@template rich-air-world
+name: Rich Air World
 number: 65
 group: All 100 planet templates
-says: Rich air and weak gravity let life grow huge
+says: Dense rich air and weak gravity
 needs-powers: size, more-oxygen, fertility
 
-@template hive-world
-name: Hive World
+@template harsh-season-world
+name: Harsh Season World
 number: 66
 group: All 100 planet templates
-says: Harsh seasons favor hive life
+says: Seasons that swing from scorching to frozen
 needs-powers: swarm, instinct, season-shift
 
 @template deep-ocean-world
 name: Deep Ocean World
 number: 67
 group: All 100 planet templates
-says: Miles-deep oceans, life around vents
+says: Miles-deep oceans with hot vents on the floor
 needs-powers: pressure, ocean-current, minerals
 
 @template ice-shell-moon
