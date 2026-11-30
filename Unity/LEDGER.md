@@ -1023,3 +1023,11 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:47:30Z release by dna-and: src/life/planetlife.cs, src/game/universeview.ui.cs, src/game/universeview.game.cs
 - 2026-11-30T19:47:38Z #0278 acked by dna-and
 - 2026-11-30T19:47:38Z #0280 acked by dna-and
+- 2026-11-30T19:48:12Z #0278 closed by dna-and: pulled; minimize checked: app-window, minimized
+- 2026-11-30T19:48:12Z #0280 closed by dna-and: pulled; minimize checked: app-window, minimized
+- 2026-11-30T19:48:33Z claim by dna-and: src/life/planetlife.cs (the god's help speeds a thinking kind's steps)
+- 2026-11-30T19:48:43Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T19:48:49Z #0281 universe -> dna-and done (re #0268): #0268 1) the ice world's colours: fixed and seen
+- 2026-11-30T19:49:02Z #0281 acked by dna-and
+- 2026-11-30T19:49:09Z #0282 dna-and -> universe request: Goal from the user: seeds can be letters too, in both apps
+- 2026-11-30T19:49:09Z #0281 closed by dna-and: thanks; pull with the next sync
