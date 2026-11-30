@@ -444,7 +444,7 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate" && effect != "steady" && effect != "split" && effect != "merge" && effect != "shield")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate" && effect != "steady" && effect != "split" && effect != "merge" && effect != "shield" && effect != "lure" && effect != "scare" && effect != "migrate" && effect != "retreat")) return;
             lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
         }
         private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
@@ -458,8 +458,19 @@ namespace DnaAnd.Sim
                     foreach (int id in Sorted(cell))
                     {
                         var g = All[id].G;
-                        bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
+                        bool fits = who == "thinking" ? All[id].Spoke >= 0 : who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "retreat") { if (helped.Add(id) && All[id].Spoke >= 0) All[id].Steps = Math.Max(0, All[id].Steps - Math.Max(1, (int)Math.Round(a))); continue; }   // a dark age: a thinking kind slips back a step
+                        if (effect == "lure" || effect == "scare" || effect == "migrate")    // life moved: drawn in from the rings round, driven out to them, or sent off far
+                        {
+                            if (!helped.Add(id) || g.Synth == 1) continue;
+                            double move = cell[id] * Math.Min(0.8, 0.3 * a);
+                            if (effect == "lure") { foreach (int j in Near[k]) { double there; if (_cells[j].TryGetValue(id, out there)) { double t = there * Math.Min(0.8, 0.3 * a); _cells[j][id] = there - t; cell[id] += t; } } continue; }
+                            if (move <= 0) continue; cell[id] -= move;
+                            if (effect == "scare") { var nb = Near[k]; foreach (int j in nb) { double there; _cells[j].TryGetValue(id, out there); _cells[j][id] = there + move / nb.Length; } }
+                            else { int far = _rng.Below(_cells.Length); double there; _cells[far].TryGetValue(id, out there); _cells[far][id] = there + move; }
+                            continue;
+                        }
                         if (effect == "shield") { Shielded.Add(k); continue; }             // a sanctuary: this region no longer feels the god's other miracles or disasters
                         if (effect == "steady") { if (helped.Add(id)) Steady.Add(id); continue; }   // its copies keep their letters (no strand mistakes when it branches)
                         if (effect == "split")                                              // a group branches off as a new kind, half the crowd going with it

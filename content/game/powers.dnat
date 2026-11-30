@@ -569,6 +569,9 @@ group: Life nudges
 says: Pushes creatures to move
 plus: Spreads species
 minus: Leaves gaps, invades others
+life-effect: migrate
+life-who: all
+life-amount: 1
 
 @power lure
 name: Lure
@@ -579,6 +582,9 @@ group: Life nudges
 says: Draws creatures to a spot
 plus: Gathers herds, guides life
 minus: Overgrazing there
+life-effect: lure
+life-who: all
+life-amount: 1
 
 @power scare
 name: Scare
@@ -589,6 +595,9 @@ group: Life nudges
 says: Drives creatures away
 plus: Protects an area
 minus: Panic, stampedes
+life-effect: scare
+life-who: all
+life-amount: 1
 
 @power predator-boost
 name: Predator boost
@@ -837,6 +846,9 @@ group: Civilization nudges
 says: A sign in the sky
 plus: Can unite or scare people
 minus: Can cause cults or war
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power miracle
 name: Miracle
@@ -847,6 +859,9 @@ group: Civilization nudges
 says: Visible god act
 plus: Faith and unity
 minus: Dependence, holy wars
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power prophet
 name: Prophet
@@ -909,6 +924,9 @@ group: Civilization nudges
 says: Stirs conflict
 plus: Breaks a dangerous empire
 minus: War deaths
+life-effect: kill
+life-who: thinking
+life-amount: 0.1
 
 @power trade-wind
 name: Trade wind
@@ -919,6 +937,9 @@ group: Civilization nudges
 says: Helps travel and trade
 plus: Spreads ideas and wealth
 minus: Spreads disease too
+life-effect: advance
+life-who: thinking
+life-amount: 1
 
 @power golden-age
 name: Golden age
@@ -942,6 +963,9 @@ group: Civilization nudges
 says: Slows progress
 plus: Stops a runaway path
 minus: Lost knowledge
+life-effect: retreat
+life-who: thinking
+life-amount: 2
 
 @power rebellion
 name: Rebellion
@@ -952,6 +976,9 @@ group: Civilization nudges
 says: Sparks an uprising
 plus: Overthrows a tyrant
 minus: Chaos
+life-effect: split
+life-who: thinking
+life-amount: 1
 
 @power wisdom
 name: Wisdom
