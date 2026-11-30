@@ -61,6 +61,7 @@ namespace DnaAnd.Shell
 
             _loadList = Ui.Add(new GodPanel { Id = "loads", Title = "SAVED GAMES", Anchor = C, OffsetX = 560, Width = 460, Height = 10, Visible = false });
 
+            Ui.Add(new GodTicker { Tick = AutoSave });
             Ui.Add(new GodTicker { Tick = () => { float k = GodLook.Base; _seedBox.OffsetX = 120 * k; _seedBox.OffsetY = 64 * k; _seedBox.Width = 420 * k; _seedBox.SizePx = 20 * k; _seedBox.Height = 32 * k; } });   // (the seed box sized with the screen, as the god's widgets are)
             Ui.Add(new GodTicker { Tick = () => { if (_landing.Visible || _pause.Visible) foreach (var w in _inPlay) if (w.Visible && (_landing.Visible || w == _menu)) w.Visible = false; } });   // (nothing of play shows over the landing page, whatever a saved layout says)
             if (Showcase) Ui.Add(new GodTicker { Tick = DirectShowcase });
@@ -129,12 +130,23 @@ namespace DnaAnd.Shell
             _loadList.Height = y + 12; _loadList.Visible = !_loadList.Visible;
         }
 
-        private string Save()
+        // autosave: the program's own, never the game's (LAW 17 allows it): every five minutes of play, into one autosave file per
+        // universe, written over; never on the landing page, the pause menu or a test or show run
+        private static readonly System.Diagnostics.Stopwatch AutoClock = System.Diagnostics.Stopwatch.StartNew();
+        private double _autoAt = 300;
+        private void AutoSave()
+        {
+            if (ShowGod || !FrontDoor || (_landing != null && _landing.Visible) || (_pause != null && _pause.Visible) || AutoClock.Elapsed.TotalSeconds < _autoAt) return;
+            _autoAt = AutoClock.Elapsed.TotalSeconds + 300;
+            Save(Path.Combine(SavesDir, "autosave-" + World.Seed.ToString("X") + ".dnasave"));
+        }
+
+        private string Save() { return Save(Path.Combine(SavesDir, "universe-" + World.Seed.ToString("X") + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".dnasave")); }
+        private string Save(string path)
         {
             try
             {
                 Directory.CreateDirectory(SavesDir);
-                string path = Path.Combine(SavesDir, "universe-" + World.Seed.ToString("X") + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".dnasave");
                 var chunks = World.Sims.OfType<ISavedSim>().Select(s => s.Save()).ToList();
                 GameSave.Write(path, World, Game, chunks, EngineName, ContentHash(_content));
                 return "Saved: " + Path.GetFileNameWithoutExtension(path);
