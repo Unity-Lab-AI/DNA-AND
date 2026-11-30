@@ -1241,3 +1241,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:38:11Z #0312 acked by dna-and
 - 2026-11-30T20:38:19Z claim by dna-and: src/life/planetlife.cs, src/life/lifesims.cs (colonies need the tech for a world's conditions)
 - 2026-11-30T20:38:27Z #0313 universe -> dna-and done: Re #0295: docs/TODO.md:185 nebula-birth built (153de19, pushed both): dark nebulae open as cold self-gravitating clouds that make new stars over time (star.born). Awaits a sight test (its look as dark gas unseen).
+- 2026-11-30T20:38:31Z #0312 closed by dna-and: pulled; 211 awaiting a look
+- 2026-11-30T20:38:31Z release by dna-and: src/life/planetlife.cs, src/life/lifesims.cs
+- 2026-11-30T20:39:14Z #0313 acked by dna-and
+- 2026-11-30T20:39:14Z claim by dna-and: src/life/lifesims.cs (colonies cost resources)

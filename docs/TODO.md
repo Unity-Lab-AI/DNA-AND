@@ -182,7 +182,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Build from `content/nebulas.dnat`: all 12 entries (The five main kinds, Star-forming structures) and these rules:
   - [ ] nebula-seed: every nebula is generated live from the world seed; nothing is pre-built
   - [ ] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it
-  - [ ] nebula-birth: molecular clouds and their globules and pillars collapse into new stars and solar systems over time
+  - [~] nebula-birth: molecular clouds and their globules and pillars collapse into new stars and solar systems over time — built 2026-11-30 (Unity Universe, 153de19: dark nebulae open as cold self-gravitating clouds that make new stars); awaits a sight test
   - [ ] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements
   - [ ] nebula-place: star-forming nebulas sit mostly in a galaxy's spiral arms
   - [ ] nebula-travel: thick nebulas block sight and slow travel; they are also rich in gas resources
@@ -484,7 +484,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] tech-ladder: what a civilization can build follows its place on the 100-step travel ladder and its tech branches
   - [ ] tech-kardashev: Dyson swarms and spheres mark a stellar (Type II) civilization; galactic megastructures mark Type III
   - [~] tech-conditions: colonies need the tech for every condition of their new world (the 10 × 10 world matrix) — in part 2026-11-30: a colony needs the tech for its new world: a world the kind fits from travel step 11, a hard one from 40, a hostile one from 60, one it cannot live on at all from 80 (LifeSims.Colonies, PlanetLife.BestFit); the 10 × 10 matrix by name still to come
-  - [ ] tech-resources: every build costs resources from the 100 space resources; megastructures can strip whole planets
+  - [~] tech-resources: every build costs resources from the 100 space resources; megastructures can strip whole planets — in part 2026-11-30: each colony spends a share of its home world's minerals (Weather.Minerals), a mined-out world sending no more until it finds more; megastructures stripping planets still to come
   - [ ] tech-hypothetical: real-but-unbuilt designs are allowed in the game; they unlock late and are marked hypothetical in content
 
 - [ ] 100 kinds of space objects, generated live (Oort clouds, Kuiper belt, comets, asteroid belts, nebulas, moons and more): "remebr space has all kind sof things for ort clouds to comets and merots hitting planets and astorid belts and nebulas andplanets of all makes ups with temp ranges that need different techs and inter solarystem flt hyperdrives for glaaxy to galaxty ect ect all planed out in all docs"

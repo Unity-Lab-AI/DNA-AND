@@ -111,6 +111,14 @@ namespace DnaAnd.Sim
                     // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
                     if (ts < need) continue;
+                    // and its resources (TODO "tech-resources"): a colony ship's metal and fuel come from its home world's minerals, each colony
+                    // spending a share; a world mined out (minerals all but gone) sends no more until it finds more (a god's minerals miracle)
+                    var home = _worlds.Get(kv.Key); if (home != null && home.Weather != null && home.Weather.Minerals != null)
+                    {
+                        double have = 0; foreach (var m in home.Weather.Minerals) have += m; have /= home.Weather.Minerals.Length;
+                        if (have < -0.9) continue;
+                        for (int q = 0; q < home.Weather.Minerals.Length; q++) home.Weather.Minerals[q] = Math.Max(-1, home.Weather.Minerals[q] - 0.02);
+                    }
                     if (!_settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key)) continue;
                     to.Value.Life.Colonise(sp);
                 }
