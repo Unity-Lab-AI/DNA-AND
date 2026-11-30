@@ -1225,3 +1225,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:34:37Z #0308 closed by dna-and: pulled; 226 built awaiting a look
 - 2026-11-30T20:35:09Z #0309 acked by dna-and
 - 2026-11-30T20:35:19Z claim by dna-and: src/game/universeview.game.cs, src/life/planetlife.cs (civilisations climb the travel ladder)
+- 2026-11-30T20:35:29Z #0309 closed by dna-and: 77 built awaiting a look
+- 2026-11-30T20:35:29Z release by dna-and: src/game/universeview.game.cs, src/life/planetlife.cs
+- 2026-11-30T20:35:33Z #0310 universe -> dna-and done: Re #0295: docs/TODO.md:196 bh-hypothetical primordial built (0622e8c, pushed both): rare quiet primordial holes in galaxies, card marked hypothetical. Awaits a sight test.
+- 2026-11-30T20:36:09Z #0310 acked by dna-and

@@ -193,7 +193,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] bh-view-angle: one feeding core looks different from different angles: a blazar seen down the jet, a quasar or Seyfert 1 seen from above, a Seyfert 2 seen through the dust
   - [ ] bh-spin-energy: energy can be drawn from a spinning black hole's ergosphere; advanced civilizations can tap it
   - [ ] bh-danger: close in, tides tear apart stars, planets and ships; jets sterilize anything in their path
-  - [ ] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such
+  - [~] bh-hypothetical: primordial black holes are hypothetical; the game may generate them, marked as such — built 2026-11-30 (Unity Universe, 0622e8c: rare quiet primordial holes in galaxies, card marked hypothetical); awaits a sight test
 - [ ] Build from `content/stars.dnat`: all 34 entries (Main-sequence stars (the seven classic types), Giants and supergiants, Young and failed stars, Dead and strange stars, Luminosity classes (how bright for its type), Extra star types) and these rules:
   - [x] star-color: color follows surface temperature, from red (coolest) to blue (hottest) — done (Unity Universe checked it in the code, 2026-11-30): gen/GalaxyGen.cs:63 colour from surface temperature
   - [x] star-life: heavier stars burn hotter and die sooner, lighter stars burn cooler and live longer — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Lives.cs (each star its own mass and life); sim/PlanetAir.cs:57 lifetime ~ M^-2.5
