@@ -325,7 +325,9 @@ namespace DnaAnd.Shell
         private void AddGameUi()
         {
             GodLine.MouseHeld = () => Ui.Holding;
-            Ui.Add(new GodTicker { Tick = () => GodLook.Level = InstrumentLevel });   // (first, so every panel is framed at the level reached)
+            int lookAt = Array.IndexOf(Environment.GetCommandLineArgs(), "--look-level"), lookLevel = 0;   // (--look-level N: a check of the look at level N, the game itself untouched)
+            if (lookAt >= 0 && lookAt + 1 < Environment.GetCommandLineArgs().Length) int.TryParse(Environment.GetCommandLineArgs()[lookAt + 1], out lookLevel);
+            Ui.Add(new GodTicker { Tick = () => GodLook.Level = lookLevel > 0 ? lookLevel : InstrumentLevel });   // (first, so every panel is framed at the level reached)
             var TL = DnaAnd.Platform.Anchor.TopLeft; var T = DnaAnd.Platform.Anchor.Top; var TR = DnaAnd.Platform.Anchor.TopRight;
             var BL = DnaAnd.Platform.Anchor.BottomLeft; var B = DnaAnd.Platform.Anchor.Bottom;
 
