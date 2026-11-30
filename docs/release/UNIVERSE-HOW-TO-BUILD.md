@@ -74,7 +74,7 @@ Every warning is an error (`/warnaserror+`), so a build that finishes is clean.
 | `--shots S` | Saves a PNG of the view every S seconds |
 | `--native` | Opens at your screen's full resolution (every timed check, `--smoke`, `--shot` and `--shots`, opens so already) |
 | `--small` | A timed check in a small window out of the way, instead of full size |
-| `--clip-frames <clip> <folder> [seconds]` | Pictures from a recorded clip, no window: one PNG every so many seconds (30 if not said) of a .cdf97w or .cdf97w.webm, then it exits; a clip of the universe itself is read from its VP9 track's key frames by our own VP9 reading (`src/render/Vp9Read.cs`) |
+| `--clip-frames <clip> <folder> [seconds]` | Pictures from a recorded clip, no window: one PNG every so many seconds (30 if not said) of a .cdf97w or .cdf97w.webm, then it exits; a clip of the universe itself is read from its VP9 track, every frame in order (key frames and the change frames between), by our own VP9 reading (`src/render/Vp9Read.cs`) |
 | `--ui-test` | Shows a line of live text and an image in the widgets (draggable), and puts the 2D layer in screenshots: a check of the widgets |
 | `--world --ground` | A test flight down to a world's ground (content/tours/ground.dnat): a galaxy, a star, its first rocky world with seas and land, a spot of dry land, down to about 300 m over it and held there (arrives in about 80 s); with `--shot` and `--smoke` for pictures, `--seed` for the same world each run |
 
@@ -110,7 +110,7 @@ Change the version at the top of `release.cmd`.
 | `content/*.dnat` | **The templates** the universe grows from: the universe itself (`universe.dnat`), galaxies, stars, each kind of world and where it forms (`terrain.dnat`), zones such as the liquid-water zone and the frost line, the 118 elements, minerals and ground mixes, physics laws and gases, tours (`tours/`) |
 | `src/core` | Maths: vectors, matrices, random numbers, the CDF 9/7 wavelet (`Wavelet97`), mode-E (`ModeE`), and the waveform that gives every surface its detail (`Waveform`); reading content (`Content`) |
 | `src/gen` | The making: galaxies (`GalaxyGen`), star systems and which kind of world forms where (`SpaceGen`), a world's ground and its own traits from its template (`PlanetTerrain`), bodies in space (`BodyGen`), grains (`GrainField`) |
-| `src/shell` | The universe view (`UniverseView`: camera, zoom, picking, info cards, time, days, the tour), the scale and cards on screen (`ScaleHud`), the matter below the ground (`MatterView`), the Help menu's documents (`PreviewText`) |
+| `src/shell` | The universe view (`UniverseView`: camera, zoom, picking, info cards, time, days, the tour; in Universe its own HUD, `UniverseView.Hud`, on the panels of `src/platform/HudPanel.cs`), the scale and cards on screen (`ScaleHud`), the matter below the ground (`MatterView`), the Help menu's documents (`PreviewText`) |
 | `src/render` | Direct3D 12: the device, picking the graphics card, timing its work, the point and mesh pipelines and their shaders |
 | `src/platform` | The window, input, menus, the landing page (`Launcher`), settings (`%LOCALAPPDATA%\Universe\settings.txt`), the document viewer (`DocViewer`), the stats on screen (`Stats`), the watchdog (`Watchdog`) |
 | `docs/` | The guides: `COMPARED.md` (against the field), `GUIDE.md`, `HOW-TO-BUILD.md`, `LINUX.md` (on Linux, through Wine), the in-game pages. They're built into the program too (`build.cmd`'s `/resource` lines), so **Help** shows the same pages; **Help > Documents** is the directory of them all (`docs/in-game/DOCS.md`) |

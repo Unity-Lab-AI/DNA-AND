@@ -13,7 +13,7 @@ namespace DnaAnd.Shell
     {
         // ── a tour: a flight of stops read from content/tours/<name>.dnat, flown with the real controls (the wheel's zoom at one
         // steady rate, the drag's circling and looking, the same picks a click makes) so it shows the universe as it is ──
-        private sealed class TourStop { public string Name, Do, Target, Caption; public double Rate, UntilKm, Turn, Tilt, Seconds, Pan, ToRadii, ToKm, Sweep, Rise, MaxRate, FarLo, FarHi; public bool Through, Out; }   // Out: a zoom out that ends once back out of the matter (a body's ground, a hole) into space   // Through: flown on through without slowing or stopping (into the next zoom); FarLo..FarHi: a far-galaxy pick's crossing, light-years
+        private sealed class TourStop { public string Name, Do, Target, Caption; public double Rate, UntilKm, Turn, Tilt, Seconds, Pan, ToRadii, ToKm, Sweep, Rise, MaxRate, FarLo, FarHi; public bool Through, Out, Night; }   // Out: a zoom out that ends once back out of the matter (a body's ground, a hole) into space   // Through: flown on through without slowing or stopping (into the next zoom); FarLo..FarHi: a far-galaxy pick's crossing, light-years
         private List<TourStop> _tour; private int _tourAt; private double _tourClock, _tourStall, _tourLastD, _tourT, _tourRate;
         /// <summary>Starts the tour of that name (content/tours/name.dnat); false if there is none.</summary>
         public bool StartTour(string name)
@@ -24,15 +24,19 @@ namespace DnaAnd.Shell
             {
                 list.Add(new TourStop { Name = e.Id, Do = e.Get("do", "orbit"), Target = e.Get("target", "none"), Caption = e.Get("caption", ""), Rate = num(e.Get("rate", "0.3"), 0.3),
                     UntilKm = num(e.Get("until-km", "0"), 0), Turn = num(e.Get("turn", "6"), 6), Tilt = num(e.Get("tilt", "0"), 0), Seconds = num(e.Get("seconds", "10"), 10), Through = e.Get("through", "no") == "yes", Out = e.Get("out", "no") == "yes", Pan = num(e.Get("pan", "0"), 0),
-                    ToRadii = num(e.Get("to-radii", "0"), 0), ToKm = num(e.Get("to-km", "0"), 0), Sweep = num(e.Get("sweep", "0"), 0), Rise = num(e.Get("rise", "0"), 0), MaxRate = num(e.Get("max-rate", "0.35"), 0.35) });
+                    ToRadii = num(e.Get("to-radii", "0"), 0), ToKm = num(e.Get("to-km", "0"), 0), Sweep = num(e.Get("sweep", "0"), 0), Rise = num(e.Get("rise", "0"), 0), MaxRate = num(e.Get("max-rate", "0.35"), 0.35), Night = e.Get("night", "no") == "yes" });
                 { double lo, hi; if (e.TryRange("far-ly", out lo, out hi)) { list[list.Count - 1].FarLo = lo; list[list.Count - 1].FarHi = hi; } }   // (a far-galaxy pick: how far the crossing is, light-years)
             }
             if (list.Count == 0) return false;
+            _tourNight = list.Exists(x => x.Night);   // (a tour that asks for true night: Always day held off while it runs, the night side dark as it is)
             _tour = list; _tourName = name; _pausedTour = null; _pausedWhy = null; MenuChanged = true; _tourAt = 0; _tourT = 0; _tourRate = 0; _tourClock = 0; _shotRng = new Rng((ulong)Environment.TickCount ^ _seed); NewShot();
             if (TimeStep == 0) SetTime(1);                                              // time runs on the tour (the planets turn, the electrons move)
             return true;
         }
         public bool Touring { get { return _tour != null; } }
+        private bool _tourNight;
+        /// <summary>A tour under way that asks for true night (its stops' night: yes): the worlds lit by their star where it really is.</summary>
+        private bool TourNight { get { return _tour != null && _tourNight; } }
         /// <summary>Stops the tour; the controls are yours again.</summary>
         public void StopTour() { _tour = null; _pressed = false; _pausedTour = null; _pausedWhy = null; }
         // a tour you took the controls from is paused, not lost: it says so, and why, and carries on (T) or starts again (R)
@@ -480,7 +484,7 @@ namespace DnaAnd.Shell
                         // a pick that finds nothing yet (the stars round you, the star's worlds still being made) tries again each
                         // frame for up to twenty seconds, never going on with nothing chosen (every later stop would be lost)
                         int k0 = _tKind, i0 = _tIndex, p0 = _matter.PickCount; double x0 = _tx; TourPick(st.Target, st);
-                        bool got = st.Target == "none" || (st.Target == "planet" && _tKind == 2 && _system != null) || (st.Target == "land" && _tKind == 3) || (_tKind >= 0 && (_tKind != k0 || _tIndex != i0 || _tx != x0)) || _matter.PickCount != p0;
+                        bool got = st.Target == "none" || (st.Target == "planet" && _tKind == 2 && _system != null) || ((st.Target == "land" || st.Target == "aurora") && _tKind == 3) || (_tKind >= 0 && (_tKind != k0 || _tIndex != i0 || _tx != x0)) || _matter.PickCount != p0;
                         // while it looks (what it wants still being made round you, or none there at all) it never sits still: it looks
                         // round slowly, eased in, and goes on after a few seconds at most
                         if (!got && _ground == null) TourTurn(4 * _shotDir * Math.PI / 180 * dt * Math.Min(1, _tourT / 1.5), 0);   // (out in space only: by a world, among its stones and grains, it holds still)
@@ -684,6 +688,29 @@ namespace DnaAnd.Shell
                                 double vx = ux * ca + (e1x * ct + e2x * st2) * sa, vy = uy * ca + (e1y * ct + e2y * st2) * sa, vz = uz * ca + (e1z * ct + e2z * st2) * sa;
                                 if (dry(vx, vy, vz)) { _tKind = 3; _tx = vx; _ty = vy; _tz = vz; _tName = "land"; found = true; }
                             }
+                    }
+                    break;
+                case "aurora":
+                    {
+                        // the spot on the ground under the auroras' ring, deepest in the night (none on a world with no field)
+                        double ax, ay, az; if (AuroraSpot(out ax, out ay, out az)) { _tKind = 3; _tx = ax; _ty = ay; _tz = az; _tName = "under the auroras"; }
+                    }
+                    break;
+                case "field-planet":
+                    if (_system != null)
+                    {
+                        // a rocky world with a magnetic field (its core's dynamo as the world itself will run it: a liquid outer core and a
+                        // quick enough spin; a world locked to its star has none), one with seas first: where the auroras are
+                        int best = -1; double bf = 0.1;
+                        for (int i = 0; i < _system.Bodies.Count; i++)
+                        {
+                            var b = _system.Bodies[i]; if (b.Parent >= 0 || b.Giant) continue;
+                            var tk = b.Terrain != null ? PlanetTerrain.TerrainKind(b.Terrain) : null; if (tk == null || !tk.Solid) continue;
+                            double f = new DnaAnd.Sim.PlanetCore(b.RadiusUnits / Units.Km(1), tk.Water, Math.Abs(DayHours(i)), WorldAgeAtStart + Math.Max(0, _simYears), WorldSeed(i)).Field * (tk.Water ? 2 : 1);
+                            if (f > bf) { bf = f; best = i; }
+                        }
+                        if (best >= 0) { _tKind = 2; _tIndex = best; _tName = _system.Bodies[best].Kind; ZoomLog("TOUR a world with a field: " + _tName + " (" + bf.ToString("0.##") + ")"); }
+                        else ZoomLog("TOUR no world with a magnetic field round this star");
                     }
                     break;
                 case "wet-planet":

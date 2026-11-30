@@ -233,7 +233,7 @@ namespace DnaAnd.Shell
                 lock (_structLock) { st = g.StructPending; f = g.FeaturesPending; g.StructPending = null; g.FeaturesPending = null; }
                 if (st == null || g.Features != null) continue;
                 g.StructCount = st.Length; g.Struct = new UploadBuffer(_gpu.Device, (long)Math.Max(1, st.Length) * Stride); if (st.Length > 0) g.Struct.Write(st, st.Length);
-                g.Features = f;
+                g.Features = f; g.StructBase = st; g.StructTurned = float.NaN;
                 if (_near >= 0 && _near < _galaxies.Count && ReferenceEquals(_galaxies[_near], g)) { _features = g.Features ?? new List<double[]>(); _structBuf = g.Struct; _structCount = g.StructCount; }
             }
         }
@@ -538,6 +538,7 @@ namespace DnaAnd.Shell
                 {
                     if (drawn >= 12 || skyHidden) break; var g = _galaxies[kv.Value];
                     if (g.Features == null) { if (!made) { EnsureStruct(g); made = true; } continue; }   // (being made in the background: drawn once it is ready)
+                    TurnFeatures(g);                                                       // (its disc's clusters and nebulae turned round with it: UniverseView.Turn.cs)
                     if (g.StructCount > 0) { DrawPoints(g.Struct, g.StructCount, Placement(g) * vp, right, up, 1f, 0.0016f, w, h, time, 0, (float)Math.Max(0, Math.Min(1, (60 - kv.Key) / 20))); drawn++; }   // fading in from 60 to 40 of its sizes
                 }
             }
@@ -766,7 +767,7 @@ namespace DnaAnd.Shell
                     // the starlight's way, turned back by the planet's own spin, so its days pass over the ground
                     double sp = -SpunSince, c0 = Math.Cos(sp), s0 = Math.Sin(sp), sx = lx / ll, sz = lz / ll;   // (its day where its star really is: lit on the side facing it, turning by its spin)
                     _ground.StarDir[0] = sx * c0 - sz * s0; _ground.StarDir[1] = ly / ll; _ground.StarDir[2] = sx * s0 + sz * c0;
-                    if (Settings.Get("always-day", true))
+                    if (Settings.Get("always-day", true) && !TourNight)   // (a tour asking for true night lights the world as it really is)
                     {
                         // always day (Time menu): the star high over wherever you are (sixty degrees up, so the ground still shows its
                         // shape), turned back by the spin as the real starlight is
@@ -813,6 +814,8 @@ namespace DnaAnd.Shell
                         var gmx = _ground.Solid && cr > 0 ? _ground.GrainMix(x / cr, y / cr, z / cr) : null;
                         _ground.FinestEdgeKm = gmx != null && gmx.Size > 0 ? Math.Max(1e-7, gmx.Size * 2) : 0;
                     }
+                    _ground.SeaIced = Flown && _system != null && _planet >= 0 && _planet < _system.Bodies.Count && !_system.Bodies[_planet].Giant ? (float)(1 - Math.Exp(-Math.Max(0, OffYears) * 31557600.0 / 3600.0)) : 0;   // (gravity off: its seas boil and freeze over at the top, most of it within a few hours)
+                    _ground.AirSpreadKm = Flown && _system != null && _planet >= 0 && _planet < _system.Bodies.Count && !_system.Bodies[_planet].Giant ? 0.34 * Math.Max(0, OffYears) * 31557600.0 : 0;   // (gravity off: its air streaming off at about its sound speed, as its card says)
                     _ground.Draw(_meshes, x, y, z, view, kproj, time, 3.0 * Math.Max(1, h / 600.0) * Math.Max(0.3, Math.Min(3, Math.Sqrt(Window.Detail))), fogKm, fr, fg, fb, 0, 0, w, h, 400);   // detail scales with the GPU use 
                     DrawAurora(view, kproj, x, y, z, w, h, time);                             // the auroras round its magnetic poles (UniverseView.Aurora.cs)
                     DrawPowers(view, kproj, x, y, z, w, h, time);                             // powers you can see where they were cast (UniverseView.Powers.cs)

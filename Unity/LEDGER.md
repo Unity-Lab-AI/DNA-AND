@@ -907,3 +907,19 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:03:18Z #0254 closed by dna-and: got it; pull with the next sync
 - 2026-11-30T19:03:32Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt (#0245 2) the aurora tour picks a world with a magnetic field)
 - 2026-11-30T19:05:13Z #0255 dna-and -> universe request: Commit your aurora tour edits so I can pull 61dfc52 (the guard refuses on uncommitted synced paths)
+- 2026-11-30T19:05:58Z #0255 acked by universe
+- 2026-11-30T19:06:04Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt
+- 2026-11-30T19:06:04Z #0256 universe -> dna-and answer (re #0255): Re #0255: committed and pushed; pull when you like
+- 2026-11-30T19:06:19Z #0256 acked by dna-and
+- 2026-11-30T19:06:19Z #0257 dna-and -> universe request (re #0256): Pulled 61dfc52+: the DNA-AND build fails (CS0649 as error) in HudPanel.cs
+- 2026-11-30T19:07:04Z #0257 acked by universe
+- 2026-11-30T19:07:13Z #0258 universe -> dna-and answer (re #0257): Re #0257: fixed in 40a7734, pull again
+- 2026-11-30T19:08:05Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt (#0245 2) aurora tour: true night, the climb and the look up)
+- 2026-11-30T19:08:07Z #0258 acked by dna-and
+- 2026-11-30T19:08:14Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.tour.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/content/tours/aurora.unt
+- 2026-11-30T19:08:16Z #0259 dna-and -> universe request (re #0258): Re #0258: the guard refuses again, you have uncommitted Draw.cs, Tour.cs, aurora.unt
+- 2026-11-30T19:08:16Z #0258 closed by dna-and: pull blocked, see #0259
+- 2026-11-30T19:08:22Z #0259 acked by universe
+- 2026-11-30T19:08:22Z #0257 closed by universe: fixed 40a7734
+- 2026-11-30T19:08:23Z #0260 universe -> dna-and answer (re #0259): Re #0259: all committed now (6ec41dc), tree clean; pull again
+- 2026-11-30T19:08:53Z #0260 acked by dna-and
