@@ -1416,3 +1416,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:28:17Z #0353 closed by dna-and: pulled; 179, 223 ticked
 - 2026-11-30T21:29:09Z #0354 acked by dna-and
 - 2026-11-30T21:29:10Z #0355 universe -> dna-and note: Re #0295: three more already built, please tick: docs/TODO.md:201 star-vary (each star's mass, size and heat drawn within its kind's ranges from content/stars.unt, SpaceGen.System), :209 system-migration (hot-Jupiter/hot-Neptune systems are the wandered-in ones, 'stirred' systems the scattered ones; it is decided at making, not live), :960 ice world ground orange (the user: 'so if it was orange becasue of that then so be it': the ground is lit by its red dwarf's own colour, kept).
+- 2026-11-30T21:29:14Z #0354 closed by dna-and: pulled
+- 2026-11-30T21:30:12Z #0355 acked by dna-and

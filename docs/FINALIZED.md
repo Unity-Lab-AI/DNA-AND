@@ -1110,3 +1110,9 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] galaxy-center: big galaxies get a supermassive black hole at the center; some feed it and become active — done (Unity Universe checked it, #0353): every galaxy's heart hole feeds in episodes, active or quiet by the world clock (d3af70b)
 
 - [x] small-impacts: near-planet asteroids and falling comets can hit worlds; impact size and effect follow the 10 impact sizes on the space page (built on the planet's clock: `src/sim/PlanetImpacts.cs`; not yet from the real asteroids and comets of the system) — done (Unity Universe checked it, #0353): the system's small bodies hit its worlds for real (body.impact)
+
+- [x] star-vary: every generated star picks its values from inside its type's ranges, from the world seed — done (Unity Universe checked it, #0355): each star's mass, size and heat drawn within its kind's ranges from content/stars (SpaceGen.System)
+
+- [x] system-migration: giant planets can wander inward after forming, making hot Jupiters and scattering smaller planets and comets — done (Unity Universe checked it, #0355): hot-Jupiter and hot-Neptune systems are the wandered-in ones, stirred systems the scattered ones, decided at making
+
+- [x] **"and something else is wrong it says its on a n ice world but the ground is orange green and blue"** (Unity Universe: the ground's colours must follow the world's kind) — done (Unity Universe, #0355): the ground is lit by its star's own colour, so an ice world under a red dwarf is orange, kept as the creator said ('so if it was orange becasue of that then so be it')
