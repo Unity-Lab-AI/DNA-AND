@@ -448,3 +448,125 @@ real: no
 age: 95
 says: strips rock in space for metal
 
+
+# ── More real seeds (2026-11-30) ──
+
+@job midwife
+name: Midwife
+real: yes
+age: 11
+says: helps bring the young into the world
+
+@job scout
+name: Scout
+real: yes
+age: 4
+says: goes ahead to find game, water and danger
+
+@job trader
+name: Trader
+real: yes
+age: 16
+says: carries goods from one people to another
+
+@job musician
+name: Musician
+real: yes
+age: 16
+says: plays for rites, feasts and war
+
+@job butcher
+name: Butcher
+real: yes
+age: 26
+says: cuts and sells meat
+
+@job shepherd
+name: Shepherd
+real: yes
+age: 23
+says: leads and guards the flock
+
+@job innkeeper
+name: Innkeeper
+real: yes
+age: 33
+says: keeps beds and food for travellers
+
+@job messenger
+name: Messenger
+real: yes
+age: 26
+says: runs or rides with word from one ruler to another
+
+@job goldsmith
+name: Goldsmith
+real: yes
+age: 33
+says: works gold and silver into jewels and coin
+
+@job diplomat
+name: Diplomat
+real: yes
+age: 43
+says: speaks for one people to another
+
+@job clockmaker
+name: Clockmaker
+real: yes
+age: 54
+says: builds the machines that keep the hours
+
+@job chemist
+name: Chemist
+real: yes
+age: 63
+says: tests and makes substances
+
+@job telegraph-operator
+name: Telegraph operator
+real: yes
+age: 65
+says: sends words down a wire
+
+@job film-director
+name: Film director
+real: yes
+age: 72
+says: makes stories in moving pictures
+
+@job firefighter
+name: Firefighter
+real: yes
+age: 63
+says: puts out fires and pulls people from them
+
+@job social-worker
+name: Social worker
+real: yes
+age: 75
+says: helps families in trouble
+
+@job game-designer
+name: Game designer
+real: yes
+age: 86
+says: makes worlds for others to play in
+
+@job climate-engineer
+name: Climate engineer
+real: no
+age: 91
+says: tunes a whole world's weather
+
+@job mind-uploader
+name: Mind archivist
+real: no
+age: 94
+says: keeps minds copied out of their bodies
+
+@job first-contact-envoy
+name: First-contact envoy
+real: no
+age: 97
+says: the first to speak to another thinking kind
