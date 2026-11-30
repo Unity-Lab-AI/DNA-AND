@@ -82,6 +82,10 @@ namespace DnaAnd.Sim
                 if (world == null) continue;                                 // its world is closed: its life waits with it
                 double lived = world.Lived - l.Stepped;
                 if (lived <= 0) continue;
+                // what reaches the ground from the star: the magnetic shield's lack, the ozone's lack (a god's flare or ozone), and any burst of
+                // radiation (flare, cosmic rays, a supernova near): it burns life on land and, high, raises its mutations
+                double core = world.Core != null ? world.Core.Radiation : 0.25, uv = world.Air != null ? 1 - world.Air.Shield : 0, burst = world.Weather != null ? world.Weather.Radiation : 0;
+                l.Life.Radiation = Math.Min(1, core * 0.6 + uv * 0.4 + 0.15 * Math.Log10(1 + burst)); l.Life.Burst = burst;
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
                 l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }

@@ -40,6 +40,8 @@ namespace DnaAnd.Sim
         public double Souls;
         /// <summary>How much of the star's harmful radiation reaches the ground (0 to 1), set from the planet's magnetic shield. Water shields sea life.</summary>
         public double Radiation = 0.25;
+        /// <summary>A burst of extra radiation at the ground (times the background): new kinds' strands copied with more mistakes.</summary>
+        public double Burst;
         /// <summary>Set from the planet's air: how much warmer or colder the world is than Earth's 15 °C, and the oxygen in the air.</summary>
         public double WarmerK, Oxygen = 0.21;
         /// <summary>The regions' weather, set by the planet's weather each step: rain (1 = average) and ice cover (0 to 1).</summary>
@@ -302,7 +304,7 @@ namespace DnaAnd.Sim
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
-                        var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005);
+                        var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005 * (1 + Math.Min(20, Burst)));
                         if (g.Stage >= 2 && _rng.NextDouble() < 0.2)                       // many-celled life breeds with two parents: now and then the new kind's strand is crossed with a close kind's living here
                             foreach (int mid in cell.Keys) { var m = All[mid]; if (mid != id && m.G.Stage == g.Stage && m.G.Synth == g.Synth && Dna.Distance(strand, Dna.Write(m.G)) < 60) { strand = Dna.Cross(strand, Dna.Write(m.G), _rng); break; } }
                         if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in

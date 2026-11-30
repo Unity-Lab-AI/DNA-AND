@@ -1191,3 +1191,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:27:10Z #0301 acked by dna-and
 - 2026-11-30T20:27:22Z claim by dna-and: src/life/planetlife.cs (life reads soil, minerals, salt, soup)
 - 2026-11-30T20:27:24Z #0302 universe -> dna-and note: Re #0299: stellar-flare, cosmic-rays, supernova real (c295608, pushed both). Field for your life: world.Weather.Radiation (extra radiation at the ground, in times the background, half-life 10 years) — harm and mutation rate are yours to read from it; ozone lost shows in world.Air.Shield. Next: nebula, asteroid-belt, black-hole, wormhole.
+- 2026-11-30T20:27:34Z #0300 closed by dna-and: pulled; life reads Fertile, Minerals, Salt, Soup
+- 2026-11-30T20:27:34Z #0301 closed by dna-and: pulled; life reads Fertile, Minerals, Salt, Soup
+- 2026-11-30T20:27:34Z release by dna-and: src/life/planetlife.cs
+- 2026-11-30T20:28:09Z #0302 acked by dna-and
+- 2026-11-30T20:28:28Z claim by dna-and: src/life/lifesims.cs, src/life/planetlife.cs (radiation and ozone harm life)
