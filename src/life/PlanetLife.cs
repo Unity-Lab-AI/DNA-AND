@@ -344,6 +344,19 @@ namespace DnaAnd.Sim
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
                     double kyr = years / 1000.0, r = f * 0.6 - 0.08 - Eaten(sp.G, web);
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
+                    // partnerships (TODO "Mutualism", "Parasitism"): a plant-like kind and a winged grazer sharing a region help each other (pollinator
+                    // and flower, +/+); a small hunter on a big kind lives off it slowly, a long drain unlike a hunter's quick kill (+/-)
+                    if (sp.G.Stage >= 2 && sp.G.Synth == 0)
+                    {
+                        bool plant = sp.G.Photo > 0.5f, flier = sp.G.Wings > 0.4f && sp.G.Graze > 0.4f, small = sp.G.Hunt > 0.5f && sp.G.Size < 0.8f;
+                        foreach (int oid in keys)
+                        {
+                            if (oid == id || !cell.ContainsKey(oid)) continue; var og = All[oid].G; if (og.Synth == 1 || og.Stage < 2) continue;
+                            if ((plant && og.Wings > 0.4f && og.Graze > 0.4f) || (flier && og.Photo > 0.5f)) { r += 0.03; break; }
+                            if (small && og.Size > 1.6f) { r += 0.02; break; }                                         // the parasite gains
+                            if (og.Hunt > 0.5f && og.Size < 0.8f && sp.G.Size > 1.6f) { r -= 0.02 * (1 - sp.G.Defence); break; }   // the host is drained
+                        }
+                    }
                     // towns and cities grow along coasts and rivers (TODO "city-terrain"): a thinking kind does best where land meets water
                     if (sp.Spoke >= 0) r += 0.06 * Math.Max(0, 1 - Math.Abs(_wet[i] - 0.5) * 2) + (Surface != null && Surface.RiverMud != null ? Math.Min(0.04, Surface.RiverMud[i]) : 0);
                     if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);

@@ -409,9 +409,9 @@ Order: galactic scale down, the same order as the sample sets.
 - **Every kind of species interaction**
   - [~] Predation and herbivory (+/−): hunters eat prey, grazers eat plants (first pass built: the food web per region)
   - [~] Competition (−/−): for food, light, space and mates, within a species and between species (first pass built: crowding per stage, sharing nutrients)
-  - [ ] Mutualism (+/+): pollinators and flowers, root fungi and plants, gut bacteria, nitrogen-fixing bacteria, cleaner fish
+  - [~] Mutualism (+/+): pollinators and flowers, root fungi and plants, gut bacteria, nitrogen-fixing bacteria, cleaner fish — in part 2026-11-30: a plant-like kind and a winged grazer sharing a region help each other grow (pollinators and flowers); root fungi, gut bacteria, nitrogen fixers and cleaners as their own pairs still to come
   - [ ] Commensalism (+/0): one gains, the other is untouched (remoras, plants growing on trees)
-  - [ ] Parasitism (+/−): parasites living on or in a host for a long time, unlike a hunter's quick kill
+  - [~] Parasitism (+/−): parasites living on or in a host for a long time, unlike a hunter's quick kill — in part 2026-11-30: a small hunter living among a big kind lives off it slowly, the host drained over time (less with its defences); parasites living inside a host still to come
   - [ ] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria)
   - [ ] Relationships shift: a partnership can turn parasitic and back as genes change
 - **Ecosystems**
