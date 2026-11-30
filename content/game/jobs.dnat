@@ -570,3 +570,125 @@ name: First-contact envoy
 real: no
 age: 97
 says: the first to speak to another thinking kind
+
+# ── More real seeds (2026-11-30, second set) ──
+
+@job water-carrier
+name: Water carrier
+real: yes
+age: 11
+says: brings water from the spring each day
+
+@job net-maker
+name: Net maker
+real: yes
+age: 8
+says: knots the nets for fish and birds
+
+@job dyer
+name: Dyer
+real: yes
+age: 26
+says: colours cloth in vats of plants and shells
+
+@job rope-maker
+name: Rope maker
+real: yes
+age: 23
+says: twists fibre into cord and cable
+
+@job glassblower
+name: Glassblower
+real: yes
+age: 33
+says: blows molten glass into shapes
+
+@job copyist
+name: Copyist
+real: yes
+age: 37
+says: writes out books by hand, one at a time
+
+@job surveyor
+name: Surveyor
+real: yes
+age: 37
+says: measures land and draws its bounds
+
+@job navigator
+name: Navigator
+real: yes
+age: 43
+says: finds the way across open sea
+
+@job watchman
+name: Night watchman
+real: yes
+age: 43
+says: walks the streets at night with a lantern
+
+@job lamplighter
+name: Lamplighter
+real: yes
+age: 63
+says: lights the street lamps at dusk
+
+@job chimney-sweep
+name: Chimney sweep
+real: yes
+age: 60
+says: climbs inside chimneys to clear the soot
+
+@job stenographer
+name: Stenographer
+real: yes
+age: 65
+says: writes speech down as fast as it is spoken
+
+@job switchboard-operator
+name: Switchboard operator
+real: yes
+age: 68
+says: connects telephone calls by hand
+
+@job radio-announcer
+name: Radio announcer
+real: yes
+age: 72
+says: a voice the whole country hears
+
+@job flight-attendant
+name: Flight attendant
+real: yes
+age: 76
+says: looks after people in the air
+
+@job software-tester
+name: Software tester
+real: yes
+age: 86
+says: breaks programs on purpose to find their faults
+
+@job influencer
+name: Influencer
+real: yes
+age: 87
+says: is paid to be watched
+
+@job drone-pilot
+name: Drone pilot
+real: yes
+age: 87
+says: flies machines from far away
+
+@job ethicist-of-machines
+name: Machine ethicist
+real: no
+age: 91
+says: decides what thinking machines may do
+
+@job xenobiologist
+name: Xenobiologist
+real: no
+age: 95
+says: studies life from other worlds
