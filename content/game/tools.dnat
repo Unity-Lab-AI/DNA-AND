@@ -450,3 +450,125 @@ real: yes
 age: 88
 says: a machine hand that works without rest
 
+
+# ── More real seeds (2026-11-30) ──
+
+@tool sharpened-stick
+name: Sharpened stick
+real: yes
+age: 1
+says: a branch with its end rubbed to a point
+
+@tool net
+name: Net
+real: yes
+age: 8
+says: knotted cord to catch fish and birds
+
+@tool rope
+name: Rope
+real: yes
+age: 8
+says: fibres twisted together, strong enough to haul
+
+@tool quern
+name: Quern
+real: yes
+age: 23
+says: two stones turned by hand to grind grain
+
+@tool sundial
+name: Sundial
+real: yes
+age: 33
+says: a shadow on marks tells the hour
+
+@tool abacus
+name: Abacus
+real: yes
+age: 33
+says: beads on rods for counting
+
+@tool lever-and-fulcrum
+name: Lever
+real: yes
+age: 29
+says: a bar on a pivot lifts what arms cannot
+
+@tool water-wheel
+name: Water wheel
+real: yes
+age: 37
+says: a river turns a wheel that grinds and saws
+
+@tool windmill
+name: Windmill
+real: yes
+age: 43
+says: sails turned by the wind to grind and pump
+
+@tool file
+name: Metal file
+real: yes
+age: 37
+says: a hardened rasp that shapes metal
+
+@tool printing-press
+name: Printing press
+real: yes
+age: 54
+says: pages printed by the hundred
+
+@tool barometer
+name: Barometer
+real: yes
+age: 54
+says: measures the weight of the air to foretell weather
+
+@tool sewing-machine
+name: Sewing machine
+real: yes
+age: 65
+says: stitches cloth faster than any hand
+
+@tool typewriter
+name: Typewriter
+real: yes
+age: 65
+says: letters struck onto paper by keys
+
+@tool light-bulb
+name: Electric light
+real: yes
+age: 68
+says: a glowing wire that turns night into day
+
+@tool chainsaw
+name: Chainsaw
+real: yes
+age: 75
+says: a motor chain of teeth that fells a tree in minutes
+
+@tool x-ray-machine
+name: X-ray machine
+real: yes
+age: 68
+says: sees the bones inside a living body
+
+@tool computer
+name: Computer
+real: yes
+age: 76
+says: a machine that follows any set of steps
+
+@tool gps-receiver
+name: Satellite navigator
+real: yes
+age: 86
+says: tells where you stand from signals in orbit
+
+@tool dna-sequencer
+name: DNA sequencer
+real: yes
+age: 87
+says: reads the letters of a genome
