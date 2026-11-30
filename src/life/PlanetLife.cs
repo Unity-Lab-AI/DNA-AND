@@ -232,6 +232,8 @@ namespace DnaAnd.Sim
         public readonly object Gate = new object();
         /// <summary>Kinds a god has steadied (Steady genes): their new kinds keep their parent's letters.</summary>
         public readonly HashSet<int> Steady = new HashSet<int>();
+        /// <summary>Regions a god has made sanctuaries: no miracle's kill and no disaster reaches them.</summary>
+        public readonly HashSet<int> Shielded = new HashSet<int>();
         /// <summary>Changes when the life's cover on the ground may look different (every 20 steps), so the ground's colour is read again.</summary>
         public int CoverVersion { get; private set; }
         private int _coverSteps;
@@ -442,7 +444,7 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate" && effect != "steady" && effect != "split" && effect != "merge")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate" && effect != "steady" && effect != "split" && effect != "merge" && effect != "shield")) return;
             lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
         }
         private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
@@ -458,6 +460,7 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "shield") { Shielded.Add(k); continue; }             // a sanctuary: this region no longer feels the god's other miracles or disasters
                         if (effect == "steady") { if (helped.Add(id)) Steady.Add(id); continue; }   // its copies keep their letters (no strand mistakes when it branches)
                         if (effect == "split")                                              // a group branches off as a new kind, half the crowd going with it
                         {
@@ -498,6 +501,7 @@ namespace DnaAnd.Sim
                         double was = cell[id];
                         if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
                         if (effect == "grow" && All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps++;   // a thinking kind the god helps climbs its steps sooner (wild, tribes, villages... space): "its all based on how the god helps the life to evolve if ur on it you can get there quicker"
+                        else if (Shielded.Contains(k)) continue;
                         else { double n = was * (1 - Math.Min(1, a)); Died(id, was - (n < 0.05 ? 0 : n)); if (n < 0.05) cell.Remove(id); else cell[id] = n; }
                     }
                 }
@@ -738,6 +742,7 @@ namespace DnaAnd.Sim
 
         private void Kill(int i, double share)
         {
+            if (Shielded.Contains(i)) return;                                   // (a sanctuary: no disaster reaches it)
             var cell = _cells[i]; var ids = Sorted(cell);
             foreach (int id in ids)
             {

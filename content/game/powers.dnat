@@ -1203,4 +1203,7 @@ group: Management powers
 says: Protects an area from your other powers and disasters
 plus: Keeps a refuge
 minus: Life there grows soft
+life-effect: shield
+life-who: all
+life-amount: 1
 

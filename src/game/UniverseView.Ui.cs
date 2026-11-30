@@ -697,6 +697,21 @@ namespace DnaAnd.Shell
             else if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
             else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, _area, _strength, 1, ++_seq);
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
+            if (why == null) { string info = Reading(PickedPower, x, y, z); if (info != null) LastCast = info; }   // (the management miracles answer in the hand)
+        }
+
+        // what the management miracles tell the god (census, gene scan, watcher, forecast): read from the world's life at the spot
+        private string Reading(string id, double x, double y, double z)
+        {
+            var life = _wBody != null ? Life.Get(_wBody.Id) : null; if (life == null) return null;
+            switch (id)
+            {
+                case "census": return "Census: " + Big(life.Alive) + " kinds alive on this world (" + Big((long)life.LifeCrowds) + " crowds), " + Big(Game.Score.Species) + " in your galaxies; score " + Big((long)Game.Score.Total);
+                case "gene-scan": { var here = life.At(x, y, z); if (here.Count == 0) return "Gene scan: nothing lives here"; var sp = here[0].Key; string dna = DnaAnd.Sim.Dna.Write(sp.G).ToString(); return "Gene scan: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + ", " + dna.Substring(0, Math.Min(48, dna.Length)) + "..."; }
+                case "watcher": { var here = life.At(x, y, z); if (here.Count == 0) return "Watcher: nothing here to watch"; var sp = here[0].Key; return "Watcher: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + " (kind " + sp.Id + "): " + Big((long)sp.Total) + " crowds over the world"; }
+                case "forecast": return "Forecast: " + (life.Machines > life.LifeCrowds * 0.5 ? "the machines are rising here" : life.Alive < 3 ? "life is thin here: one disaster could end it" : "no great danger yet");
+            }
+            return null;
         }
 
         private void ShowWiki(string id) { _wikiOf = id; _wikiEntry = null; _wiki.Visible = true; SaveLayout(); }
