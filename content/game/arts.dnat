@@ -496,3 +496,125 @@ name: Light sculpture
 real: no
 age: 93
 says: shapes made of light hung in the air
+
+# ── More real seeds (2026-11-30, second set) ──
+
+@art throat-singing
+name: Throat singing
+real: yes
+age: 16
+says: two notes sung at once from one throat
+
+@art drum-language
+name: Talking drums
+real: yes
+age: 23
+says: drums that speak in the tones of words
+
+@art ikebana
+name: Flower arranging
+real: yes
+age: 46
+says: a few flowers placed to show the season
+
+@art lacquerware
+name: Lacquerware
+real: yes
+age: 33
+says: wood coated layer on layer in hard shining resin
+
+@art enamel
+name: Enamel
+real: yes
+age: 37
+says: coloured glass fused onto metal
+
+@art rug-weaving
+name: Knotted rugs
+real: yes
+age: 33
+says: patterns tied knot by knot into wool
+
+@art batik
+name: Batik
+real: yes
+age: 43
+says: wax drawn on cloth before it is dyed
+
+@art origami
+name: Paper folding
+real: yes
+age: 46
+says: a square of paper folded into a shape
+
+@art bonsai
+name: Miniature trees
+real: yes
+age: 46
+says: trees trained small in a pot for a lifetime
+
+@art fireworks
+name: Fireworks
+real: yes
+age: 46
+says: gunpowder painting the night sky
+
+@art ballad
+name: Ballads
+real: yes
+age: 43
+says: long songs that tell a story
+
+@art fugue
+name: Counterpoint
+real: yes
+age: 54
+says: several melodies woven against one another
+
+@art impressionism
+name: Painting the light
+real: yes
+age: 65
+says: quick strokes to catch light as the eye sees it
+
+@art abstract-art
+name: Abstract art
+real: yes
+age: 72
+says: shapes and colours that picture nothing at all
+
+@art collage
+name: Collage
+real: yes
+age: 72
+says: cut pieces of the world pasted into one picture
+
+@art hip-hop
+name: Spoken rhythm music
+real: yes
+age: 79
+says: words spoken in rhythm over a beat
+
+@art land-art
+name: Land art
+real: yes
+age: 79
+says: the ground itself shaped into a work
+
+@art generative-art
+name: Art from rules
+real: yes
+age: 86
+says: a few rules that draw a picture on their own
+
+@art projection-mapping
+name: Light on buildings
+real: yes
+age: 87
+says: moving pictures cast across whole buildings
+
+@art dream-recording
+name: Recorded dreams
+real: no
+age: 95
+says: dreams read from the sleeping mind and shown
