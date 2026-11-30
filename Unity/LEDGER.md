@@ -1051,3 +1051,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:51:08Z #0286 acked by dna-and
 - 2026-11-30T19:51:12Z claim by dna-and: src/game/universeview.front.cs (seed box takes letters)
 - 2026-11-30T19:51:23Z claim by universe: d:/aaa/dna-and/universe/src/sim/planetsims.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs (#0285 the star's temperature to a world's life; #0284 the star's real colour)
+- 2026-11-30T19:51:30Z #0286 closed by dna-and: pulled, seed box switched
+- 2026-11-30T19:51:30Z release by dna-and: src/game/universeview.front.cs
+- 2026-11-30T19:51:37Z release by universe: d:/aaa/dna-and/universe/src/sim/planetsims.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.card.cs
+- 2026-11-30T19:51:37Z #0287 universe -> dna-and sync-request (re #0285): #0285 PlanetSpec.StarK and #0284 the star's own colour: 565e174
+- 2026-11-30T19:52:04Z #0285 closed by universe: answered by #0287
+- 2026-11-30T19:52:09Z #0287 acked by dna-and
+- 2026-11-30T19:52:09Z claim by dna-and: src/life/lifesims.cs (life gets its star)
+- 2026-11-30T19:52:10Z claim by universe: d:/aaa/dna-and/universe/src/program.cs (#0251 2) review: the log loses lines (no lock))
+- 2026-11-30T19:52:14Z release by universe: d:/aaa/dna-and/universe/src/program.cs

@@ -60,7 +60,7 @@ namespace DnaAnd.Sim
         {
             Lives l;
             if (_lives.TryGetValue(world.Frame, out l)) return l.Life;
-            var life = new PlanetLife(groundAt, world.Spec.Seed ^ 0x4C494645UL) { Events = w.Events, Frame = world.Frame, SystemFrame = systemFrame, EventTick = w.Tick };
+            var life = new PlanetLife(groundAt, world.Spec.Seed ^ 0x4C494645UL) { Events = w.Events, Frame = world.Frame, SystemFrame = systemFrame, EventTick = w.Tick, StarK = world.Spec.StarK > 0 ? world.Spec.StarK : 5772 };
             l = new Lives { Life = life, Stepped = world.Lived, System = systemFrame };
             Chunk saved;
             if (_waiting.TryGetValue(world.Frame, out saved)) { ReadInto(l, saved); _waiting.Remove(world.Frame); }
