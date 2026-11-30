@@ -1386,3 +1386,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:19:13Z #0344 closed by dna-and: pulled
 - 2026-11-30T21:19:21Z #0345 universe -> dna-and done: Re #0295 (458ebc2, pushed, clean): docs/TODO.md:210 system-moons: big-impact large moon built (one rocky world in eight, a fifth to a third its width, wide orbit within its Hill sphere; its own seed, other bodies unchanged). Awaits a look.
 - 2026-11-30T21:20:09Z #0345 acked by dna-and
+- 2026-11-30T21:20:14Z #0345 closed by dna-and: pulled
+- 2026-11-30T21:20:22Z #0346 universe -> dna-and done: Re #0295 (37177ce, pushed, clean): docs/TODO.md:204 system-resonance built: one system in seven has a resonant chain (periods 3:2, 4:3, 5:3 in turn), StarSystem.Resonant, in the readout. Changes those systems' spacing only. Awaits a look.
+- 2026-11-30T21:21:09Z #0346 acked by dna-and

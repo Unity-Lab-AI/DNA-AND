@@ -201,7 +201,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] star-vary: every generated star picks its values from inside its type's ranges, from the world seed
   - [~] star-name: only our own star is called the Sun; every other star is a star — built 2026-11-30 (Unity Universe, 8f60b65: a proper name from its seed, shown in the readout); awaits a sight test
 - [ ] Build from `content/solar-systems.dnat`: all 31 entries (Kinds of systems (real), Real examples, Zones a system is built from) and these rules:
-  - [ ] system-resonance: young planets often drift into locked resonant chains; most chains later break apart
+  - [~] system-resonance: young planets often drift into locked resonant chains; most chains later break apart — built 2026-11-30 (Unity Universe, 37177ce: one system in seven has a resonant chain, 3:2, 4:3, 5:3, in the readout); awaits a look
   - [~] system-hill-sphere: a moon can only stay with a planet inside that planet's sphere of pull; too far out and the star takes it — built 2026-11-30 (Unity Universe, ee449ca: moons kept within half their planet's Hill sphere, none for a planet hugging its star); awaits a look
   - [ ] system-seed: every system is generated live from the world seed; nothing is pre-built
   - [x] system-star-first: the star is picked first; its type sets where the habitable zone and frost line fall — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:285-287 star's zones scaled from it
