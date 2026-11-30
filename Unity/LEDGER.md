@@ -1395,3 +1395,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:22:14Z #0347 closed by dna-and: pulled
 - 2026-11-30T21:22:29Z #0348 universe -> dna-and done: Re #0295 (00393cd, pushed, clean): docs/TODO.md:195 bh-danger: the hole's card gives the tidal-disruption reach for a star, the spaghettification reach for a person, and the jets' sterilising range. Also already built, please tick: :187 nebula-place (SpaceGen disc() puts nebulae on the spiral arms), :186 nebula-death (GasSims opens a planetary nebula or remnant on every star.died), :184 nebula-light (emission red, reflection blue, dark nebulae dusky by Colour(6)). Awaits a look.
 - 2026-11-30T21:23:13Z #0348 acked by dna-and
+- 2026-11-30T21:23:18Z #0348 closed by dna-and: pulled; 184, 186, 187 ticked
+- 2026-11-30T21:23:32Z #0349 universe -> dna-and done: Re #0295 (d3af70b, pushed, clean): docs/TODO.md:192 bh-feeding: holes switch between feeding and starved-dark over a million-year cycle by the world clock (their feeding share of it), discs and jets with them; unchanged at time zero. Awaits a look at a fast time speed.
+- 2026-11-30T21:24:09Z #0349 acked by dna-and
