@@ -139,6 +139,16 @@ namespace DnaAnd.Shell
         }
 
         // what lives where you stand, from the world's own life (LifeSims): how many kinds, the most advanced, what they are made of
+        // life's voice in the song (Universe's GameSong): on a world with life, each octave carries the crowds of a stage of life, the
+        // simplest life the broadest octave, thinking life the finest; mixed with the place's own song, never louder than it
+        partial void GameSong(double[] co)
+        {
+            if (co == null || _wBody == null || _planet < 0 || Life == null) return; var life = Life.Get(_wBody.Id); if (life == null || life.Sparks == 0) return;
+            var byStage = new double[co.Length];
+            lock (life.Gate) foreach (var sp in life.All.Values) if (sp.G.Synth == 0) { int o = Math.Min(co.Length - 1, sp.G.Stage + (sp.Spoke >= 0 ? 1 : 0)); byStage[o] += sp.Total; }
+            for (int o = 0; o < co.Length; o++) co[o] = Math.Max(-1, Math.Min(1, co[o] * 0.6 + 0.4 * Math.Min(1, Math.Log10(1 + byStage[o]) / 3)));
+        }
+
         private List<string> _travel;
         private string TravelName(int step)
         {

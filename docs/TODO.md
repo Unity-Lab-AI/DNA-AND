@@ -157,17 +157,17 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [~] (built in part: the living planet's changes as wavelet terms over the six faces, `PlanetTerrain.BakeChanges`) Planet ground: the height and colour fields of each planet as wavelet equations per cube face; the living planet's changes (drift, erosion, craters, sea level) written as term edits; ground pieces rebuilt from the level that fits their size (fixes the coarse, blocky ground seen from orbit at native resolution)
 - [ ] Planet saves: the changed ground saved as its wavelet terms
-- [ ] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields
+- [~] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; the drawn clouds still to move onto them
 - [ ] Resource fields and the element map as wavelet fields
-- [ ] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels
+- [x] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels — done (Unity Universe checked it, #0325): GalaxyGen draws star density and gas from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom
 - [ ] Nebulas and the deep sky as wavelet fields
 - [~] (built in part: the star's surface and its plasma dived into) Stars up close: surface plasma as a wavelet field with mode-E detail
-- [ ] Gas giants: cloud bands and storms as wavelet fields
+- [x] Gas giants: cloud bands and storms as wavelet fields — done (Unity Universe checked it, #0325): PlanetTerrain.GiantColour's winds, curls and fine bands all from Waveform.Octaves
 - [ ] Life on the ground: where each species lives (population density) as wavelet fields per planet
 - [ ] Microbes and the micro world: the soil and water seen at microbe size from mode-E detail
 - [ ] Bodies of creatures and builds: surface detail and colour as small wavelet fields
 - [ ] Doc pictures and clips: stored as wavelet equations, not images, where that is smaller
-- [~] Sound: the master music equation (each field sings its own coefficients), as in Uni Vs Matics — built 2026-11-30 (Unity Universe, 4057cf2: Sound.Sing(coefficients, rootHz), the universe singing its waveform octaves, N toggles, setting sound); awaits a listen
+- [~] Sound: the master music equation (each field sings its own coefficients), as in Uni Vs Matics — built 2026-11-30 (Unity Universe, 4057cf2: Sound.Sing(coefficients, rootHz), the universe singing its waveform octaves, N toggles, setting sound); awaits a listen; and life's own voice (2026-11-30, the GameSong seam 64dfc8d): on a world with life each octave carries a stage of life's crowds
 
 ### R5 — Universe
 **Spec:** `wiki/systems/r05-universe.md`, `docs/wiki/space-and-dyson-spheres.md`
