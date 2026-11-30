@@ -241,7 +241,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured
   - [ ] moon-tides: tides from the planet and from neighboring moons heat moons from inside, powering volcanoes and keeping oceans liquid
   - [ ] moon-hill-sphere: a moon only stays inside its planet's sphere of pull (content/solar-systems.dnat)
-  - [ ] moon-capture: passing asteroids and comets can be captured as irregular moons
+  - [~] moon-capture: passing asteroids and comets can be captured as irregular moons — built 2026-11-30 (Unity Universe, 52eaa3e: a rock slow enough inside a third of a giant's Hill sphere is caught on an orbit round it, body.captured); captures kept across a reload still to come; awaits a look
   - [ ] moon-life: ocean moons and thick-air moons can hold life; a moon's local conditions use the same 10-condition world matrix as planets
 - [ ] Build from `content/gas-giants.dnat`: all 30 entries (Kinds, Cloud classes (Sudarsky, by temperature), Layers, Features, Solar System examples) and these rules:
   - [ ] giant-seed: every giant is generated live from the world seed; nothing is pre-built
