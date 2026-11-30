@@ -476,3 +476,125 @@ name: Flying car
 real: no
 age: 90
 says: a car that lifts off the road and flies
+
+# ── More real and coming seeds (2026-11-30, second set) ──
+
+@transport snowmobile
+name: Snowmobile
+real: yes
+age: 75
+says: a motor sled on tracks for snow and ice
+
+@transport ice-road
+name: Ice road
+real: yes
+age: 68
+says: a frozen lake or sea used as a highway in winter
+
+@transport ferry
+name: Ferry
+real: yes
+age: 37
+says: a boat that carries people and carts across the same water, back and forth
+
+@transport lighthouse-route
+name: Lit sea lanes
+real: yes
+age: 43
+says: lighthouses that let ships sail by night
+
+@transport dog-sled
+name: Dog sled
+real: yes
+age: 15
+says: a sled pulled by a team of dogs
+
+@transport ox-cart
+name: Ox cart
+real: yes
+age: 22
+says: a heavy cart pulled by oxen
+
+@transport palanquin
+name: Palanquin
+real: yes
+age: 29
+says: a covered seat carried on poles by bearers
+
+@transport canoe-portage
+name: Portage
+real: yes
+age: 15
+says: a boat carried overland between rivers
+
+@transport hydrofoil
+name: Hydrofoil
+real: yes
+age: 79
+says: a boat that lifts out of the water on wings
+
+@transport seaplane
+name: Seaplane
+real: yes
+age: 75
+says: a plane that lands and takes off on water
+
+@transport glider
+name: Glider
+real: yes
+age: 72
+says: a plane with no engine, riding the air
+
+@transport zip-line
+name: Zip line
+real: yes
+age: 79
+says: a pulley on a cable across a gorge
+
+@transport skateboard
+name: Skateboard
+real: yes
+age: 79
+says: a board on four small wheels
+
+@transport electric-bike
+name: Electric bicycle
+real: yes
+age: 87
+says: a bicycle with a small motor to help
+
+@transport autonomous-ship
+name: Crewless ship
+real: no
+age: 91
+says: a cargo ship that sails itself
+
+@transport air-taxi
+name: Air taxi
+real: no
+age: 91
+says: a small electric craft that lifts off a roof
+
+@transport vactrain
+name: Vacuum train
+real: no
+age: 94
+says: a train in a tube with the air pumped out
+
+@transport teleporter
+name: Teleporter
+real: no
+age: 99
+says: a thing taken apart here and made again there
+
+@transport jet-pack
+name: Jet pack
+real: no
+age: 89
+says: a rocket worn on the back
+
+@transport personal-hovercraft
+name: Hoverboard
+real: no
+age: 93
+says: a board that floats a hand's width over the ground
