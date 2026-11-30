@@ -352,7 +352,19 @@ namespace DnaAnd.Sim
                     {
                         int j = Neighbour(i);
                         if (Fit(sp.G, j, Web.Open(Nutrients(j))) >= 0.12)              // spreads only where the nutrients and conditions suit it
-                            add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(j, new KeyValuePair<int, double>(id, Math.Min(n * 0.2, 1))));
+                        {
+                            // across a barrier (sea to land, land to sea: their wetness far apart), the few that cross are cut off from their kind
+                            // and, now and then, become a new kind there (allopatric speciation, TODO "Speciation: groups cut off by seas,
+                            // mountains or distance become new species")
+                            int sid = id;
+                            if (Math.Abs(_wet[i] - _wet[j]) > 0.45 && sp.G.Synth == 0 && _rng.NextDouble() < 0.25)
+                            {
+                                var ng = Dna.Write(Genome.Mutate(sp.G, _rng, 2)).Replicate(_rng, 0.01).Read(sp.G); sid = _nextId++;
+                                All.Add(sid, new Species { Id = sid, Parent = id, Root = sp.Root, G = ng, Born = Years, Steps = sp.Steps + 1, Spoke = sp.Spoke });
+                                if (Events != null) Events.Emit(EventTick, "species.new", WorldValue.OfId(Frame), WorldValue.Of((long)sid), WorldValue.Of((long)id));
+                            }
+                            add.Add(new KeyValuePair<int, KeyValuePair<int, double>>(j, new KeyValuePair<int, double>(sid, Math.Min(n * 0.2, 1))));
+                        }
                         // (a spread that fails leaves the species free to speciate below: it used to skip that)
                     }
                     // a new species: copies drift far enough from the parent (about once in two million years per region)

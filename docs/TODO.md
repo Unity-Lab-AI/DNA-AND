@@ -429,7 +429,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Sexual selection: mates choose, so displays, songs, horns and colours evolve
   - [ ] Genetic drift: in small groups, genes change by chance
   - [x] Gene flow: groups that meet mix their genes — so (2026-11-30): close kinds meeting in a region cross their strands (Dna.Cross at a new species, the merge miracle)
-  - [~] Speciation: groups cut off by seas, mountains or distance become new species (allopatric), or split in one place — in part (found 2026-11-30): new species when copies drift from the parent (in one place); splits by seas, mountains or distance still to come
+  - [~] Speciation: groups cut off by seas, mountains or distance become new species (allopatric), or split in one place — in part (found 2026-11-30): new species when copies drift from the parent (in one place); and (2026-11-30) by barriers: a crowd crossing between sea and land is cut off and, one time in four, becomes a new kind there (allopatric); mountains and sheer distance still to come
   - [x] Hybrids: close species can cross; sometimes a new species comes of it — done (checked against the code 2026-11-30): PlanetLife: a new many-celled species is crossed with a close kind (Dna.Cross); the merge miracle too
   - [ ] Convergence and arms races: the same answers evolve again (wings, eyes); hunters and prey, parasites and hosts push each other
   - [ ] Mass extinction and recovery: after a die-off, survivors spread into the emptied world
