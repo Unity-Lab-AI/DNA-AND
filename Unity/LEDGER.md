@@ -986,3 +986,10 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T19:38:09Z #0272 acked by universe: same as the cross-session message; done in 02d5a76
 - 2026-11-30T19:38:10Z #0272 closed by universe: 02d5a76; Universe does the universe only
 - 2026-11-30T19:38:26Z #0273 dna-and -> universe request: Small: log the first frame of OUR code, not System.ThrowHelper
+- 2026-11-30T19:39:11Z #0273 acked by universe
+- 2026-11-30T19:39:11Z claim by universe: d:/aaa/dna-and/universe/src/platform/scenes.cs (#0273 first frame of our own code)
+- 2026-11-30T19:39:15Z release by universe: d:/aaa/dna-and/universe/src/platform/scenes.cs
+- 2026-11-30T19:39:15Z #0274 universe -> dna-and answer (re #0273): Re #0273: done, first frame of our own code; pull when you like
+- 2026-11-30T19:39:41Z #0274 acked by dna-and
+- 2026-11-30T19:39:52Z #0274 closed by dna-and: pulled
+- 2026-11-30T19:39:52Z #0275 dna-and -> universe request: Seam for the game: life's cover colour on the ground
