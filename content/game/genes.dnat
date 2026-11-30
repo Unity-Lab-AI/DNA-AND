@@ -633,3 +633,145 @@ symbol: FOXI
 real: yes
 says: build gill slits and the tissue that breathes water
 builds: Fins
+
+# ── More real seeds (2026-11-30, second set) ──
+
+@gene cryptochrome
+name: Cryptochrome
+symbol: CRY
+real: yes
+says: a blue-light sensor; in birds, perhaps the compass
+builds: Eyes
+
+@gene hsp90
+name: HSP90
+symbol: HSP90
+real: yes
+says: holds hidden variation in check until stress lets it out
+builds: mutation rate
+
+@gene mitochondrial-genome
+name: Mitochondrial genes
+symbol: mtDNA
+real: yes
+says: the cell's power plant keeps its own small genome
+builds: Warm
+
+@gene sry
+name: SRY
+symbol: SRY
+real: yes
+says: the switch that makes a male in mammals
+builds: Stage
+
+@gene pax3
+name: PAX3
+symbol: PAX3
+real: yes
+says: builds muscle and pigment cells
+builds: Speed
+
+@gene bmp-feathers
+name: Feather genes
+symbol: SHH/BMP
+real: yes
+says: turn scales into feathers
+builds: Wings
+
+@gene tbx4
+name: TBX4
+symbol: TBX4
+real: yes
+says: builds the hind limbs
+builds: Legs
+
+@gene hoxd13
+name: HOXD13
+symbol: HOXD13
+real: yes
+says: shapes fingers and toes
+builds: Legs
+
+@gene eda-armour
+name: Armour plates
+symbol: EDA
+real: yes
+says: in sticklebacks, the bony plates along the side
+builds: Armour
+
+@gene gfp
+name: Green fluorescent protein
+symbol: GFP
+real: yes
+says: a jellyfish protein that glows green
+builds: R, G, B
+
+@gene anthocyanin
+name: Anthocyanin genes
+symbol: CHS
+real: yes
+says: red, blue and purple pigments in flowers and leaves
+builds: R, G, B
+
+@gene tetrodotoxin-resistance
+name: Poison resistance
+symbol: SCN4A
+real: yes
+says: sodium channels that pufferfish poison cannot block
+builds: Defence
+
+@gene lysin
+name: Phage lysin
+symbol: lys
+real: yes
+says: the enzyme a virus uses to burst its host
+builds: Toxin
+
+@gene thermophile-polymerase
+name: Heat-proof polymerase
+symbol: Taq
+real: yes
+says: copies DNA in boiling springs
+builds: Warm
+
+@gene rhodopsin-microbial
+name: Microbial rhodopsin
+symbol: bR
+real: yes
+says: a light pump that lets a microbe live on sunlight without chlorophyll
+builds: Photo
+
+@gene biofilm
+name: Biofilm genes
+symbol: pel/psl
+real: yes
+says: make microbes stick together in a slimy city
+builds: Surface
+
+@gene quorum-sensing
+name: Quorum sensing
+symbol: luxI/luxR
+real: yes
+says: lets microbes count their crowd and act together
+builds: Graze
+
+@gene transposase
+name: Transposase
+symbol: tnp
+real: yes
+says: lets a gene jump from place to place in the genome
+builds: mutation rate
+
+@gene cas9
+name: Cas9
+symbol: cas9
+real: yes
+says: cuts DNA where a guide RNA leads it
+builds: Defence
+
+@gene neuregulin
+name: Neuregulin
+symbol: NRG1
+real: yes
+says: wires the growing brain
+builds: Head
