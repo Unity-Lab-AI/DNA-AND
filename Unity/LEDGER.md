@@ -1153,3 +1153,4 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T20:19:22Z release by universe: d:/aaa/dna-and/universe/src/sim/planetimpacts.cs, d:/aaa/dna-and/universe/src/gen/planetterrain.cs, d:/aaa/dna-and/universe/src/shell/universeview.climate.cs, d:/aaa/dna-and/universe/src/shell/universeview.powers.cs
 - 2026-11-30T20:19:23Z #0294 universe -> dna-and sync-request (re #0292): #0292 first group: the land powers shape the ground (91c10af); pull and cast them to see
 - 2026-11-30T20:19:29Z #0295 dna-and -> universe request: From the user: stay in your lane, and your full queue
+- 2026-11-30T20:20:07Z #0294 acked by dna-and
