@@ -609,7 +609,7 @@ When a civilization reaches the space age, everything changes. For the first tim
 | 3️⃣ | That life starts evolving on its own, under the new world's rules |
 | 4️⃣ | Colonies grow, and reach out again |
 
-> 💡 **Tip:** More planets alive = more [Souls](souls-and-harvesting.md "The energy you spend on god powers") and a bigger score.
+> 💡 **Tip:** More planets alive = more [Souls](souls-and-harvesting.md "The energy you spend on miracles") and a bigger score.
 
 ---
 
@@ -652,7 +652,7 @@ Galaxies are big enough for more than one empire. Civilizations meet. They trade
 
 Late in the game you unlock powers that work on stars and planets: [stellar flares](god-powers.md "Bursts from a star — auroras, and fried technology"), meteors, comets, wormholes, supernovas and more.
 
-👉 See [God Powers](god-powers.md) — Space powers.
+👉 See [Miracles](god-powers.md) — Space powers.
 
 ---
 
@@ -731,4 +731,4 @@ Late in the game you unlock powers that work on stars and planets: [stellar flar
 
 ## 🔗 See also
 
-[Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)

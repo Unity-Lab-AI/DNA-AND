@@ -1,4 +1,4 @@
-# ⚡ God Powers
+# ⚡ Miracles
 
 [🏠 Wiki home](README.md) · [📖 Glossary](glossary.md) · [❓ FAQ](faq.md)
 
@@ -7,25 +7,25 @@
 <!-- IMG: docs/img/powers-banner.png | A god's-eye view of a young planet: lightning striking a steaming ocean, a volcano glowing on the coast -->
 > 🖼️ *A god's-eye view of a young planet: lightning striking a steaming ocean, a volcano glowing on the coast* — rendered by the game's own 3D generator
 
-DNA-AND has **100 god powers**. Every one has a use, a plus and a minus. None of them is "just good." Fire warms a frozen world, and it also burns what lives there.
+DNA-AND has **100 miracles**. Every one has a use, a plus and a minus. None of them is "just good." Fire warms a frozen world, and it also burns what lives there.
 
 ---
 
 ## 📜 The one rule: you affect life, you never control it
 
-Your powers hit life for real. A volcano in their town will definitely affect them. But you can't tell anything what to do: you can't edit a creature, place a species, pick its traits or order a tribe around. Life does its own thing.
+Your miracles hit life for real. A volcano in their town will definitely affect them. But you can't tell anything what to do: you can't edit a creature, place a species, pick its traits or order a tribe around. Life does its own thing.
 
-Every power has **varied** effects. A rain shower waters the crops in summer, and too many showers flood them.
+Every miracle has **varied** effects. A rain shower waters the crops in summer, and too many showers flood them.
 
 You change the **world**, and life answers. Raise a mountain and the herds split. Flood a valley and the fish move in. Life decides what to do next, through its genes and through [evolution](genes-and-dna.md "Real-style DNA that mutates, mixes and gets passed on").
 
-Even the gene powers work this way. They push evolution and raise the odds. They never write the answer.
+Even the gene miracles work this way. They push evolution and raise the odds. They never write the answer.
 
 ---
 
-## 👻 Paying for powers: Souls
+## 👻 Paying for miracles: Souls
 
-Every power costs [Souls](glossary.md#souls "The energy you spend on god powers"). Full details are on [Souls & Harvesting](souls-and-harvesting.md).
+Every miracle costs [Souls](glossary.md#souls "The energy you spend on miracles"). Full details are on [Souls & Harvesting](souls-and-harvesting.md).
 
 | Where souls come from | How it feels |
 |---|---|
@@ -56,16 +56,16 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 
 ---
 
-## 🏷️ How to read the power cards
+## 🏷️ How to read the miracle cards
 
 | Column | Meaning |
 |---|---|
-| **Tier** | **T1 to T100**: every power ranked from weakest (T1) to strongest (T100). A higher tier costs more souls |
-| **Unlocks** | The [stage of life](stages-of-life.md "100 stages, chemistry to the stars") where it opens. Each power unlocks at exactly one stage |
+| **Tier** | **T1 to T100**: every miracle ranked from weakest (T1) to strongest (T100). A higher tier costs more souls |
+| **Unlocks** | The [stage of life](stages-of-life.md "100 stages, chemistry to the stars") where it opens. Each miracle unlocks at exactly one stage |
 
 💸 **What you actually pay** = tier × how big an area you hit × how strong you make it. A gentle rain on one valley is cheap; a planet-wide storm is not.
 
-⏳ **No cooldowns:** there are no timers anywhere in the game. The strongest powers (T81–T100) unlock last and cost the most, so your souls and your world's advancement are the only limits.
+⏳ **No cooldowns:** there are no timers anywhere in the game. The strongest miracles (T81–T100) unlock last and cost the most, so your souls and your world's advancement are the only limits.
 
 🔓 **100 unlock points:** the 100 [stages of life](stages-of-life.md). The 4 starters (Fire, Cold, Water and Lightning) are yours at stage 1, on the dead planet. Every other power opens at its own stage.
 
@@ -151,7 +151,7 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 
 ## 🧬 Gene Powers
 
-> **Different outcomes, good and bad.** Gene powers push evolution, but they never guarantee a result. See [Genes & DNA](genes-and-dna.md "How real-style DNA builds bodies and behavior").
+> **Different outcomes, good and bad.** Gene miracles push evolution, but they never guarantee a result. See [Genes & DNA](genes-and-dna.md "How real-style DNA builds bodies and behavior").
 
 | # | Power | What it does | ➕ Plus | ➖ Minus | Tier | Unlocks |
 |---|---|---|---|---|---|---|
@@ -220,7 +220,7 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 | 97 | 📊 **Census** | Counts all life | Know your score | Costs souls | **T20** | 61 · Insect Flight |
 | 98 | 🧫 **Gene Scan** | Shows a creature's gene map | Understand traits | Costs souls | **T45** | 63 · Reptiles |
 | 99 | 📡 **Forecast** | Shows coming disasters | Time to react | Costs souls | **T46** | 64 · Mammal Ancestors |
-| 100 | ⛩️ **Sanctuary** | Shields an area from your powers and disasters | Keeps a refuge | Life there grows soft | **T74** | 69 · First Mammals |
+| 100 | ⛩️ **Sanctuary** | Shields an area from your miracles and disasters | Keeps a refuge | Life there grows soft | **T74** | 69 · First Mammals |
 ---
 
 ## 🔗 See also

@@ -81,7 +81,7 @@ The first simple replicators stir in a tide pool. Cells, and everything after, h
 <!-- IMG: docs/img/first-cells.png | Close zoom into a tide pool, the first glowing single cells drifting in the water -->
 > 🖼️ *Close zoom into a tide pool, the first glowing single cells drifting in the water* — rendered by the game's own 3D generator
 
-From here on, souls start trickling in. 👻 [Souls](glossary.md#souls "The energy you spend on god powers") come from living things, so the more life there is, the faster they come.
+From here on, souls start trickling in. 👻 [Souls](glossary.md#souls "The energy you spend on miracles") come from living things, so the more life there is, the faster they come.
 
 ---
 
@@ -256,4 +256,4 @@ Finish in the weekly top three and you can upload a genome to the **Genebank**, 
 
 ## 🔗 See also
 
-[Getting Started](getting-started.md "Your first world, your first hour") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Space & Dyson Spheres](space-and-dyson-spheres.md "Leaving home, Dyson spheres, galactic war") · [Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [🏠 Wiki home](README.md)
+[Getting Started](getting-started.md "Your first world, your first hour") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Space & Dyson Spheres](space-and-dyson-spheres.md "Leaving home, Dyson spheres, galactic war") · [Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [🏠 Wiki home](README.md)

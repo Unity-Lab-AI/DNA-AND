@@ -250,7 +250,7 @@ Speech (5) ─ Spirit (11) ─ Bands (12) ─ Chiefdoms (20) ─ Kingdoms (26)
 
 ### 🧬 Life and Harvest — how your people harvest life for you
 
-> *At first, you gather [Souls](glossary.md#souls "The energy you spend on god powers") yourself. It's slow, and if they see you, it scares them. Then they learn to do it for you.*
+> *At first, you gather [Souls](glossary.md#souls "The energy you spend on miracles") yourself. It's slow, and if they see you, it scares them. Then they learn to do it for you.*
 
 Later in the game, intelligent life uses its own powers to harvest life for you. In the endgame, harvesting life for its own needs becomes intelligent life's goal. Like a virus, it spreads, uses up nutrients and resources, and has to keep spreading.
 
@@ -381,7 +381,7 @@ Every one of the 100 ages adds a new way for your people to harvest life, and th
 |---|---|
 | 🏛️ [Ages of Civilization](ages-of-civilization.md "Real-history ages from stone tools to intergalactic") | Every age in order |
 | 🧬 [Stages of Life](stages-of-life.md "100 stages from chemistry to spacefaring") | Before civilization |
-| ⚡ [God Powers](god-powers.md "All 100 god powers") | Inspiration, Dark Age and the rest |
+| ⚡ [Miracles](god-powers.md "All 100 miracles") | Inspiration, Dark Age and the rest |
 
 ---
 

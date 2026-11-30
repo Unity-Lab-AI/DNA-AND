@@ -2,7 +2,7 @@
 
 > *Four letters. Every creature that will ever live.*
 
-[🏠 Wiki home](README.md) · [Stages of Life](stages-of-life.md) · [God Powers](god-powers.md)
+[🏠 Wiki home](README.md) · [Stages of Life](stages-of-life.md) · [Miracles](god-powers.md)
 
 ---
 
@@ -72,10 +72,10 @@ You're a god, not a lab tech. You **nudge**:
 - 🧬 **Add Genes** to slip new genes into life, once life has unlocked it
 - ☢️ Later **gene powers** push evolution — with good *and* bad results
 
-👉 See the gene powers in [God Powers](god-powers.md).
+👉 See the gene powers in [Miracles](god-powers.md).
 
 ---
 
 ## 🔗 See also
 
-[Tree of Life](tree-of-life.md "Circular family and gene trees of every species") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Elements](elements.md "All 118 elements and what they do") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Tree of Life](tree-of-life.md "Circular family and gene trees of every species") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Elements](elements.md "All 118 elements and what they do") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)

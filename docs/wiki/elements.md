@@ -169,4 +169,4 @@ You can't add elements at the start. Each element **unlocks once the living thin
 
 ## 🔗 See also
 
-[Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Genes & DNA](genes-and-dna.md "How real-style genomes build life") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Tech Tree](tech-tree.md "How every discovery connects") · [🏠 Wiki home](README.md)
+[Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Genes & DNA](genes-and-dna.md "How real-style genomes build life") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Tech Tree](tech-tree.md "How every discovery connects") · [🏠 Wiki home](README.md)

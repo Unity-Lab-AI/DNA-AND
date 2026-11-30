@@ -305,7 +305,7 @@
 | 99 | ⚔️ | **Holy war over you** | Rival faiths fight over which god is real |
 | 100 | 🌌 | **Intergalactic war** | Wiped out by a rival from another galaxy |
 
-> 💡 **Tip:** A civilization that wipes itself out still leaves [Souls](glossary.md#souls "The energy you spend on god powers") behind. Lots of them.
+> 💡 **Tip:** A civilization that wipes itself out still leaves [Souls](glossary.md#souls "The energy you spend on miracles") behind. Lots of them.
 
 ---
 
@@ -315,7 +315,7 @@
 |---|---|
 | 🌳 [Tech Tree](tech-tree.md "How every discovery connects") | How every discovery connects |
 | 🧬 [Stages of Life](stages-of-life.md "100 stages from chemistry to spacefaring") | How life got here |
-| ⚡ [God Powers](god-powers.md "All 100 god powers") | How to steer them |
+| ⚡ [Miracles](god-powers.md "All 100 miracles") | How to steer them |
 
 ---
 

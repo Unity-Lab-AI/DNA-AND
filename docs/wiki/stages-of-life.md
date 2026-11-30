@@ -18,9 +18,9 @@
 | 🏁 **Every stage ends in a milestone** | When life hits it, the stage is done and the next one opens. |
 | 🏁 **100 milestones each** | Every stage has 100 [milestones](milestones.md "100 per stage"). The one shown here is the headline milestone that completes the stage |
 | ⏱️ **The game slows down for you** | At each headline milestone, time drops to 1× and a short cinematic shows what happened. You can turn this off in Settings. |
-| 👻 **Life pays you** | Living things slowly give off [Souls](glossary.md#souls "The energy you spend on god powers"). The further life gets, the more there is to harvest. |
+| 👻 **Life pays you** | Living things slowly give off [Souls](glossary.md#souls "The energy you spend on miracles"). The further life gets, the more there is to harvest. |
 
-> 🔓 Each stage opens the god powers that fit it (numbers match [God Powers](god-powers.md "All 100 god powers")). Every power unlocks at exactly one stage, so each of the 100 stages is one of the 100 unlock points.
+> 🔓 Each stage opens the miracles that fit it (numbers match [Miracles](god-powers.md "All 100 miracles")). Every power unlocks at exactly one stage, so each of the 100 stages is one of the 100 unlock points.
 
 > 💡 **Tip:** You never move life to the next stage yourself. You shape the world, and life decides. That's the game.
 
@@ -208,7 +208,7 @@
 |---|---|
 | 🏛️ [Ages of Civilization](ages-of-civilization.md "Real-history ages from stone tools to intergalactic") | What intelligent life does after stage 94 |
 | 🌳 [Tech Tree](tech-tree.md "How every discovery connects") | How the discoveries connect |
-| ⚡ [God Powers](god-powers.md "All 100 god powers") | Everything you can do to help, or hurt |
+| ⚡ [Miracles](god-powers.md "All 100 miracles") | Everything you can do to help, or hurt |
 
 ---
 

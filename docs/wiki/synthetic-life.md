@@ -21,7 +21,7 @@ As life advances, it makes **artificial life**. Sometimes it's helpful. Sometime
 | 🎯 **Its own goals and wants** | Every kind runs its own mini AI, with goals and wants that morph and are made fresh each time. The most extreme want to wipe out **all** life, not just their makers. Others are benevolent and help life fight the bad ones. Most are somewhere between |
 | 🧲 **It assimilates** | It isn't individualistic. It upgrades by taking in other machines, living bodies (cyborgs), whole worlds and stars, and its makers' knowledge, resources and tech |
 | 🌌 **It spreads like life does** | It builds [Dyson spheres](space-and-dyson-spheres.md "Leaving home, spreading life, conquering galaxies") and killing machines, and spreads and expands its control just as intelligent life does |
-| ⚛️ **Powers within physics** | With enough tech, machines and intelligent life both get things like god powers. But they have to obey physics. They have no omnipresence |
+| ⚛️ **Powers within physics** | With enough tech, machines and intelligent life both get things like miracles. But they have to obey physics. They have no omnipresence |
 
 ---
 
@@ -101,7 +101,7 @@ Following the [100 rule](glossary.md "Every list in the game is 100 at the top l
 |---|---|
 | 🤖 **100 kinds of synthetic life** | Robots, nanobot swarms, war machines, space orbs and cubes, Dyson builders, self-copying probes, cyborg hives and more |
 | 🎯 **100 machine goals and wants** | From "guard all life" to "wipe out all life", and everything between |
-| ☀️ **100 machine god powers** | The powers a machine-loving god buys with power from their stars |
+| ☀️ **100 machine miracles** | The powers a machine-loving god buys with power from their stars |
 | 🔧 **100 synthetic tech lines** | The machines' own tech, apart from life's |
 
 ---

@@ -65,7 +65,7 @@ If the conditions are right, the first simple replicators appear. Everything aft
 Your powers affect life, but you never control it. You **nudge** it.
 
 - 👀 Watch your cells spread and change.
-- 👻 Living things slowly give off [Souls](souls-and-harvesting.md "The energy you spend on god powers").
+- 👻 Living things slowly give off [Souls](souls-and-harvesting.md "The energy you spend on miracles").
 - 🔓 Spend souls on new [powers](god-powers.md).
 - ⏩ Speed time up. The game slows down at each [milestone](glossary.md#milestone "A big step in evolution or history, like first walking or first fire") so you can see it happen.
 
@@ -86,4 +86,4 @@ Then the real journey starts. 👉 **[Full Playthrough](playthrough.md)**
 
 ## 🔗 See also
 
-[Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [FAQ](faq.md "Common questions") · [🏠 Wiki home](README.md)
+[Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [FAQ](faq.md "Common questions") · [🏠 Wiki home](README.md)

@@ -78,7 +78,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="photosynthesis"></a>🌿 **Photosynthesis** | Making food from starlight. |
 | <a id="planet"></a>🪐 **Planet** | A world that circles a star. Life can live on it. |
 | <a id="plate-tectonics"></a>🧩 **Plate tectonics** | A crust broken into moving plates that build mountains, volcanoes and quakes. See [Forces of Nature](forces-of-nature.md). |
-| <a id="power"></a>⚡ **Power** | One of your 100 god abilities. Each costs souls. See [God Powers](god-powers.md). |
+| <a id="power"></a>⚡ **Power** | One of your 100 god abilities. Each costs souls. See [Miracles](god-powers.md). |
 | <a id="quasar"></a>✨ **Quasar** | A feeding supermassive black hole so bright it outshines its whole galaxy. See [The Deep Sky](deep-sky.md). |
 | <a id="quorum-sensing"></a>📡 **Quorum sensing** | How bacteria "vote" with chemical signals, then act all at once. |
 | <a id="rank"></a>🏷️ **Rank** | A level in the Tree of Life: domain, kingdom, phylum, class, order, family, genus, species. |
@@ -87,7 +87,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="selfish-gene"></a>😈 **Selfish gene** | The drive inside all life: get more, do more and pass your genes on before you die. |
 | <a id="society"></a>🗳️ **Society** | How a thinking species rules, trades, lives, believes and keeps order. There are 100 kinds. |
 | <a id="solar-system"></a>☀️ **Solar system** | A star and the planets around it. |
-| <a id="souls"></a>👻 **Souls** | The energy you spend on god powers. Life gives them off; natural deaths and harvesting give more. Murder by a thinking killer, living or synthetic, gives none. A machine-loving god is fed by power from their stars instead. See [Synthetic Life](synthetic-life.md). |
+| <a id="souls"></a>👻 **Souls** | The energy you spend on miracles. Life gives them off; natural deaths and harvesting give more. Murder by a thinking killer, living or synthetic, gives none. A machine-loving god is fed by power from their stars instead. See [Synthetic Life](synthetic-life.md). |
 | <a id="species"></a>🐾 **Species** | One kind of living thing. |
 | <a id="stage"></a>🦠 **Stage** | One step in the story of life, like First Cells or Life on Land. There are 100. See [Stages of Life](stages-of-life.md). |
 | <a id="star"></a>⭐ **Star** | A burning ball of gas at the heart of a solar system. Ours is only ever our own star. |

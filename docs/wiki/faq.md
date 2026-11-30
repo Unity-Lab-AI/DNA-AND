@@ -18,7 +18,7 @@ Adults. **DNA-AND is an 18+ game.** Life does everything real life does: mating,
 A god game and life simulation, with real genes inside every living thing.
 
 **4. Do I control the creatures?**  
-No. You nudge them with [god powers](god-powers.md). They decide what to do.
+No. You nudge them with [miracles](god-powers.md). They decide what to do.
 
 **5. Is there a story?**  
 Your galaxy writes it. Every world plays out differently.
@@ -179,7 +179,7 @@ Yes: wars, conquests, slavery and genocide.
 ## ⚡ Powers
 
 **51. How many powers are there?**  
-100. Each has a use, a plus and a minus. See [God Powers](god-powers.md).
+100. Each has a use, a plus and a minus. See [Miracles](god-powers.md).
 
 **52. What do I start with?**  
 Fire, Cold, Water and Lightning. Everything else, adding genes and adding elements included, is unlocked by the life that evolves on your world.
@@ -347,4 +347,4 @@ The Unity AI Lab team. See [Credits](credits.md).
 ---
 ## 🔗 See also
 
-[Getting Started](getting-started.md "Your first world, your first hour") · [Glossary](glossary.md "Every term explained") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Getting Started](getting-started.md "Your first world, your first hour") · [Glossary](glossary.md "Every term explained") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)

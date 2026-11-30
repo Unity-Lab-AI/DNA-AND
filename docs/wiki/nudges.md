@@ -7,7 +7,7 @@
 
 You never command intelligent life. You never pick its next discovery, its ruler or its war. You **nudge**: you change the world around them, and they decide what to do about it.
 
-Many nudges lead straight into the [Dark Harvest](dark-harvest.md "100 cruel methods civilizations use"). Here are **100 ways to nudge**, in 10 groups of 10, with the [god powers](god-powers.md "All 100 powers") that do it. Every nudge has its pluses and minuses, and every one can backfire.
+Many nudges lead straight into the [Dark Harvest](dark-harvest.md "100 cruel methods civilizations use"). Here are **100 ways to nudge**, in 10 groups of 10, with the [miracles](god-powers.md "All 100 powers") that do it. Every nudge has its pluses and minuses, and every one can backfire.
 
 ---
 
@@ -183,4 +183,4 @@ Many nudges lead straight into the [Dark Harvest](dark-harvest.md "100 cruel met
 
 ## 🔗 See also
 
-[God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)
+[Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)

@@ -2,7 +2,7 @@
 
 > *Every living thing is a little bit of power. Every natural death, a little more. Murder, nothing at all.*
 
-[🏠 Wiki home](README.md) · [God Powers](god-powers.md) · [Leaderboard](leaderboard-and-genebank.md)
+[🏠 Wiki home](README.md) · [Miracles](god-powers.md) · [Leaderboard](leaderboard-and-genebank.md)
 
 ---
 
@@ -44,7 +44,7 @@ Big deaths make big souls. A volcano going off under a city gives you **lots** o
 | | |
 |---|---|
 | 🌿 **Natural death pays** | Old age above all: life has to thrive and die naturally to feed you. Even a bad death is natural: prey killed for dinner, a predator killing dinner, sickness, a disaster. Reaping your life by hand is a big part of the game, and it pays. |
-| 🔪 **Murder pays nothing** | When a thinking killer kills, it's murder, and no god is fed: intelligent life killing intelligent life, or [synthetic life](synthetic-life.md "Life's machines: helpful, rogue, or wiping out all life") killing anything alive. Violence doesn't give god power. |
+| 🔪 **Murder pays nothing** | When a thinking killer kills, it's murder, and no god is fed: intelligent life killing intelligent life, or [synthetic life](synthetic-life.md "Life's machines: helpful, rogue, or wiping out all life") killing anything alive. Violence doesn't give miracle. |
 | 🤖 **God's bane** | Synthetic life kills life, and none of it feeds you. A machine-held world gives no souls at all. |
 | ⚙️ **The other currency** | A god who takes the machine-loving line is fed by **power from their stars** instead: the energy their machines harvest. See [Synthetic Life](synthetic-life.md#the-machine-loving-god "The god who loves the machines more than life"). |
 
@@ -211,4 +211,4 @@ So a thriving galaxy *and* a ruthless harvest both count.
 
 ## 🔗 See also
 
-[God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Synthetic Life](synthetic-life.md "Life's machines and the fight for control") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
+[Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Synthetic Life](synthetic-life.md "Life's machines and the fight for control") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)

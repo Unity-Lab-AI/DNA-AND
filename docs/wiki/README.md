@@ -55,7 +55,7 @@ Welcome, god. This is everything you need to know — from the first lightning b
 
 | | Page | What you'll learn |
 |:-:|---|---|
-| 🔥 | [God Powers](god-powers.md) | All 100 powers, their pluses and their minuses. They affect life, and never control it |
+| 🔥 | [Miracles](god-powers.md) | All 100 powers, their pluses and their minuses. They affect life, and never control it |
 | 👻 | [Souls & Harvesting](souls-and-harvesting.md) | The energy behind every power |
 | 🏆 | [Leaderboard & Genebank](leaderboard-and-genebank.md) | Scores, top players, and shared genomes |
 | 🤝 | [Multiplayer](multiplayer.md) | Single player, co-op, and shared worlds |

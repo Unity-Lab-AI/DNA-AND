@@ -201,4 +201,4 @@ Here are all 100 milestones the game built for **Stage 58 · Four Legs** in one 
 
 ## 🔗 See also
 
-[Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [God Powers](god-powers.md "All 100 powers, pluses and minuses") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
+[Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
