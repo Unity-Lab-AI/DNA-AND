@@ -187,7 +187,10 @@ namespace DnaAnd.Sim
         }
 
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>
-        public void Step(double years)
+        /// <summary>Held while the life is stepped or read: the world steps it on its own thread while the screen reads it.</summary>
+        public readonly object Gate = new object();
+        public void Step(double years) { lock (Gate) StepLocked(years); }
+        private void StepLocked(double years)
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
@@ -228,7 +231,8 @@ namespace DnaAnd.Sim
                     // a new species: copies drift far enough from the parent (about once in two million years per region)
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
-                        var g = Genome.Mutate(sp.G, _rng, 3);
+                        var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
+                        g = Dna.Write(g).Replicate(_rng, 0.005).Read(g);                  // ...and the strand they are written on is copied with real mistakes (a letter swapped, a stretch flipped, doubled, lost or added)
                         // now and then a lineage climbs one step up the ladder of life; never skipping a step
                         int steps = sp.Steps + 1;                                         // this new species is one more step of its line
                         if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)
@@ -664,7 +668,7 @@ namespace DnaAnd.Sim
         public List<KeyValuePair<Species, double>> At(double x, double y, double z)
         {
             var list = new List<KeyValuePair<Species, double>>();
-            foreach (var kv in _cells[RegionAt(x, y, z)]) list.Add(new KeyValuePair<Species, double>(All[kv.Key], kv.Value));
+            lock (Gate) foreach (var kv in _cells[RegionAt(x, y, z)]) list.Add(new KeyValuePair<Species, double>(All[kv.Key], kv.Value));
             list.Sort((a, b) => b.Value.CompareTo(a.Value));
             return list;
         }

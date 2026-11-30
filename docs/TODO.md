@@ -952,3 +952,10 @@ Each worked out only where you are and at the detail your view needs (any one st
 - [~] **Do it proper (front door):** "its not u are back dooring the whole thing where is the landing page and all of that i want u to do it proper" (2026-11-29). The game must open on a landing page, not straight into the universe through test flags: landing page (New universe, Continue, Load, Settings, Quit), Esc opens a pause menu (Resume, Save, Load, Settings, Main menu, Quit) instead of quitting, saves wired to GameSave. DNA-AND: the landing and pause screens, saving. Unity Universe: the Esc seam, loading a saved world into the view, the launch path.
 
 - [~] "the hud ui is MIA" / "i cant see it!" / "and the tour isnt doing anything" (2026-11-29). Found: the live window draws no 2D layer since the recorder change (Gpu.cs tone-maps the frame a second time over the panels before showing it); --shot pictures have them. Asked of Unity Universe (#0218), with the tour not moving and the old debug title and menu bar.
+
+### From the creator, 2026-11-30 (evening)
+
+- [ ] **"and area size and stren of powers should also be unlockable and gated not just make the buiiggest badestt versions of spells right out the gate"**
+- [ ] **"and there should be a setting on the dna and game to toggle on system stats and which ones under that" / "like cpu gpu and fps"**
+- [ ] **"and something else is wrong it says its on a n ice world but the ground is orange green and blue"** (Unity Universe: the ground's colours must follow the world's kind)
+- [ ] With life sparked (--ground), "Collection was modified" in the 2D layer and the universe scene's drawing: a list read while the world's thread changes it; the life's own step and At are now locked (PlanetLife.Gate), the rest still to find (the log needs the exception's place)
