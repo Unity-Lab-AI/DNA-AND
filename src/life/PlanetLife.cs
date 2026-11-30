@@ -409,7 +409,9 @@ namespace DnaAnd.Sim
                         if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)
                         { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; steps = 0; }   // a climb starts the count again
                         g.R = Math.Max(0.1f, Math.Min(1, sp.G.R + _rng.Range(-0.2f, 0.2f))); g.G = Math.Max(0.1f, Math.Min(1, sp.G.G + _rng.Range(-0.2f, 0.2f))); g.B = Math.Max(0.1f, Math.Min(1, sp.G.B + _rng.Range(-0.2f, 0.2f)));
-                        StarColour(ref g);                                                // (light-eating life takes the colour its star's light gives it)
+                        StarColour(ref g);
+                        if (g.Stage >= 3)                                                 // sexual selection: mates choose, so the lines with nerves and more grow bolder colours and displays, line by line
+                        { Func<float, float> bold = v => Math.Max(0.05f, Math.Min(1f, 0.5f + (v - 0.5f) * 1.06f)); g.R = bold(g.R); g.G = bold(g.G); g.B = bold(g.B); g.Tail = Math.Min(1f, g.Tail + 0.01f); }                                                // (light-eating life takes the colour its star's light gives it)
                         int nid = _nextId++;
                         if (Events != null) Events.Emit(EventTick, "species.new", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)id));
                         All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = g, Born = Years, Steps = steps, Spoke = sp.G.Stage >= StageNames.Length - 1 ? sp.Spoke : g.Stage >= StageNames.Length - 1 ? Years : -1 });

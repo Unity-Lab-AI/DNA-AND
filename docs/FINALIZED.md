@@ -1080,3 +1080,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; and (2026-11-30) a newly arrived small crowd where no hunter lives grows unchecked and takes over
 
 - [x] Genetic drift: in small groups, genes change by chance — done 2026-11-30: a new kind branching from a small crowd has its strand copied with more chance mistakes, the smaller the more (PlanetLife speciation)
+
+- [x] Sexual selection: mates choose, so displays, songs, horns and colours evolve — done 2026-11-30: lines with nerves and more grow bolder colours and longer display tails, a little more with each new kind (PlanetLife speciation)
