@@ -1064,3 +1064,9 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Nebulas and the deep sky as wavelet fields — done (Unity Universe checked it, #0326): every nebula's gas worked by the stored CDF 9/7 waveform in the billboard shader (Pipeline.cs wvfield, through Draw.cs)
 
 - [x] Resource fields and the element map as wavelet fields — done (Unity Universe, 4095266): PlanetTerrain.FieldShareAt, each resource field's abundance round a spot from its wavelet terms (FieldTerms); the fields' makeup of elements is in content
+
+- [x] Adaptation and evolution: populations change over generations by natural selection; one living thing never "adapts" its genes in its own lifetime — so (checked 2026-11-30): PlanetLife changes only by new species branching off with copied, mistaken strands and the better-fitting crowds growing; no living thing changes its own genes
+
+- [x] Natural selection: the ones that fit best leave the most young — so (checked 2026-11-30): each crowd grows by how well it fits its region's food and conditions (Fit, the food web), so the best-fitting leave the most
+
+- [x] Gene flow: groups that meet mix their genes — so (2026-11-30): close kinds meeting in a region cross their strands (Dna.Cross at a new species, the merge miracle)

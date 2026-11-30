@@ -400,7 +400,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Response to stimuli: life senses and reacts: moving toward food and light, away from poison and danger (chemotaxis, phototropism), up to eyes, ears, smell and electric senses
   - [ ] Reproduction: with and without sex, each line's own way and rate (splitting, budding, spores, seeds, eggs, live birth)
   - [x] Heredity: offspring carry their parents' genes, with mutation — done (checked against the code 2026-11-30): PlanetLife: a new species takes its parent's genome with drift and its DNA strand copied with mistakes (Dna.Replicate)
-  - [ ] Adaptation and evolution: populations change over generations by natural selection; one living thing never "adapts" its genes in its own lifetime
+  - [x] Adaptation and evolution: populations change over generations by natural selection; one living thing never "adapts" its genes in its own lifetime — so (checked 2026-11-30): PlanetLife changes only by new species branching off with copied, mistaken strands and the better-fitting crowds growing; no living thing changes its own genes
 - **Life cycles, ageing and death**
   - [ ] Life cycles: eggs, larvae, metamorphosis (caterpillar to butterfly), seeds and seedlings, spores, alternation of generations in plants
   - [ ] Lifespan and ageing: every species has its own lifespan from its genes and size; old age always comes
@@ -415,21 +415,21 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Amensalism (−/0): one harms another for nothing in return (a mould's poison killing bacteria)
   - [ ] Relationships shift: a partnership can turn parasitic and back as genes change
 - **Ecosystems**
-  - [ ] Trophic levels: producers, grazers, hunters, top hunters, scavengers and decomposers, with energy lost at each step so there are always fewer hunters than prey
+  - [~] Trophic levels: producers, grazers, hunters, top hunters, scavengers and decomposers, with energy lost at each step so there are always fewer hunters than prey — in part (found 2026-11-30): each region's food web of producers, grazers and hunters, hunters eating what grazes (Eaten, Web); top hunters, scavengers and decomposers as their own levels, and the energy lost at each step, still to come
   - [ ] Nutrient cycles: carbon, nitrogen, phosphorus and water cycle through air, sea, rock and life (`content` top-100 nutrients list)
   - [x] Carrying capacity: each place holds only so much life; boom and crash when food comes and goes — done (checked against the code 2026-11-30): PlanetLife: Room 200 crowds a region, crowds over it cut back, growth by the region's food web
-  - [ ] Niches: each species fills its own way of living; two cannot share one for long
+  - [~] Niches: each species fills its own way of living; two cannot share one for long — in part (found 2026-11-30): each stage competes with its own kind for a region's room, so kinds living the same way crowd each other out; one niche per kind still to come
   - [ ] Keystone species: some species hold a whole system together; lose them and it collapses
-  - [ ] Invasive species: life carried to a new place can take over where nothing eats it
+  - [~] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; taking over where nothing eats them still to come
   - [ ] Succession: bare rock, then lichen and moss, grass, bushes, forest; after a fire or flood it starts again
   - [ ] Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and light
   - [ ] Seasons, day and night: life times its breeding, growing, sleeping, hibernating and migrating to them
 - **How species change and split**
-  - [ ] Natural selection: the ones that fit best leave the most young
+  - [x] Natural selection: the ones that fit best leave the most young — so (checked 2026-11-30): each crowd grows by how well it fits its region's food and conditions (Fit, the food web), so the best-fitting leave the most
   - [ ] Sexual selection: mates choose, so displays, songs, horns and colours evolve
   - [ ] Genetic drift: in small groups, genes change by chance
-  - [ ] Gene flow: groups that meet mix their genes
-  - [ ] Speciation: groups cut off by seas, mountains or distance become new species (allopatric), or split in one place
+  - [x] Gene flow: groups that meet mix their genes — so (2026-11-30): close kinds meeting in a region cross their strands (Dna.Cross at a new species, the merge miracle)
+  - [~] Speciation: groups cut off by seas, mountains or distance become new species (allopatric), or split in one place — in part (found 2026-11-30): new species when copies drift from the parent (in one place); splits by seas, mountains or distance still to come
   - [x] Hybrids: close species can cross; sometimes a new species comes of it — done (checked against the code 2026-11-30): PlanetLife: a new many-celled species is crossed with a close kind (Dna.Cross); the merge miracle too
   - [ ] Convergence and arms races: the same answers evolve again (wings, eyes); hunters and prey, parasites and hosts push each other
   - [ ] Mass extinction and recovery: after a die-off, survivors spread into the emptied world
