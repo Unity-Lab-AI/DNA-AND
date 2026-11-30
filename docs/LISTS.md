@@ -148,8 +148,8 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 22 | Intelligent species body plans | 🟨 partly: `content/life/intelligent.dnat` |
 | 23 | Senses | ✅ `content/life/intelligent.dnat` |
 | 24 | Abilities | ✅ `content/life/intelligent.dnat` |
-| 25 | Body parts and organs | 🟨 partly: `content/life/animals.dnat`, `content/life/plants.dnat` |
-| 26 | Body plans (shapes life can take) | 🟨 partly: `content/life/animals.dnat` |
+| 25 | Body parts and organs | 🟨 partly: `content/life/animals.dnat`, `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 26 | Body plans (shapes life can take) | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 27 | Ways of breathing | 🟨 partly: `content/physics.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 28 | Ways of eating | 🟨 partly: `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 29 | Ways of moving | 🟨 partly: `content/life/protists.dnat`, `content/life/ways.dnat` (2026-11-30) |
@@ -160,7 +160,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 34 | Diseases | 🟨 partly: `content/life/viruses.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 35 | Genes and what they do | ✅ `content/game/genes.dnat` (106 real genes, each with the trait it builds; moves to content/life with life) |
 | 36 | Mutation types | 🟨 partly: `content/life/viruses.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat` |
+| 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | 🟨 partly: `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 39 | Partnerships (helping, parasites, hitchhikers) | 🟨 partly: `content/life/fungi.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 40 | Environments and biomes | ✅ `content/planets.dnat` |

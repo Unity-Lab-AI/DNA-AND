@@ -573,3 +573,234 @@ says: one feeds, the other is harmed
 name: Ant guards
 real: yes
 says: ants that live in a tree and fight for it
+
+# ── body-plan (2026-11-30) ──
+
+@body-plan radial
+name: Radial
+real: yes
+says: a body round like a wheel, no front or back: jellyfish, starfish
+
+@body-plan bilateral
+name: Two-sided
+real: yes
+says: a left and a right, a head and a tail
+
+@body-plan segmented
+name: Segmented
+real: yes
+says: a body of repeated rings
+
+@body-plan colonial
+name: Colonial
+real: yes
+says: many small bodies joined as one
+
+@body-plan sessile
+name: Fixed
+real: yes
+says: grows on one spot and never moves
+
+@body-plan tube
+name: Tube in a tube
+real: yes
+says: a gut running through the body from mouth to end
+
+@body-plan shell-dweller
+name: Shell-dweller
+real: yes
+says: a soft body inside a carried house
+
+@body-plan tetrapod
+name: Four-limbed
+real: yes
+says: a backbone and four limbs
+
+@body-plan winged
+name: Winged
+real: yes
+says: limbs turned into wings
+
+@body-plan limbless
+name: Limbless
+real: yes
+says: a long body with no limbs
+
+@body-plan branching
+name: Branching
+real: yes
+says: grows by splitting, as plants and corals do
+
+@body-plan thread
+name: Threads
+real: yes
+says: a body of fine threads, as fungi are
+
+# ── organ (2026-11-30) ──
+
+@organ brain
+name: Brain
+real: yes
+says: where the nerves meet and decide
+
+@organ heart
+name: Heart
+real: yes
+says: pumps the blood
+
+@organ stomach
+name: Stomach
+real: yes
+says: holds and breaks down food
+
+@organ liver
+name: Liver
+real: yes
+says: cleans the blood and stores food
+
+@organ kidney
+name: Kidney
+real: yes
+says: filters waste out of the blood
+
+@organ eye
+name: Eye
+real: yes
+says: catches light into pictures
+
+@organ ear
+name: Ear
+real: yes
+says: catches sound
+
+@organ nose
+name: Nose
+real: yes
+says: smells the air
+
+@organ skeleton
+name: Skeleton
+real: yes
+says: the frame that holds the body up
+
+@organ muscle
+name: Muscle
+real: yes
+says: pulls to move
+
+@organ skin-organ
+name: Skin
+real: yes
+says: the body's outer guard
+
+@organ root
+name: Root
+real: yes
+says: holds a plant and drinks
+
+@organ leaf
+name: Leaf
+real: yes
+says: catches light to make food
+
+@organ flower-organ
+name: Flower
+real: yes
+says: where a plant makes seeds
+
+@organ stem
+name: Stem
+real: yes
+says: carries water up and food down
+
+# ── milestone (2026-11-30) ──
+
+@milestone first-cells
+name: The first cells
+real: yes
+says: life wrapped in a skin of fat
+when: 4 billion years ago
+
+@milestone photosynthesis-milestone
+name: Photosynthesis
+real: yes
+says: life eating sunlight
+when: 3.4 billion years ago
+
+@milestone oxygen-air
+name: Oxygen in the air
+real: yes
+says: photosynthesis fills the sky with oxygen
+when: 2.4 billion years ago
+
+@milestone nucleus-cells
+name: Cells with a nucleus
+real: yes
+says: a cell inside a cell
+when: 2 billion years ago
+
+@milestone sex
+name: Sex
+real: yes
+says: two parents' genes mixed
+when: 1.2 billion years ago
+
+@milestone many-cells
+name: Many cells
+real: yes
+says: cells living as one body
+when: 800 million years ago
+
+@milestone eyes-milestone
+name: Eyes
+real: yes
+says: the first eyes, and the race to hide
+when: 540 million years ago
+
+@milestone backbone
+name: The backbone
+real: yes
+says: a spine of bone
+when: 530 million years ago
+
+@milestone onto-land
+name: Onto the land
+real: yes
+says: plants, then animals, leave the water
+when: 470 million years ago
+
+@milestone seeds-milestone
+name: Seeds
+real: yes
+says: plants free of water to breed
+when: 360 million years ago
+
+@milestone amniotic-egg
+name: The shelled egg
+real: yes
+says: an egg that can be laid on dry land
+when: 320 million years ago
+
+@milestone warm-blood
+name: Warm blood
+real: yes
+says: bodies that keep their own heat
+when: 250 million years ago
+
+@milestone flowers-milestone
+name: Flowers
+real: yes
+says: plants and insects in partnership
+when: 130 million years ago
+
+@milestone upright
+name: Walking upright
+real: yes
+says: on two legs, hands free
+when: 6 million years ago
+
+@milestone big-brain
+name: The big brain
+real: yes
+says: a mind that plans and speaks
+when: 2 million years ago
