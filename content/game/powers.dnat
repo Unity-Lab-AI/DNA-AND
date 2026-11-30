@@ -607,6 +607,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Lowers mutation rate
 plus: Keeps good traits
 minus: Slow adaptation
+life-effect: steady
+life-who: all
+life-amount: 1
 
 @power viral-gene-carry
 name: Viral gene carry
@@ -643,6 +646,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Encourages a group to branch into a new species
 plus: More diversity
 minus: Smaller, weaker groups
+life-effect: split
+life-who: all
+life-amount: 1
 
 @power merge
 name: Merge
@@ -653,6 +659,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Encourages interbreeding
 plus: Stronger mixed traits
 minus: Loses unique species
+life-effect: merge
+life-who: all
+life-amount: 1
 
 @power spark-of-mind
 name: Spark of mind
@@ -702,6 +711,9 @@ group: Gene powers (later unlocks: "different outcomes good and bad")
 says: Longer or shorter lives
 plus: Longer gives wisdom, shorter gives faster evolution
 minus: Longer slows change, shorter loses knowledge
+life-effect: gene
+life-who: Coat
+life-amount: 1
 
 @power size
 name: Size

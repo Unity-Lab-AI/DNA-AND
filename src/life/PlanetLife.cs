@@ -224,6 +224,8 @@ namespace DnaAnd.Sim
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>
         /// <summary>Held while the life is stepped or read: the world steps it on its own thread while the screen reads it.</summary>
         public readonly object Gate = new object();
+        /// <summary>Kinds a god has steadied (Steady genes): their new kinds keep their parent's letters.</summary>
+        public readonly HashSet<int> Steady = new HashSet<int>();
         /// <summary>Changes when the life's cover on the ground may look different (every 20 steps), so the ground's colour is read again.</summary>
         public int CoverVersion { get; private set; }
         private int _coverSteps;
@@ -274,7 +276,7 @@ namespace DnaAnd.Sim
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
-                        var strand = Dna.Write(g).Replicate(_rng, 0.005);
+                        var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005);
                         if (g.Stage >= 2 && _rng.NextDouble() < 0.2)                       // many-celled life breeds with two parents: now and then the new kind's strand is crossed with a close kind's living here
                             foreach (int mid in cell.Keys) { var m = All[mid]; if (mid != id && m.G.Stage == g.Stage && m.G.Synth == g.Synth && Dna.Distance(strand, Dna.Write(m.G)) < 60) { strand = Dna.Cross(strand, Dna.Write(m.G), _rng); break; } }
                         if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in
@@ -425,7 +427,7 @@ namespace DnaAnd.Sim
         /// Kills are natural deaths (a disaster set off by a god), so they pay souls.</summary>
         public void Nudge(double x, double y, double z, int area, string effect, string who, double amount)
         {
-            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate")) return;
+            if (amount <= 0 || (effect != "grow" && effect != "kill" && effect != "advance" && effect != "carry-genes" && effect != "gene" && effect != "mutate" && effect != "steady" && effect != "split" && effect != "merge")) return;
             lock (Gate) NudgeLocked(x, y, z, area, effect, who, amount);
         }
         private void NudgeLocked(double x, double y, double z, int area, string effect, string who, double amount)
@@ -441,6 +443,25 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        if (effect == "steady") { if (helped.Add(id)) Steady.Add(id); continue; }   // its copies keep their letters (no strand mistakes when it branches)
+                        if (effect == "split")                                              // a group branches off as a new kind, half the crowd going with it
+                        {
+                            if (!helped.Add(id) || cell[id] < 1 || g.Synth == 1) continue;
+                            var ng = Dna.Write(Genome.Mutate(g, _rng, 4)).Replicate(_rng, 0.02).Read(g); int nid = _nextId++;
+                            All.Add(nid, new Species { Id = nid, Parent = id, Root = All[id].Root, G = ng, Born = Years, Steps = All[id].Steps + 1, Spoke = All[id].Spoke });
+                            if (Events != null) Events.Emit(EventTick, "species.new", WorldValue.OfId(Frame), WorldValue.Of((long)nid), WorldValue.Of((long)id));
+                            double half = cell[id] * 0.5; cell[id] = half; cell[nid] = half; continue;
+                        }
+                        if (effect == "merge")                                              // two close kinds interbreed into one: their strands crossed, their crowds together
+                        {
+                            if (!helped.Add(id) || !cell.ContainsKey(id) || g.Synth == 1) continue;
+                            foreach (int o in Sorted(cell))
+                            {
+                                if (o == id || !helped.Add(o)) continue; var og = All[o].G; if (og.Stage != g.Stage || og.Synth != g.Synth) continue;
+                                All[id].G = Dna.Cross(Dna.Write(g), Dna.Write(og), _rng).Read(g); cell[id] += cell[o]; cell.Remove(o); break;
+                            }
+                            continue;
+                        }
                         if (effect == "gene" || effect == "mutate")                        // the gene miracles: "different outcomes good and bad"
                         {
                             if (!helped.Add(id) || g.Synth == 1) continue;

@@ -518,7 +518,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Now the machine-loving god's path, paying power from their stars (DESIGN Round 24; R22 below)
 - [ ] Endgame: intelligent life harvests life for its own needs, spreads and uses up nutrients and resources: "since all life is like a virus advanced forms seprad and use up avasil nutrientrs and resources and have to spread. jsut liek real life"
   - 100 harvest steps, one per age, with the six big jumps marked.
-- [~] Gene powers with good and bad outcomes — in part 2026-11-30: radiation burst and pressure mutate the strands of every kind in reach (a stretch of real DNA changes, good or bad), immunity, size, senses and instinct push one trait, one time in four the other way; viral gene carry moves genes; steady genes, split, merge and lifespan still to act
+- [x] Gene powers with good and bad outcomes — in part 2026-11-30: radiation burst and pressure mutate the strands of every kind in reach (a stretch of real DNA changes, good or bad), immunity, size, senses and instinct push one trait, one time in four the other way; viral gene carry moves genes; steady genes keeps a kind's letters, split branches half a crowd off as a new kind, merge crosses two close kinds into one, lifespan pushes the coat (survival)
 - [ ] Life starting from the player's first action
   - Starting toolkit: lightning, heat (fire), cold, water, spark of life, add genes, and add elements: "option one but things like add genes add elements ect ect real life so full perioditic table of elements".
 
