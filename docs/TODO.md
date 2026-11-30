@@ -550,8 +550,8 @@ Order: galactic scale down, the same order as the sample sets.
   - Reads the same pages as `docs/wiki/`.
 - [ ] Settings
   - Graphics, Sound, Controls (every key can be rebound), Gameplay, Online, Accessibility.
-- [x] Save, load and quit — done 2026-11-30: Save, Load and Quit on the landing page and the Esc menu, one file a save in saves/ (GameSave, a CRC on every chunk), Continue opens the newest, and autosave every five minutes of play into one file per universe (never on the landing page, the pause menu or a show run)
-  - Autosave every 10 minutes and at every headline milestone. Unlimited slots.
+- [x] Save, load and quit — done 2026-11-30: Save, Load and Quit on the landing page and the Esc menu, one file a save in saves/ (GameSave, a CRC on every chunk), Continue opens the newest, and autosave every ten minutes of play and at every headline milestone, each a new file (unlimited slots), never on the landing page, the pause menu or a show run
+  - [x] Autosave every 10 minutes and at every headline milestone. Unlimited slots.
 - [ ] Controls: mouse + keys
   - WASD/edge pan, scroll-wheel zoom, right-drag rotate, left-click power, Space pause, 1–5 speeds, Esc menu, F1 wiki.
 
