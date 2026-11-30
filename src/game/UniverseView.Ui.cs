@@ -375,6 +375,7 @@ namespace DnaAnd.Shell
             _journal.Dropped = w => RemoveSlot((GodLine)w);
             _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false, SlideX = 80 });
             for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
+            _wiki.Wheeled = (w, notches) => { if (_page != null) _pageFrom = Math.Max(0, _pageFrom - (int)Math.Round(notches) * 4); };
             BuildJournal(0);
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
@@ -714,15 +715,29 @@ namespace DnaAnd.Shell
             return null;
         }
 
-        private void ShowWiki(string id) { _wikiOf = id; _wikiEntry = null; _wiki.Visible = true; SaveLayout(); }
+        private void ShowWiki(string id) { _page = null; _wikiOf = id; _wikiEntry = null; _wiki.Visible = true; SaveLayout(); }
 
         // the codex's page: the lists (content files), or one list's entries; the wheel turns pages
         private void BuildCodex()
         {
             foreach (var c in new List<Widget>(_codex.Children)) if (!(c is GodLine && ((GodLine)c).Tag == "close")) _codex.Remove(c);
             float y = 34; const int Rows = 19;
+            if (_codexFile == "pages")                                          // the players' wiki pages (docs/wiki), the same pages the players read
+            {
+                var bk = _codex.Add(new GodLine { Source = () => "< every list   (the wiki's pages)", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true });
+                bk.Clicked = w => { _codexFile = null; _codexFrom = 0; BuildCodex(); }; y += 30;
+                var pages = WikiPages(); _codexFrom = Math.Min(_codexFrom, Math.Max(0, pages.Count - 1));
+                for (int i = _codexFrom; i < pages.Count && i < _codexFrom + Rows - 1; i++)
+                {
+                    string pg = pages[i]; var l = _codex.Add(new GodLine { Source = () => PageTitle(pg), OffsetX = 16, OffsetY = y, Width = 416, SizePx = 16 });
+                    l.Clicked = w => { _page = File.ReadAllLines(pg); _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; }; y += 26;
+                }
+                _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + WikiPages().Count + " pages)", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
+                return;
+            }
             if (_codexFile == null)
             {
+                if (_codexFrom == 0 && WikiPages().Count > 0) { var wp = _codex.Add(new GodLine { Source = () => "The wiki: " + WikiPages().Count + " pages", OffsetX = 8, OffsetY = y, Width = 424, SizePx = 16, Lit = true }); wp.Clicked = w => { _codexFile = "pages"; _codexFrom = 0; BuildCodex(); }; y += 30; }
                 var files = new List<string>(); foreach (var e in _content.Entries) if (!files.Contains(e.File)) files.Add(e.File);
                 files.Sort(StringComparer.Ordinal); _codexFrom = Math.Min(_codexFrom, Math.Max(0, files.Count - 1));
                 for (int i = _codexFrom; i < files.Count && i < _codexFrom + Rows; i++)
@@ -750,8 +765,37 @@ namespace DnaAnd.Shell
         private static string CodexName(string file) { string n = Path.GetFileNameWithoutExtension(file); return n == "powers" ? "miracles" : n == "machine-powers" ? "machine miracles" : n; }
 
         // one line of the wiki page: its name, its group, then what its content says of it, long lines cut to fit
+        // the wiki's pages: docs/wiki beside the game or up to three folders above it (a build's folder)
+        private List<string> _wikiPages;
+        private List<string> WikiPages()
+        {
+            if (_wikiPages != null) return _wikiPages; _wikiPages = new List<string>();
+            try
+            {
+                string d = AppDomain.CurrentDomain.BaseDirectory;
+                for (int up = 0; up < 4 && d != null; up++, d = Path.GetDirectoryName(d.TrimEnd(Path.DirectorySeparatorChar)))
+                { string w = Path.Combine(d, "docs", "wiki"); if (Directory.Exists(w)) { _wikiPages.AddRange(Directory.GetFiles(w, "*.md")); _wikiPages.Sort(StringComparer.OrdinalIgnoreCase); break; } }
+            }
+            catch { }
+            return _wikiPages;
+        }
+        private static string PageTitle(string file) { try { foreach (var l in File.ReadLines(file)) if (l.StartsWith("# ")) return Plain(l.Substring(2)); } catch { } return Path.GetFileNameWithoutExtension(file); }
+        // a markdown line as plain text: no marks, no links' addresses, no picture notes
+        private static string Plain(string l)
+        {
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"\[([^\]]*)\]\([^)]*\)", "$1");
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"<!--.*?-->|[*_`#>]|^\s*\|?\s*:?-{2,}.*$", "");
+            return l.Replace("|", "  ").Trim();
+        }
+        private string[] _page; private int _pageFrom;
         private string WikiLine(int k)
         {
+            if (_page != null && _wikiEntry == null && _wikiOf == null)
+            {
+                int n = 0;
+                for (int i = 0; i < _page.Length; i++) { string t = Plain(_page[i]); if (t.Length == 0) continue; if (n++ == _pageFrom + k) return t.Length > 46 ? t.Substring(0, 45) + "..." : t; }
+                return "";
+            }
             if (_wikiEntry != null)
             {
                 var we = _wikiEntry; var wl = new List<string> { we.Name, we.Kind + " in " + Path.GetFileNameWithoutExtension(we.File) };
