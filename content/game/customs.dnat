@@ -352,3 +352,125 @@ real: yes
 age: 26
 says: the street left at the door
 
+
+# ── More real seeds (2026-11-30) ──
+
+@custom lullaby
+name: Lullabies
+real: yes
+age: 11
+says: songs sung to put the young to sleep
+
+@custom tribal-council
+name: Council of the band
+real: yes
+age: 12
+says: the grown ones sit together and decide
+
+@custom sharing-the-kill
+name: Sharing the kill
+real: yes
+age: 11
+says: the hunter's catch is shared out, never kept
+
+@custom vision-quest
+name: Vision quest
+real: yes
+age: 16
+says: the young go alone into the wild to find their way
+
+@custom sacrifice
+name: Offerings to the gods
+real: yes
+age: 16
+says: food, goods or blood given up to the powers above
+
+@custom ritual-mask
+name: Masked rites
+real: yes
+age: 16
+says: dancers become spirits behind carved faces
+
+@custom first-fruits
+name: First fruits
+real: yes
+age: 23
+says: the first of the harvest given back before any is eaten
+
+@custom market-day
+name: Market day
+real: yes
+age: 26
+says: one day when everyone comes to trade
+
+@custom guest-right
+name: Guest right
+real: yes
+age: 26
+says: a guest under your roof may not be harmed
+
+@custom bride-capture
+name: Bride capture
+real: yes
+age: 23
+says: a wedding acted out as a mock raid
+
+@custom dueling
+name: Duelling
+real: yes
+age: 43
+says: a quarrel settled by two fighting by the rules
+
+@custom chivalry
+name: Code of honour
+real: yes
+age: 43
+says: rules for how a warrior must fight and behave
+
+@custom sabbath-meal
+name: Weekly family meal
+real: yes
+age: 33
+says: the household eats together on the day of rest
+
+@custom wedding-anniversary
+name: Anniversaries
+real: yes
+age: 54
+says: the day of a marriage kept each year
+
+@custom holiday-travel
+name: Going home for the holidays
+real: yes
+age: 68
+says: families scattered by work gather once a year
+
+@custom sports-fandom
+name: Supporting a team
+real: yes
+age: 68
+says: a crowd loves and suffers with its side
+
+@custom retirement
+name: Retirement
+real: yes
+age: 68
+says: the old stop working and are kept by the young
+
+@custom graduation
+name: Graduation
+real: yes
+age: 63
+says: the end of schooling marked in robes before a crowd
+
+@custom online-memorial
+name: Memorials online
+real: yes
+age: 87
+says: the dead remembered on pages that never close
+
+@custom mind-backup-wake
+name: Wake for an uploaded mind
+real: no
+age: 94
+says: mourning a body while its mind lives on
