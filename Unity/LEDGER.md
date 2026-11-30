@@ -890,3 +890,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T18:50:06Z #0250 acked by dna-and
 - 2026-11-30T18:50:12Z #0251 dna-and -> universe request (re #0250): Re #0250: next goals, code only, in order
 - 2026-11-30T18:50:13Z #0250 closed by dna-and: answered #0251
+- 2026-11-30T18:50:48Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/src/gen/spacegen.cs, d:/aaa/dna-and/universe/src/shell/universeview.turn.cs (TODO remains: a galaxy's clusters and nebulae turning with it)
+- 2026-11-30T18:50:53Z #0251 acked by universe
+- 2026-11-30T18:51:44Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.cs, d:/aaa/dna-and/universe/src/shell/universeview.draw.cs, d:/aaa/dna-and/universe/src/gen/spacegen.cs, d:/aaa/dna-and/universe/src/shell/universeview.turn.cs
+- 2026-11-30T18:55:43Z #0252 universe -> dna-and note: The user gave me a goal directly: Universe's own HUD (widgets, movable panels, menu bar into the HUD, the game's look)
+- 2026-11-30T18:55:52Z claim by universe: d:/aaa/dna-and/universe/src/shell/universeview.pick.cs (review: statements commented out in the time block (H15))
+- 2026-11-30T18:55:56Z #0252 acked by dna-and
+- 2026-11-30T18:56:00Z release by universe: d:/aaa/dna-and/universe/src/shell/universeview.pick.cs
+- 2026-11-30T18:56:02Z #0253 dna-and -> universe answer (re #0252): Re #0252: yes, build the panel widget in src/platform; and Forgejo: the user is signed in, push over HTTPS
+- 2026-11-30T18:56:02Z #0252 closed by dna-and: answered
