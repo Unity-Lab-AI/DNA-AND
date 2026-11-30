@@ -89,7 +89,27 @@ namespace DnaAnd.Sim
                 l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
                 l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }
+            Colonies();
             Balance(w, tick);
+        }
+
+        // spacefaring kinds settle other worlds (TODO "Space travel and reaching other planets", "100 kinds of colony"): from travel step 11
+        // (a Mars settlement) a kind sends colonists to another open world of its own system, from step 26 (the first star reached) to any
+        // open world; rarely each step, and only where it hasn't settled yet
+        private readonly HashSet<string> _settled = new HashSet<string>();
+        private readonly Random _crng = new Random(4242);
+        private void Colonies()
+        {
+            var all = new List<KeyValuePair<ulong, Lives>>(_lives);
+            foreach (var kv in all)
+                foreach (var sp in new List<Species>(kv.Value.Life.All.Values))
+                {
+                    int ts = kv.Value.Life.TravelStep(sp); if (ts < 11 || _crng.NextDouble() > 0.02) continue;
+                    var targets = all.FindAll(o => o.Key != kv.Key && (ts >= 26 || o.Value.System == kv.Value.System));
+                    if (targets.Count == 0) continue; var to = targets[_crng.Next(targets.Count)];
+                    if (!_settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key)) continue;
+                    to.Value.Life.Colonise(sp);
+                }
         }
 
         // the share of synthetic life against life in each galaxy (its open worlds summed): crossing a quarter, a half or three

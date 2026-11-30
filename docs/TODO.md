@@ -494,7 +494,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [x] 100 space resources — done 2026-11-30 as content: content/game/space-resources.dnat, 100 (ices, metals, gases, energy, places, life, stone, gems, the far exotic)
 - [x] 100 kinds of colony, including mining outposts and prison colonies: "resources and colinatzitions of other planets mining outsposert prison coloniers all of it" — done 2026-11-30 as content: content/game/colonies.dnat, 100 kinds (mining outposts, prison colonies and all the rest)
 
-- [ ] Space travel and reaching other planets
+- [~] Space travel and reaching other planets — in part 2026-11-30: a spacefaring kind settles other open worlds (from travel step 11 its own system, from step 26 any): a colony of its own genes and climb lands there (LifeSims.Colonies, PlanetLife.Colonise); ships seen travelling, and worlds not yet opened, still to come
 - [ ] Spreading life and colonies
 - [ ] Dyson spheres
 - [ ] War across galaxies

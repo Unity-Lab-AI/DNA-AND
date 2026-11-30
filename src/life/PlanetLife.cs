@@ -164,6 +164,16 @@ namespace DnaAnd.Sim
             return (free ? "life has begun here (the first spark is free)" : "life has begun here (" + LightningCost + " souls)") + ": " + kind;
         }
 
+        /// <summary>Settlers from another world: a thinking kind's colony lands in a random region (its own genes, its climb kept).</summary>
+        public void Colonise(Species from)
+        {
+            lock (Gate)
+            {
+                int i = _rng.Below(_cells.Length), id = _nextId++;
+                All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = from.G, Born = Years, Steps = from.Steps, Spoke = Years });
+                _cells[i][id] = 1; if (Sparks == 0) Sparks = 1;
+            }
+        }
         public bool Spark(double x, double y, double z)
         {
             int i = RegionAt(x, y, z);
