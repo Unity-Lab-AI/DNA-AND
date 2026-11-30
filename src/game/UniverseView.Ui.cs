@@ -356,14 +356,14 @@ namespace DnaAnd.Shell
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : _readoutPanels.Find(r => r.Id == "readout.stats"); var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the powers", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
             item("settings", () => Open(_settings) + "Settings", () => Drawer(_settings));
             item("bars", () => Open(_bars[0]) + "Toolbars and the hand", () => { _bars[0].Visible = !_bars[0].Visible; _hand.Visible = _bars[0].Visible; RebuildBar(); });
             item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
-            item("stats", () => Open(_readoutPanels.Find(r => r.Id == "readout.stats")) + "Frame and machine stats", () => { var s = _readoutPanels.Find(r => r.Id == "readout.stats"); if (s != null) s.Visible = !s.Visible; });
+            item("stats", () => "System stats", () => { _sysStats.Visible = !_sysStats.Visible; });
             _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
             _menu.Add(new GodLine { Source = () => "Worlds you can seed: " + Game.Templates.OpenCount(Game.StageReached) + " of " + Game.Templates.All.Count, OffsetX = 8, OffsetY = my + 28, Width = 314, SizePx = 14, Dim = true });
             _menu.Height = my + 62;
@@ -378,7 +378,7 @@ namespace DnaAnd.Shell
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
             _codex.Wheeled = (w, notches) => { _codexFrom = Math.Max(0, _codexFrom - (int)Math.Round(notches) * 6); BuildCodex(); };
             BuildCodex();
-            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 10 * 32, Draggable = true, Visible = false, SlideX = 80 });
+            _settings = Ui.Add(new GodPanel { Id = "settings", Title = "SETTINGS", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 40 + 16 * 32, Draggable = true, Visible = false, SlideX = 80 });
 
             // each drawer panel has a close mark in its corner
             foreach (var dp in new[] { _journal, _codex, _settings, _wiki }) { var d = dp; var x = d.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = d.Width - 40, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = w => { d.Visible = false; SaveLayout(); }; }
@@ -410,6 +410,10 @@ namespace DnaAnd.Shell
                 bar.Accepts = w => w is GodLine && (((GodLine)w).Tag.StartsWith("power:") || ((GodLine)w).Tag.StartsWith("slot:"));
                 bar.Dropped = w => { var l = (GodLine)w; if (l.Tag.StartsWith("power:")) AddSlot(bi, l.Tag.Substring(6)); else if (l.Tag.StartsWith("slot:")) MoveSlot(l, bi); l.OffsetX = l.HomeX; l.OffsetY = l.HomeY; };
             }
+
+            // ── system stats (bottom right, clear of the drawer and the toolbars): the frames a second, the processor, the card, memory and detail, each shown or not ──
+            _sysStats = Ui.Add(new GodPanel { Id = "sysstats", Title = "SYSTEM STATS", Anchor = DnaAnd.Platform.Anchor.BottomRight, OffsetX = -16, OffsetY = -16, Width = 300, Height = 60, Draggable = true, Visible = false });
+            _sysStats.Add(new GodBlock { Source = SysStatsText, OffsetX = 4, OffsetY = 30, SizePx = 15, MinW = 220, MaxW = 520 });
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;
@@ -455,6 +459,14 @@ namespace DnaAnd.Shell
             sy += 32;
             _settings.Add(new GodLine { Source = () => "Toolbar set: " + (_barSetName ?? "your own") + "   (click: the next set)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => NextBarSet();
             sy += 32;
+            _settings.Add(new GodLine { Source = () => "System stats: " + (_sysStats.Visible ? "shown" : "hidden") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _sysStats.Visible = !_sysStats.Visible; SaveLayout(); };
+            sy += 32;
+            for (int k = 0; k < StatKinds.Length; k++)
+            {
+                int kk = k;
+                _settings.Add(new GodLine { Source = () => "      " + StatKinds[kk] + ": " + (_statOn[kk] ? "on" : "off"), OffsetX = 8, OffsetY = sy, Width = 424, Dim = !_sysStats.Visible }).Clicked = w => { _statOn[kk] = !_statOn[kk]; SaveLayout(); };
+                sy += 32;
+            }
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
@@ -470,7 +482,21 @@ namespace DnaAnd.Shell
             AddFront();
         }
 
-        private GodPanel _menu, _hand, _menuButton;
+        private GodPanel _menu, _hand, _menuButton, _sysStats;
+        // the system stats, each kind shown or not (Settings, kept in the layout)
+        private static readonly string[] StatKinds = { "FPS", "CPU", "GPU", "Memory and card", "CPU by part" };
+        private readonly bool[] _statOn = { true, true, true, false, false };
+        private string SysStatsText()
+        {
+            var o = new List<string>();
+            if (_statOn[0]) o.Add(DnaAnd.Platform.Window.Fps.ToString("0") + " FPS" + (DnaAnd.Platform.Window.Fps > 0 ? ", " + (1000 / DnaAnd.Platform.Window.Fps).ToString("0.0") + " ms a frame" : ""));
+            foreach (var l in DnaAnd.Platform.Stats.Lines)
+            {
+                bool part = l.StartsWith("CPU by") || l.StartsWith("CPU parts"), cpu = !part && l.StartsWith("CPU "), gpu = l.StartsWith("GPU ");
+                if ((cpu && _statOn[1]) || (gpu && _statOn[2]) || (part && _statOn[4]) || (!cpu && !gpu && !part && _statOn[3])) o.Add(l);
+            }
+            return string.Join(((char)10).ToString(), o.ToArray());
+        }
         private readonly Dictionary<Widget, float[]> _homes = new Dictionary<Widget, float[]>();
         private string _layoutName; private int _layoutAt = -1;
         private string _barSetName; private int _barSetAt = -1;
@@ -714,10 +740,11 @@ namespace DnaAnd.Shell
             try
             {
                 var lines = new List<string>();
-                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex, _hand }; all.AddRange(_bars); all.AddRange(_readoutPanels);
+                var all = new List<Widget> { _hudPanel, _journal, _settings, _wiki, _codex, _hand, _sysStats }; all.AddRange(_bars); all.AddRange(_readoutPanels);
                 foreach (var w in all)
                 { var gp = (GodPanel)w; lines.Add("panel " + w.Id + " " + gp.BaseX.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.BaseY.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + (w.Visible ? 1 : 0) + " " + w.Alpha.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + " " + gp.SizeK.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); }
                 lines.Add("journal-locked " + (_showLocked ? 1 : 0));
+                { var sb = new System.Text.StringBuilder("stats"); foreach (var b in _statOn) sb.Append(b ? " 1" : " 0"); lines.Add(sb.ToString()); }
                 lines.Add("size " + GodLook.UserScale.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
                 for (int b = 0; b < Bars; b++) lines.Add("bar" + (b == 0 ? "" : (b + 1).ToString()) + " " + string.Join(",", _barSlots[b].ToArray()));
                 File.WriteAllLines(LayoutPath, lines.ToArray());
@@ -735,13 +762,14 @@ namespace DnaAnd.Shell
                     var f = line.Split(' ');
                     if (f.Length >= 5 && f[0] == "panel")
                     {
-                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "menu" ? _menu : f[1] == "codex" ? _codex : f[1] == "hand" ? _hand : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
+                        Widget w = f[1] == "hud" ? (Widget)_hudPanel : f[1] == "journal" ? _journal : f[1] == "bar" ? _bars[0] : f[1] == "bar2" ? _bars[1] : f[1] == "bar3" ? _bars[2] : f[1] == "settings" ? _settings : f[1] == "wiki" ? _wiki : f[1] == "menu" ? _menu : f[1] == "codex" ? _codex : f[1] == "hand" ? _hand : f[1] == "sysstats" ? _sysStats : (Widget)_readoutPanels.Find(r => r.Id == f[1]); float v;
                         if (w == null) continue;
                         float bx, by; if (float.TryParse(f[2], System.Globalization.NumberStyles.Float, ci, out bx) && float.TryParse(f[3], System.Globalization.NumberStyles.Float, ci, out by)) ((GodPanel)w).SetBase(bx, by);
                         w.Visible = f[4] != "0";
                         if (f.Length >= 6 && float.TryParse(f[5], System.Globalization.NumberStyles.Float, ci, out v)) w.Alpha = Math.Max(0.2f, Math.Min(1f, v));
                         if (f.Length >= 7 && float.TryParse(f[6], System.Globalization.NumberStyles.Float, ci, out v)) ((GodPanel)w).SizeK = Math.Max(0.7f, Math.Min(1.5f, v));
                     }
+                    else if (f[0] == "stats") { for (int k = 0; k + 1 < f.Length && k < _statOn.Length; k++) _statOn[k] = f[k + 1] == "1"; }
                     else if (f.Length >= 2 && f[0] == "journal-locked") _showLocked = f[1] != "0";
                     else if (f.Length >= 2 && f[0] == "size") { float us; if (float.TryParse(f[1], System.Globalization.NumberStyles.Float, ci, out us)) GodLook.UserScale = Math.Max(0.8f, Math.Min(1.5f, us)); }
                     else if (f.Length >= 2 && (f[0] == "bar" || f[0] == "bar2" || f[0] == "bar3"))

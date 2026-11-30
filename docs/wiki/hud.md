@@ -116,6 +116,7 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 | 📏 **Size** | The strip, the drawer and the toolbars each from 70% to 150%, and the whole screen 80% to 150% |
 | 🗂️ **Layout** | Click to step through ready layouts: Standard, Wide view, Big screen, Clear sky |
 | 🧰 **Toolbar set** | Click to fill your first toolbar with a ready set of powers: First life, Weather, Shaping the land, Wrath (only the powers you have opened) |
+| 📊 **System stats** | Shown or hidden (also from the menu), bottom right; under it each kind on or off: FPS, CPU, GPU, memory and card, CPU by part |
 | ↩️ **Reset** | Every panel back where it began |
 
 ### ✨ Your instruments grow with you
