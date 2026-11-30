@@ -398,7 +398,7 @@ namespace DnaAnd.Sim
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
                         var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
-                        var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005 * (1 + Math.Min(20, Burst)));
+                        var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005 * (1 + Math.Min(20, Burst)) * (1 + Math.Min(4, 2 / Math.Max(0.5, n))));   // (genetic drift: a small group's letters change more by chance)
                         if (g.Stage >= 2 && _rng.NextDouble() < 0.2)                       // many-celled life breeds with two parents: now and then the new kind's strand is crossed with a close kind's living here
                             foreach (int mid in cell.Keys) { var m = All[mid]; if (mid != id && m.G.Stage == g.Stage && m.G.Synth == g.Synth && Dna.Distance(strand, Dna.Write(m.G)) < 60) { strand = Dna.Cross(strand, Dna.Write(m.G), _rng); break; } }
                         if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in

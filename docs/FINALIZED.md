@@ -1078,3 +1078,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Niches: each species fills its own way of living; two cannot share one for long — in part (found 2026-11-30): each stage competes with its own kind for a region's room, so kinds living the same way crowd each other out; and (2026-11-30) one niche per kind: a kind living the same way as a bigger crowd beside it (same stage, same diet) slowly loses out to it
 
 - [x] Invasive species: life carried to a new place can take over where nothing eats it — in part (2026-11-30): settlers from other worlds and life lured or migrating to a new region take hold where they fit; and (2026-11-30) a newly arrived small crowd where no hunter lives grows unchecked and takes over
+
+- [x] Genetic drift: in small groups, genes change by chance — done 2026-11-30: a new kind branching from a small crowd has its strand copied with more chance mistakes, the smaller the more (PlanetLife speciation)
