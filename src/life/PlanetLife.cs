@@ -239,6 +239,9 @@ namespace DnaAnd.Sim
                 o.Add("its districts " + string.Join(", ", open.ToArray()) + (tall != null && open.Exists(d => d.Contains(tall)) ? " (its " + tall + " rising above the rest)" : ""));
             }
             string inf = get("infra", at("infra")); if (inf != null) o.Add("its newest work " + inf);
+            // on a harsh world its cities need the tech for each harsh condition (TODO "city-conditions"): domes, shielded roofs, floating platforms...
+            var cn = LifeSims.ConditionsOf != null ? LifeSims.ConditionsOf(Frame) : null;
+            if (cn != null) { var need = new List<string>(); for (int q = 0; q < cn.Length && q < 9 && q < LifeSims.ConditionTech.Length; q++) if (cn[q] < 7) need.Add(LifeSims.ConditionTech[q]); if (need.Count > 0) o.Add("its cities live by " + string.Join(", ", need.ToArray())); }
             return string.Join("; ", o.ToArray());
         }
         public string LastWar { get; private set; }
