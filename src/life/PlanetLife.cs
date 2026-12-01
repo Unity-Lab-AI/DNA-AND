@@ -208,6 +208,24 @@ namespace DnaAnd.Sim
         public static readonly Dictionary<string, List<string>> Society = new Dictionary<string, List<string>>();
         /// <summary>The 100 tech branches in their 10 families (content/game/tech.dnat), each family in order: each needs the one before it.</summary>
         public static readonly Dictionary<string, List<string>> TechTree = new Dictionary<string, List<string>>();
+        /// <summary>The 100 customs and the 100 ways of speaking and writing (content/game/customs.dnat, languages.dnat), in their order.</summary>
+        public static readonly List<string> Customs = new List<string>(), Writing = new List<string>();
+        /// <summary>A thinking kind's culture (TODO "Tribes and culture"): how it speaks and writes (the newest way open to it by its climb)
+        /// and three customs of its own among those open to it, picked by the people itself so peoples differ.</summary>
+        public string CultureOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1) return null;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.5) / Math.Max(1, into));
+            var o = new List<string>();
+            if (Writing.Count > 0) o.Add("speaks and writes by " + Writing[Math.Max(0, Math.Min(Writing.Count - 1, (int)Math.Ceiling(Writing.Count * p) - 1))]);
+            if (Customs.Count > 0)
+            {
+                int open = Math.Max(3, (int)Math.Ceiling(Customs.Count * p)); var picked = new List<string>(); ulong h = (ulong)(s.Root * 2654435761L) ^ 0x9E3779B97F4A7C15UL;
+                for (int k = 0; k < 3 && picked.Count < open; k++) { h ^= h >> 29; h *= 0xBF58476D1CE4E5B9UL; string c = Customs[(int)(h % (ulong)Math.Min(open, Customs.Count))]; if (!picked.Contains(c)) picked.Add(c); }
+                o.Add("keeps " + string.Join(", ", picked.ToArray()));
+            }
+            return string.Join("; ", o.ToArray());
+        }
         /// <summary>What a thinking kind knows of the tech tree (TODO "Technology tree", "100 tech branches in 10 families"): in every family
         /// the first so many branches (never one without the one before it), more as it climbs the ages and the travel ladder, its own
         /// leaning putting it ahead in some families and behind in others. Returns how many it knows and its newest branch.</summary>

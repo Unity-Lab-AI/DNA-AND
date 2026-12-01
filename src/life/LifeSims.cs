@@ -30,6 +30,8 @@ namespace DnaAnd.Sim
             PlanetLife.Transport.Clear(); foreach (var e in content.OfKind("transport.dnat", "transport")) PlanetLife.Transport.Add(e.Get("name", e.Id).ToLowerInvariant());   // (in order: walking ... rockets)
             PlanetLife.Society.Clear(); foreach (var e in content.OfKind("society.dnat", "society")) { string g = e.Get("group", ""); List<string> l; if (!PlanetLife.Society.TryGetValue(g, out l)) PlanetLife.Society[g] = l = new List<string>(); l.Add(e.Get("name", e.Id)); }
             PlanetLife.TechTree.Clear(); foreach (var e in content.OfKind("tech.dnat", "tech")) { string g = e.Get("group", ""); List<string> l; if (!PlanetLife.TechTree.TryGetValue(g, out l)) PlanetLife.TechTree[g] = l = new List<string>(); l.Add(e.Get("name", e.Id)); }
+            PlanetLife.Customs.Clear(); foreach (var e in content.OfKind("customs.dnat", "custom")) PlanetLife.Customs.Add(e.Get("name", e.Id).ToLowerInvariant());
+            PlanetLife.Writing.Clear(); foreach (var e in content.OfKind("languages.dnat", "writing")) PlanetLife.Writing.Add(e.Get("name", e.Id).ToLowerInvariant());
             PlanetLife.Endings.Clear(); foreach (var e in content.OfKind("endings.dnat", "ending")) PlanetLife.Endings.Add(e.Get("name", e.Id) + ": " + e.Get("says", "").ToLowerInvariant());   // (the 100 ways civilisations end)
             var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
             foreach (var p in content.OfKind("powers.dnat", "power"))
