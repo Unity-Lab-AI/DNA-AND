@@ -50,7 +50,7 @@ namespace DnaAnd.Shell
             if (_elementPicked < 0 || _elementPicked >= _elementList.Count) return "Click an element to read it. Faint ones are made only in the lab.";
             var e = _elementList[_elementPicked];
             return e.Get("name", e.Id) + " (" + e.Get("symbol", "") + "), number " + e.Get("number", "?") + "  ·  " + e.Get("group", "") + ", " + e.Get("state-at-room-temp", "?") + " at room warmth" +
-                   "\nForged in: " + e.Get("made-in", "unknown") + "\nIn the game: " + e.Get("in-game", "-");
+                   "\nForged in: " + e.Get("made-in", "unknown") + "\nIn the game: " + e.Get("in-game", "-") + (Locked(e) ? "\nLocked for the element brush until a civilisation makes one (one gone into space)" : "");
         }
     }
 }

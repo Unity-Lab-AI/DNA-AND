@@ -60,6 +60,12 @@ namespace DnaAnd.Sim
         }
 
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
+        /// <summary>Whether a thinking kind on any open world has reached this civilisation step (PlanetLife.CivSteps), e.g. 5: into space.</summary>
+        public bool AnyCivAt(int step)
+        {
+            foreach (var kv in _lives) { var life = kv.Value.Life; lock (life.Gate) foreach (var sp in life.All.Values) if (sp.G.Synth == 0 && life.CivStep(sp) >= step) return true; }
+            return false;
+        }
         /// <summary>Opens and lets go of life as the worlds open and close: <paramref name="systemOf"/> gives a world's star system
         /// frame, <paramref name="groundOf"/> its ground. Add this to the world after its PlanetSims.</summary>
         public void Hook(Func<ulong, ulong> systemOf, Func<PlanetWorld, Func<double, double, double, double>> groundOf)
