@@ -47,6 +47,8 @@ namespace DnaAnd.Shell
             {
                 if (e.Args.Length < 4) return; var life = Life.Get(e.Args[0].Id); if (life == null) return;
                 life.EventTick = e.Tick + 1;
+                var kept = GenebankNewest();   // (the Genebank on this computer: the newest kept genome comes in the meteorite, if any is kept)
+                if (kept.HasValue) { life.SeedWith(e.Args[1].D, e.Args[2].D, e.Args[3].D, kept.Value); World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D))); return; }
                 if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
             });
             DnaAnd.Sim.LifeSims.ConditionsOf = WorldConditions;   // (colonists need the tech for each of a world's ten conditions)

@@ -38,6 +38,10 @@ The **top three** can upload a [genome](glossary.md#genome "The full set of DNA 
 
 ---
 
+### 💻 Your own Genebank
+
+Until the game goes online, open the **Gene map** after a **Gene scan** and click **Keep this kind in your Genebank**: its DNA is kept on this computer (`genebank.txt` beside your saves). The **Genebank meteorite** brings the newest kind you kept into the world where it lands.
+
 ## ☄️ Bringing a genome into your world
 
 Pick a genome from the Genebank and it arrives in your world by **[meteorite](glossary.md#meteorite "A space rock — and the way Genebank genomes arrive")**, landing in the ocean or on land.

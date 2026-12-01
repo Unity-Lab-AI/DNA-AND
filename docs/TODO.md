@@ -574,9 +574,9 @@ Order: galactic scale down, the same order as the sample sets.
   - Its own small program on the same computer.
 - [ ] Sending scores to jsonbin
 - [x] Score = life in your galaxy + life harvested: "life in your galaxy and life \"havested\"" — done (found built: src/game/Score.cs, life alive by census plus souls harvested); shown 2026-11-30 in the strip: Score, its two parts and the kinds alive
-- [ ] Top players uploading a genome to the Genebank
+- [~] Top players uploading a genome to the Genebank — in part 2026-12-01: the Genebank on this computer: the gene map's "Keep this kind in your Genebank" keeps the last scanned kind's strand in saves/genebank.txt (src/game/UniverseView.Genebank.cs); the shared online Genebank and the weekly top three wait on the side car
   - The weekly top three ("Genome of the Week").
-- [ ] Bringing a Genebank genome into a world by meteorite
+- [~] Bringing a Genebank genome into a world by meteorite — in part 2026-12-01: the Genebank meteorite brings the newest kept genome into the world where it lands, a new line of it (PlanetLife.SeedWith), or first cells when none is kept; still to come: choosing which kept genome, and genomes from the online Genebank
   - Available from the first-life stage on.
 
 ### R16 — Shipping
