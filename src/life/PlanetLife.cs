@@ -646,6 +646,19 @@ namespace DnaAnd.Sim
         // years); most of its people die and it slides back two steps of its ladder (collapse is real: it has to climb again); gone into
         // space, one time in five it ends altogether. The last end met is told in the Census
         public static readonly List<string> Endings = new List<string>();
+        /// <summary>The signs of a mind in their order (content/life/intelligent.dnat @sign: tool use, tool making, self-recognition...).</summary>
+        public static readonly List<string> SignNames = new List<string>();
+        /// <summary>The signs of a mind a kind has earned (TODO "mind-signs-ladder"), one by one as its line climbs: brains earn the first
+        /// three by their steps, big-brained hunters the rest; all of them together are the climb into communication (the thinking steps).</summary>
+        public static int Signs(Species s)
+        {
+            int n = SignNames.Count > 0 ? SignNames.Count : 10, last = StageNames.Length - 1;
+            if (s.G.Synth == 1 || s.G.Stage < last - 2) return 0;
+            if (s.G.Stage >= last || s.Spoke >= 0) return n;
+            int first = Math.Min(3, n);
+            if (s.G.Stage == last - 2) return Math.Min(first, first * s.Steps / Math.Max(1, StageSteps[last - 2]));
+            return Math.Min(n - 1, first + (n - first) * s.Steps / Math.Max(1, StageSteps[last - 1]));
+        }
         public string LastEnding { get; private set; }
         private void MeetEndings(double years)
         {

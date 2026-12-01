@@ -53,6 +53,8 @@ namespace DnaAnd.Shell
                 List<string> genes; string by = _genesFor.TryGetValue(f.Name, out genes) ? "  " + string.Join(", ", genes.GetRange(0, Math.Min(4, genes.Count)).ToArray()) + (genes.Count > 4 ? " +" + (genes.Count - 4) : "") : "";
                 sb.Append(f.Name.PadRight(9)).Append(new string('#', n)).Append(new string('.', 10 - n)).Append(' ').Append(v.ToString(f.FieldType == typeof(int) ? "0" : "0.00")).Append(by).Append('\n');
             }
+            int signs = DnaAnd.Sim.PlanetLife.Signs(sp); var sn = DnaAnd.Sim.PlanetLife.SignNames;
+            if (signs > 0) sb.Append("Signs of a mind (").Append(signs).Append(" of ").Append(sn.Count > 0 ? sn.Count : 10).Append("): ").Append(sn.Count > 0 ? string.Join(", ", sn.GetRange(0, Math.Min(signs, sn.Count)).ToArray()) : "").Append("\n");
             List<string> mut; if (_genesFor.TryGetValue("mutation rate", out mut)) sb.Append("Its mutation rate is set by ").Append(string.Join(", ", mut.ToArray()));
             return sb.ToString().TrimEnd();
         }

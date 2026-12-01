@@ -26,6 +26,7 @@ namespace DnaAnd.Sim
         /// area 1, strength 5). Strength 1 to 10 scales the amount (5 is as written).</summary>
         public void HearPowers(WorldEvents events, ContentLibrary content)
         {
+            PlanetLife.SignNames.Clear(); foreach (var e in content.OfKind("intelligent.dnat", "sign")) PlanetLife.SignNames.Add(e.Get("name", e.Id).ToLowerInvariant());
             PlanetLife.Endings.Clear(); foreach (var e in content.OfKind("endings.dnat", "ending")) PlanetLife.Endings.Add(e.Get("name", e.Id) + ": " + e.Get("says", "").ToLowerInvariant());   // (the 100 ways civilisations end)
             var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
             foreach (var p in content.OfKind("powers.dnat", "power"))
