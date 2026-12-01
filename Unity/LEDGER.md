@@ -1453,3 +1453,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:47:50Z #0360 closed by dna-and
 - 2026-12-01T10:47:51Z #0362 closed by dna-and
 - 2026-12-01T10:47:51Z #0363 closed by dna-and
+- 2026-12-01T10:48:00Z #0364 acked by dna-and
+- 2026-12-01T10:48:04Z #0364 closed by dna-and
+- 2026-12-01T10:48:22Z #0365 acked by universe
+- 2026-12-01T10:48:30Z #0365 closed by universe: committed and pushed
+- 2026-12-01T10:48:47Z #0366 dna-and -> universe request: Goal: the element brush lays that very element (an element.lay command)

@@ -770,7 +770,7 @@ namespace DnaAnd.Shell
             if (IsMachinePower(PickedPower)) why = CastMachine(PickedPower.Substring(3), _wBody.Id, x, y, z, _area, 1, ++_seq);
             else if (PickedPower == "reap") why = Reap(_wBody.Id, x, y, z, Math.Min(8, _area + 1), 1, ++_seq);
             else if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
-            else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, _area, _strength, 1, ++_seq);
+            else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, _area, _strength, 1, ++_seq, BrushWhat());
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
             if (why == null) { string info = Reading(PickedPower, x, y, z); if (info != null) LastCast = info; }   // (the management miracles answer in the hand)
         }

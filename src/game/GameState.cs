@@ -55,7 +55,7 @@ namespace DnaAnd.Game
 
         /// <summary>Checks and charges a power, then hands it to the world as a power.cast command for the next tick. Null: sent;
         /// otherwise why not (nothing is charged).</summary>
-        public string Cast(string power, ulong frame, double x, double y, double z, int area, int strength, int player, long seq)
+        public string Cast(string power, ulong frame, double x, double y, double z, int area, int strength, int player, long seq, string what = null)
         {
             if (!Free) { string why = Powers.WhyNot(power, area, strength, StageReached, Souls); if (why != null) return why; }   // (free: every power, whatever the stage)
             else if (Powers.Get(power) == null) return "no such power";
@@ -66,6 +66,9 @@ namespace DnaAnd.Game
                 Tick = World.Tick, Player = player, Seq = seq, Kind = "power.cast",
                 Args = new[] { WorldValue.Of(power), WorldValue.OfId(frame), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area), WorldValue.Of((long)strength) }
             });
+            if (what != null && World.Commands.Knows("element.lay"))         // (the element brush: that very element laid in the ground, once the world takes it)
+                World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq | (1L << 40), Kind = "element.lay",
+                    Args = new[] { WorldValue.OfId(frame), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area), WorldValue.Of((long)strength), WorldValue.Of(what) } });
             return null;
         }
 

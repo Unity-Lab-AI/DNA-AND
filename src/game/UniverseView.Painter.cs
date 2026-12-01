@@ -49,6 +49,9 @@ namespace DnaAnd.Shell
         partial void GroundPaintWanted(ref bool yes) { if (BrushInHand) yes = true; }
         partial void GroundPainted(double x, double y, double z) { CastAt(x, y, z); }
 
+        // what the brush in hand lays besides its miracle: the element brush, the symbol of the element picked on the element tree
+        private string BrushWhat() { return _brush == "element" && BrushInHand && _elementPicked >= 0 && _elementPicked < _elementList.Count ? _elementList[_elementPicked].Get("symbol", null) : null; }
+
         private string BrushNote(string id)
         {
             if (id == "element") return _elementPicked >= 0 && _elementPicked < _elementList.Count ? ": " + _elementList[_elementPicked].Get("name", "") : ": pick one on the element tree";
