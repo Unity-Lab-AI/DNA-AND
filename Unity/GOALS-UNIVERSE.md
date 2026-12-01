@@ -2,7 +2,6 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0369 (rest) the laid element in MatterView.Grains (the processor's grains): needs a mineral record for a laid element.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
@@ -21,6 +20,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- [x] #0366/#0369 element.lay and the laid element in the grains (2012f13, 660ad14, 1402644)
 - [x] #0299 (the user wants every item done) the rest of the powers made real, each a real model, in order: tidal-wave, wind and tornado, fog, ocean-current, minerals and fertile-soil and salt (fields for life), primordial-soup, ozone, lightning; then the Space group: stellar-flare, cosmic-rays, supernova, nebula, asteroid-belt, black-hole, wormhole, genebank-meteorite and life-seed. Then OPEN-WORK.
 - #0292 Goal (DNA-AND's TODO 505 'Build all 100 powers', the engine's side): when power.applied comes for the Heat, cold and weather, Land and sea, Air and chemistry and Space groups, change the world itself at the spot by area and strength (heat/cold the ground's temperature; water; drought; land raised and lowered, quake, volcano, island, sinkhole; ice; sea level and tidal wave; the air; meteor/comet strike; the star brighter/dimmer; moons and orbits nudged). First: the ground's height. [DONE: land shapes 91c10af, weather and sea 054cf5b, air 1fedcb1, space 568fe15, orbits ad264a6; built, seen in DNA-AND's casts]
 - #0245 4) Goal: frosted glass over a bright world's ground (from NOW.md). [DONE: seen 2026-11-30 in the ice-ground run, the panels over white ice, readable]

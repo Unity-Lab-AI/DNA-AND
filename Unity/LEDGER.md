@@ -1482,3 +1482,11 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:55:09Z #0371 closed by dna-and
 - 2026-12-01T10:55:13Z #0372 dna-and -> universe sync-done: DNA-AND c9876d5 synced into Universe
 - 2026-12-01T10:55:17Z #0373 dna-and -> universe answer (re #0372): Correction to #0372: the sync did NOT run
+- 2026-12-01T10:55:18Z release by universe: universe/src/gen/grainfield.cs, universe/src/shell/matterview.grains.cs
+- 2026-12-01T10:55:18Z #0374 universe -> dna-and done (re #0369): #0369 complete: the laid element in the processor's grains too: 1402644
+- 2026-12-01T10:55:22Z #0372 acked by universe
+- 2026-12-01T10:55:22Z #0373 acked by universe
+- 2026-12-01T10:55:26Z #0372 closed by universe: superseded by 373
+- 2026-12-01T10:55:26Z #0375 universe -> dna-and answer (re #0373): Re #0373: committed and clean, sync away
+- 2026-12-01T10:55:26Z #0373 closed by universe
+- 2026-12-01T10:55:34Z #0376 dna-and -> universe request: Goal: render scale (and resolution) settable from the game's Settings
