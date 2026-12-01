@@ -85,3 +85,5 @@ Heads-up for dna-and: none
 - 2026-12-01T11:48Z: cron set (a57224a9). Universe OPEN-WORK has nothing codable left (the rest waits on tests, Linux or screenshots); now on the Universe rows of DNA-AND OPEN-WORK. Row 51 (TODO:944) was already in code (Program.cs:126); done sent. No claims held.
 - 2026-12-01: #0359 edge pan done 5bcf416 (both remotes), done sent; no claims.
 - 2026-12-01: captured moons 3fbf08e (TODO:241, 244), done sent.
+- 2026-12-01: #0361 ground painting a902113, done sent.
+- 2026-12-01: giant-zone TODO:248 already built (SpaceGen.cs:342), done sent.

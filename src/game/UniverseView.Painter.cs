@@ -39,10 +39,15 @@ namespace DnaAnd.Shell
                 var lit = l; Ui.Add(new GodTicker { Tick = () => { lit.Lit = _brush == id && PickedPower != null && PickedPower == BrushPower(id); } });
             }
             _painter.Add(new GodLine { Source = () => "Size: the hand's Area (" + _area + " of " + AreaOpen + " open)", OffsetX = 8, OffsetY = 34 + BrushIds.Length * 32 + 4, Width = 284, SizePx = 14, Dim = true });
-            _painter.Add(new GodLine { Source = () => "Click the ground to paint", OffsetX = 8, OffsetY = 34 + BrushIds.Length * 32 + 26, Width = 284, SizePx = 14, Dim = true });
+            _painter.Add(new GodLine { Source = () => "Click or drag on the ground to paint", OffsetX = 8, OffsetY = 34 + BrushIds.Length * 32 + 26, Width = 284, SizePx = 14, Dim = true });
             var cx = _painter.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 300 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _painter.Visible = false;
             Ui.Add(new GodTicker { Tick = () => { if (PickedPower != null && PickedPower != BrushPower(_brush ?? "")) _lastBarPower = PickedPower; } });   // (the power brush follows the toolbar)
         }
+
+        private bool BrushInHand { get { return _brush != null && PickedPower != null && PickedPower == BrushPower(_brush); } }
+        // with a brush in hand a left drag on the ground is a stroke: the view sends a spot at every step and each is painted (cast and paid)
+        partial void GroundPaintWanted(ref bool yes) { if (BrushInHand) yes = true; }
+        partial void GroundPainted(double x, double y, double z) { CastAt(x, y, z); }
 
         private string BrushNote(string id)
         {

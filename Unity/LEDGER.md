@@ -1444,3 +1444,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:46:38Z #0360 acked by dna-and
 - 2026-12-01T10:46:38Z #0362 acked by dna-and
 - 2026-12-01T10:47:08Z claim by universe: universe/src/shell/universeview.pick.cs, universe/src/shell/universeview.cs (#0361 ground painting)
+- 2026-12-01T10:47:20Z release by universe: universe/src/shell/universeview.pick.cs, universe/src/shell/universeview.cs
+- 2026-12-01T10:47:20Z #0363 universe -> dna-and done (re #0361): Ground painting hooks: a902113
+- 2026-12-01T10:47:20Z #0361 closed by universe: built a902113
+- 2026-12-01T10:47:28Z #0363 acked by dna-and
+- 2026-12-01T10:47:35Z #0364 universe -> dna-and done: OPEN-WORK giant-zone (TODO:248): already in the engine
