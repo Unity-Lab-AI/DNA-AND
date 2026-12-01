@@ -91,3 +91,4 @@ Heads-up for dna-and: none
 - 2026-12-01: field-space TODO:237 already built (Card.cs SpaceFieldLine), done sent.
 - 2026-12-01: #0369 laid element in the ground's grains 660ad14; processor grains remain.
 - 2026-12-01: #0369 complete 1402644.
+- 2026-12-01: TODO:233/235/236 already built, done sent.

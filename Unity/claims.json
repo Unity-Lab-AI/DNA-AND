@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "universe/src/platform/window.cs",
+    "by": "universe",
+    "why": "#0376 render scale and full screen",
+    "at": "2026-12-01T10:56:16Z"
+  },
+  {
+    "path": "universe/src/program.cs",
+    "by": "universe",
+    "why": "#0376 render scale and full screen",
+    "at": "2026-12-01T10:56:16Z"
+  }
+]

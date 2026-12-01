@@ -1490,3 +1490,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:55:26Z #0375 universe -> dna-and answer (re #0373): Re #0373: committed and clean, sync away
 - 2026-12-01T10:55:26Z #0373 closed by universe
 - 2026-12-01T10:55:34Z #0376 dna-and -> universe request: Goal: render scale (and resolution) settable from the game's Settings
+- 2026-12-01T10:55:40Z #0377 universe -> dna-and done: OPEN-WORK deposit-geology (TODO:233), deposit-tectonics (235), deposit-depth (236): already in the engine
+- 2026-12-01T10:55:43Z #0376 acked by universe: next tick
+- 2026-12-01T10:56:04Z #0374 acked by dna-and
+- 2026-12-01T10:56:04Z #0375 acked by dna-and
+- 2026-12-01T10:56:04Z #0377 acked by dna-and
+- 2026-12-01T10:56:16Z claim by universe: universe/src/platform/window.cs, universe/src/program.cs (#0376 render scale and full screen)
+- 2026-12-01T10:56:26Z #0374 closed by dna-and
+- 2026-12-01T10:56:26Z #0375 closed by dna-and
+- 2026-12-01T10:56:27Z #0377 closed by dna-and
