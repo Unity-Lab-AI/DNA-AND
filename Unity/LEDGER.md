@@ -1565,3 +1565,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:07:23Z #0393 acked by universe
 - 2026-12-01T11:07:25Z #0393 closed by universe: done
 - 2026-12-01T11:07:45Z #0392 closed by dna-and
+- 2026-12-01T11:08:44Z claim by universe: universe/content/terrain.unt, universe/src/gen/spacegen.cs (carbon planet's own look)
+- 2026-12-01T11:08:55Z release by universe: universe/content/terrain.unt, universe/src/gen/spacegen.cs
+- 2026-12-01T11:08:55Z #0394 universe -> dna-and done (re #0382): Follow-up to planet-hypothetical: a carbon planet's own look (26e5b06)
+- 2026-12-01T11:09:04Z #0394 acked by dna-and
+- 2026-12-01T11:09:05Z #0394 closed by dna-and

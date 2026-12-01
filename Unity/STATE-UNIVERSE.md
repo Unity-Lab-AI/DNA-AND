@@ -103,3 +103,4 @@ Heads-up for dna-and: none
 - 2026-12-01: rain shadows 08aec83.
 - 2026-12-01: planet.eruption 6f39b28.
 - 2026-12-01: element-abundance, element-paint engine side already built; done sent.
+- 2026-12-01: carbon-world look 26e5b06.
