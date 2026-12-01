@@ -202,6 +202,10 @@
 
 "Intelligent life has amazing ways of killing itself." Here are 100 of them.
 
+**How it plays:** a people of towns or more can meet one of these: the higher it has climbed, the likelier (towns about 1% in a thousand years, cities 2%, space-goers 3%). Most of its people die and it falls back two ages; a space-going people meets its end altogether one time in five (machines rising, three times as often). Some ends reach past it: the great weapons and accidents kill a share of all life on the world, plagues sweep the other animals, a ruined world (poisoned, warmed, stripped) costs every region. Where a people of villages or more is gone, its **ruins** stand for some thousands of years; whoever settles there next learns from them. The **Census** tells the last end met and the ruins standing.
+
+**Getting about:** a people climbs the ways of travel in order through its ages: walking, pack animals and riding, carts and ships, railways, cars, aeroplanes and jets, then rockets and on up the travel ladder. The Census names how the world's greatest people gets about.
+
 | # | | Way out | What happens |
 |---|---|---|---|
 | 1 | ⚔️ | **War** | Two powers fight until neither is left |

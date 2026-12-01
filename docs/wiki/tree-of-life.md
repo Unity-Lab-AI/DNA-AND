@@ -206,6 +206,16 @@ Also filter by alive or extinct, by [stage of life](stages-of-life.md "100 stage
 
 ---
 
+## 💀 Extinctions, recoveries and fossils
+
+- **Gone for good:** a line that dies out never returns as itself. Evolution can make the old shapes again (a **trilobite-like** sea crawler, a **sauropod-like** giant, a **mammoth-like** beast of the cold), but each is a new line; the Watcher and the gene map name the shape.
+- **Mass extinctions** come from real causes: a great impact, a super-eruption (VEI 7 and 8 cool the whole world), the world warming or cooling fast (more than a few degrees in some thousands of years), the oxygen falling fast, and thinking peoples crowding the wild out where they live.
+- **Recovery:** after a great dying the survivors spread up to three times faster into the emptied world, and new groups rise as they cross seas.
+- **Fossils:** every line that died leaves fossils; a thinking people that digs finds them, and each find teaches it a step.
+
+---
+
+
 ## 🔗 See also
 
 [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Genes & DNA](genes-and-dna.md "How real-style genomes build life") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [🏠 Wiki home](README.md)

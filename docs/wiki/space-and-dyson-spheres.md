@@ -341,6 +341,13 @@ Planets come in every makeup. Each world is rated on **10 conditions**, each wit
 
 ---
 
+**Settling a world takes the tech for its conditions:** every condition rated under 7 of 10 needs its own: temperature (heated and cooled suits and domes), gravity (exosuits, spin habitats), air pressure (pressure domes), air makeup (sealed air, masks), radiation (shielded roofs, buried cities), water (ice mining, recycling), day length (light farms), surface (floating platforms, drills), magnetic shield (magnetic shields). Each level worse needs ten more steps up the travel ladder, the harshest deciding; the Census at a world says what it takes.
+
+**How big a people's power is (Kardashev):** under Type I before space; **Type I** (its world's power) from the first steps out; **Type II** (its star's: star-lifting, Dyson swarms and spheres) from step 39; **Type III** (its galaxy's) from step 75, the galaxy settled. The Census shows the greatest people's type.
+
+---
+
+
 ## 🛸 Getting around: the 100-step travel ladder
 
 From the first kite to universe-spanning travel. These are the steps inside the tech tree's **Travel and Space** family, in order.
