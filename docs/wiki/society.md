@@ -15,6 +15,8 @@ Every thinking species builds a **society**, and it changes as they climb the [1
 
 ---
 
+**How it plays:** every thinking people has one kind from each of the five groups below. What is open to it grows as it climbs the ages (a band of hunters can't be a republic), and which of the newest it takes is its own, so neighbouring peoples differ. The **Census** at a world tells its greatest people's society.
+
 ## 👥 How they're ruled (1–20)
 
 | # | Kind | What it means |

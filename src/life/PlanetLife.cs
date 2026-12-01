@@ -203,6 +203,23 @@ namespace DnaAnd.Sim
         /// ships, railways, cars, aeroplanes and jets, then rockets (the creator: "dont forget animal hubandry trains cars and ariplanes then
         /// spaceships").</summary>
         public static readonly List<string> Transport = new List<string>();
+        /// <summary>The 100 kinds of society (content/game/society.dnat), by their group (how they're ruled, trade, live together, believe,
+        /// keep order), each group in its historical order.</summary>
+        public static readonly Dictionary<string, List<string>> Society = new Dictionary<string, List<string>>();
+        /// <summary>A thinking kind's society (TODO "100 kinds of society"): from each group, one of the kinds open to it by how far it has
+        /// climbed (the later ones only to the later ages), which one picked by the people itself (its line and kind), so peoples differ.</summary>
+        public List<string> SocietyOf(Species s)
+        {
+            var o = new List<string>(); if (s.Spoke < 0 || s.G.Synth == 1) return o;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.5) / Math.Max(1, into));
+            foreach (var kv in Society)
+            {
+                int open = Math.Max(1, (int)Math.Ceiling(kv.Value.Count * p)), lo = Math.Max(0, open - 6);   // (the newest few open to it, not the oldest)
+                ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 40503UL) ^ (ulong)kv.Key.GetHashCode();
+                o.Add(kv.Key.ToLowerInvariant().Replace("how they're ", "").Replace("how they ", "").Replace("what they ", "") + ": " + kv.Value[lo + (int)(h % (ulong)(open - lo))].ToLowerInvariant());
+            }
+            return o;
+        }
         /// <summary>The newest way a thinking kind gets about: climbed in order through the ages (tribes to cities), rockets and on once in space.</summary>
         public string TransportOf(Species s)
         {
