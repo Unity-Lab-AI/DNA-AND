@@ -498,7 +498,7 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [~] Space travel and reaching other planets — in part 2026-11-30: a spacefaring kind settles other open worlds (from travel step 11 its own system, from step 26 any): a colony of its own genes and climb lands there (LifeSims.Colonies, PlanetLife.Colonise); ships seen travelling, and worlds not yet opened, still to come
 - [~] Spreading life and colonies — in part (checked 2026-12-01): life spreads region by region and across seas (PlanetLife), the god spreads it by miracles and Genebank meteorites, and space-going kinds send colonists to other open worlds (LifeSims.Colonies: from travel step 11 in their own system, from step 26 to any open world). Still to come: the 100 kinds of colony as kinds, colonies in worlds not open, life spread by rocks between worlds
-- [ ] Dyson spheres
+- [~] Dyson spheres — in part 2026-12-01: a Type II people (Kardashev, travel step 39) raises a Dyson build round its home star, a swarm at 10% closing to a sphere as it climbs to Type III, sent to the engine as dyson.build (LifeSims.Dyson) once the world knows it; the engine's side (drawn, visitable, saved, the star dimmed) with Unity Universe (#0415)
 - [~] War across galaxies — in part 2026-11-30: where thinking kinds of different lines share a region (settlers from other worlds and galaxies among them), each wears the others down by their numbers, armour softening it, and the war dead pay souls as deaths do; fleets and battles between worlds still to come
 
 ### R11 — God mode

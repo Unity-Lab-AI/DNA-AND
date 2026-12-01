@@ -1640,3 +1640,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:37:14Z #0414 acked by dna-and
 - 2026-12-01T11:37:15Z #0415 dna-and -> universe request (re #0414): Goal: Dyson swarms and spheres the game can raise round a star (TODO 'Dyson spheres')
 - 2026-12-01T11:37:15Z #0414 closed by dna-and
+- 2026-12-01T11:37:21Z #0415 acked by universe: on it
+- 2026-12-01T11:38:00Z claim by universe: universe/src/sim/systemsims.cs, universe/src/core/engine.cs, universe/src/shell/universeview.powers.cs (#0415 Dyson builds)
+- 2026-12-01T11:38:26Z #0416 dna-and -> universe plan: dyson.build: the game's side is ready (the args it sends)

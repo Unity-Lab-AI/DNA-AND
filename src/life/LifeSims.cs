@@ -129,6 +129,7 @@ namespace DnaAnd.Sim
                 for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
             }
             Colonies();
+            Dyson(w);
             Balance(w, tick);
         }
 
@@ -177,6 +178,25 @@ namespace DnaAnd.Sim
         // the share of synthetic life against life in each galaxy (its open worlds summed): crossing a quarter, a half or three
         // quarters, up or down, is said as imbalance(galaxy, share), and the players answer with their sides (docs/SYNTHETIC-MODEL.md 7)
         private readonly SortedDictionary<ulong, int> _band = new SortedDictionary<ulong, int>();
+        // Dyson builds (TODO "Dyson spheres", "tech-kardashev"): a Type II people raises a swarm round its home star, closing it into a sphere
+        // as it climbs to Type III; sent to the engine (Unity Universe's dyson.build: system, completeness 0..1, builder) whenever it has grown
+        // by a twentieth, once the world knows the command
+        private readonly Dictionary<ulong, double> _dyson = new Dictionary<ulong, double>();
+        private long _dysonSeq;
+        private void Dyson(WorldState w)
+        {
+            if (!w.Commands.Knows("dyson.build")) return;
+            foreach (var kv in _lives)
+            {
+                var life = kv.Value.Life; double k = life.KardashevHere(); if (k < 2 || life.SystemFrame == 0) continue;
+                double c = Math.Min(1, 0.1 + 0.9 * (k - 2)), had; _dyson.TryGetValue(life.SystemFrame, out had);
+                if (c < had + 0.05 && !(c >= 1 && had < 1)) continue;
+                _dyson[life.SystemFrame] = c;
+                w.Commands.Add(new Command { Tick = w.Tick, Player = 0, Seq = (1L << 41) + (++_dysonSeq), Kind = "dyson.build",
+                    Args = new[] { WorldValue.OfId(life.SystemFrame), WorldValue.Of(c), WorldValue.Of("a Type " + (k >= 3 ? "III" : "II") + " people of world " + kv.Key) } });
+            }
+        }
+
         private void Balance(WorldState w, long tick)
         {
             var life = new SortedDictionary<ulong, double>(); var machines = new SortedDictionary<ulong, double>();

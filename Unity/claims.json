@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "path": "universe/src/sim/systemsims.cs",
+    "by": "universe",
+    "why": "#0415 Dyson builds",
+    "at": "2026-12-01T11:38:00Z"
+  },
+  {
+    "path": "universe/src/core/engine.cs",
+    "by": "universe",
+    "why": "#0415 Dyson builds",
+    "at": "2026-12-01T11:38:00Z"
+  },
+  {
+    "path": "universe/src/shell/universeview.powers.cs",
+    "by": "universe",
+    "why": "#0415 Dyson builds",
+    "at": "2026-12-01T11:38:00Z"
+  }
+]
