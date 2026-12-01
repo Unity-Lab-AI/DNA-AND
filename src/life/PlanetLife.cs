@@ -220,6 +220,17 @@ namespace DnaAnd.Sim
         /// (camp, hamlet, village ... metropolis, ecumenopolis, arcology), its layout its own, its materials and infrastructure by its age, and
         /// its districts those its age has opened, its society raising some above the rest (temples where the divine rules, a palace where
         /// kings do, factories where its trade is industrial).</summary>
+        /// <summary>How a people's body shapes what it makes (its cities, clothing, tools and ships, LAW 14): read from its genes.</summary>
+        public static string OwnImage(Genome g)
+        {
+            if (g.Fins > 0.6f && g.Legs < 0.5f) return "being of the sea, it builds in domes and grown reefs on the sea floor, its tools worked by fins and mouths, its ships sealed water-filled hulls";
+            if (g.Wings > 0.6f) return "being fliers, it builds towers and cliff roosts with doors high up and no stairs, its tools light, its ships winged and open to the wind";
+            if (g.Segs >= 5 && g.Legs >= 2.5f) return "being many-legged and segmented, it builds hive cities of joined cells, its tools held by many limbs at once, its ships segmented hulls";
+            if (g.Branch > 0.5f && g.Photo > 0.5f) return "being plant-like, it grows its cities as living groves turned to the light, its tools grown not made, its ships seed-pods";
+            if (g.Armour > 0.6f && g.Speed < 0.3f) return "being slow and shelled, it builds low thick-walled burrows into the ground, its tools heavy, its ships armoured and slow";
+            if (g.Upright > 0.6f) return "being upright on two legs, it builds walls and roofs at its own height with stairs and hands' work, its ships hulls with seats";
+            return "built to its own body: doors and roads sized to its " + (g.Legs >= 1.5f ? "four-footed gait" : "stride") + ", its tools to its " + (g.Head > 0.6f ? "big-headed reach" : "grip");
+        }
         public string SettlementOf(Species s)
         {
             if (s.Spoke < 0 || s.G.Synth == 1 || City.Count == 0) return null;
@@ -239,6 +250,8 @@ namespace DnaAnd.Sim
                 o.Add("its districts " + string.Join(", ", open.ToArray()) + (tall != null && open.Exists(d => d.Contains(tall)) ? " (its " + tall + " rising above the rest)" : ""));
             }
             string inf = get("infra", at("infra")); if (inf != null) o.Add("its newest work " + inf);
+            // its own image (TODO "city-own-image", "mind-own-image", "tech-own-image", LAW 14): what it builds follows its own body plan
+            o.Add(OwnImage(s.G));
             // on a harsh world its cities need the tech for each harsh condition (TODO "city-conditions"): domes, shielded roofs, floating platforms...
             var cn = LifeSims.ConditionsOf != null ? LifeSims.ConditionsOf(Frame) : null;
             if (cn != null) { var need = new List<string>(); for (int q = 0; q < cn.Length && q < 9 && q < LifeSims.ConditionTech.Length; q++) if (cn[q] < 7) need.Add(LifeSims.ConditionTech[q]); if (need.Count > 0) o.Add("its cities live by " + string.Join(", ", need.ToArray())); }
