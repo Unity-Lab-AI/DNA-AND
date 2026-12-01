@@ -479,6 +479,23 @@ namespace DnaAnd.Shell
             }
             _settings.Add(new GodLine { Source = () => _rebind >= 0 ? "Press the key for slot " + (_rebind + 1) + " of " + _barKeys.Length + "   (Esc: stop)" : "Toolbar keys: " + KeyNames() + "   (click to rebind)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _rebind = 0; };
             sy += 32;
+            // ── graphics and controls: the engine's own switches (the same as the window's menus) ──
+            Action<string, string, bool, string> flip = (key, label, def, why) => { _settings.Add(new GodLine { Source = () => label + ": " + (DnaAnd.Platform.Settings.Get(key, def) ? "on" : "off") + "   (" + why + ")", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { DnaAnd.Platform.Settings.Set(key, !DnaAnd.Platform.Settings.Get(key, def)); MenuChanged = true; }; sy += 32; };
+            flip("always-day", "Graphics, always day", true, "click: no night on the worlds");
+            flip("show-waypoints", "Graphics, waypoints", true, "click: the bookmarks' marks in the sky");
+            _settings.Add(new GodLine { Source = () => "Graphics, card use: " + (int)Math.Round(DnaAnd.Platform.Window.GpuUse * 100) + "%   (how hard the graphics card works)", OffsetX = 8, OffsetY = sy, Width = 300 });
+            { Action<int> gpu = d => { int v = Math.Max(10, Math.Min(90, (int)Math.Round(DnaAnd.Platform.Window.GpuUse * 100) + d)); DnaAnd.Platform.Window.GpuUse = v / 100.0; DnaAnd.Platform.Settings.Set("gpu-use", v); };
+              _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }).Clicked = w => gpu(-10);
+              _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => gpu(10); }
+            sy += 32;
+            flip("invert-left-right", "Controls, invert left-right drag", false, "click");
+            flip("invert-up-down", "Controls, invert up-down drag", false, "click");
+            _settings.Add(new GodLine { Source = () => "Controls, drag speed: " + DnaAnd.Platform.Window.DragSpeed + " of 10", OffsetX = 8, OffsetY = sy, Width = 300 });
+            _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }).Clicked = w => DnaAnd.Platform.Settings.Set("drag-speed", Math.Max(1, DnaAnd.Platform.Window.DragSpeed - 1));
+            _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => DnaAnd.Platform.Settings.Set("drag-speed", Math.Min(10, DnaAnd.Platform.Window.DragSpeed + 1));
+            sy += 32;
+            _settings.Add(new GodLine { Source = () => "Online: not yet (scores are kept on this computer: the landing page's Leaderboard)", OffsetX = 8, OffsetY = sy, Width = 424, Dim = true });
+            sy += 32;
             _settings.Add(new GodLine { Source = () => "Edge pan: " + (DnaAnd.Platform.Settings.Get("edge-pan", true) ? "on" : "off") + "   (click: the mouse at the screen's edge moves the view)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Settings.Set("edge-pan", !DnaAnd.Platform.Settings.Get("edge-pan", true));
             sy += 32;
             _settings.Add(new GodLine { Source = () => "Sound: " + (DnaAnd.Platform.Sound.On ? "on" : "off") + "   (click, or N: the universe and its life sing)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Sound.Toggle();
