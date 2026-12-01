@@ -206,6 +206,24 @@ namespace DnaAnd.Sim
         /// <summary>The 100 kinds of society (content/game/society.dnat), by their group (how they're ruled, trade, live together, believe,
         /// keep order), each group in its historical order.</summary>
         public static readonly Dictionary<string, List<string>> Society = new Dictionary<string, List<string>>();
+        /// <summary>The 100 tech branches in their 10 families (content/game/tech.dnat), each family in order: each needs the one before it.</summary>
+        public static readonly Dictionary<string, List<string>> TechTree = new Dictionary<string, List<string>>();
+        /// <summary>What a thinking kind knows of the tech tree (TODO "Technology tree", "100 tech branches in 10 families"): in every family
+        /// the first so many branches (never one without the one before it), more as it climbs the ages and the travel ladder, its own
+        /// leaning putting it ahead in some families and behind in others. Returns how many it knows and its newest branch.</summary>
+        public int TechKnown(Species s, out string newest)
+        {
+            newest = null; if (s.Spoke < 0 || s.G.Synth == 1) return 0;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.6) / Math.Max(1, into + 40));
+            int n = 0, bestAt = -1;
+            foreach (var kv in TechTree)
+            {
+                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2;   // (-0.2 .. +0.2)
+                int k = Math.Max(0, Math.Min(kv.Value.Count, (int)Math.Floor(kv.Value.Count * Math.Min(1, Math.Max(0, p + lean * p)))));
+                n += k; if (k > 0 && k - 1 > bestAt) { bestAt = k - 1; newest = kv.Value[k - 1] + " (" + kv.Key.ToLowerInvariant() + ")"; }
+            }
+            return n;
+        }
         /// <summary>A thinking kind's society (TODO "100 kinds of society"): from each group, one of the kinds open to it by how far it has
         /// climbed (the later ones only to the later ages), which one picked by the people itself (its line and kind), so peoples differ.</summary>
         public List<string> SocietyOf(Species s)

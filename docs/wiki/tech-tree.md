@@ -9,6 +9,8 @@
 
 ---
 
+**How it plays:** every thinking people knows the first so many branches of each family, never one without the one before it, more as it climbs the ages and the travel ladder; each people leans its own way, ahead in some families and behind in others. The **Census** tells how many of the 100 the greatest people on a world knows, and its newest.
+
 ## 📖 How the tree works
 
 | | |
