@@ -49,7 +49,7 @@ namespace DnaAnd.Shell
                 life.EventTick = e.Tick + 1;
                 if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
             });
-            if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double);
+            if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Text);   // (the last: the hot water there, if any: PlanetTerrain.Springs)
         }
 
         /// <summary>The god's lightning on a world: asks for the first life (or more life) at a spot on an open world, as the command
@@ -66,9 +66,13 @@ namespace DnaAnd.Shell
                 if (!Game.Powers.Charge("lightning", 1, 1, Game.StageReached, Game.Souls)) return "the lightning could not be paid for";
             }
             World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "life.spark",
-                Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z) } });
+                Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of(HotWaterAt(x, y, z) ?? "") } });
             return null;
         }
+
+        // the hot water at a spot of the world you are at (Unity Universe's PlanetTerrain.Springs: vents, black smokers, hot springs,
+        // geysers), or null: where life starts best
+        private string HotWaterAt(double x, double y, double z) { try { return _ground != null ? _ground.Springs(x, y, z) : null; } catch { return null; } }
 
         // life.spark on the world's tick: the first cells at that spot, of the chemistry it allows; heard as life.sparked
         private string ApplySpark(Command c, WorldEvents events)
@@ -76,7 +80,7 @@ namespace DnaAnd.Shell
             ulong body = c.Args[0].Id; var life = Life.Get(body);
             if (life == null) return "that world is not open";
             life.EventTick = c.Tick;
-            if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D)) return "no life could start there";
+            if (!life.Spark(c.Args[1].D, c.Args[2].D, c.Args[3].D, (c.Args[4].S ?? "").Length > 0)) return "no life could start there";
             events.Emit(c.Tick, "life.sparked.at", WorldValue.OfId(body), WorldValue.Of(c.Args[1].D), WorldValue.Of(c.Args[2].D), WorldValue.Of(c.Args[3].D));   // (seen: the spark of light where life begins)
             events.Emit(c.Tick, "life.sparked", WorldValue.OfId(body), WorldValue.Of((long)PlanetLife.RegionAt(c.Args[1].D, c.Args[2].D, c.Args[3].D)));
             return null;

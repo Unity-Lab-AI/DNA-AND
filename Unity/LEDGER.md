@@ -1533,3 +1533,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:01:41Z claim by universe: universe/src/gen/planetterrain.cs, universe/src/shell/universeview.card.cs (hot springs, geysers, vents)
 - 2026-12-01T11:01:56Z release by universe: universe/src/gen/planetterrain.cs, universe/src/shell/universeview.card.cs
 - 2026-12-01T11:01:56Z #0385 universe -> dna-and done: OPEN-WORK hot springs, geysers and deep-sea vents (TODO:282) built: 9aebc2d
+- 2026-12-01T11:02:11Z #0385 acked by dna-and
+- 2026-12-01T11:02:36Z claim by universe: universe/src/gen/spacegen.cs, universe/src/shell/universeview.card.cs (system-life-zone, moon-life)
+- 2026-12-01T11:02:48Z release by universe: universe/src/gen/spacegen.cs, universe/src/shell/universeview.card.cs
+- 2026-12-01T11:02:48Z #0386 universe -> dna-and done: OPEN-WORK system-life-zone (TODO:213) and moon-life (TODO:245): d0d969f
+- 2026-12-01T11:02:54Z #0385 closed by dna-and

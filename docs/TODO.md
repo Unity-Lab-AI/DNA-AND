@@ -279,7 +279,7 @@ Order: galactic scale down, the same order as the sample sets.
 - **Inside**
   - [~] Mantle convection that drives everything above it — built 2026-11-30 (Unity Universe, bc49d1e: PlanetCore.Convection by heat and size, its overturn speed and time, volcanism from it, said in the world's inside line); awaits a look
 - **Plates**
-  - [ ] Hot springs, geysers and deep-sea vents (where life can start)
+  - [x] Hot springs, geysers and deep-sea vents (where life can start) — done 2026-12-01: Unity Universe's PlanetTerrain.Springs (9aebc2d, #0385): black smokers on spreading ridges and vents round drowned volcanoes under the sea, hot springs and geysers round volcanoes, in old volcanic fields and along rifts on land, shown on a ground spot's card; and life starts best there: a spark of life cast on hot water starts five crowds of first cells, not one, liking the heat (src/game/UniverseView.Game.cs, src/life/PlanetLife.cs Spark)
 - **The magnetic shield**
 - **Air**
 - **Water and weather**

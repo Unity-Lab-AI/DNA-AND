@@ -243,7 +243,7 @@ namespace DnaAnd.Sim
                 _cells[i][id] = 1; if (Sparks == 0) Sparks = 1;
             }
         }
-        public bool Spark(double x, double y, double z)
+        public bool Spark(double x, double y, double z, bool hotWater = false)
         {
             int i = RegionAt(x, y, z);
             // no spot is too dry or too cold for every kind of life: the first cells take the chemistry the spot allows (DESIGN 776)
@@ -251,7 +251,8 @@ namespace DnaAnd.Sim
                 Surface = _rng.Below(64), Shape = 0, R = _rng.Range(0.3f, 1f), G = _rng.Range(0.3f, 1f), B = _rng.Range(0.3f, 1f) };
             int id = _nextId++;
             All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years });
-            _cells[i][id] = 1;
+            _cells[i][id] = hotWater ? 5 : 1;                                      // (at hot water, vents or springs: life starts best, more of it at once)
+            if (hotWater) { var hg = All[id].G; hg.Warm = Math.Max(hg.Warm, 0.8f); All[id].G = hg; }   // (and its first cells like the heat)
             Sparks++;
             return true;
         }
