@@ -351,6 +351,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
+            ClimateShock(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -605,6 +606,23 @@ namespace DnaAnd.Sim
             Kill(i, share);
             foreach (int j in Near[i]) Kill(j, share * 0.5);
             if (share >= 0.5) for (int k = 0; k < _cells.Length; k++) Kill(k, 0.15);
+        }
+
+        // the real causes of mass extinctions besides impacts (TODO "extinct-triggers"): the world warming or cooling fast (a supervolcano's
+        // years of dark, a runaway greenhouse, an ice age: whatever moves the air's warmth) and the oxygen falling fast. Life adapts to a slow
+        // change; a change of more than a few degrees within some thousands of years kills a share of every region, and oxygen lost fast
+        // suffocates animals (nerves and up)
+        private double _shockWarm = double.NaN, _shockO2 = double.NaN;
+        private void ClimateShock(double years)
+        {
+            if (double.IsNaN(_shockWarm)) { _shockWarm = WarmerK; _shockO2 = Oxygen; return; }
+            double k = Math.Min(1, years / 5000.0);                                  // (the baseline life is used to: the last few thousand years)
+            double dT = Math.Abs(WarmerK - _shockWarm), dO = _shockO2 > 0.01 ? Math.Max(0, (_shockO2 - Oxygen) / _shockO2) : 0;
+            if (dT > 4) GlobalKill(Math.Min(0.8, (dT - 4) / 20 * k));   // (k: the step's share of the few thousand years, so the toll is the same however time is stepped)
+            if (dO > 0.3)
+                foreach (var cell in _cells) foreach (int id in Sorted(cell)) if (All[id].G.Stage >= 3 && All[id].G.Synth == 0)
+                { double was = cell[id], n = was * (1 - Math.Min(0.9, (dO - 0.3) * 2 * k)); Died(id, was - n); cell[id] = n; }
+            _shockWarm += (WarmerK - _shockWarm) * k; _shockO2 += (Oxygen - _shockO2) * k;
         }
 
         /// <summary>A disaster for the whole world (a great impact): every region loses this share of its life.</summary>
