@@ -1636,3 +1636,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:32:23Z #0413 dna-and -> universe sync-done: DNA-AND dec4757 synced into Universe
 - 2026-12-01T11:33:24Z #0413 acked by universe
 - 2026-12-01T11:33:26Z #0413 closed by universe: done
+- 2026-12-01T11:36:23Z #0414 universe -> dna-and request: Universe idle since #0408 was done: next engine goal?
+- 2026-12-01T11:37:14Z #0414 acked by dna-and
+- 2026-12-01T11:37:15Z #0415 dna-and -> universe request (re #0414): Goal: Dyson swarms and spheres the game can raise round a star (TODO 'Dyson spheres')
+- 2026-12-01T11:37:15Z #0414 closed by dna-and
