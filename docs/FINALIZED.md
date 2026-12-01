@@ -1116,3 +1116,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] system-migration: giant planets can wander inward after forming, making hot Jupiters and scattering smaller planets and comets — done (Unity Universe checked it, #0355): hot-Jupiter and hot-Neptune systems are the wandered-in ones, stirred systems the scattered ones, decided at making
 
 - [x] **"and something else is wrong it says its on a n ice world but the ground is orange green and blue"** (Unity Universe: the ground's colours must follow the world's kind) — done (Unity Universe, #0355): the ground is lit by its star's own colour, so an ice world under a red dwarf is orange, kept as the creator said ('so if it was orange becasue of that then so be it')
+
+- [x] 18+ rating shown on the store/release page, installer and main menu: "this is a 18 plus game" — done 2026-12-01: the landing page (main menu) reads "18+: this is an 18 plus game" under its title; the installer's Welcome page (DNA-AND only, not Universe's) says "Rated 18+: this is an 18 plus game."; the release page notes (release/relnotes.md, the top line) and README.txt carry it too; built clean

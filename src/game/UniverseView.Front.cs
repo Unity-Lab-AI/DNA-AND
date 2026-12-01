@@ -30,7 +30,7 @@ namespace DnaAnd.Shell
             _inPlay.Add(_menuButton);
 
             _landing = Ui.Add(new GodPanel { Id = "landing", Title = "DNA-AND", Anchor = C, Width = 560, Height = 10, Visible = false });
-            _landing.Add(new GodLine { Source = () => "A universe of your making", OffsetX = 12, OffsetY = 36, Width = 536, SizePx = 18, Dim = true });
+            _landing.Add(new GodLine { Source = () => "A universe of your making   ·   18+: this is an 18 plus game", OffsetX = 12, OffsetY = 36, Width = 536, SizePx = 18, Dim = true });
             _landing.Add(new GodLine { Id = "landing.seed", Icon = () => "sides", Source = () => "Seed", OffsetX = 12, OffsetY = 66, Width = 100, SizePx = 20 });
             _seedBox = _landing.Add(new TextBoxWidget { Placeholder = "random (type a number or any words)", MaxLength = 40, SizePx = 20, OffsetX = 120, OffsetY = 64, Width = 420 });   // (the player types a seed, or leaves it for a random one)
             _seedBox.Submitted = t => NewFromBox();

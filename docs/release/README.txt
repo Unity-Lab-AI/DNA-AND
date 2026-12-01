@@ -1,5 +1,6 @@
 DNA-AND 0.1.5 (universe preview)
 Made by the Unity AI Lab team - https://unityailab.com
+Rated 18+: this is an 18 plus game.
 
 A preview of the universe of DNA-AND, a 3D god game of life: one continuous zoom from a sky full of galaxies, into a galaxy
 and its stars, into a star's solar system, down to a planet's ground and on into its matter, to the atoms and the quarks inside them.
