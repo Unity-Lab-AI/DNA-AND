@@ -309,7 +309,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] mind-signs-ladder: a species earns signs of a mind one by one (tool use, culture, language…); together they unlock the thinking steps (31+) on the grouping ladder
   - [ ] mind-own-image: a thinking species' clothing, tools, cities and ships are generated from its own body plan (LAW 14)
   - [ ] mind-ai-layers: thinking species get the species AI layer, and can later grow a galactic mind
-  - [ ] mind-spark: the Spark of Mind power pushes a species toward intelligence, but only works on one already close to it
+  - [x] mind-spark: the Spark of Mind power pushes a species toward intelligence, but only works on one already close to it — done 2026-12-01: the Spark of mind miracle (life-who: minds) tips only a kind of big-brained hunters (the stage below communication) over into communication, its head grown and its line counted as speaking from then; a kind already thinking climbs its steps; every other kind is untouched (src/life/PlanetLife.cs, the advance effect)
 - [ ] Build from `content/life/extinct.dnat`: all 47 entries (Mass extinctions (the Big Five, and after), The first strange animals, Early fish and the walk onto land, Dinosaurs, Other Mesozoic giants, After the dinosaurs: the age of mammals, Extinct plants) and these rules:
   - [ ] extinct-seeds: extinct real life is seed data: on Earth-like worlds, evolution can produce dinosaur-like, trilobite-like or mammoth-like life again, in new forms
   - [ ] extinct-forever: once a line dies out it never returns as the same line; it stays greyed out on the Tree of Life

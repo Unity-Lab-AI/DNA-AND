@@ -658,7 +658,14 @@ namespace DnaAnd.Sim
                             continue;
                         }
                         if (effect == "advance")                                           // the helping miracles (inspiration, wisdom, a golden age...): a thinking kind climbs its steps
-                        { if ((All[id].Spoke >= 0 || (who == "minds" && g.Stage >= 4)) && helped.Add(id)) All[id].Steps += Math.Max(1, (int)Math.Round(a)); continue; }
+                        {
+                            // the Spark of Mind (who: minds) works only on a kind already close to a mind: one with brains (the stage below the
+                            // big-brained) is tipped over, its head grown and its line counted as speaking from now; one already thinking climbs
+                            if (who == "minds" && All[id].Spoke < 0 && g.Stage == StageNames.Length - 2 && helped.Add(id))
+                            { var ng = g; ng.Stage = StageNames.Length - 1; ng.Head = Math.Max(ng.Head, 0.8f); All[id].G = ng; All[id].Spoke = Years; continue; }
+                            if (All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps += Math.Max(1, (int)Math.Round(a));
+                            continue;
+                        }
                         double was = cell[id];
                         if (effect == "grow") cell[id] = Math.Min(Room, was * (1 + Math.Min(4, a)));
                         if (effect == "grow" && All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps++;   // a thinking kind the god helps climbs its steps sooner (wild, tribes, villages... space): "its all based on how the god helps the life to evolve if ur on it you can get there quicker"

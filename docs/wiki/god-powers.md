@@ -161,7 +161,7 @@ That is all. Life starts from nothing: the first lightning in the early seas mak
 | 58 | 🎯 **Pressure** | Pushes toward a trait (like breathing air) | Guides life | No guarantee, may cost other traits | **T64** | 41 · The Cambrian Explosion |
 | 59 | 🌿 **Split Species** | Encourages a branch into a new species | More diversity | Smaller, weaker groups | **T69** | 53 · Bony Fish |
 | 60 | 🔀 **Merge** | Encourages interbreeding | Stronger mixed traits | Loses unique species | **T43** | 59 · Amphibians |
-| 61 | 🧠 **Spark of Mind** | Nudges toward intelligence | Path to civilization | Intelligent life may destroy everything | **T95** ⏳ | 51 · Land Crawlers |
+| 61 | 🧠 **Spark of Mind** | Nudges toward intelligence: only a kind already close (big-brained hunters) is tipped into speaking; a thinking kind climbs on | Path to civilization | Intelligent life may destroy everything | **T95** ⏳ | 51 · Land Crawlers |
 | 62 | 🐾 **Instinct** | Strengthens an instinct | Better survival | Less flexible behavior | **T36** | 38 · Nerves |
 | 63 | 🛡️ **Immunity** | Boosts disease resistance | Survives plagues | Viruses evolve stronger | **T66** | 46 · Backbone Beginnings |
 | 64 | ⏳ **Lifespan** | Longer or shorter lives | Longer gives wisdom, shorter gives faster evolution | Longer slows change, shorter loses knowledge | **T71** | 55 · Lungs |
