@@ -466,7 +466,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [~] city-terrain: cities grow along rivers, coasts and trade routes; hills get defenses; layouts bend around the land — in part 2026-11-30: thinking kinds grow best where land meets water and along rivers (PlanetLife growth), so their towns and cities gather on coasts and rivers; trade routes, hill defences and layouts bending round the land still to come
   - [ ] city-society: the city's society shapes it: temples tower in theocracies, palaces in monarchies, factories in industrial economies (100 kinds of society)
   - [ ] city-conditions: on hostile worlds cities need the tech for every world condition: domes, shielded roofs, floating platforms (the 10 × 10 world matrix)
-  - [ ] city-fall: collapsed civilizations leave ruins that decay and can be resettled
+  - [~] city-fall: collapsed civilizations leave ruins that decay and can be resettled — in part 2026-12-01: a region where villages or more stood and no thinking life is left keeps the ruins of its people, fading over some thousands of years (the grander the people, the longer: 1,500 years a step); a people settling there finds them and learns from them (a step up its ladder); the Census says how many regions hold ruins and how many were settled again; kept in the save (LIFE version 5) (PlanetLife.Crowding). Still to come: the ruins drawn on the ground (with the city generator)
 
 - [ ] Tribes and culture
 - [ ] Politics

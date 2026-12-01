@@ -571,14 +571,16 @@ namespace DnaAnd.Sim
             o.Write(Extinct.Count);
             foreach (var sp in Extinct.Values) { o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Spoke); SaveFile.WriteFields(o, sp.G); }
             o.Write(_peakAlive); o.Write(FossilsFound); o.Write(_shockWarm); o.Write(_shockO2);   // (version 4: recovery's peak, fossils found, the climate life knows)
+            o.Write(_civWas != null); if (_civWas != null) for (int i = 0; i < _civWas.Length; i++) { o.Write(_civWas[i]); o.Write(_ruin[i]); o.Write(_ruinStep[i]); }   // (version 5: ruins)
+            o.Write(RuinsResettled);
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 4, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 5, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 4) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 5) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -598,6 +600,12 @@ namespace DnaAnd.Sim
             if (c.Version >= 2) { int e = r.ReadInt32(); for (int i = 0; i < e; i++) { var sp = new Species { Id = r.ReadInt32(), Parent = r.ReadInt32(), Root = r.ReadInt32(), Born = r.ReadDouble(), Spoke = r.ReadDouble(), Extinct = true }; sp.G = SaveFile.ReadFields<Genome>(r); Extinct[sp.Id] = sp; } }
             if (c.Version >= 4) { _peakAlive = r.ReadDouble(); FossilsFound = r.ReadInt32(); _shockWarm = r.ReadDouble(); _shockO2 = r.ReadDouble(); }
             else { _peakAlive = 0; FossilsFound = 0; _shockWarm = double.NaN; _shockO2 = double.NaN; }
+            _civWas = null; _ruin = null; _ruinStep = null; RuinsResettled = 0;
+            if (c.Version >= 5)
+            {
+                if (r.ReadBoolean()) { _civWas = new int[_cells.Length]; _ruin = new double[_cells.Length]; _ruinStep = new int[_cells.Length]; for (int i = 0; i < _cells.Length; i++) { _civWas[i] = r.ReadInt32(); _ruin[i] = r.ReadDouble(); _ruinStep[i] = r.ReadInt32(); } }
+                RuinsResettled = r.ReadInt32();
+            }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
@@ -633,13 +641,28 @@ namespace DnaAnd.Sim
         // thinking species as a cause of mass extinction (TODO "extinct-triggers"): where a civilisation lives it takes the land, hunts and
         // spreads its own (habitat loss, overhunting, invasives), so the wild kinds in its regions dwindle: more the higher it has climbed
         // (towns and up; cities and space the most) and the more of the region it fills; plants and microbes far less than animals
+        private int[] _civWas, _ruinStep; private double[] _ruin;
+        /// <summary>Regions holding the ruins of a fallen civilisation now, and how many ruins have been settled again.</summary>
+        public int Ruins { get { int n = 0; if (_ruin != null) foreach (double v in _ruin) if (v > 0) n++; return n; } }
+        public int RuinsResettled { get; private set; }
         private void Crowding(double years)
         {
             double k = Math.Min(1, years / 1000.0);
-            foreach (var cell in _cells)
+            if (_civWas == null) { _civWas = new int[_cells.Length]; _ruin = new double[_cells.Length]; _ruinStep = new int[_cells.Length]; }
+            for (int i = 0; i < _cells.Length; i++)
             {
-                double civ = 0; int top = 0;
-                foreach (var kv in cell) { var sp = All[kv.Key]; int c = sp.G.Synth == 0 ? CivStep(sp) : 0; if (c >= 3) { civ += kv.Value; top = Math.Max(top, c); } }
+                var cell = _cells[i];
+                double civ = 0; int top = 0, settled = 0, biggest = -1; double most = 0;
+                foreach (var kv in cell) { var sp = All[kv.Key]; int c = sp.G.Synth == 0 ? CivStep(sp) : 0; settled = Math.Max(settled, c); if (c >= 2 && kv.Value > most) { most = kv.Value; biggest = kv.Key; } if (c >= 3) { civ += kv.Value; top = Math.Max(top, c); } }
+                // ruins (TODO "city-fall"): a region where villages or more stood and no thinking life is left keeps their ruins, fading over
+                // some thousands of years (the grander, the longer); a people settling there finds them and learns from them (a step up)
+                if (settled >= 2)
+                {
+                    if (_ruin[i] > 0 && biggest >= 0) { All[biggest].Steps++; _ruin[i] = 0; RuinsResettled++; }
+                    _civWas[i] = Math.Max(_civWas[i], settled);
+                }
+                else if (_civWas[i] >= 2) { _ruin[i] = 1; _ruinStep[i] = _civWas[i]; _civWas[i] = 0; }
+                if (_ruin[i] > 0) { _ruin[i] *= Math.Exp(-years / (1500.0 * _ruinStep[i])); if (_ruin[i] < 0.05) _ruin[i] = 0; }
                 if (civ <= 0) continue;
                 double press = Math.Min(1, civ / Room) * (top - 2) * 0.02 * k;               // (towns 2%, cities 4%, space 6% a thousand years, in a full region)
                 foreach (int id in Sorted(cell))
