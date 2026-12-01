@@ -487,7 +487,7 @@ namespace DnaAnd.Sim
                         g = strand.Read(g);
                         // now and then a lineage climbs one step up the ladder of life; never skipping a step
                         int steps = sp.Steps + 1;                                         // this new species is one more step of its line
-                        if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2)
+                        if (g.Stage < StageNames.Length - 1 && steps >= StageSteps[g.Stage] && _rng.NextDouble() < 0.2 * (g.Stage >= 3 && (g.Photo > 0.5f || g.Speed < 0.1f) ? 0.2 : 1))   // (any line can climb to a mind, TODO "mind-any-line": animals most often; light-eaters and rooted networks, plants and fungi, a fifth as often past nerves)
                         { g.Stage++; g.Size = Math.Min(3f, g.Size * 1.6f); Climbs++; steps = 0; }   // a climb starts the count again
                         g.R = Math.Max(0.1f, Math.Min(1, sp.G.R + _rng.Range(-0.2f, 0.2f))); g.G = Math.Max(0.1f, Math.Min(1, sp.G.G + _rng.Range(-0.2f, 0.2f))); g.B = Math.Max(0.1f, Math.Min(1, sp.G.B + _rng.Range(-0.2f, 0.2f)));
                         StarColour(ref g);
