@@ -212,6 +212,9 @@ namespace DnaAnd.Sim
         public static readonly List<string> Customs = new List<string>(), Writing = new List<string>();
         /// <summary>The 100 governments (content/game/governments.dnat) in their historical order.</summary>
         public static readonly List<string> Governments = new List<string>();
+        /// <summary>The 100 kinds of conflict (content/game/wars.dnat), raids and feuds first; and the last war fought on this world, told.</summary>
+        public static readonly List<string> Wars = new List<string>();
+        public string LastWar { get; private set; }
         /// <summary>A thinking kind's government (TODO "Politics"): one of the newest few open to it by how far it has climbed (no republic
         /// among tribes), which one its own; it changes as the people climbs or falls (an end met drops it back).</summary>
         public string GovernmentOf(Species s)
@@ -467,6 +470,13 @@ namespace DnaAnd.Sim
                     if (lines.Count >= 2)
                     {
                         double total = 0; foreach (var v in lines.Values) total += v;
+                        // what kind of war it is: by how far its fighters have climbed (raids among tribes ... wars between the stars)
+                        if (Wars.Count > 0)
+                        {
+                            int top = 0, into = (CivSteps.Length - 1) * StepsPerCivStep + 40, first = -1, second = -1; foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke < 0 || ws.G.Synth == 1 || !cell.ContainsKey(wid)) continue; top = Math.Max(top, Math.Max(0, ws.Steps) + TravelStep(ws) / 2); if (first < 0) first = ws.Root; else if (ws.Root != first && second < 0) second = ws.Root; }
+                            int wi = Math.Max(0, Math.Min(Wars.Count - 1, Wars.Count * top / Math.Max(1, into)));
+                            LastWar = "line " + first + " against line " + second + ": " + Wars[wi];
+                        }
                         foreach (int wid in keys)
                         {
                             var ws = All[wid]; if (ws.Spoke < 0 || ws.G.Synth == 1 || !cell.ContainsKey(wid)) continue;
