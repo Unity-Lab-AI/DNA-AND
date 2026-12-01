@@ -552,7 +552,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Graphics, Sound, Controls (every key can be rebound), Gameplay, Online, Accessibility.
 - [x] Save, load and quit — done 2026-11-30: Save, Load and Quit on the landing page and the Esc menu, one file a save in saves/ (GameSave, a CRC on every chunk), Continue opens the newest, and autosave every ten minutes of play and at every headline milestone, each a new file (unlimited slots), never on the landing page, the pause menu or a show run
   - [x] Autosave every 10 minutes and at every headline milestone. Unlimited slots.
-- [ ] Controls: mouse + keys
+- [~] Controls: mouse + keys — in part 2026-12-01: F1 opens and closes the wiki (unless F1 is bound to a toolbar slot); already in: W A S D (and Q E) fly, the wheel zooms, drag turns, left-click casts the picked miracle, Space pauses, , and . set time slower and faster, Esc the pause menu; the numbers are the toolbar's (1 to 0, - and =), so speeds are , and . (docs/wiki/controls.md). Still to build: edge pan
   - WASD/edge pan, scroll-wheel zoom, right-drag rotate, left-click power, Space pause, 1–5 speeds, Esc menu, F1 wiki.
 
 ### R14 — Multiplayer

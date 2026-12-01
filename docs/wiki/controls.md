@@ -40,7 +40,7 @@
 | **B** | Among atoms: glide across the bond to the next atom |
 | **F12** / **F9** | A screenshot / start or stop a clip (Clip size on the landing page or under View; a smaller clip's text is drawn larger, so it reads) |
 | **Esc** | Menu |
-| **F1** | Open the in-game wiki |
+| **F1** | Open or close the in-game wiki (unless F1 is bound to a toolbar slot) |
 | **Ctrl+F**, **F3** | In the document viewer: search all the documents, next match |
 
 🎛️ **Every key can be rebound** in Settings → Controls.

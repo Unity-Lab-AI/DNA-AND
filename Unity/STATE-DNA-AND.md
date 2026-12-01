@@ -1,11 +1,11 @@
 # Unity DNA-AND: state
-Updated: 2026-11-30
+Updated: 2026-12-01
 Branch: feature/next-dna-and (both remotes)
-Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 551 open (278 not started, 273 part built), 126 done
-Now: the full game's HUD (top goal). Today: the look upgrades by instrument level (gold brackets at 3, an inner edge at 5, a halo at 8; --look-level N checks it), each panel's own size in Settings, layout templates as content (content/game/layouts.dnat). Built; the size and templates not yet seen on screen (no launches on ticks: the user's word).
+Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 550 open (275 not started, 275 part built), 127 done
+Now: working docs/OPEN-WORK.md top-down (top goal 0). 2db29e9: the 18+ rating on the main menu, installer and release page (done). Forgejo push refused (sign-in expired); github pushed
 Done lately:
 - 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed
 Next:
-- One look at today's HUD pieces when the user says; templates of the bars (sets of powers) as content
+- One look at the HUD pieces when the user says; next open DNA-AND item in OPEN-WORK.md
 Waiting on universe: nothing (she has goals: --clip-frames change frames, auroras, frosted glass; 4441e0a to main after the user signs in to Forgejo again)
 Heads-up for universe: no launches on ticks, code and builds only (the user, 2026-11-30)

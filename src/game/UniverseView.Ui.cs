@@ -580,6 +580,7 @@ namespace DnaAnd.Shell
                 for (int k = 8; k < 256; k++) if (k != 0x10 && k != 0x11 && k != 0x12 && input.WasPressed(k)) { _barKeys[_rebind++] = k; if (_rebind >= _barKeys.Length) { _rebind = -1; SaveLayout(); } return true; }
                 return true;
             }
+            if (input.WasPressed(0x70) && Array.IndexOf(_barKeys, 0x70) < 0) { _wiki.Visible = !_wiki.Visible; SaveLayout(); return true; }   // F1: the wiki, open or closed (unless F1 is bound to a slot)
             if (input.IsDown(0x10) || input.IsDown(0x11) || input.IsDown(0x12)) return false;            // (with Shift, Ctrl or Alt the keys are the view's)
             for (int i = 0; i < _barKeys.Length && i < BarSlots; i++)
             {
