@@ -97,3 +97,5 @@ Heads-up for dna-and: none
 - 2026-12-01: TODO:249/251/252 already built, done sent.
 - 2026-12-01: planet-hypothetical bdad9df, planet-seed already; done sent.
 - 2026-12-01: field-deplete 0ac26a7, done sent.
+- 2026-12-01: field-deplete overlay 0d40e1d.
+- 2026-12-01: springs/vents 9aebc2d.

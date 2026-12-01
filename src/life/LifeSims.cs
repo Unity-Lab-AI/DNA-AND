@@ -95,7 +95,7 @@ namespace DnaAnd.Sim
             {
                 var world = _worlds.Get(kv.Key); if (world == null || world.Weather == null || world.Weather.Minerals == null) continue;
                 double reach = kv.Value.Life.MiningKmHere(); if (reach <= 0) continue;
-                double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100));
+                double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100)) * kv.Value.Life.MineStep();   // (the mines dig their regions' deposits out; what they bring up falls as those run out)
                 for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
             }
             Colonies();

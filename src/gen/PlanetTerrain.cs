@@ -354,7 +354,9 @@ namespace DnaAnd.Gen
                 else if (edgeKind == 1 && h < 0 && t > 0.85) { double k = (t - 0.85) / 0.15; h = h * (1 - k) + (-8 - 3 * k) * k; r = 0.1f; g = 0.12f; b = 0.16f; }
                 else if (edgeKind == 1) { h = Math.Max(h, 0) + 3.5 * s2; double rock = Math.Min(1, s2 * 1.5); r = (float)(r * (1 - rock) + 0.5 * rock); g = (float)(g * (1 - rock) + 0.47 * rock); b = (float)(b * (1 - rock) + 0.43 * rock); }
             }
-            LastField = ClassifyField(x, y, z, h, layers, ref r, ref g, ref b, ref glow);
+            { float r0 = r, g0 = g, b0 = b, gl0 = glow;
+              LastField = ClassifyField(x, y, z, h, layers, ref r, ref g, ref b, ref glow);
+              if (LastField >= 0 && MinedAt != null && MinedAt(x, y, z) >= 1) { r = r0; g = g0; b = b0; glow = gl0; LastField = -1; } }   // (a field worked out: its ground as plain ground again)
             _latOverride = -1;
             x = ox; y = oy; z = oz;
             h = Reshaped(x, y, z, h);                                                // craters and sea level are where they are now
@@ -981,7 +983,9 @@ namespace DnaAnd.Gen
         }
 
         /// <summary>The field under a unit direction (with full detail).</summary>
-        public int FieldAt(double x, double y, double z) { float r, g, b, gl; Height(x, y, z, 20, out r, out g, out b, out gl); return LastField; }
+        public int FieldAt(double x, double y, double z) { float r, g, b, gl; Height(x, y, z, 20, out r, out g, out b, out gl); return LastField >= 0 && MinedAt != null && MinedAt(x, y, z) >= 1 ? -1 : LastField; }   // (a field worked out: none left)
+        /// <summary>How much of the deposits at a spot have been worked out (0 to 1), set by the view from the world's regions; null: none worked.</summary>
+        public Func<double, double, double, double> MinedAt;
 
         /// <summary>Hexagon grid on flat coordinates: which cell, and how close to its edge (0 = on the edge) and centre.</summary>
         private static void Hex(double u, double v, out long ci, out long cj, out double edge, out double centre)

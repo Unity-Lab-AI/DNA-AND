@@ -1,14 +1,1 @@
-[
-  {
-    "path": "universe/src/gen/planetterrain.cs",
-    "by": "universe",
-    "why": "worked-out fields off the overlay",
-    "at": "2026-12-01T11:00:45Z"
-  },
-  {
-    "path": "universe/src/shell/universeview.powers.cs",
-    "by": "universe",
-    "why": "worked-out fields off the overlay",
-    "at": "2026-12-01T11:00:45Z"
-  }
-]
+[]

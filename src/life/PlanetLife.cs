@@ -152,6 +152,37 @@ namespace DnaAnd.Sim
         /// mining tech; placers and surface ores come first"): wild life none, tribes the surface (placers, 10 m), villages 50 m, towns
         /// 200 m, cities 1 km, in space 3 km and more with each step of the travel ladder.</summary>
         public double MiningKm(Species s) { if (s.Spoke < 0) return 0; int c = CivStep(s); return c == 0 ? 0 : c == 1 ? 0.01 : c == 2 ? 0.05 : c == 3 ? 0.2 : c == 4 ? 1 : 3 + TravelStep(s) * 0.1; }
+        /// <summary>One step of mining (TODO "field-deplete"): in every region where thinking life lives and digs, it works the deposits
+        /// there (Unity Universe's PlanetWeather.Mine), the deeper its reach and the bigger its crowds the faster; where a region's deposits
+        /// are worked out its miners move on, a share of each going to the region where its kind is strongest. Returns the share of the
+        /// worked regions with deposits still left (1: none worked yet; 0: all worked out), for how much the mines bring up.</summary>
+        public double MineStep()
+        {
+            if (Weather == null || RegionMap == null) return 1;
+            double left = 0; int worked = 0;
+            lock (Gate)
+                for (int i = 0; i < _cells.Length; i++)
+                {
+                    double crowd = 0, reach = 0;
+                    foreach (var kv in _cells[i]) { var sp = All[kv.Key]; double r = MiningKm(sp); if (r > 0) { crowd += kv.Value; reach = Math.Max(reach, r); } }
+                    if (crowd <= 0) continue;
+                    double x, y, z; Centre(i, out x, out y, out z);
+                    Weather.Mine(RegionMap, x, y, z, 0.02, 0.0004 * Math.Min(10, 1 + Math.Log10(1 + reach * 100)) * Math.Min(1, crowd / Room));
+                    double m = Weather.Mined != null ? Weather.Mined[i] : 0; left += 1 - m; worked++;
+                    if (m < 1) continue;
+                    // worked out: its miners move on (5% a step) to where their kind is strongest elsewhere
+                    foreach (int id in new List<int>(_cells[i].Keys))
+                    {
+                        if (MiningKm(All[id]) <= 0) continue;
+                        int best = -1; double most = 0;
+                        for (int j = 0; j < _cells.Length; j++) { if (j == i || (Weather.Mined != null && Weather.Mined[j] >= 1)) continue; double n; if (_cells[j].TryGetValue(id, out n) && n > most) { most = n; best = j; } }
+                        if (best < 0) foreach (int j in Near[i]) if (Weather.Mined == null || Weather.Mined[j] < 1) { best = j; break; }
+                        if (best < 0) continue;
+                        double go = _cells[i][id] * 0.05; _cells[i][id] -= go; double had; _cells[best].TryGetValue(id, out had); _cells[best][id] = had + go;
+                    }
+                }
+            return worked == 0 ? 1 : left / worked;
+        }
         public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
         /// <summary>The biome at a spot (TODO "Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and
         /// light"): from the region's warmth, wetness, light and the life living there (no life, bare ground or empty sea: worlds start dead).</summary>
