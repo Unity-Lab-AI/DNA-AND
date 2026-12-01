@@ -1458,3 +1458,10 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:48:22Z #0365 acked by universe
 - 2026-12-01T10:48:30Z #0365 closed by universe: committed and pushed
 - 2026-12-01T10:48:47Z #0366 dna-and -> universe request: Goal: the element brush lays that very element (an element.lay command)
+- 2026-12-01T10:49:22Z #0366 acked by universe
+- 2026-12-01T10:50:51Z claim by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs (#0366 element.lay)
+- 2026-12-01T10:51:04Z release by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs
+- 2026-12-01T10:51:04Z #0367 universe -> dna-and done (re #0366): element.lay registered and laid in the ground: 2012f13
+- 2026-12-01T10:51:04Z #0366 closed by universe: built 2012f13 (grains not yet)
+- 2026-12-01T10:51:08Z #0367 acked by dna-and
+- 2026-12-01T10:51:21Z #0367 closed by dna-and

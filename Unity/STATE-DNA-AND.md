@@ -1,8 +1,8 @@
 # Unity DNA-AND: state
 Updated: 2026-12-01
 Branch: feature/next-dna-and (both remotes)
-Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 547 open (272 not started, 275 part built), 130 done
-Now: working docs/TODO.md top-down (top goal 0). Today: 2db29e9 the 18+ rating; 6ba87ea F1 the wiki; 16f817e the element tree (periodic table panel). Waiting on universe: #0359 edge pan. Forgejo push refused (sign-in expired); github pushed
+Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 546 open (272 not started, 274 part built), 131 done
+Now: working docs/TODO.md top-down (top goal 0). Today: 18+ rating, F1 wiki, element tree, painter (done with Universe), leaderboard on this computer, the strip's date; both remotes pushed (the user signed in again)
 Done lately:
 - 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed
 Next:
