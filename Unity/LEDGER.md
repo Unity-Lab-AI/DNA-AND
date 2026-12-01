@@ -1594,3 +1594,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:15:55Z release by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs
 - 2026-12-01T11:15:55Z #0402 universe -> dna-and done: physics-forces (TODO:79): fission added (a0a8cf3); all four forces now each drive something
 - 2026-12-01T11:15:59Z #0401 acked by universe: next tick
+- 2026-12-01T11:16:20Z #0399 acked by dna-and
+- 2026-12-01T11:16:20Z #0400 acked by dna-and
+- 2026-12-01T11:16:20Z #0402 acked by dna-and
+- 2026-12-01T11:16:35Z #0399 closed by dna-and
+- 2026-12-01T11:16:35Z #0400 closed by dna-and
+- 2026-12-01T11:16:35Z #0402 closed by dna-and
