@@ -108,3 +108,4 @@ Heads-up for dna-and: none
 - 2026-12-01: 100 kinds of space objects already in, done sent.
 - 2026-12-01: #0398 element-chemistry 1c58e9a.
 - 2026-12-01: fission a0a8cf3; physics-forces done sent.
+- 2026-12-01: one batched run (sight2); V press paused tour; done sent.
