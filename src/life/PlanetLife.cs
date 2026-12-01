@@ -123,6 +123,10 @@ namespace DnaAnd.Sim
         private readonly Rng _rng;
         private int _nextId = 1;
         public int Alive { get; private set; }
+        /// <summary>Recovery after a mass extinction (TODO "extinct-recovery"): the most kinds alive the world has had lately, fading toward
+        /// today's; while far fewer live than that, the survivors spread into the emptied world faster (up to three times).</summary>
+        private double _peakAlive;
+        public double Recovery { get { return Alive <= 0 || _peakAlive < 4 || Alive >= _peakAlive * 0.5 ? 1 : Math.Min(3, _peakAlive / Alive * 0.5 + 0.5); } }
         /// <summary>Each step of life's ladder as the stage it is among the game's 100 (content/game/stages.dnat): self-copying molecules,
         /// the first common ancestor, many-celled life, nerves, backbone beginnings (the first brains), big brains, language.</summary>
         public static readonly int[] GameStage = { 9, 11, 31, 38, 46, 85, 89 };
@@ -447,7 +451,7 @@ namespace DnaAnd.Sim
                     }
                     cell[id] = n;
                     // spreading: a share drifts into a neighbouring region, faster in water
-                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed)))
+                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed) * Recovery))   // (faster into a world emptied by a mass extinction)
                     {
                         int j = Neighbour(i);
                         // response to the world round it (TODO "Response to stimuli: moving toward food and light, away from poison and danger"): a
@@ -533,6 +537,7 @@ namespace DnaAnd.Sim
             foreach (int sid in order) { var sp = All[sid]; sp.Extinct = sp.Total <= 0; if (sp.Extinct) gone.Add(sp.Id); else { Alive++; if (sp.G.Synth == 1) { Machines += sp.Total; continue; } crowds += sp.Total; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; } }
             foreach (int id in gone) { Extinct[id] = All[id]; All.Remove(id); if (Events != null) Events.Emit(EventTick, "species.extinct", WorldValue.OfId(Frame), WorldValue.Of((long)id)); }
             LifeCrowds = crowds;
+            _peakAlive = Math.Max(Alive, _peakAlive + (Alive - _peakAlive) * Math.Min(1, years / 5e6));   // (the peak fades to today's over some millions of years)
             MakeMachines();
             Producers = 0; Microbes = 0; foreach (int sid in order) { Species sp; if (!All.TryGetValue(sid, out sp)) continue; if (sp.G.Photo > 0.5f) Producers += sp.Total; if (sp.G.Stage <= 1) Microbes += sp.Total; }
             if (TopStage > before) _stageReached = Years;
