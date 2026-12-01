@@ -88,3 +88,4 @@ Heads-up for dna-and: none
 - 2026-12-01: #0361 ground painting a902113, done sent.
 - 2026-12-01: giant-zone TODO:248 already built (SpaceGen.cs:342), done sent.
 - 2026-12-01: #0366 element.lay 2012f13, done sent (grains view not yet).
+- 2026-12-01: field-space TODO:237 already built (Card.cs SpaceFieldLine), done sent.
