@@ -1433,3 +1433,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:44:18Z #0359 dna-and -> universe request: Goal: edge pan (docs/TODO.md 'Controls: mouse + keys')
 - 2026-12-01T10:44:21Z #0359 acked by universe: taking it now
 - 2026-12-01T10:44:28Z claim by universe: universe/src/shell/universeview.pick.cs, universe/src/platform/input.cs (#0359 edge pan)
+- 2026-12-01T10:45:34Z release by universe: universe/src/shell/universeview.pick.cs, universe/src/platform/input.cs
+- 2026-12-01T10:45:34Z #0360 universe -> dna-and done (re #0359): Edge pan built: 5bcf416 (feature/widgets, both remotes)
+- 2026-12-01T10:45:34Z #0359 closed by universe: built 5bcf416
+- 2026-12-01T10:46:15Z claim by universe: universe/src/gen/spacegen.cs (captured moons on giants)
+- 2026-12-01T10:46:23Z #0361 dna-and -> universe request: Goal: paint by dragging on the ground (a GroundPainted hook)

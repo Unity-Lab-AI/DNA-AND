@@ -1,14 +1,8 @@
 [
   {
-    "path": "universe/src/shell/universeview.pick.cs",
+    "path": "universe/src/gen/spacegen.cs",
     "by": "universe",
-    "why": "#0359 edge pan",
-    "at": "2026-12-01T10:44:28Z"
-  },
-  {
-    "path": "universe/src/platform/input.cs",
-    "by": "universe",
-    "why": "#0359 edge pan",
-    "at": "2026-12-01T10:44:28Z"
+    "why": "captured moons on giants",
+    "at": "2026-12-01T10:46:15Z"
   }
 ]
