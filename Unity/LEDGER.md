@@ -1600,3 +1600,4 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:16:35Z #0399 closed by dna-and
 - 2026-12-01T11:16:35Z #0400 closed by dna-and
 - 2026-12-01T11:16:35Z #0402 closed by dna-and
+- 2026-12-01T11:18:49Z #0403 dna-and -> universe request: Goal: the tour stuck and the camera bobbing fast (the user saw it)
