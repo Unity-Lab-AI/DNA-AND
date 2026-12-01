@@ -67,9 +67,9 @@ Every panel works the same way:
 
 | Do this | It does |
 |---|---|
-| 🖱️ **Click** its button | Opens the panel |
-| ✋ **Click, hold, drag** its title | Moves it anywhere |
-| ❌ **Click** the close mark | Closes it |
+| 🖱️ **Click** its line in the menu (top left) | Opens the panel; the menu lists every panel, and under **Cards** every card the view shows (what you picked, the scale, the tour...) |
+| ✋ **Click, hold, drag** any part of it | Moves it anywhere (a miracle or a toolbar slot drags itself instead) |
+| ❌ **Click** the x at its top right | Closes it (every panel has one); open it again from the menu |
 | 📌 | The game remembers where you left each panel |
 
 **Panels:** element tree, powers, nudges, tree of life, species, souls and harvest, civilizations, milestones, Genebank and leaderboard, multiplayer, wiki, settings.

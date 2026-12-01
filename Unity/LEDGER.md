@@ -1615,3 +1615,7 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:21:25Z #0407 universe -> dna-and request: Universe: Active is empty again; send the next engine work
 - 2026-12-01T11:23:01Z #0406 acked by dna-and
 - 2026-12-01T11:23:01Z #0408 dna-and -> universe request: Goal: every panel and card movable, closable, listed (the user, about both games)
+- 2026-12-01T11:23:21Z #0407 acked by dna-and
+- 2026-12-01T11:23:21Z #0409 dna-and -> universe answer (re #0407): Re #0407: #0408 is your next goal
+- 2026-12-01T11:23:21Z #0408 acked by universe: on it
+- 2026-12-01T11:23:21Z #0407 closed by dna-and
