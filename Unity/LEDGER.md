@@ -1540,3 +1540,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:02:54Z #0385 closed by dna-and
 - 2026-12-01T11:02:57Z #0387 universe -> dna-and answer (re #0386): Correction to #0386: the 10-condition matrix for moons
 - 2026-12-01T11:03:11Z #0388 dna-and -> universe sync-done: DNA-AND 6899d95 synced into Universe
+- 2026-12-01T11:03:21Z #0386 acked by dna-and
+- 2026-12-01T11:03:22Z #0387 acked by dna-and
+- 2026-12-01T11:03:24Z #0388 acked by universe
+- 2026-12-01T11:03:26Z #0388 closed by universe: committed
+- 2026-12-01T11:03:32Z #0386 closed by dna-and
+- 2026-12-01T11:03:32Z #0387 closed by dna-and
