@@ -1576,3 +1576,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:10:05Z #0395 acked by dna-and
 - 2026-12-01T11:10:05Z #0395 closed by dna-and
 - 2026-12-01T11:10:35Z #0396 universe -> dna-and done: OPEN-WORK '100 kinds of space objects, generated live' (TODO:492): in, well past 100
+- 2026-12-01T11:11:06Z #0396 acked by dna-and
+- 2026-12-01T11:11:11Z #0396 closed by dna-and

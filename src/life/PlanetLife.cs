@@ -352,7 +352,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); Crowding(years);
+            ClimateShock(years); Fossils(years); Crowding(years); MeetEndings(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -641,6 +641,26 @@ namespace DnaAnd.Sim
         // thinking species as a cause of mass extinction (TODO "extinct-triggers"): where a civilisation lives it takes the land, hunts and
         // spreads its own (habitat loss, overhunting, invasives), so the wild kinds in its regions dwindle: more the higher it has climbed
         // (towns and up; cities and space the most) and the more of the region it fills; plants and microbes far less than animals
+        // the ways civilisations destroy themselves (TODO "Ways civilizations destroy themselves", content/game/endings.dnat, the 100): a
+        // people of towns or more can meet one of them, the likelier the higher it has climbed (towns 1%, cities 2%, space 3% a thousand
+        // years); most of its people die and it slides back two steps of its ladder (collapse is real: it has to climb again); gone into
+        // space, one time in five it ends altogether. The last end met is told in the Census
+        public static readonly List<string> Endings = new List<string>();
+        public string LastEnding { get; private set; }
+        private void MeetEndings(double years)
+        {
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.G.Synth == 1 || sp.Spoke < 0) continue; int c = CivStep(sp); if (c < 3) continue;
+                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2))) continue;
+                string how = Endings.Count > 0 ? Endings[_rng.Below(Endings.Count)] : "it destroyed itself";
+                bool gone = c >= CivSteps.Length - 1 && _rng.NextDouble() < 0.2;
+                foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = gone ? 0 : was * 0.2; Died(id, was - n); if (n < 0.01) cell.Remove(id); else cell[id] = n; }
+                sp.Steps = Math.Max(0, sp.Steps - 2 * StepsPerCivStep);
+                LastEnding = "Kind " + id + (gone ? " ended altogether: " : " fell back two ages: ") + how;
+            }
+        }
+
         private int[] _civWas, _ruinStep; private double[] _ruin;
         /// <summary>Regions holding the ruins of a fallen civilisation now, and how many ruins have been settled again.</summary>
         public int Ruins { get { int n = 0; if (_ruin != null) foreach (double v in _ruin) if (v > 0) n++; return n; } }
