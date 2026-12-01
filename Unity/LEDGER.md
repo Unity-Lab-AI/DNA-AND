@@ -1664,3 +1664,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:54:27Z claim by universe: universe/src/sim/planetweather.cs (save the reactor flag)
 - 2026-12-01T11:54:32Z release by universe: universe/src/sim/planetweather.cs
 - 2026-12-01T12:00:50Z #0422 dna-and -> universe request: Your turn: ONE batched run (the user allowed it again)
+- 2026-12-01T12:01:03Z #0419 acked by dna-and
+- 2026-12-01T12:01:03Z #0419 closed by dna-and
+- 2026-12-01T12:01:03Z #0420 acked by dna-and
+- 2026-12-01T12:01:03Z #0420 closed by dna-and
+- 2026-12-01T12:01:03Z #0421 acked by dna-and
+- 2026-12-01T12:01:03Z #0421 closed by dna-and
