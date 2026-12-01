@@ -49,6 +49,7 @@ namespace DnaAnd.Shell
                 life.EventTick = e.Tick + 1;
                 if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
             });
+            DnaAnd.Sim.LifeSims.ConditionsOf = WorldConditions;   // (colonists need the tech for each of a world's ten conditions)
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Text);   // (the last: the hot water there, if any: PlanetTerrain.Springs)
         }
 

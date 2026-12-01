@@ -129,6 +129,16 @@ namespace DnaAnd.Sim
         // (a Mars settlement) a kind sends colonists to another open world of its own system, from step 26 (the first star reached) to any
         // open world; rarely each step, and only where it hasn't settled yet
         private readonly HashSet<string> _settled = new HashSet<string>();
+        /// <summary>A world's ten conditions, 0 (deadly) to 10 (like Earth), given by the game (UniverseView.WorldConditions); null: not known.</summary>
+        public static Func<ulong, int[]> ConditionsOf;
+        /// <summary>The tech each condition needs when it is harsh (TODO "World-condition matrix: 10 conditions x 10 levels, each needing its
+        /// own tech"), in the order of the ten: temperature, gravity, air pressure, air makeup, radiation, water, day length, surface,
+        /// magnetic shield, local life.</summary>
+        public static readonly string[] ConditionTech = { "heated and cooled suits and domes", "exosuits and spin habitats", "pressure domes", "sealed air and breathing masks",
+            "shielded roofs and buried cities", "ice mining and water recycling", "light farms", "floating platforms and drills", "magnetic shields", "quarantine and vaccines" };
+        /// <summary>The travel step a world's conditions need: each condition at 7 or better none; below, ten steps more for every level
+        /// worse (from step 11, to 90 at the worst), the harshest deciding. The tenth, local life, counts how much lives there (none is no harm), so it is not one of them yet.</summary>
+        public static int TechFor(int[] cond) { int need = 0; for (int i = 0; i < cond.Length && i < 9; i++) if (cond[i] < 7) need = Math.Max(need, Math.Min(90, 11 + (6 - cond[i]) * 10)); return need; }
         private readonly Random _crng = new Random(4242);
         private void Colonies()
         {
@@ -142,6 +152,7 @@ namespace DnaAnd.Sim
                     // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
                     // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
+                    if (ConditionsOf != null) { var cond = ConditionsOf(to.Key); if (cond != null) need = Math.Max(need, TechFor(cond)); }   // (each of the ten conditions its own tech: the creator's choice)
                     if (ts < need) continue;
                     // and its resources (TODO "tech-resources"): a colony ship's metal and fuel come from its home world's minerals, each colony
                     // spending a share; a world mined out (minerals all but gone) sends no more until it finds more (a god's minerals miracle)
