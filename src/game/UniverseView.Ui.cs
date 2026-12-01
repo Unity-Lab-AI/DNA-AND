@@ -479,10 +479,13 @@ namespace DnaAnd.Shell
             }
             _settings.Add(new GodLine { Source = () => _rebind >= 0 ? "Press the key for slot " + (_rebind + 1) + " of " + _barKeys.Length + "   (Esc: stop)" : "Toolbar keys: " + KeyNames() + "   (click to rebind)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _rebind = 0; };
             sy += 32;
+            _settings.Add(new GodLine { Source = () => "Edge pan: " + (DnaAnd.Platform.Settings.Get("edge-pan", true) ? "on" : "off") + "   (click: the mouse at the screen's edge moves the view)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Settings.Set("edge-pan", !DnaAnd.Platform.Settings.Get("edge-pan", true));
+            sy += 32;
             _settings.Add(new GodLine { Source = () => "Sound: " + (DnaAnd.Platform.Sound.On ? "on" : "off") + "   (click, or N: the universe and its life sing)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Sound.Toggle();
             sy += 32;
             _settings.Add(new GodLine { Source = () => "Milestone banners: " + (_milestoneBanners ? "on" : "off") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => { _milestoneBanners = !_milestoneBanners; SaveLayout(); };
             sy += 32;
+            _settings.Height = Math.Max(_settings.Height, sy + 32 + 40);   // (tall enough for every line)
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };

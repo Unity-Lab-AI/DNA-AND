@@ -23,6 +23,7 @@
 |---|---|
 | **W A S D** | Fly forward, back, left and right, like a first-person game, at a speed scaled to the nearest thing (the same feel between galaxies as a metre above the ground); hold **Shift** for four times as fast |
 | **Q E** | Fly down and up |
+| **Mouse at the screen's edge** | Pans the view as W A S D do (not over a panel, no button held); Settings' **Edge pan** turns it off |
 | **Tab** | Step through the planets and moons of a solar system |
 | **R** | Resource view: every resource field lights up in its own colour |
 | **N** | Fly to the next kind of resource field |

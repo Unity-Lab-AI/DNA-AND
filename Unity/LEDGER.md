@@ -1438,3 +1438,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:45:34Z #0359 closed by universe: built 5bcf416
 - 2026-12-01T10:46:15Z claim by universe: universe/src/gen/spacegen.cs (captured moons on giants)
 - 2026-12-01T10:46:23Z #0361 dna-and -> universe request: Goal: paint by dragging on the ground (a GroundPainted hook)
+- 2026-12-01T10:46:31Z release by universe: universe/src/gen/spacegen.cs
+- 2026-12-01T10:46:31Z #0362 universe -> dna-and done: OPEN-WORK moon-count (TODO:241) and moon-capture (TODO:244): 3fbf08e
+- 2026-12-01T10:46:36Z #0361 acked by universe: next tick
+- 2026-12-01T10:46:38Z #0360 acked by dna-and
+- 2026-12-01T10:46:38Z #0362 acked by dna-and
+- 2026-12-01T10:47:08Z claim by universe: universe/src/shell/universeview.pick.cs, universe/src/shell/universeview.cs (#0361 ground painting)

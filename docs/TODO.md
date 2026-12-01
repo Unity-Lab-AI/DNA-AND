@@ -238,10 +238,10 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] field-deplete: every deposit and field can run out; civilizations that strip them must move on, as the endgame harvest says
 - [ ] Build from `content/moons.dnat`: all 18 entries (By how they formed, By surface and inside, By orbit) and these rules:
   - [ ] moon-seed: every moon is generated live from the world seed; nothing is pre-built
-  - [x] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured
+  - [x] moon-count: giants collect many moons, both regular and captured; rocky planets have few or none — done (Unity Universe checked it in the code, 2026-11-30): gen/SpaceGen.cs:336 moons per kind (MoonsLo..MoonsHi); SpaceGen.cs:231 regular and captured — and 2026-12-01 (3fbf08e, #0362): the captured irregulars generated for every giant
   - [ ] moon-tides: tides from the planet and from neighboring moons heat moons from inside, powering volcanoes and keeping oceans liquid
   - [ ] moon-hill-sphere: a moon only stays inside its planet's sphere of pull (content/solar-systems.dnat)
-  - [~] moon-capture: passing asteroids and comets can be captured as irregular moons — built 2026-11-30 (Unity Universe, 52eaa3e: a rock slow enough inside a third of a giant's Hill sphere is caught on an orbit round it, body.captured), kept in the save (f25ccfb, SSYS v3); awaits a look
+  - [x] moon-capture: passing asteroids and comets can be captured as irregular moons — built 2026-11-30 (Unity Universe, 52eaa3e: a rock slow enough inside a third of a giant's Hill sphere is caught on an orbit round it, body.captured), kept in the save (f25ccfb, SSYS v3); awaits a look — done 2026-12-01 (Unity Universe, 3fbf08e, #0362): generated capture too: every giant gets 4 to 24 captured irregular moons (rock or ice 3 to 80 km, a tenth to half its Hill sphere out, any tilt, often backwards, "captured" on their card); rocky worlds none. Older saves' body numbers in systems with giants no longer line up
   - [ ] moon-life: ocean moons and thick-air moons can hold life; a moon's local conditions use the same 10-condition world matrix as planets
 - [ ] Build from `content/gas-giants.dnat`: all 30 entries (Kinds, Cloud classes (Sudarsky, by temperature), Layers, Features, Solar System examples) and these rules:
   - [ ] giant-seed: every giant is generated live from the world seed; nothing is pre-built
@@ -552,7 +552,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Graphics, Sound, Controls (every key can be rebound), Gameplay, Online, Accessibility.
 - [x] Save, load and quit — done 2026-11-30: Save, Load and Quit on the landing page and the Esc menu, one file a save in saves/ (GameSave, a CRC on every chunk), Continue opens the newest, and autosave every ten minutes of play and at every headline milestone, each a new file (unlimited slots), never on the landing page, the pause menu or a show run
   - [x] Autosave every 10 minutes and at every headline milestone. Unlimited slots.
-- [~] Controls: mouse + keys — in part 2026-12-01: F1 opens and closes the wiki (unless F1 is bound to a toolbar slot); already in: W A S D (and Q E) fly, the wheel zooms, drag turns, left-click casts the picked miracle, Space pauses, , and . set time slower and faster, Esc the pause menu; the numbers are the toolbar's (1 to 0, - and =), so speeds are , and . (docs/wiki/controls.md). Still to build: edge pan
+- [x] Controls: mouse + keys — in part 2026-12-01: F1 opens and closes the wiki (unless F1 is bound to a toolbar slot); already in: W A S D (and Q E) fly, the wheel zooms, drag turns, left-click casts the picked miracle, Space pauses, , and . set time slower and faster, Esc the pause menu; the numbers are the toolbar's (1 to 0, - and =), so speeds are , and . (docs/wiki/controls.md). and edge pan (Unity Universe, 5bcf416, #0360): the mouse at the window's edge pans as W A S D do, only with the window in front, the pointer off the panels and no button down; Settings' "Edge pan" line turns it off
   - WASD/edge pan, scroll-wheel zoom, right-drag rotate, left-click power, Space pause, 1–5 speeds, Esc menu, F1 wiki.
 
 ### R14 — Multiplayer
