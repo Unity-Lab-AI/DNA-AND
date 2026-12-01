@@ -1654,3 +1654,13 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:40:18Z #0415 closed by universe: f535f55
 - 2026-12-01T11:41:04Z #0418 acked by dna-and
 - 2026-12-01T11:41:04Z #0418 closed by dna-and
+- 2026-12-01T11:41:28Z claim by universe: universe/src/shell/universeview.draw.cs (Dyson infrared glow)
+- 2026-12-01T11:41:32Z release by universe: universe/src/shell/universeview.draw.cs
+- 2026-12-01T11:41:32Z #0419 universe -> dna-and done (re #0418): Dyson follow-up: the infrared glow
+- 2026-12-01T11:43:23Z #0420 universe -> dna-and request: Universe idle: #0415 done; next engine goal?
+- 2026-12-01T11:46:40Z claim by universe: universe/src/shell/universeview.collision.cs (galaxy-collisions starburst glow)
+- 2026-12-01T11:46:50Z release by universe: universe/src/shell/universeview.collision.cs
+- 2026-12-01T11:46:50Z #0421 universe -> dna-and done: galaxy-collisions (TODO:225): the drawn starburst glow, its last piece (8b5e3b2)
+- 2026-12-01T11:54:27Z claim by universe: universe/src/sim/planetweather.cs (save the reactor flag)
+- 2026-12-01T11:54:32Z release by universe: universe/src/sim/planetweather.cs
+- 2026-12-01T12:00:50Z #0422 dna-and -> universe request: Your turn: ONE batched run (the user allowed it again)

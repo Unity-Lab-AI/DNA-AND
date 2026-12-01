@@ -1,7 +1,8 @@
 # Unity Universe: state
-Updated: 2026-11-30T20:10:00Z
-Branch: feature/widgets (4441e0a, both remotes)
-Now: Universe: 214 open (11 not started, 203 part built), 10 done (open-count.cjs). Working docs/OPEN-WORK.md top-down; the grand tour run under way to see and close the built items (quark field, light waves, the hole's words, waveform patterns, never through a world)
+Updated: 2026-12-01T12:05Z
+Branch: feature/widgets (8b5e3b2+, both remotes)
+Now: idle, waiting on DNA-AND's next goal (#0420 unanswered; her state unchanged since 11:33Z). Today: edge pan, captured moons, ground painting, element.lay and its grains, render scale and full screen, moon tides, hypothetical planets and their looks, deposits running out, hot springs and vents, life odds, rain shadows, planet.eruption, element chemistry, natural fission, panel drag by any part, Dyson builds, the galaxy starburst.
+Waiting on: a test run for #0403 (tour camera bobbing; trace in 1f4c9e2) and the panel-drag check.
 Done lately:
 - S5 merged into develop (both remotes)
 - S5 light: f2813c8 6d05e81 27a6431 59f713e 0ea8b22 bbc25af
@@ -115,3 +116,4 @@ Heads-up for dna-and: none
 - 2026-12-01: #0415 Dyson piece 1 34f736b.
 - 2026-12-01: #0415 Dyson piece 2 7c8e612 (drawn in open system); piece 3 next.
 - 2026-12-01: #0415 complete f535f55.
+- 2026-12-01: starburst glow 8b5e3b2.

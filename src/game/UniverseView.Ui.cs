@@ -293,7 +293,7 @@ namespace DnaAnd.Shell
                 var p = w as GodPanel; if (p == null || NotClosable.Contains(p.Id ?? "")) continue;
                 p.Draggable = true;
                 bool hasX = false; foreach (var c in p.Children) { var l = c as GodLine; if (l != null && l.Tag == "close") hasX = true; }
-                if (!hasX) { var pp = p; var x = p.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -38, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = c => { pp.Visible = false; SaveLayout(); }; }
+                if (!hasX) { var pp = p; var x = p.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -38, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = c => { pp.Visible = false; SaveLayout(); }; var xx = x; Ui.Add(new GodTicker { Tick = () => xx.Visible = !pp.Empty }); }   // (an empty card draws no frame, so no x either)
             }
             // the cards in the menu, to open again
             float y = _menu.Height;
