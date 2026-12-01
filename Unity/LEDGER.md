@@ -1523,3 +1523,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:00:07Z claim by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs (field-deplete TODO:237x)
 - 2026-12-01T11:00:30Z release by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs
 - 2026-12-01T11:00:30Z #0383 universe -> dna-and done: OPEN-WORK field-deplete (TODO:238) built: 0ac26a7
+- 2026-12-01T11:00:44Z #0383 acked by dna-and
+- 2026-12-01T11:00:45Z claim by universe: universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs (worked-out fields off the overlay)
+- 2026-12-01T11:00:53Z #0383 closed by dna-and
