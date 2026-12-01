@@ -352,7 +352,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years);
+            ClimateShock(years); Fossils(years); Crowding(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -627,6 +627,27 @@ namespace DnaAnd.Sim
             {
                 var sp = All[id]; double reach = MiningKm(sp); if (reach <= 0) continue;
                 if (_rng.NextDouble() < 1 - Math.Exp(-years / 200000.0 * richness * Math.Min(3, 1 + Math.Log10(1 + reach * 100)))) { sp.Steps++; FossilsFound++; }
+            }
+        }
+
+        // thinking species as a cause of mass extinction (TODO "extinct-triggers"): where a civilisation lives it takes the land, hunts and
+        // spreads its own (habitat loss, overhunting, invasives), so the wild kinds in its regions dwindle: more the higher it has climbed
+        // (towns and up; cities and space the most) and the more of the region it fills; plants and microbes far less than animals
+        private void Crowding(double years)
+        {
+            double k = Math.Min(1, years / 1000.0);
+            foreach (var cell in _cells)
+            {
+                double civ = 0; int top = 0;
+                foreach (var kv in cell) { var sp = All[kv.Key]; int c = sp.G.Synth == 0 ? CivStep(sp) : 0; if (c >= 3) { civ += kv.Value; top = Math.Max(top, c); } }
+                if (civ <= 0) continue;
+                double press = Math.Min(1, civ / Room) * (top - 2) * 0.02 * k;               // (towns 2%, cities 4%, space 6% a thousand years, in a full region)
+                foreach (int id in Sorted(cell))
+                {
+                    var sp = All[id]; if (sp.Spoke >= 0 || sp.G.Synth == 1) continue;
+                    double share = press * (sp.G.Stage >= 3 ? 1 : 0.2), was = cell[id], n = was * (1 - share);
+                    if (n < was) { Died(id, was - n); if (n < 0.01) cell.Remove(id); else cell[id] = n; }
+                }
             }
         }
 

@@ -104,3 +104,4 @@ Heads-up for dna-and: none
 - 2026-12-01: planet.eruption 6f39b28.
 - 2026-12-01: element-abundance, element-paint engine side already built; done sent.
 - 2026-12-01: carbon-world look 26e5b06.
+- 2026-12-01: hycean/chthonian looks 80d4e4b.
