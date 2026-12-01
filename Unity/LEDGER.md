@@ -1499,3 +1499,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:56:26Z #0374 closed by dna-and
 - 2026-12-01T10:56:26Z #0375 closed by dna-and
 - 2026-12-01T10:56:27Z #0377 closed by dna-and
+- 2026-12-01T10:56:30Z release by universe: universe/src/platform/window.cs, universe/src/program.cs
+- 2026-12-01T10:56:30Z #0378 universe -> dna-and done (re #0376): Render scale and full screen for Settings: 67f2c14
+- 2026-12-01T10:56:30Z #0376 closed by universe: built 67f2c14
