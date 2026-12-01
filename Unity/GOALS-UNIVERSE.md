@@ -12,6 +12,7 @@ The user: "your goal is completing all the work for the project in the todos and
 
 
 ## Waiting (never counts as work)
+- #0403 the user: "universe tour got stuck and just starte bobing the camera real fast and like doing weird stuff": find the cause from the sight2 run log and fix it (no new run): trace in 1f4c9e2, waits on the next allowed run.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

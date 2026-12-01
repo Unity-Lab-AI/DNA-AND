@@ -41,10 +41,12 @@ namespace DnaAnd.Shell
                 l.Clicked = w => { _elementPicked = _elementPicked == kk ? -1 : kk; };
                 var lit = l; Ui.Add(new GodTicker { Tick = () => lit.Lit = _elementPicked == kk });
             }
-            _elements.Add(new GodBlock { Source = ElementCard, OffsetX = 4, OffsetY = top + 10 * cell + 4, SizePx = 15, MinW = 18 * cell - 8, MaxW = 18 * cell + 8 });
+            // the card: three plain lines under the table (a text block would size the whole panel to itself)
+            for (int ln = 0; ln < 3; ln++) { int l3 = ln; _elements.Add(new GodLine { Source = () => CardLine(l3), OffsetX = 8, OffsetY = top + 10 * cell + 8 + ln * 26, Width = 18 * cell, SizePx = 15, Dim = ln > 0 }); }
             var cx = _elements.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 18 * cell + 16 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _elements.Visible = false;
         }
 
+        private string CardLine(int n) { var l = ElementCard().Split('\n'); return n < l.Length ? l[n] : (n == 2 && l.Length > 3 ? l[3] : ""); }
         private string ElementCard()
         {
             if (_elementPicked < 0 || _elementPicked >= _elementList.Count) return "Click an element to read it. Faint ones are made only in the lab.";

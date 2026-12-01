@@ -30,7 +30,7 @@ namespace DnaAnd.Shell
 
         private void AddPainter()
         {
-            _painter = Ui.Add(new GodPanel { Id = "painter", Title = "PAINTER: the brushes", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 16, Width = 300, Height = 34 + BrushIds.Length * 32 + 56, Draggable = true, Visible = false });
+            _painter = Ui.Add(new GodPanel { Id = "painter", Title = "PAINTER: the brushes", Anchor = DnaAnd.Platform.Anchor.BottomLeft, OffsetX = 16, OffsetY = -16, Width = 300, Height = 34 + BrushIds.Length * 32 + 56, Draggable = true, Visible = false });
             for (int i = 0; i < BrushIds.Length; i++)
             {
                 int k = i; string id = BrushIds[i];

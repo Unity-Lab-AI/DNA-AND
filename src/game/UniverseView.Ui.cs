@@ -18,6 +18,8 @@ namespace DnaAnd.Shell
         public const float EdgeR = 0.25f, EdgeG = 0.85f, EdgeB = 1.0f;
         /// <summary>Reduced motion (Settings, Access): panels open in place, nothing slides.</summary>
         public static bool Calm { get { return DnaAnd.Platform.Settings.Get("reduced-motion", false); } }
+        /// <summary>The draggable panel a widget sits in, or null: a press on any of its lines or text drags the panel (the creator: "i cant move any of them").</summary>
+        public static GodPanel PanelOf(Widget w) { for (var p = w.Parent; p != null; p = p.Parent) { var g = p as GodPanel; if (g != null) return g.Draggable ? g : null; } return null; }
         public const float GoldR = 1.0f, GoldG = 0.82f, GoldB = 0.38f;
         /// <summary>The screen's scale: everything is laid out for a screen 1080 pixels high and grows or shrinks with the real one.</summary>
         public static float S = 1;
@@ -104,6 +106,9 @@ namespace DnaAnd.Shell
     /// <summary>A line inside a panel: text read live, a button when clicked, a power when dragged (Tag holds what it stands for).</summary>
     internal sealed class GodLine : Widget
     {
+        private bool _fwd, _fwdSet;   // (not draggable itself: a drag on it moves its panel)
+        internal override void DragBy(float dx, float dy) { if (_fwd) { var p = GodLook.PanelOf(this); if (p != null) p.DragBy(dx, dy); return; } base.DragBy(dx, dy); }
+        private void Forward() { if (_fwdSet) return; _fwdSet = true; if (!Draggable && GodLook.PanelOf(this) != null) { Draggable = true; _fwd = true; } }
         public Func<string> Source; public float SizePx = 18; public bool Dim, Lit; public string Tag = "";
         /// <summary>An icon drawn at its left (a name from UiFont.IconNames), or null; read each frame.</summary>
         public Func<string> Icon;
@@ -120,6 +125,7 @@ namespace DnaAnd.Shell
         public void Rebase(float y) { if (!_based) { _based = true; _bx = OffsetX; _bw = Width; _bs = SizePx; } _by = y; }
         protected override void Measure(Ui2D ui)
         {
+            Forward();
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
             if (!_based) { _based = true; _bx = OffsetX; _by = OffsetY; _bw = Width; _bs = SizePx; }
             float sc = GodLook.S;
@@ -162,6 +168,9 @@ namespace DnaAnd.Shell
     /// <summary>A block of lines read live (several lines split on newlines), sized to its text: a readout the view hands the game.</summary>
     internal sealed class GodBlock : Widget
     {
+        private bool _fwd, _fwdSet;   // (not draggable itself: a drag on it moves its panel)
+        internal override void DragBy(float dx, float dy) { if (_fwd) { var p = GodLook.PanelOf(this); if (p != null) p.DragBy(dx, dy); return; } base.DragBy(dx, dy); }
+        private void Forward() { if (_fwdSet) return; _fwdSet = true; if (!Draggable && GodLook.PanelOf(this) != null) { Draggable = true; _fwd = true; } }
         public bool IsEmpty { get; private set; }
         /// <summary>The size its text needs now (read here first, by its panel, so the panel is placed for it).</summary>
         public void SizeFor(Ui2D ui, out float w, out float h)
@@ -188,6 +197,7 @@ namespace DnaAnd.Shell
         private string[] _lines = new string[0];
         protected override void Measure(Ui2D ui)
         {
+            Forward();
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
             _lines = Wrap(ui, s.Split(new[] { (char)10 }, StringSplitOptions.None));
             float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
@@ -272,6 +282,30 @@ namespace DnaAnd.Shell
     internal sealed partial class UniverseView
     {
         private readonly List<GodPanel> _readoutPanels = new List<GodPanel>();
+        // every panel the god can open (the creator: "none of the panels and card are correct i cant move any of them and ssomer done have an x
+        // to close em ans where are they in the journal to re open them"): each drags (by any part), each has an x, and each is listed in
+        // the menu to open again: the instruments first, then the view's cards (readouts) under "Cards"
+        private static readonly HashSet<string> NotClosable = new HashSet<string> { "landing", "pause", "loads", "banner", "hand", "menubutton", "side", "hud", "bar", "bar2", "bar3", "menu" };
+        private void OrganisePanels()
+        {
+            foreach (var w in new List<Widget>(Ui.Root.Children))
+            {
+                var p = w as GodPanel; if (p == null || NotClosable.Contains(p.Id ?? "")) continue;
+                p.Draggable = true;
+                bool hasX = false; foreach (var c in p.Children) { var l = c as GodLine; if (l != null && l.Tag == "close") hasX = true; }
+                if (!hasX) { var pp = p; var x = p.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", Anchor = DnaAnd.Platform.Anchor.TopRight, OffsetX = -38, OffsetY = 6, Width = 34, SizePx = 20 }); x.Clicked = c => { pp.Visible = false; SaveLayout(); }; }
+            }
+            // the cards in the menu, to open again
+            float y = _menu.Height;
+            _menu.Add(new GodLine { Source = () => "Cards", OffsetX = 8, OffsetY = y, Width = 314, SizePx = 14, Dim = true }); y += 24;
+            foreach (var rp in _readoutPanels)
+            {
+                var r = rp; string name = (r.Title ?? r.Id).ToLowerInvariant(); name = name.Length > 0 ? char.ToUpperInvariant(name[0]) + name.Substring(1) : name;
+                var l = _menu.Add(new GodLine { Id = "menu." + r.Id, Icon = () => "codex", Marked = () => r.Visible, Source = () => name, OffsetX = 8, OffsetY = y, Width = 314, SizePx = 16 });
+                l.Clicked = c => { r.Visible = !r.Visible; SaveLayout(); }; y += 28;
+            }
+            _menu.Height = _menu.BaseH = y + 10;
+        }
         /// <summary>A readout the view hands the game, as its own god panel (glass, gold title, scaled, draggable, toggleable, kept in the
         /// layout): the view stops drawing it itself, so nothing lies twice or under the panels.</summary>
         private GodPanel AddReadout(string id, string title, Func<string> text, DnaAnd.Platform.Anchor anchor, float x, float y)
@@ -523,6 +557,7 @@ namespace DnaAnd.Shell
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
             SettingsTabs();
+            OrganisePanels();
             LoadLayout();
             if (ShowGod) Ui.Add(new GodTicker { Tick = DirectShow });
             if (ShowGod) { Game.GodMode(); _barSlots[0].Clear(); foreach (var pw in new[] { "lightning", "reap", "bloom", "plague", "fire", "cure", "fertility", "blight" }) if (Game.Powers.Get(pw) != null || IsTool(pw)) _barSlots[0].Add(pw); }

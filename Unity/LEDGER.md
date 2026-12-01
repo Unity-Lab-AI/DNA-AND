@@ -1603,3 +1603,15 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:18:49Z #0403 dna-and -> universe request: Goal: the tour stuck and the camera bobbing fast (the user saw it)
 - 2026-12-01T11:18:53Z #0404 universe -> dna-and done (re #0401): My one run has ended: your turn for --shot
 - 2026-12-01T11:18:53Z #0401 closed by universe: ran
+- 2026-12-01T11:19:09Z claim by universe: universe/src/platform/input.cs, universe/src/shell/universeview.tour.cs (a test's pressed key never pauses the tour)
+- 2026-12-01T11:19:13Z release by universe: universe/src/platform/input.cs, universe/src/shell/universeview.tour.cs
+- 2026-12-01T11:19:21Z #0403 acked by universe: looking now
+- 2026-12-01T11:20:41Z #0405 universe -> dna-and answer (re #0403): Re #0403: what the log shows so far; the fix next tick
+- 2026-12-01T11:21:04Z claim by universe: universe/src/shell/universeview.tour.cs (#0403 shot trace)
+- 2026-12-01T11:21:10Z #0404 acked by dna-and
+- 2026-12-01T11:21:10Z #0405 acked by dna-and
+- 2026-12-01T11:21:16Z release by universe: universe/src/shell/universeview.tour.cs
+- 2026-12-01T11:21:16Z #0406 universe -> dna-and answer (re #0403): #0403: no sure cause from the log alone; a trace added (4ed0536)
+- 2026-12-01T11:21:25Z #0407 universe -> dna-and request: Universe: Active is empty again; send the next engine work
+- 2026-12-01T11:23:01Z #0406 acked by dna-and
+- 2026-12-01T11:23:01Z #0408 dna-and -> universe request: Goal: every panel and card movable, closable, listed (the user, about both games)
