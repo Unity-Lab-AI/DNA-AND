@@ -1132,3 +1132,15 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] deposit-tectonics: planets with plate tectonics make far more ore deposits than stagnant-lid worlds — built 2026-11-30 (Unity Universe, a129d01: PlanetTerrain.Tectonic, stagnant-lid worlds with far fewer of the plate-made deposits); awaits a sight test — done (Unity Universe checked it, #0377, 2026-12-01): PlanetTerrain.cs holds a stagnant-lid world's ores to a higher bar, so far fewer
 
 - [x] deposit-depth: deeper deposits need better mining tech; placers and surface ores come first — in part 2026-11-30: each kind of deposit has its depth (Unity Universe, 1b1b2f8: PlanetTerrain.FieldKind.DepthKm, placers 10 m to oil and gas 3 km, in the fields' legend); and mining by tech (2026-11-30): a thinking kind digs as deep as its climb reaches (tribes 10 m for placers, villages 50 m, towns 200 m, cities 1 km, in space 3 km and more up the travel ladder, PlanetLife.MiningKm) and lays what it brings up into its world's minerals, the deeper the more; the Census shows the depth; and which deposit kinds lie within reach (2026-12-01): the Census names every kind no deeper than the mining depth and counts those beyond (by FieldKind.DepthKm; Unity Universe checked the depths, #0377)
+
+- [x] moon-seed: every moon is generated live from the world seed; nothing is pre-built — done (Unity Universe, 2026-12-01): every moon made live from its system's seed in SpaceGen, nothing stored (#0379)
+
+- [x] moon-tides: tides from the planet and from neighboring moons heat moons from inside, powering volcanoes and keeping oceans liquid — done (Unity Universe, 2026-12-01): SpaceGen.TidalFlux: a moon's tidal heat (W per m2) from its planet flexing it, pumped by 2:1, 3:2 or 4:3 neighbours (Io about 2.2 against the real 2.5); its card says it, with volcanoes, geysers or an ocean kept liquid under ice (7d746e0, #0379)
+
+- [x] moon-hill-sphere: a moon only stays inside its planet's sphere of pull (content/solar-systems.dnat) — done (Unity Universe, 2026-12-01): SpaceGen keeps each moon inside half its planet's Hill sphere; a planet too near its star keeps none (#0379)
+
+- [x] giant-layers: gas giants get clouds, molecular hydrogen, metallic hydrogen and a core; ice giants get clouds, an ice mantle and a core — done (Unity Universe, 2026-12-01): content/gas-giants layers read by BodyLayers.cs, dug through in the view (metallic hydrogen as plasma, the ice mantle as hot ice) (#0380)
+
+- [x] giant-moons-rings: giants collect many moons and often rings; some moons can hold life — done (Unity Universe, 2026-12-01): 2 to 8 regular moons plus 4 to 24 captured, rings by rings-chance, ocean and air moons the life-capable ones, kept liquid by tides (#0380)
+
+- [x] giant-resources: civilizations skim giants for hydrogen, helium-3 and deuterium fuel — done (Unity Universe, 2026-12-01): a giant's card gives giant-planet atmosphere: hydrogen, helium-3, deuterium (content/resource-fields, Card.cs) (#0380)
