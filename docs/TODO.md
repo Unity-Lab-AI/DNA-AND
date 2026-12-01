@@ -101,7 +101,7 @@ Order: galactic scale down, the same order as the sample sets.
   - A mode of the game exe. It finds every `<!-- IMG: ... -->` marker and renders that image (`docs/img/README.md`).
 - [~] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes
 - [~] Top-down god camera — built 2026-11-30 (Unity Universe, 6099b07: V toggles looking straight down, at a world the ground below, in a system its plane); awaits a sight test
-- [ ] Visual gene map for every trait and skill
+- [~] Visual gene map for every trait and skill — built 2026-12-01, waits on a look: the menu's "Gene map" shows the last kind the Gene scan miracle read, every trait of its genome as a bar in its range (size, speed, food from light, grazing, hunting, poison, defence, coat, warmth, stage, body plan: segments, legs, neck, tail, fins, wings, head, eyes, armour...), each with the real genes that build it (content/game/genes.dnat "builds:"), and what sets its mutation rate (src/game/UniverseView.GeneMap.cs). Still to come: skills (what a kind has learned) and the map drawn as a picture, not text bars
 
 ### R4.4 — Live generators
 **Spec:** `wiki/systems/r04b-generators.md`

@@ -124,6 +124,10 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 
 From the menu, **Element tree: the periodic table** opens every one of the 118 elements in its place on the table (the two rare-earth rows below it; the ones made only in the lab are faint). Click one to read its card: its name and number, its family, whether it is a solid, liquid or gas at room warmth, where in the universe it was forged, and what it does in the game. Drag the panel anywhere; the close mark puts it away.
 
+### 🧬 The gene map
+
+Cast **Gene scan** on a world's life, then open **Gene map** from the menu: every trait of that kind is a bar (how big, how fast, how much of its food comes from light, how much it hunts, its poison and defence, its legs, wings, eyes and armour...), with the real genes that build each one beside it.
+
 ### 🖌️ The painter
 
 From the menu, **Painter: the brushes** opens seven brushes: **Element** (minerals into the ground; the element you picked on the element tree is named), **Water**, **Heat** (fire), **Cold**, **Gene** (a burst of radiation: more mutation), **Power** (the last miracle you picked on a toolbar) and **Harvest** (reap, souls in). Pick a brush and click the ground, or hold the left button and drag across it, to paint (each step of a stroke is cast and paid; the view holds still while you paint); the brush is as wide as the hand's **Area**, which opens wider as life spreads. Pick it again to put it down.

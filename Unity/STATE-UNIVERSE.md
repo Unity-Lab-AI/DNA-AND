@@ -93,3 +93,5 @@ Heads-up for dna-and: none
 - 2026-12-01: #0369 complete 1402644.
 - 2026-12-01: TODO:233/235/236 already built, done sent.
 - 2026-12-01: #0376 render scale + full screen 67f2c14.
+- 2026-12-01: moon-tides 7d746e0; moon-seed, hill-sphere already built; done sent.
+- 2026-12-01: TODO:249/251/252 already built, done sent.

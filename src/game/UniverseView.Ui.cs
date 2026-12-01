@@ -366,7 +366,7 @@ namespace DnaAnd.Shell
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id == "genes" ? "journal" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : id == "genes" ? _geneMap : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the miracles", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
@@ -374,6 +374,7 @@ namespace DnaAnd.Shell
             item("bars", () => Open(_bars[0]) + "Toolbars and the hand", () => { _bars[0].Visible = !_bars[0].Visible; _hand.Visible = _bars[0].Visible; RebuildBar(); });
             item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
             item("elements", () => "Element tree: the periodic table", () => { _elements.Visible = !_elements.Visible; });
+            item("genes", () => "Gene map: the last kind scanned", () => { _geneMap.Visible = !_geneMap.Visible; });
             item("painter", () => "Painter: the brushes", () => { _painter.Visible = !_painter.Visible; });
             item("stats", () => "System stats", () => { _sysStats.Visible = !_sysStats.Visible; });
             _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
@@ -427,7 +428,7 @@ namespace DnaAnd.Shell
             // ── system stats (bottom right, clear of the drawer and the toolbars): the frames a second, the processor, the card, memory and detail, each shown or not ──
             _sysStats = Ui.Add(new GodPanel { Id = "sysstats", Title = "SYSTEM STATS", Anchor = DnaAnd.Platform.Anchor.BottomRight, OffsetX = -16, OffsetY = -16, Width = 300, Height = 60, Draggable = true, Visible = false });
             _sysStats.Add(new GodBlock { Source = SysStatsText, OffsetX = 4, OffsetY = 30, SizePx = 15, MinW = 220, MaxW = 520 });
-            AddElementTree(); AddPainter();
+            AddElementTree(); AddPainter(); AddGeneMap();
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;
@@ -848,7 +849,7 @@ namespace DnaAnd.Shell
             {
                 case "census": { var c = WorldConditions(_wBody.Id); string cw = ""; var pg = new List<string> { "This world, out of 10 (10: like Earth):" }; { double mk = life.MiningKmHere(); if (mk > 0) pg.Insert(0, "Its thinking life mines to " + (mk < 1 ? Math.Round(mk * 1000) + " m" : mk.ToString("0.#") + " km") + " deep" + Reachable(mk)); } if (c != null) for (int q = 0; q < c.Length; q++) { cw += (q == 0 ? "" : ", ") + ConditionNames[q] + " " + c[q]; pg.Add(ConditionNames[q] + ": " + c[q]); } _page = pg.ToArray(); _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; return "Census: " + Big(life.Alive) + " kinds alive (" + Big((long)life.LifeCrowds) + " crowds); the world: " + cw; }
                 case "census-old": return "Census: " + Big(life.Alive) + " kinds alive on this world (" + Big((long)life.LifeCrowds) + " crowds), " + Big(Game.Score.Species) + " in your galaxies; score " + Big((long)Game.Score.Total);
-                case "gene-scan": { var here = life.At(x, y, z); if (here.Count == 0) return "Gene scan: nothing lives here"; var sp = here[0].Key; string dna = DnaAnd.Sim.Dna.Write(sp.G).ToString(); return "Gene scan: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + ", " + dna.Substring(0, Math.Min(48, dna.Length)) + "..."; }
+                case "gene-scan": { var here = life.At(x, y, z); if (here.Count == 0) return "Gene scan: nothing lives here"; var sp = here[0].Key; _geneKind = sp; string dna = DnaAnd.Sim.Dna.Write(sp.G).ToString(); return "Gene scan: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + ", " + dna.Substring(0, Math.Min(48, dna.Length)) + "..."; }
                 case "watcher": { var here = life.At(x, y, z); if (here.Count == 0) return "Watcher: nothing here to watch"; var sp = here[0].Key; return "Watcher: " + DnaAnd.Sim.PlanetLife.StageOf(sp) + " (kind " + sp.Id + "): " + life.DensityAt(sp.Id, x, y, z).ToString("0.0") + " crowds here, " + Big((long)sp.Total) + " over the world"; }
                 case "scan-world": return null;
                 case "forecast": return "Forecast: " + (life.Machines > life.LifeCrowds * 0.5 ? "the machines are rising here" : life.Alive < 3 ? "life is thin here: one disaster could end it" : "no great danger yet");

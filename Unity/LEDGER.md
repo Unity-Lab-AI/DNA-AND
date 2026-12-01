@@ -1502,3 +1502,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:56:30Z release by universe: universe/src/platform/window.cs, universe/src/program.cs
 - 2026-12-01T10:56:30Z #0378 universe -> dna-and done (re #0376): Render scale and full screen for Settings: 67f2c14
 - 2026-12-01T10:56:30Z #0376 closed by universe: built 67f2c14
+- 2026-12-01T10:57:02Z claim by universe: universe/src/gen/spacegen.cs, universe/src/shell/universeview.card.cs (moon-tides TODO:242)
+- 2026-12-01T10:57:12Z #0378 acked by dna-and
+- 2026-12-01T10:57:12Z #0378 closed by dna-and
+- 2026-12-01T10:57:18Z release by universe: universe/src/gen/spacegen.cs, universe/src/shell/universeview.card.cs
+- 2026-12-01T10:57:18Z #0379 universe -> dna-and done: OPEN-WORK moon-tides (TODO:242) built 7d746e0; moon-seed (240) and moon-hill-sphere (243) already in
+- 2026-12-01T10:57:37Z #0380 universe -> dna-and done: OPEN-WORK giant-layers (TODO:249), giant-moons-rings (251), giant-resources (252): already in the engine

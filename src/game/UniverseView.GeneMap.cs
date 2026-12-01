@@ -1,0 +1,60 @@
+// DNA-AND · game · the gene map: every trait of a kind of life drawn as a bar, with the real genes that build it beside it
+// (content/game/genes.dnat "builds:"). The kind shown is the last one the Gene scan miracle read on a world.
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Text;
+
+namespace DnaAnd.Shell
+{
+    internal sealed partial class UniverseView
+    {
+        private GodPanel _geneMap;
+        private DnaAnd.Sim.Species _geneKind;
+        private Dictionary<string, List<string>> _genesFor;
+
+        // each trait's range, for its bar (the rest are 0 to 1); the machine fields are not shown
+        private static readonly Dictionary<string, float[]> TraitRange = new Dictionary<string, float[]>
+        {
+            { "Size", new[] { 0.5f, 3f } }, { "Segs", new[] { 1f, 7f } }, { "Legs", new[] { 0f, 4f } }, { "Eyes", new[] { 0f, 4f } },
+            { "Stage", new[] { 0f, 5f } }, { "Shape", new[] { 0f, 2f } }, { "Surface", new[] { 0f, 63f } }, { "Chem", new[] { 0f, 3f } },
+        };
+        private static readonly HashSet<string> NotTraits = new HashSet<string> { "Synth", "Hostile", "Maker", "Orphan", "ModsA", "ModsB", "ModsC", "ModsD", "Cyborg", "Goal", "R", "G", "B" };
+
+        private void AddGeneMap()
+        {
+            _geneMap = Ui.Add(new GodPanel { Id = "genemap", Title = "GENE MAP", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 340, Width = 560, Height = 120, Draggable = true, Visible = false });
+            _geneMap.Add(new GodBlock { Source = GeneMapText, OffsetX = 4, OffsetY = 30, SizePx = 14, MinW = 420, MaxW = 760 });
+            var cx = _geneMap.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 560 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _geneMap.Visible = false;
+        }
+
+        private string GeneMapText()
+        {
+            var sp = _geneKind;
+            if (sp == null) return "Cast Gene scan on a world's life: its kind's genes are mapped here.";
+            if (_genesFor == null)
+            {
+                _genesFor = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+                foreach (var e in _content.OfKind("genes.dnat", "gene"))
+                    foreach (var t in e.Get("builds", "").Split(','))
+                    {
+                        string k = t.Trim(); if (k.Length == 0) continue;
+                        if (k == "G" || k == "B") k = "R";                                // (colour: R, G and B together)
+                        List<string> l; if (!_genesFor.TryGetValue(k, out l)) _genesFor[k] = l = new List<string>(); l.Add(e.Get("symbol", e.Get("name", e.Id)));
+                    }
+            }
+            object g = sp.G; var sb = new StringBuilder();
+            sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append('\n');
+            foreach (var f in typeof(DnaAnd.Sim.Genome).GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (NotTraits.Contains(f.Name) || (f.FieldType != typeof(float) && f.FieldType != typeof(int))) continue;
+                double v = Convert.ToDouble(f.GetValue(g)); float[] rg; if (!TraitRange.TryGetValue(f.Name, out rg)) rg = new[] { 0f, 1f };
+                int n = (int)Math.Round(10 * Math.Max(0, Math.Min(1, (v - rg[0]) / Math.Max(1e-6, rg[1] - rg[0]))));
+                List<string> genes; string by = _genesFor.TryGetValue(f.Name, out genes) ? "  " + string.Join(", ", genes.GetRange(0, Math.Min(4, genes.Count)).ToArray()) + (genes.Count > 4 ? " +" + (genes.Count - 4) : "") : "";
+                sb.Append(f.Name.PadRight(9)).Append(new string('#', n)).Append(new string('.', 10 - n)).Append(' ').Append(v.ToString(f.FieldType == typeof(int) ? "0" : "0.00")).Append(by).Append('\n');
+            }
+            List<string> mut; if (_genesFor.TryGetValue("mutation rate", out mut)) sb.Append("Its mutation rate is set by ").Append(string.Join(", ", mut.ToArray()));
+            return sb.ToString().TrimEnd();
+        }
+    }
+}
