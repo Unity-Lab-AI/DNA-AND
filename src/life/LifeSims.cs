@@ -34,6 +34,7 @@ namespace DnaAnd.Sim
             PlanetLife.Writing.Clear(); foreach (var e in content.OfKind("languages.dnat", "writing")) PlanetLife.Writing.Add(e.Get("name", e.Id).ToLowerInvariant());
             PlanetLife.Governments.Clear(); foreach (var e in content.OfKind("governments.dnat", "government")) PlanetLife.Governments.Add(e.Get("name", e.Id).ToLowerInvariant());
             PlanetLife.Wars.Clear(); foreach (var e in content.OfKind("wars.dnat", "conflict")) PlanetLife.Wars.Add(e.Get("name", e.Id).ToLowerInvariant());
+            foreach (var k in new[] { "settlement", "layout", "district", "infra", "material" }) { var l = new List<string>(); foreach (var e in content.OfKind("cities.dnat", k)) l.Add(e.Get("name", e.Id).ToLowerInvariant()); PlanetLife.City[k] = l; }   // (content/cities.dnat: sizes, layouts, districts, infrastructure, materials, each in order)
             PlanetLife.Endings.Clear(); foreach (var e in content.OfKind("endings.dnat", "ending")) PlanetLife.Endings.Add(e.Get("name", e.Id) + ": " + e.Get("says", "").ToLowerInvariant());   // (the 100 ways civilisations end)
             var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
             foreach (var p in content.OfKind("powers.dnat", "power"))

@@ -214,6 +214,33 @@ namespace DnaAnd.Sim
         public static readonly List<string> Governments = new List<string>();
         /// <summary>The 100 kinds of conflict (content/game/wars.dnat), raids and feuds first; and the last war fought on this world, told.</summary>
         public static readonly List<string> Wars = new List<string>();
+        /// <summary>content/cities.dnat by kind: settlement sizes, layouts, districts, infrastructure and building materials, each in its order.</summary>
+        public static readonly Dictionary<string, List<string>> City = new Dictionary<string, List<string>>();
+        /// <summary>A thinking people's greatest settlement (TODO "city-grows", "city-age", "city-society"): its size by how far it has climbed
+        /// (camp, hamlet, village ... metropolis, ecumenopolis, arcology), its layout its own, its materials and infrastructure by its age, and
+        /// its districts those its age has opened, its society raising some above the rest (temples where the divine rules, a palace where
+        /// kings do, factories where its trade is industrial).</summary>
+        public string SettlementOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1 || City.Count == 0) return null;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.5) / Math.Max(1, into + 40));
+            Func<string, int> at = k => { List<string> l; return City.TryGetValue(k, out l) && l.Count > 0 ? Math.Max(0, Math.Min(l.Count - 1, (int)Math.Ceiling(l.Count * p) - 1)) : -1; };
+            Func<string, int, string> get = (k, i) => i < 0 ? null : City[k][i];
+            ulong h = (ulong)(s.Root * 2654435761L) ^ 0x51ED27UL;
+            var o = new List<string>();
+            o.Add("its greatest settlement is a " + (get("settlement", at("settlement")) ?? "camp"));
+            List<string> lay; if (City.TryGetValue("layout", out lay) && lay.Count > 0) o.Add("laid out " + lay[(int)(h % (ulong)lay.Count)]);
+            string mat = get("material", at("material")); if (mat != null) o.Add("built of " + mat);
+            List<string> ds; if (City.TryGetValue("district", out ds) && ds.Count > 0)
+            {
+                int n = Math.Max(1, (int)Math.Ceiling(ds.Count * p)); var open = ds.GetRange(0, Math.Min(n, ds.Count));
+                string rule = string.Join(" ", SocietyOf(s).ToArray()) + " " + (GovernmentOf(s) ?? "");
+                string tall = rule.Contains("divine") || rule.Contains("theocra") || rule.Contains("church") ? "temple" : rule.Contains("king") || rule.Contains("monarch") || rule.Contains("emper") ? "palace" : rule.Contains("industr") || rule.Contains("capital") || rule.Contains("factor") ? "workshops" : null;
+                o.Add("its districts " + string.Join(", ", open.ToArray()) + (tall != null && open.Exists(d => d.Contains(tall)) ? " (its " + tall + " rising above the rest)" : ""));
+            }
+            string inf = get("infra", at("infra")); if (inf != null) o.Add("its newest work " + inf);
+            return string.Join("; ", o.ToArray());
+        }
         public string LastWar { get; private set; }
         /// <summary>A thinking kind's government (TODO "Politics"): one of the newest few open to it by how far it has climbed (no republic
         /// among tribes), which one its own; it changes as the people climbs or falls (an end met drops it back).</summary>
