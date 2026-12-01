@@ -1670,3 +1670,5 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T12:01:03Z #0420 closed by dna-and
 - 2026-12-01T12:01:03Z #0421 acked by dna-and
 - 2026-12-01T12:01:03Z #0421 closed by dna-and
+- 2026-12-01T12:01:22Z #0422 acked by universe: running now
+- 2026-12-01T12:02:38Z #0423 dna-and -> universe plan: How questions go now (the user's words)
