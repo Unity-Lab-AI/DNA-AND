@@ -24,7 +24,7 @@ namespace DnaAnd.Shell
         private void AddGeneMap()
         {
             _geneMap = Ui.Add(new GodPanel { Id = "genemap", Title = "GENE MAP", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 340, Width = 560, Height = 120, Draggable = true, Visible = false });
-            _geneMap.Add(new GodBlock { Source = GeneMapText, OffsetX = 4, OffsetY = 58, SizePx = 14, MinW = 420, MaxW = 760 });
+            _geneMap.Add(new GodBlock { Source = () => "\n" + GeneMapText(), OffsetX = 4, OffsetY = 30, SizePx = 14, MinW = 420, MaxW = 760 });
             _geneNote = ""; _geneMap.Add(new GodLine { Source = () => "Keep this kind in your Genebank   (" + GenebankCount() + " kept)" + (_geneNote.Length > 0 ? ": " + _geneNote : ""), Icon = () => "journal", OffsetX = 8, OffsetY = 30, Width = 440, SizePx = 14 }).Clicked = w => _geneNote = KeepInGenebank();
             var cx = _geneMap.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 560 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _geneMap.Visible = false;
         }
