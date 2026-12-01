@@ -16,6 +16,8 @@ namespace DnaAnd.Shell
     {
         public const float BackR = 0.015f, BackG = 0.03f, BackB = 0.07f, BackA = 0.78f;
         public const float EdgeR = 0.25f, EdgeG = 0.85f, EdgeB = 1.0f;
+        /// <summary>Reduced motion (Settings, Access): panels open in place, nothing slides.</summary>
+        public static bool Calm { get { return DnaAnd.Platform.Settings.Get("reduced-motion", false); } }
         public const float GoldR = 1.0f, GoldG = 0.82f, GoldB = 0.38f;
         /// <summary>The screen's scale: everything is laid out for a screen 1080 pixels high and grows or shrinks with the real one.</summary>
         public static float S = 1;
@@ -86,7 +88,7 @@ namespace DnaAnd.Shell
             // opening eases it in (DESIGN 779: nothing jumps)
             double now = Clock.Elapsed.TotalSeconds, dt = Math.Min(0.1, now - _last); _last = now;
             if (Visible && !_wasVisible) _shown = 0; _wasVisible = Visible;
-            if (Visible && _shown < 1) _shown = Ease.Toward(_shown, 1, 5f, dt);
+            if (Visible && _shown < 1) _shown = GodLook.Calm ? 1 : Ease.Toward(_shown, 1, 5f, dt);
             float e = 1 - Ease.Out(_shown); OffsetX += SlideX * sc * e; OffsetY += SlideY * sc * e;
         }
         protected override void Draw(Ui2D ui, float alpha)
@@ -489,6 +491,9 @@ namespace DnaAnd.Shell
             { Action<int> gpu = d => { int v = Math.Max(10, Math.Min(90, (int)Math.Round(DnaAnd.Platform.Window.GpuUse * 100) + d)); DnaAnd.Platform.Window.GpuUse = v / 100.0; DnaAnd.Platform.Settings.Set("gpu-use", v); };
               _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }).Clicked = w => gpu(-10);
               _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => gpu(10); }
+            sy += 32;
+            flip("reduced-motion", "Accessibility, reduced motion", false, "click: panels open in place, nothing slides in");
+            _settings.Add(new GodLine { Source = () => "Accessibility, text size: the Screen tab's Size of the screen (80 to 150%)", OffsetX = 8, OffsetY = sy, Width = 424, Dim = true });
             sy += 32;
             flip("invert-left-right", "Controls, invert left-right drag", false, "click");
             flip("invert-up-down", "Controls, invert up-down drag", false, "click");

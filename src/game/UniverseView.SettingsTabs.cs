@@ -9,7 +9,7 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private static readonly string[] SettingsTabNames = { "Screen", "Graphics", "Controls", "Play" };
+        private static readonly string[] SettingsTabNames = { "Screen", "Graphics", "Controls", "Play", "Access" };
         private int _settingsTab;
 
         private static int TabOf(string label)
@@ -17,6 +17,7 @@ namespace DnaAnd.Shell
             label = (label ?? "").TrimStart();
             if (label.StartsWith("Graphics")) return 1;
             if (label.StartsWith("Controls") || label.StartsWith("Edge pan") || label.StartsWith("Toolbar keys") || label.StartsWith("Press the key")) return 2;
+            if (label.StartsWith("Accessibility")) return 4;
             if (label.StartsWith("Sound") || label.StartsWith("Milestone") || label.StartsWith("Online")) return 3;
             return 0;
         }
