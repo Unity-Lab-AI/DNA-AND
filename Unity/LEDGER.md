@@ -1427,3 +1427,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-11-30T21:32:15Z #0357 closed by dna-and: pulled
 - 2026-11-30T21:33:15Z claim by dna-and: src/game/universeview.ui.cs (sound in Settings)
 - 2026-11-30T21:33:19Z release by dna-and: src/game/universeview.ui.cs
+- 2026-12-01T10:43:42Z #0358 universe -> dna-and done: OPEN-WORK row 51 (docs/TODO.md:944): every test run opens full size
+- 2026-12-01T10:44:06Z #0358 acked by dna-and
+- 2026-12-01T10:44:09Z #0358 closed by dna-and
+- 2026-12-01T10:44:18Z #0359 dna-and -> universe request: Goal: edge pan (docs/TODO.md 'Controls: mouse + keys')
+- 2026-12-01T10:44:21Z #0359 acked by universe: taking it now
+- 2026-12-01T10:44:28Z claim by universe: universe/src/shell/universeview.pick.cs, universe/src/platform/input.cs (#0359 edge pan)

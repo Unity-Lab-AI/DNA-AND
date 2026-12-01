@@ -120,6 +120,10 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 | 📊 **System stats** | Shown or hidden (also from the menu), bottom right; under it each kind on or off: FPS, CPU, GPU, memory and card, CPU by part |
 | ↩️ **Reset** | Every panel back where it began |
 
+### 🧪 The element tree
+
+From the menu, **Element tree: the periodic table** opens every one of the 118 elements in its place on the table (the two rare-earth rows below it; the ones made only in the lab are faint). Click one to read its card: its name and number, its family, whether it is a solid, liquid or gas at room warmth, where in the universe it was forged, and what it does in the game. Drag the panel anywhere; the close mark puts it away.
+
 ### ✨ Your instruments grow with you
 
 Every ten stages of life your instruments rise a level: more toolbar slots open, and the panels themselves grow grander: gold corner marks at level 3, a second inner edge at level 5, a gold glow at level 8. Never by a clock: only by how far life has come.

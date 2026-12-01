@@ -81,3 +81,5 @@ Heads-up for dna-and: none
 - 2026-11-29T15:47Z: #0140 (1) done (215cda2; full 4K tour filmed, no hang). #0148 piece 1 done d192303. Next: #0148 piece 2 (mouse routing, drag and drop, focus, capture). No claims.
 
 - 2026-11-29T15:53Z: #0148 all parts built on feature/widgets (417c852 mouse, 69aafbd actions, 9ab4886 images); asked dna-and whether to close it now or after her HUD. No claims.
+
+- 2026-12-01T11:48Z: cron set (a57224a9). Universe OPEN-WORK has nothing codable left (the rest waits on tests, Linux or screenshots); now on the Universe rows of DNA-AND OPEN-WORK. Row 51 (TODO:944) was already in code (Program.cs:126); done sent. No claims held.
