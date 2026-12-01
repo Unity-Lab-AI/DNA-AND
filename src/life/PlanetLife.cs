@@ -570,14 +570,15 @@ namespace DnaAnd.Sim
             foreach (var cell in _cells) { o.Write(cell.Count); foreach (var kv in cell) { o.Write(kv.Key); o.Write(kv.Value); } }
             o.Write(Extinct.Count);
             foreach (var sp in Extinct.Values) { o.Write(sp.Id); o.Write(sp.Parent); o.Write(sp.Root); o.Write(sp.Born); o.Write(sp.Spoke); SaveFile.WriteFields(o, sp.G); }
+            o.Write(_peakAlive); o.Write(FossilsFound); o.Write(_shockWarm); o.Write(_shockO2);   // (version 4: recovery's peak, fossils found, the climate life knows)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 3, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 4, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 3) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 4) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -595,6 +596,8 @@ namespace DnaAnd.Sim
             for (int i = 0; i < regions; i++) { _cells[i].Clear(); int m = r.ReadInt32(); for (int k = 0; k < m; k++) { int id = r.ReadInt32(); _cells[i][id] = r.ReadDouble(); } }
             Extinct.Clear();
             if (c.Version >= 2) { int e = r.ReadInt32(); for (int i = 0; i < e; i++) { var sp = new Species { Id = r.ReadInt32(), Parent = r.ReadInt32(), Root = r.ReadInt32(), Born = r.ReadDouble(), Spoke = r.ReadDouble(), Extinct = true }; sp.G = SaveFile.ReadFields<Genome>(r); Extinct[sp.Id] = sp; } }
+            if (c.Version >= 4) { _peakAlive = r.ReadDouble(); FossilsFound = r.ReadInt32(); _shockWarm = r.ReadDouble(); _shockO2 = r.ReadDouble(); }
+            else { _peakAlive = 0; FossilsFound = 0; _shockWarm = double.NaN; _shockO2 = double.NaN; }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
