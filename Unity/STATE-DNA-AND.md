@@ -2,7 +2,7 @@
 Updated: 2026-12-01
 Branch: feature/next-dna-and (both remotes)
 Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 522 open (248 not started, 274 part built), 155 done
-Now: working docs/TODO.md top-down (top goal 0). Today: 18+ rating, F1 wiki, element tree, painter (done with Universe), leaderboard on this computer, the strip's date; both remotes pushed (the user signed in again)
+Now: the user allowed ONE batched run (2026-12-01). Universe runs her sight2 tour first (#0401); when her done comes, I take one --ui-test --shot run with --open menu,elements,painter,genemap,treeoflife,settings,board and tick what the pictures show. No other launches.
 Done lately:
 - 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed
 Next:
