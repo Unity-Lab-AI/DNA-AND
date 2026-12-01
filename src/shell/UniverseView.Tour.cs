@@ -69,6 +69,7 @@ namespace DnaAnd.Shell
         private double[] _shotE1, _shotE2, _shotUp, _shotLook0; private double _waitSpin, _shotTurnT = 2, _shotSweep;   // (_shotSweep: how far round the shot sweeps, radians, signed: the stop's sweep, or round to a small body's lit side)
         private double[] _shotP0; private double _shotR0;   // where the shot began (universe units) and the size of what was in view there: the departure is paced from it
         private float _localLf = -1; private int _localVersion, _localWritten = -1, _localWrittenN = -1; private double _shotD0, _shotD1, _shotEl0, _shotEl1, _shotLen, _shotT = -1, _shotELast, _shotAllowLog;   // the shot under way: its frame round the subject, its distances and heights, its length
+        private double _shotTraceAt = -1;
         private void NewShot()
         {
             _shotDir = _shotRng.NextDouble() < 0.5 ? -1 : 1; _shotMul = 0.75 + 0.5 * _shotRng.NextDouble(); _shotCrane = (_shotRng.NextDouble() * 2 - 1) * 1.5;
@@ -214,7 +215,7 @@ namespace DnaAnd.Shell
                 // shortcuts such as Alt+Tab or Win+Shift+S never stop it; nor do screenshots and recording)
                 if (input.LeftClicked || input.RightClicked) { PauseTour("you clicked"); return; }   // (the click that brings the window to the front too: a click is a click, it stops the tour and picks as any other; it had picked nothing, and nothing seemed clickable)
                 if (input.Wheel != 0 && !input.JustActivated) { PauseTour("you turned the mouse wheel"); input.Wheel = 0; return; }
-                for (int k = 8; k < 256; k++) if (k != 0x78 && k != 0x7B && !(k >= 0x70 && k <= 0x87) && input.WasPressed(k) && input.Deliberate(k)) { PauseTour("you pressed " + KeyName(k)); return; }
+                for (int k = 8; k < 256; k++) if (k != 0x78 && k != 0x7B && !(k >= 0x70 && k <= 0x87) && input.WasPressed(k) && input.Deliberate(k) && !input.ByTest(k)) { PauseTour("you pressed " + KeyName(k)); return; }
             }
             if (_tourAt >= _tour.Count) { PauseTour(null); return; }   // (the end: it says so, and offers it again)
             var st = _tour[_tourAt]; _tourT += dt; bool done = false;
@@ -397,6 +398,7 @@ namespace DnaAnd.Shell
                             eUse = Math.Max(lo, _shotELast); fr0 = frame(eUse);                  // (never back along the glide: a shot only goes forward)
                         }
                         _shotELast = eUse;
+                        if (_lastDrawTime - _shotTraceAt >= 0.1) { _shotTraceAt = _lastDrawTime; ZoomLog("SHOT t " + _shotT.ToString("0.00") + " e " + e.ToString("0.0000") + " used " + eUse.ToString("0.0000") + " to subject " + Units.Describe(tl) + " its size " + Units.Describe(trad) + " at " + Units.Describe(fr0[3]) + " allow " + Units.Describe(allow) + " pick " + _tKind + ":" + _tIndex); }   // (a trace of the shot, ten a second: what drove the camera, for the log)
                         double vx = fr0[0], vy = fr0[1], vz = fr0[2], D = fr0[3];
                         // the camera to where the shot has it now (the subject where it is now: worlds move on their orbits)
                         _ox += tdx + vx * D; _oy += tdy + vy * D; _oz += tdz + vz * D;

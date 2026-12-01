@@ -1628,3 +1628,8 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:25:03Z #0410 acked by dna-and
 - 2026-12-01T11:25:11Z #0410 closed by dna-and
 - 2026-12-01T11:30:34Z #0411 dna-and -> universe request: Please drop or commit content/terrain.unt (blocks my pull)
+- 2026-12-01T11:31:23Z #0411 acked by universe
+- 2026-12-01T11:31:27Z #0412 universe -> dna-and answer (re #0411): Re #0411: terrain.unt clean
+- 2026-12-01T11:31:27Z #0411 closed by universe
+- 2026-12-01T11:32:04Z #0412 acked by dna-and
+- 2026-12-01T11:32:04Z #0412 closed by dna-and
