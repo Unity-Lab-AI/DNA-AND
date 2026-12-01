@@ -654,7 +654,15 @@ namespace DnaAnd.Sim
                 var sp = All[id]; if (sp.G.Synth == 1 || sp.Spoke < 0) continue; int c = CivStep(sp); if (c < 3) continue;
                 if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2))) continue;
                 string how = Endings.Count > 0 ? Endings[_rng.Below(Endings.Count)] : "it destroyed itself";
-                bool gone = c >= CivSteps.Length - 1 && _rng.NextDouble() < 0.2;
+                string h = how.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (h.Contains(w)) return true; return false; };
+                bool machines = any(new[] { "machine", "robot", "grey goo", "upload", "merging minds", "computer plague" });
+                bool gone = c >= CivSteps.Length - 1 && _rng.NextDouble() < (machines ? 0.6 : 0.2);   // (machines rising end their makers more often)
+                // each end's own toll on the world besides its people: the great weapons and accidents on all life, a plague on the other
+                // animals, a ruined world (its air, water, soil, seas, forests, climate) on every region
+                if (any(new[] { "nuclear", "chemical", "reactor", "weapon of the stars", "particle", "black hole", "star tampering", "dyson", "wormhole" })) GlobalKill(0.15);
+                else if (any(new[] { "plague", "lab leak", "gene weapon", "immunity", "antibiotic" }))
+                    foreach (var cell in _cells) foreach (int o in Sorted(cell)) { if (o == id || All[o].G.Stage < 3 || All[o].G.Synth == 1) continue; double w0 = cell[o], n0 = w0 * 0.85; Died(o, w0 - n0); cell[o] = n0; }
+                else if (any(new[] { "warming", "cooling", "poison", "famine", "seas", "deforest", "desert", "pollinator", "invasive", "soil", "waste", "stripped", "rising seas" })) GlobalKill(0.08);
                 foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = gone ? 0 : was * 0.2; Died(id, was - n); if (n < 0.01) cell.Remove(id); else cell[id] = n; }
                 sp.Steps = Math.Max(0, sp.Steps - 2 * StepsPerCivStep);
                 LastEnding = "Kind " + id + (gone ? " ended altogether: " : " fell back two ages: ") + how;
