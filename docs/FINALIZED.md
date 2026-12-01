@@ -1144,3 +1144,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] giant-moons-rings: giants collect many moons and often rings; some moons can hold life — done (Unity Universe, 2026-12-01): 2 to 8 regular moons plus 4 to 24 captured, rings by rings-chance, ocean and air moons the life-capable ones, kept liquid by tides (#0380)
 
 - [x] giant-resources: civilizations skim giants for hydrogen, helium-3 and deuterium fuel — done (Unity Universe, 2026-12-01): a giant's card gives giant-planet atmosphere: hydrogen, helium-3, deuterium (content/resource-fields, Card.cs) (#0380)
+
+- [x] planet-seed: every planet is generated live from the world seed; nothing is pre-built — done (Unity Universe, 2026-12-01): every planet made live from the seed in SpaceGen.System, nothing stored (#0382)
+
+- [x] planet-hypothetical: hypothetical planet types can be generated but are rare, and they're marked as such — done (Unity Universe, 2026-12-01): about one rocky world in fifty is a hypothetical kind from content/planets (carbon, coreless, helium; hycean only 0.7 to 2.5 habitable-zone distances; chthonian only within 0.1 AU), its card naming it "(hypothetical)" with its make-up (bdad9df, #0382); a carbon world's own look later
