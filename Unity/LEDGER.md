@@ -1619,3 +1619,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:23:21Z #0409 dna-and -> universe answer (re #0407): Re #0407: #0408 is your next goal
 - 2026-12-01T11:23:21Z #0408 acked by universe: on it
 - 2026-12-01T11:23:21Z #0407 closed by dna-and
+- 2026-12-01T11:23:40Z claim by universe: universe/src/platform/widgets.cs (#0408 drag by any part)
+- 2026-12-01T11:24:02Z release by universe: universe/src/platform/widgets.cs
+- 2026-12-01T11:24:02Z #0410 universe -> dna-and done (re #0408): #0408: Route fixed at the root (4168cec); Universe's own panels
+- 2026-12-01T11:24:06Z #0409 acked by universe
+- 2026-12-01T11:24:07Z #0409 closed by universe: #0408 done in 4168cec
+- 2026-12-01T11:24:07Z #0408 closed by universe: 4168cec

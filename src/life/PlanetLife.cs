@@ -648,6 +648,24 @@ namespace DnaAnd.Sim
         public static readonly List<string> Endings = new List<string>();
         /// <summary>The signs of a mind in their order (content/life/intelligent.dnat @sign: tool use, tool making, self-recognition...).</summary>
         public static readonly List<string> SignNames = new List<string>();
+        /// <summary>What died-out real life a kind has come to look like again (TODO "extinct-seeds": evolution can make dinosaur-like,
+        /// trilobite-like or mammoth-like life again, in new forms): read from its body plan, or null. A new line, never the old one.</summary>
+        public static string LookAlike(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 3) return null;
+            bool swims = g.Fins > 0.6f && g.Legs < 0.5f, flies = g.Wings > 0.6f, big = g.Size > 2.2f;
+            if (g.Shape == 2 && g.Armour > 0.5f) return "ammonite-like";
+            if (!flies && g.Segs >= 5 && g.Armour > 0.5f && g.Legs > 0.5f) return g.Fins > 0.4f ? "trilobite-like" : "sea-scorpion-like";
+            if (flies && g.Segs >= 4 && g.Legs > 2) return "giant-insect-like";
+            if (flies && big) return "pterosaur-like";
+            if (swims && big) return g.Neck > 0.6f ? "plesiosaur-like" : g.Hunt > 0.6f ? "megalodon-like" : "ichthyosaur-like";
+            if (big && g.Neck > 0.7f && g.Legs >= 1.5f) return "sauropod-like";
+            if (big && g.Upright > 0.6f && g.Hunt > 0.5f) return "theropod-like (dinosaur-like)";
+            if (big && g.Armour > 0.6f && g.Tail > 0.5f) return "ankylosaur-like (dinosaur-like)";
+            if (big && g.Warm < 0.3f && g.Legs >= 1.5f) return "mammoth-like";
+            if (g.Size > 1.6f && g.Upright > 0.6f && !flies && g.Hunt > 0.5f && g.Legs < 1.5f) return "terror-bird-like";
+            return null;
+        }
         /// <summary>The signs of a mind a kind has earned (TODO "mind-signs-ladder"), one by one as its line climbs: brains earn the first
         /// three by their steps, big-brained hunters the rest; all of them together are the climb into communication (the thinking steps).</summary>
         public static int Signs(Species s)

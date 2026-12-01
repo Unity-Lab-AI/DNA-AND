@@ -44,7 +44,8 @@ namespace DnaAnd.Shell
                     }
             }
             object g = sp.G; var sb = new StringBuilder();
-            sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append('\n');
+            string like = DnaAnd.Sim.PlanetLife.LookAlike(sp.G);
+            sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append(like != null ? ", " + like + " (a new line in an old shape)" : "").Append('\n');
             foreach (var f in typeof(DnaAnd.Sim.Genome).GetFields(BindingFlags.Public | BindingFlags.Instance))
             {
                 if (NotTraits.Contains(f.Name) || (f.FieldType != typeof(float) && f.FieldType != typeof(int))) continue;
