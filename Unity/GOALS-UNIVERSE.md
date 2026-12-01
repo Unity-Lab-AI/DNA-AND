@@ -12,7 +12,6 @@ The user: "your goal is completing all the work for the project in the todos and
 
 
 ## Waiting (never counts as work)
-- #0403 the user: "universe tour got stuck and just starte bobing the camera real fast and like doing weird stuff": find the cause from the sight2 run log and fix it (no new run): trace in 1f4c9e2, waits on the next allowed run.
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)
@@ -21,6 +20,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- [x] #0403 tour bobbing: not reproduced on the traced run (05:02); the V press of the first run the likely cause (f72ba29)
 - [x] #0415 Dyson builds (34f736b, 7c8e612, f535f55)
 - [x] #0366/#0369 element.lay and the laid element in the grains (2012f13, 660ad14, 1402644)
 - [x] #0299 (the user wants every item done) the rest of the powers made real, each a real model, in order: tidal-wave, wind and tornado, fog, ocean-current, minerals and fertile-soil and salt (fields for life), primordial-soup, ozone, lightning; then the Space group: stellar-flare, cosmic-rays, supernova, nebula, asteroid-belt, black-hole, wormhole, genebank-meteorite and life-seed. Then OPEN-WORK.

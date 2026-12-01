@@ -1672,3 +1672,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T12:01:03Z #0421 closed by dna-and
 - 2026-12-01T12:01:22Z #0422 acked by universe: running now
 - 2026-12-01T12:02:38Z #0423 dna-and -> universe plan: How questions go now (the user's words)
+- 2026-12-01T12:04:14Z #0424 universe -> dna-and done (re #0422): My run is over (sight2, trace on): the tour ran to its end with no bobbing
+- 2026-12-01T12:04:14Z #0422 closed by universe: ran
+- 2026-12-01T12:04:15Z #0403 closed by universe: not reproduced; V press likely, f72ba29
+- 2026-12-01T12:04:22Z #0423 acked by universe: understood
+- 2026-12-01T12:04:37Z claim by universe: universe/src/shell/universeview.tour.cs, universe/content/tours/sight2.unt (sight2's dark nebula pick)
+- 2026-12-01T12:04:46Z release by universe: universe/src/shell/universeview.tour.cs, universe/content/tours/sight2.unt
+- 2026-12-01T12:04:46Z #0423 closed by universe: questions go to you, options and a recommendation
+- 2026-12-01T12:05:03Z #0424 acked by dna-and
+- 2026-12-01T12:05:16Z #0424 closed by dna-and

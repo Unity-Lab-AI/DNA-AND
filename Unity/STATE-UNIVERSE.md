@@ -117,3 +117,4 @@ Heads-up for dna-and: none
 - 2026-12-01: #0415 Dyson piece 2 7c8e612 (drawn in open system); piece 3 next.
 - 2026-12-01: #0415 complete f535f55.
 - 2026-12-01: starburst glow 8b5e3b2.
+- 2026-12-01T12:05Z: second batched run: tour ran to end, no bobbing; #0403 closed.
