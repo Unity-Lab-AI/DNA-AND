@@ -44,10 +44,12 @@ namespace DnaAnd.Shell
             item(_landing, "new", "making", () => "A new universe" + (SeedTyped().HasValue ? "   from seed " + DnaAnd.Core.SeedText.Words(SeedTyped().Value, _seedBox.Text) : "   (a random seed)"), null, NewFromBox);
             item(_landing, "galaxy", "galaxy", () => "Your galaxy: " + new[] { "Small", "Medium", "Large", "Massive" }[DnaAnd.Platform.Window.GalaxySize] + "   (click to change)", null, () => DnaAnd.Platform.Settings.Set("galaxy-size", (DnaAnd.Platform.Window.GalaxySize + 1) % 4));
             item(_landing, "load", "journal", () => "Load a saved game", () => Saves().Count == 0, () => ShowLoads(_landing));
+            item(_landing, "board", "credits", () => "Leaderboard   (your best universes)", null, () => { _board.Visible = !_board.Visible; });
             item(_landing, "wiki", "wiki", () => "Wiki and codex: every list", null, () => { _codex.Visible = !_codex.Visible; _wiki.Visible = _codex.Visible; });
             item(_landing, "settings", "settings", () => "Settings", null, () => { _settings.Visible = !_settings.Visible; });
             item(_landing, "credits", "credits", () => "Credits", null, () => { _credits.Visible = !_credits.Visible; });
             item(_landing, "quit", "close", () => "Quit", null, () => QuitRequested = true);
+            AddBoard();
             _credits = Ui.Add(new GodPanel { Id = "credits", Title = "CREDITS", Anchor = C, OffsetY = 0, Width = 520, Height = 250, Visible = false, Draggable = true });
             string[] cr = { "Made by the Unity AI Lab team", "GFourteen (Gee): co-founder, engineer, financial advisor", "SpongeBong (Sponge / hackall360): co-founder, engineer, ethical hacker, sys admin",
                             "Alfreddo: engineer, agentic systems, researcher", "Red: engineer, security, sys admin", "unityailab.com  ·  git.unityailab.com" };
@@ -157,7 +159,7 @@ namespace DnaAnd.Shell
             {
                 Directory.CreateDirectory(SavesDir);
                 var chunks = World.Sims.OfType<ISavedSim>().Select(s => s.Save()).ToList();
-                GameSave.Write(path, World, Game, chunks, EngineName, ContentHash(_content));
+                GameSave.Write(path, World, Game, chunks, EngineName, ContentHash(_content)); RecordScore();
                 return "Saved: " + Path.GetFileNameWithoutExtension(path);
             }
             catch (Exception e) { return "Couldn't save: " + e.Message; }

@@ -19,6 +19,10 @@ Everyone who plays adds to the leaderboard.
 | 🌿 **Life in your galaxy** | Your galaxy is full of living things |
 | 👻 **Life harvested** | You [harvest](glossary.md#harvest "Reaping living things directly for souls") life, by hand, by disaster, or through your civilizations |
 
+### 💻 Your own board
+
+Until the game goes online, **Leaderboard** on the landing page ranks every universe you have played on this computer by its best score: the score, life, life harvested, kinds of life, the seed and the day. A universe's best is kept each time you save (and at every autosave), in `scores.txt` beside your saves.
+
 <!-- IMG: docs/img/leaderboard.png | The leaderboard screen: ranked player names, life and harvest columns, the top three glowing gold, silver and bronze -->
 > 🖼️ *The leaderboard* — rendered by the game's own 3D generator
 
