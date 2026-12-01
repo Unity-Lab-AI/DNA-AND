@@ -112,3 +112,4 @@ Heads-up for dna-and: none
 - 2026-12-01: --press no longer pauses tours.
 - 2026-12-01: #0403 shot trace 4ed0536, cause not yet proven.
 - 2026-12-01: #0408 Route drag-by-any-part 4168cec.
+- 2026-12-01: #0415 Dyson piece 1 34f736b.
