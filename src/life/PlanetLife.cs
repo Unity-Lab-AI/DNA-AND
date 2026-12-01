@@ -210,6 +210,17 @@ namespace DnaAnd.Sim
         public static readonly Dictionary<string, List<string>> TechTree = new Dictionary<string, List<string>>();
         /// <summary>The 100 customs and the 100 ways of speaking and writing (content/game/customs.dnat, languages.dnat), in their order.</summary>
         public static readonly List<string> Customs = new List<string>(), Writing = new List<string>();
+        /// <summary>The 100 governments (content/game/governments.dnat) in their historical order.</summary>
+        public static readonly List<string> Governments = new List<string>();
+        /// <summary>A thinking kind's government (TODO "Politics"): one of the newest few open to it by how far it has climbed (no republic
+        /// among tribes), which one its own; it changes as the people climbs or falls (an end met drops it back).</summary>
+        public string GovernmentOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1 || Governments.Count == 0 || CivStep(s) < 2) return null;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.5) / Math.Max(1, into));
+            int open = Math.Max(1, (int)Math.Ceiling(Governments.Count * p)), lo = Math.Max(0, open - 8);
+            ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 0x9E3779B1UL); return Governments[lo + (int)(h % (ulong)(open - lo))];
+        }
         /// <summary>A thinking kind's culture (TODO "Tribes and culture"): how it speaks and writes (the newest way open to it by its climb)
         /// and three customs of its own among those open to it, picked by the people itself so peoples differ.</summary>
         public string CultureOf(Species s)
