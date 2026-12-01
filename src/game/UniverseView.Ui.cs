@@ -600,8 +600,20 @@ namespace DnaAnd.Shell
         private string YearsWords()
         {
             var life = Life != null && _wBody != null && _planet >= 0 ? Life.Get(_wBody.Id) : null;
-            if (life != null && life.Sparks > 0) return Big(life.Years) + " years of life";
-            return Big(World.Years) + " years";
+            if (life != null && life.Sparks > 0) return Big(life.Years) + " years of life" + DateWords();
+            return Big(World.Years) + " years" + DateWords();
+        }
+        // the date on the world you are at, by its own calendar: its day of its own year (its days as long as it turns, its year as
+        // long as it goes round its star), the year since time began there, and the season (by the north)
+        private string DateWords()
+        {
+            var w = _wWorld; if (w == null || w.Spec == null || _planet < 0 || w.Spec.DayHours <= 0 || w.Spec.YearDays <= 0) return "";
+            double earthDays = World.YearsToDraw * 365.25, yearsThere = earthDays / w.Spec.YearDays;
+            if (double.IsNaN(yearsThere) || double.IsInfinity(yearsThere) || yearsThere > 1e15) return "";
+            double daysAYear = w.Spec.YearDays * 24 / w.Spec.DayHours, f = yearsThere - Math.Floor(yearsThere);
+            string[] seasons = { "spring", "summer", "autumn", "winter" };
+            string season = Math.Abs(w.Spec.TiltDeg) < 3 ? "no seasons" : seasons[Math.Min(3, (int)(f * 4))];
+            return "  ·  day " + Big((long)(f * daysAYear) + 1) + " of " + Big((long)Math.Max(1, Math.Round(daysAYear))) + ", year " + Big((long)Math.Floor(yearsThere) + 1) + " (" + season + ")";
         }
         private volatile bool _rebuildBars, _rebuildJournal;
         // the system stats, each kind shown or not (Settings, kept in the layout)
