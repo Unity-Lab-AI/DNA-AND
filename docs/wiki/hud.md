@@ -128,6 +128,10 @@ From the menu, **Element tree: the periodic table** opens every one of the 118 e
 
 Cast **Gene scan** on a world's life, then open **Gene map** from the menu: every trait of that kind is a bar (how big, how fast, how much of its food comes from light, how much it hunts, its poison and defence, its legs, wings, eyes and armour...), with the real genes that build each one beside it.
 
+### 🌳 The tree of life
+
+**Tree of life: this world** in the menu lists every line of life on the world you are at: how many of its kinds are alive and how many died out, the furthest it climbed, and since when. A line marked **†** has died out, and it is gone for good: new life may come to look like it, but it is a new line.
+
 ### 🖌️ The painter
 
 From the menu, **Painter: the brushes** opens seven brushes: **Element** (minerals into the ground; the element you picked on the element tree is named), **Water**, **Heat** (fire), **Cold**, **Gene** (a burst of radiation: more mutation), **Power** (the last miracle you picked on a toolbar) and **Harvest** (reap, souls in). Pick a brush and click the ground, or hold the left button and drag across it, to paint (each step of a stroke is cast and paid; the view holds still while you paint); the brush is as wide as the hand's **Area**, which opens wider as life spreads. Pick it again to put it down.

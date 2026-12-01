@@ -366,7 +366,7 @@ namespace DnaAnd.Shell
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id == "genes" ? "journal" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : id == "genes" ? _geneMap : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id == "genes" ? "journal" : id == "tree" ? "codex" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : id == "genes" ? _geneMap : id == "tree" ? _tree : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the miracles", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
@@ -375,6 +375,7 @@ namespace DnaAnd.Shell
             item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
             item("elements", () => "Element tree: the periodic table", () => { _elements.Visible = !_elements.Visible; });
             item("genes", () => "Gene map: the last kind scanned", () => { _geneMap.Visible = !_geneMap.Visible; });
+            item("tree", () => "Tree of life: this world", () => { _tree.Visible = !_tree.Visible; });
             item("painter", () => "Painter: the brushes", () => { _painter.Visible = !_painter.Visible; });
             item("stats", () => "System stats", () => { _sysStats.Visible = !_sysStats.Visible; });
             _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
@@ -428,7 +429,7 @@ namespace DnaAnd.Shell
             // ── system stats (bottom right, clear of the drawer and the toolbars): the frames a second, the processor, the card, memory and detail, each shown or not ──
             _sysStats = Ui.Add(new GodPanel { Id = "sysstats", Title = "SYSTEM STATS", Anchor = DnaAnd.Platform.Anchor.BottomRight, OffsetX = -16, OffsetY = -16, Width = 300, Height = 60, Draggable = true, Visible = false });
             _sysStats.Add(new GodBlock { Source = SysStatsText, OffsetX = 4, OffsetY = 30, SizePx = 15, MinW = 220, MaxW = 520 });
-            AddElementTree(); AddPainter(); AddGeneMap();
+            AddElementTree(); AddPainter(); AddGeneMap(); AddTreeOfLife();
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;

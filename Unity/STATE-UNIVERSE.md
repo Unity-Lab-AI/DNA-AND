@@ -96,3 +96,4 @@ Heads-up for dna-and: none
 - 2026-12-01: moon-tides 7d746e0; moon-seed, hill-sphere already built; done sent.
 - 2026-12-01: TODO:249/251/252 already built, done sent.
 - 2026-12-01: planet-hypothetical bdad9df, planet-seed already; done sent.
+- 2026-12-01: field-deplete 0ac26a7, done sent.

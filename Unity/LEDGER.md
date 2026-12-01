@@ -1520,3 +1520,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:59:00Z #0381 closed by universe: committed
 - 2026-12-01T10:59:04Z #0382 acked by dna-and
 - 2026-12-01T10:59:09Z #0382 closed by dna-and
+- 2026-12-01T11:00:07Z claim by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs (field-deplete TODO:237x)
+- 2026-12-01T11:00:30Z release by universe: universe/src/core/engine.cs, universe/src/sim/planetweather.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs
+- 2026-12-01T11:00:30Z #0383 universe -> dna-and done: OPEN-WORK field-deplete (TODO:238) built: 0ac26a7
