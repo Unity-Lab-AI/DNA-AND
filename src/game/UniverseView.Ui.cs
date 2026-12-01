@@ -492,6 +492,13 @@ namespace DnaAnd.Shell
               _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }).Clicked = w => gpu(-10);
               _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => gpu(10); }
             sy += 32;
+            { Func<int> at = () => { var p = DnaAnd.Platform.Window.ScalePercents; int pc = (int)Math.Round(DnaAnd.Platform.Window.ChosenScale * 100), best = 0; for (int i = 1; i < p.Length; i++) if (Math.Abs(p[i] - pc) < Math.Abs(p[best] - pc)) best = i; return best; };
+              _settings.Add(new GodLine { Source = () => "Graphics, render scale: " + (int)Math.Round(DnaAnd.Platform.Window.ChosenScale * 100) + "%   (lower: faster; higher: sharper)", OffsetX = 8, OffsetY = sy, Width = 300 });
+              _settings.Add(new GodLine { Source = () => " -", OffsetX = 316, OffsetY = sy, Width = 52 }).Clicked = w => { int i = at(); if (i > 0) DnaAnd.Platform.Window.Ask(DnaAnd.Platform.Window.CmdScaleBase + i - 1); };
+              _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => { int i = at(); if (i < DnaAnd.Platform.Window.ScalePercents.Length - 1) DnaAnd.Platform.Window.Ask(DnaAnd.Platform.Window.CmdScaleBase + i + 1); };
+              sy += 32; }
+            _settings.Add(new GodLine { Source = () => "Graphics, full screen: " + (DnaAnd.Platform.Window.IsFullScreen ? "on" : "off") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Window.Ask(DnaAnd.Platform.Window.CmdFullScreen);
+            sy += 32;
             flip("reduced-motion", "Accessibility, reduced motion", false, "click: panels open in place, nothing slides in");
             _settings.Add(new GodLine { Source = () => "Accessibility, text size: the Screen tab's Size of the screen (80 to 150%)", OffsetX = 8, OffsetY = sy, Width = 424, Dim = true });
             sy += 32;
