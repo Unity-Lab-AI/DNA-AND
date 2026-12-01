@@ -199,6 +199,19 @@ namespace DnaAnd.Sim
             if (ts < 75) return 2 + (ts - 39) / 36.0;
             return 3;
         }
+        /// <summary>The ways of getting about in their invented order (content/game/transport.dnat): walking, pack animals and riding, carts,
+        /// ships, railways, cars, aeroplanes and jets, then rockets (the creator: "dont forget animal hubandry trains cars and ariplanes then
+        /// spaceships").</summary>
+        public static readonly List<string> Transport = new List<string>();
+        /// <summary>The newest way a thinking kind gets about: climbed in order through the ages (tribes to cities), rockets and on once in space.</summary>
+        public string TransportOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1 || Transport.Count == 0) return null;
+            int rocket = Transport.FindIndex(t => t.Contains("rocket")); if (rocket < 0) rocket = Transport.Count - 1;
+            if (TravelStep(s) > 0) return Transport[Math.Min(Transport.Count - 1, rocket + TravelStep(s) / 10)];
+            int into = (CivSteps.Length - 1) * StepsPerCivStep;
+            return Transport[Math.Max(0, Math.Min(rocket - 1, (int)((long)Math.Max(0, s.Steps) * rocket / Math.Max(1, into))))];
+        }
         public double KardashevHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, Kardashev(sp)); return best; }
         public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
         /// <summary>The biome at a spot (TODO "Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and

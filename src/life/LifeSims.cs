@@ -27,6 +27,7 @@ namespace DnaAnd.Sim
         public void HearPowers(WorldEvents events, ContentLibrary content)
         {
             PlanetLife.SignNames.Clear(); foreach (var e in content.OfKind("intelligent.dnat", "sign")) PlanetLife.SignNames.Add(e.Get("name", e.Id).ToLowerInvariant());
+            PlanetLife.Transport.Clear(); foreach (var e in content.OfKind("transport.dnat", "transport")) PlanetLife.Transport.Add(e.Get("name", e.Id).ToLowerInvariant());   // (in order: walking ... rockets)
             PlanetLife.Endings.Clear(); foreach (var e in content.OfKind("endings.dnat", "ending")) PlanetLife.Endings.Add(e.Get("name", e.Id) + ": " + e.Get("says", "").ToLowerInvariant());   // (the 100 ways civilisations end)
             var fs = System.Globalization.NumberStyles.Float; var ci = System.Globalization.CultureInfo.InvariantCulture;
             foreach (var p in content.OfKind("powers.dnat", "power"))
