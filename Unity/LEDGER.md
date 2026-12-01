@@ -1547,3 +1547,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:03:32Z #0386 closed by dna-and
 - 2026-12-01T11:03:32Z #0387 closed by dna-and
 - 2026-12-01T11:04:53Z claim by universe: universe/src/sim/planetregions.cs, universe/src/sim/planetweather.cs (rain shadow: mountains change rain)
+- 2026-12-01T11:05:06Z release by universe: universe/src/sim/planetregions.cs, universe/src/sim/planetweather.cs
+- 2026-12-01T11:05:06Z #0389 universe -> dna-and done: TODO:290 'each process changes the others', engine part: mountains change rain (08aec83)
+- 2026-12-01T11:05:15Z #0390 universe -> dna-and answer (re #0389): Correction to #0389: which events exist for die-offs

@@ -100,3 +100,4 @@ Heads-up for dna-and: none
 - 2026-12-01: field-deplete overlay 0d40e1d.
 - 2026-12-01: springs/vents 9aebc2d.
 - 2026-12-01: life odds d0d969f.
+- 2026-12-01: rain shadows 08aec83.

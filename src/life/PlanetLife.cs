@@ -32,6 +32,7 @@ namespace DnaAnd.Sim
         public WorldEvents Events { get; set; } public ulong Frame { get; set; } public long EventTick { get; set; }
         // the ids of a region's species in a fixed order, so sums over them come out the same on every machine and every replay
         private static List<int> Sorted(Dictionary<int, double> cell) { var l = new List<int>(cell.Keys); l.Sort(); return l; }
+        private static List<int> Sorted(IEnumerable<int> keys) { var l = new List<int>(keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step
         public int EverLived { get { return _nextId - 1; } }
         public double Years;                                       // since the first spark
@@ -351,7 +352,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years);
+            ClimateShock(years); Fossils(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -612,6 +613,20 @@ namespace DnaAnd.Sim
         // years of dark, a runaway greenhouse, an ice age: whatever moves the air's warmth) and the oxygen falling fast. Life adapts to a slow
         // change; a change of more than a few degrees within some thousands of years kills a share of every region, and oxygen lost fast
         // suffocates animals (nerves and up)
+        // fossils (TODO "extinct-fossils"): every kind that died out leaves its fossils in the rock; a thinking kind that digs (any mining
+        // reach) finds them, the more the deeper it digs and the more life has died out, and each find teaches it: a step up its ladder
+        public int FossilsFound { get; private set; }
+        private void Fossils(double years)
+        {
+            if (Extinct.Count == 0) return;
+            double richness = Math.Log(1 + Extinct.Count);
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; double reach = MiningKm(sp); if (reach <= 0) continue;
+                if (_rng.NextDouble() < 1 - Math.Exp(-years / 200000.0 * richness * Math.Min(3, 1 + Math.Log10(1 + reach * 100)))) { sp.Steps++; FossilsFound++; }
+            }
+        }
+
         private double _shockWarm = double.NaN, _shockO2 = double.NaN;
         private void ClimateShock(double years)
         {
