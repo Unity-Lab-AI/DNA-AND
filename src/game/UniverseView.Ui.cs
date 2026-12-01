@@ -15,7 +15,12 @@ namespace DnaAnd.Shell
     internal static class GodLook
     {
         public const float BackR = 0.015f, BackG = 0.03f, BackB = 0.07f, BackA = 0.78f;
-        public const float EdgeR = 0.25f, EdgeG = 0.85f, EdgeB = 1.0f;
+        // the edge and highlight colour, by Settings' colour mode (Access): 0 cyan, 1 high contrast (yellow), 2 blue for red-green colour blindness
+        private static readonly float[,] Edges = { { 0.25f, 0.85f, 1.0f }, { 1.0f, 0.92f, 0.2f }, { 0.35f, 0.6f, 1.0f } };
+        public static int ColourMode { get { return Math.Max(0, Math.Min(2, DnaAnd.Platform.Settings.Get("colour-mode", 0))); } }
+        public static float EdgeR { get { return Edges[ColourMode, 0]; } }
+        public static float EdgeG { get { return Edges[ColourMode, 1]; } }
+        public static float EdgeB { get { return Edges[ColourMode, 2]; } }
         /// <summary>Reduced motion (Settings, Access): panels open in place, nothing slides.</summary>
         public static bool Calm { get { return DnaAnd.Platform.Settings.Get("reduced-motion", false); } }
         /// <summary>The draggable panel a widget sits in, or null: a press on any of its lines or text drags the panel (the creator: "i cant move any of them").</summary>
@@ -534,6 +539,8 @@ namespace DnaAnd.Shell
               _settings.Add(new GodLine { Source = () => " +", OffsetX = 374, OffsetY = sy, Width = 52 }).Clicked = w => { int i = at(); if (i < DnaAnd.Platform.Window.ScalePercents.Length - 1) DnaAnd.Platform.Window.Ask(DnaAnd.Platform.Window.CmdScaleBase + i + 1); };
               sy += 32; }
             _settings.Add(new GodLine { Source = () => "Graphics, full screen: " + (DnaAnd.Platform.Window.IsFullScreen ? "on" : "off") + "   (click)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Window.Ask(DnaAnd.Platform.Window.CmdFullScreen);
+            sy += 32;
+            _settings.Add(new GodLine { Source = () => "Accessibility, colours: " + new[] { "normal (cyan)", "high contrast (yellow)", "blue (for red-green colour blindness)" }[GodLook.ColourMode] + "   (click: the next)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Settings.Set("colour-mode", (GodLook.ColourMode + 1) % 3);
             sy += 32;
             flip("reduced-motion", "Accessibility, reduced motion", false, "click: panels open in place, nothing slides in");
             _settings.Add(new GodLine { Source = () => "Accessibility, text size: the Screen tab's Size of the screen (80 to 150%)", OffsetX = 8, OffsetY = sy, Width = 424, Dim = true });

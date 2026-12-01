@@ -34,7 +34,7 @@ Your world saves to save slots, so you can keep several galaxies going at once.
 
 ## ⚙️ Settings
 
-In the game, Settings opens from the menu with five tabs across its top: **Screen** (each panel's see-through and size, the screen's size, layouts, toolbar sets, system stats, reset), **Graphics** (always day, waypoints, card use, render scale 50% to 200%, full screen), **Controls** (toolbar keys, edge pan, inverted dragging, drag speed) and **Play** (sound, milestone banners, online) and **Access** (reduced motion: panels open in place, nothing slides; text size, which is the screen's size). The groups below are the full plan; not every line is built yet.
+In the game, Settings opens from the menu with five tabs across its top: **Screen** (each panel's see-through and size, the screen's size, layouts, toolbar sets, system stats, reset), **Graphics** (always day, waypoints, card use, render scale 50% to 200%, full screen), **Controls** (toolbar keys, edge pan, inverted dragging, drag speed) and **Play** (sound, milestone banners, online) and **Access** (reduced motion: panels open in place, nothing slides; colours: normal cyan, high-contrast yellow, or blue for red-green colour blindness; text size, which is the screen's size). The groups below are the full plan; not every line is built yet.
 
 | Group | What's in it |
 |---|---|
