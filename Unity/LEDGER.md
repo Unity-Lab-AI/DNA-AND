@@ -1648,3 +1648,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:38:49Z #0416 closed by universe: registered with that schema; keeps the larger
 - 2026-12-01T11:39:04Z #0417 acked by dna-and
 - 2026-12-01T11:39:04Z #0417 closed by dna-and
+- 2026-12-01T11:39:26Z claim by universe: universe/src/shell/universeview.draw.cs (#0415 Dyson swarm drawn)
+- 2026-12-01T11:40:18Z release by universe: universe/src/sim/systemsims.cs, universe/src/core/engine.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.draw.cs
+- 2026-12-01T11:40:18Z #0418 universe -> dna-and done (re #0415): #0415 Dyson builds complete (f535f55)
+- 2026-12-01T11:40:18Z #0415 closed by universe: f535f55
+- 2026-12-01T11:41:04Z #0418 acked by dna-and
+- 2026-12-01T11:41:04Z #0418 closed by dna-and

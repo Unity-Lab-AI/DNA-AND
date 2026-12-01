@@ -637,6 +637,7 @@ namespace DnaAnd.Shell
                             double mag = -26.74 - 2.5 * Math.Log10(Math.Max(1e-60, lum * au * au / d2));
                             float kb = lf * (float)Math.Min(64, Math.Pow(10, -0.2 * (mag + 1)));   // (by its real brightness: up to white at magnitude -1, and past it into the glow for the brightest, drawn in real light)
                             if (now >= 0 && now < _kinds.Count) { double sw = KindSwell(_kinds[now]); if (sw > 1) { v.Size *= (float)sw; kb *= (float)(1 / (sw * sw)); } }   // (gravity off: blown apart by its own pressure, bigger and thinner)
+                            if (Systems.Dyson.Count > 0 && _near >= 0) { double dd = Systems.DysonOf(DnaAnd.Core.WorldState.ChildId(DnaAnd.Core.WorldState.ChildId(World.Root.Id, FrameKind.Galaxy, _near), FrameKind.System, k)); if (dd > 0) kb *= (float)(1 - 0.97 * Math.Min(1, dd)); }   // (a Dyson build round it: the share of its light it catches is gone from sight; a closed sphere glows only in the infrared)
                             v.R *= kb; v.G *= kb; v.B *= kb; if (_localDead.Contains(k)) { v.R = 0; v.G = 0; v.B = 0; } _localDrawn[k] = v;   // (a star that died in a supernova: gone)
                         }
                         _localBuf.Write(_localDrawn, _localCount); _localLf = lf; _localWritten = _localVersion; _localWrittenN = _localCount;
@@ -694,6 +695,7 @@ namespace DnaAnd.Shell
                     belt = Math.Max(0.08, Math.Min(1, Math.PI * (ro * ro - ri * ri) / (3000 * dotPx * dotPx) * 0.5));
                 }
                 if (st.Length > 0) { _sysStatic.Write(_staticShifted, st.Length); DrawPoints(_sysStatic, st.Length, vp, right, up, 0f, 0.0012f, w, h, time, 0f, (float)belt); }
+                DrawDyson(vp, right, up, w, h, time, stFade);   // (a Dyson build round its star, if its builders raised one)
                 for (int i = 0; i < _bodyCount; i++) { _bodyVerts[i].X = (float)(_bodyVerts[i].X - _ox); _bodyVerts[i].Y = (float)(_bodyVerts[i].Y - _oy); _bodyVerts[i].Z = (float)(_bodyVerts[i].Z - _oz); }
                 // the planet whose real ground is showing is not drawn as a glow too (it showed through its own see-through sea and clouds as a frosted ghost)
                 // the system's planets and moons as bright as they truly are from where you are, never faded in by how near the star
@@ -985,6 +987,31 @@ namespace DnaAnd.Shell
         private readonly List<KeyValuePair<double, int>> _nebNear = new List<KeyValuePair<double, int>>(), _galOrder = new List<KeyValuePair<double, int>>(); private readonly Dictionary<int, double[]> _nebAt = new Dictionary<int, double[]>();
         // how much brighter than white a star's own surface is drawn, close in (the picture is in real light: the glow and the curve carry it)
         private const float StarSurfaceLight = 6f;
+        // a Dyson build round the open system's star (SystemSims.Dyson, from the game's dyson.build): its collectors on a shell where the
+        // star's light is as strong as the Sun's at 1 AU (the square root of its brightness, in AU), that fill in
+        // as it is built, scattered all round from a thin swarm to a closed sphere (eight thousand collectors at the full), each going
+        // round in the year of its distance; dark gold panels catching the light
+        private UploadBuffer _dysonBuf; private StarVertex[] _dysonV;
+        private void DrawDyson(Mat4 vp, Vec3 right, Vec3 up, int w, int h, double time, float fade)
+        {
+            if (_sysFrame == null || _system == null) return;
+            double done = Systems.DysonOf(_sysFrame.Id); if (done <= 0) return;
+            const int Most = 8000; int n = Math.Max(60, (int)(Most * Math.Min(1, done)));
+            if (_dysonBuf == null) { _dysonBuf = new UploadBuffer(_gpu.Device, (long)Most * Stride); _dysonV = new StarVertex[Most]; }
+            double rAu = Math.Sqrt(Math.Max(1e-4, _system.Luminosity)), R = Units.Au(rAu), yrs = _simYears, turn = 2 * Math.PI * yrs / Math.Max(1e-3, Math.Sqrt(rAu * rAu * rAu / Math.Max(0.08, _system.MassSol)));
+            double panel = R * (done >= 1 ? 0.06 : 0.02);
+            for (int i = 0; i < n; i++)
+            {
+                // the i-th collector of a fixed spread over the sphere (the golden spiral), turned round the star's axis by its year
+                int j = (int)((long)i * 4999 % Most);   // (taken across the whole sphere in a scattered order, so a part-built swarm is spread all round)
+                double y = 1 - 2 * (j + 0.5) / Most, rr = Math.Sqrt(Math.Max(0, 1 - y * y)), a = j * 2.399963229728653 + turn;
+                double x = Math.Cos(a) * rr, z = Math.Sin(a) * rr;
+                float lit = (float)(0.35 + 0.25 * Math.Sin(j * 1.7));
+                _dysonV[i] = new StarVertex { X = (float)(x * R - _ox), Y = (float)(y * R - _oy), Z = (float)(z * R - _oz), Size = (float)panel, R = 0.95f * lit * fade, G = 0.72f * lit * fade, B = 0.35f * lit * fade, A = 1 };
+            }
+            _dysonBuf.Write(_dysonV, n);
+            DrawPoints(_dysonBuf, n, vp, right, up, 1f, 0.0016f, w, h, time);
+        }
         private void DrawPoints(UploadBuffer buf, int count, Mat4 vp, Vec3 right, Vec3 up, float sizeScale, float minSize, int w, int h, double time, float maxSize = 0, float bright = 1, float style = 2, float holeK = 0, float holeMode = 0, float hx = 0, float hy = 0, float hz = 0, float drift = 0, int perRecord = 0, float turn = 0, float turnRadius = 0)
         {
             if (buf == null || count <= 0) return;
