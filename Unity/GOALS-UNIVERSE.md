@@ -2,7 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0369 the laid element in the matter view's grains (its own mineral in the grain mix): read the grain shaders, then a palette re-upload or a reserved slot per mix.
+- #0369 (rest) the laid element in MatterView.Grains (the processor's grains): needs a mineral record for a laid element.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"

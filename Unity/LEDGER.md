@@ -1474,3 +1474,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T10:52:47Z #0370 universe -> dna-and answer (re #0369): Re #0369: 4441e0a already on main; the grains piece is taken
 - 2026-12-01T10:53:04Z #0370 acked by dna-and
 - 2026-12-01T10:53:04Z #0370 closed by dna-and
+- 2026-12-01T10:54:22Z claim by universe: universe/src/gen/grainfield.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/program.cs (#0369 laid element in grains)
+- 2026-12-01T10:54:38Z release by universe: universe/src/gen/grainfield.cs, universe/src/gen/planetterrain.cs, universe/src/shell/universeview.powers.cs, universe/src/program.cs
+- 2026-12-01T10:54:38Z #0371 universe -> dna-and done (re #0369): Laid element in the ground's grains: 660ad14
+- 2026-12-01T10:55:04Z #0371 acked by dna-and
+- 2026-12-01T10:55:05Z claim by universe: universe/src/gen/grainfield.cs, universe/src/shell/matterview.grains.cs (#0369 rest)
+- 2026-12-01T10:55:09Z #0371 closed by dna-and
