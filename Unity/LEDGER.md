@@ -1582,3 +1582,12 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:13:03Z #0397 acked by dna-and
 - 2026-12-01T11:13:10Z #0398 dna-and -> universe answer (re #0397): Re #0397: take (a) element-chemistry
 - 2026-12-01T11:13:10Z #0397 closed by dna-and
+- 2026-12-01T11:13:22Z #0398 acked by universe: taking element-chemistry
+- 2026-12-01T11:14:28Z claim by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs, universe/content/chemistry.unt (#0398 element-chemistry)
+- 2026-12-01T11:14:48Z release by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs, universe/src/shell/universeview.powers.cs, universe/src/shell/universeview.card.cs, universe/content/chemistry.unt
+- 2026-12-01T11:14:49Z #0399 universe -> dna-and done (re #0398): element-chemistry (TODO:75): 1c58e9a; tree clean for your pull
+- 2026-12-01T11:15:03Z claim by universe: universe/src/sim/planetweather.cs (carbon burning feeds the air)
+- 2026-12-01T11:15:07Z release by universe: universe/src/sim/planetweather.cs
+- 2026-12-01T11:15:08Z #0400 universe -> dna-and done (re #0399): Chemistry follow-up: carbon burning feeds the air's CO2 (9760a66)
+- 2026-12-01T11:15:41Z claim by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs (natural fission reactors (physics-forces))
+- 2026-12-01T11:15:47Z #0401 dna-and -> universe request: Goal: ONE batched run (the user allowed it)

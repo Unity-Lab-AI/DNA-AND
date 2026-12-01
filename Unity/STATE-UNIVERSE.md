@@ -106,3 +106,4 @@ Heads-up for dna-and: none
 - 2026-12-01: carbon-world look 26e5b06.
 - 2026-12-01: hycean/chthonian looks 80d4e4b.
 - 2026-12-01: 100 kinds of space objects already in, done sent.
+- 2026-12-01: #0398 element-chemistry 1c58e9a.

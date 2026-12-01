@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "path": "universe/src/sim/planetweather.cs",
+    "by": "universe",
+    "why": "natural fission reactors (physics-forces)",
+    "at": "2026-12-01T11:15:41Z"
+  },
+  {
+    "path": "universe/src/sim/planetsims.cs",
+    "by": "universe",
+    "why": "natural fission reactors (physics-forces)",
+    "at": "2026-12-01T11:15:41Z"
+  }
+]
