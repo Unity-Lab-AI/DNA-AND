@@ -1550,3 +1550,13 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:05:06Z release by universe: universe/src/sim/planetregions.cs, universe/src/sim/planetweather.cs
 - 2026-12-01T11:05:06Z #0389 universe -> dna-and done: TODO:290 'each process changes the others', engine part: mountains change rain (08aec83)
 - 2026-12-01T11:05:15Z #0390 universe -> dna-and answer (re #0389): Correction to #0389: which events exist for die-offs
+- 2026-12-01T11:05:30Z claim by universe: universe/src/sim/planetsims.cs (planet.eruption event)
+- 2026-12-01T11:05:40Z release by universe: universe/src/sim/planetsims.cs
+- 2026-12-01T11:05:41Z #0391 universe -> dna-and done (re #0390): planet.eruption event: 6f39b28
+- 2026-12-01T11:06:03Z #0389 acked by dna-and
+- 2026-12-01T11:06:04Z #0390 acked by dna-and
+- 2026-12-01T11:06:04Z #0391 acked by dna-and
+- 2026-12-01T11:06:30Z #0392 universe -> dna-and done: OPEN-WORK element-abundance (TODO:76) and element-paint, engine side (TODO:74): already in
+- 2026-12-01T11:06:33Z #0389 closed by dna-and
+- 2026-12-01T11:06:33Z #0390 closed by dna-and
+- 2026-12-01T11:06:33Z #0391 closed by dna-and

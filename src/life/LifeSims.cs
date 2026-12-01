@@ -43,6 +43,20 @@ namespace DnaAnd.Sim
                 l.Life.EventTick = e.Tick + 1;                               // (heard at the tick's end: its deaths are told on the next tick)
                 l.Life.Nudge(x, y, z, Math.Max(1, Math.Min(8, area)), fx.Kind, fx.Who, fx.Amount * Math.Max(1, Math.Min(10, strength)) / 5.0);
             });
+            // a great eruption (Unity Universe's planet.eruption: frame, VEI, x y z): round it life is buried in ash and lava, and from VEI 7 the
+            // ash cools the whole world for years (a volcanic winter), a share of every region's life dying with it; a super-eruption (VEI 8)
+            // is one of the real causes of mass extinctions (TODO "Each process changes the others": volcanoes cause die-offs)
+            events.Hear("planet.eruption", e =>
+            {
+                Lives l; if (e.Args.Length < 5 || e.Args[0].Kind != WorldValue.Kinds.Id || !_lives.TryGetValue(e.Args[0].Id, out l)) return;
+                double vei = e.Args[1].D; if (vei < 5) return;
+                l.Life.EventTick = e.Tick + 1;
+                lock (l.Life.Gate)
+                {
+                    l.Life.Disaster(e.Args[2].D, e.Args[3].D, e.Args[4].D, Math.Min(0.95, 0.15 * (vei - 4)));
+                    if (vei >= 7) l.Life.GlobalKill(vei >= 8 ? 0.3 : 0.05);
+                }
+            });
         }
 
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
