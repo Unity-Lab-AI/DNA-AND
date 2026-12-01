@@ -114,6 +114,8 @@ namespace DnaAnd.Shell
         public bool Snaps;
         public static Func<bool> MouseHeld = () => false;
         private string _now = ""; private bool _based; private float _bx, _by, _bw, _bs;
+        /// <summary>Its place down its panel set anew (at the base scale), e.g. when a tab lays out only its own lines.</summary>
+        public void Rebase(float y) { if (!_based) { _based = true; _bx = OffsetX; _bw = Width; _bs = SizePx; } _by = y; }
         protected override void Measure(Ui2D ui)
         {
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
@@ -506,6 +508,7 @@ namespace DnaAnd.Shell
             var reset = _settings.Add(new GodLine { Source = () => "Reset the layout (every panel back where it began)", OffsetX = 8, OffsetY = sy, Width = 424 });
             var homes = _homes; foreach (var w in new Widget[] { _hudPanel, _journal, _wiki, _settings, _codex, _hand }) homes[w] = new[] { w.OffsetX, w.OffsetY }; foreach (var w in _bars) homes[w] = new[] { w.OffsetX, w.OffsetY };
             reset.Clicked = w => { foreach (var kv in homes) { ((GodPanel)kv.Key).SetBase(kv.Value[0], kv.Value[1]); ((GodPanel)kv.Key).SizeK = 1; kv.Key.Alpha = 1; } SaveLayout(); };
+            SettingsTabs();
             LoadLayout();
             if (ShowGod) Ui.Add(new GodTicker { Tick = DirectShow });
             if (ShowGod) { Game.GodMode(); _barSlots[0].Clear(); foreach (var pw in new[] { "lightning", "reap", "bloom", "plague", "fire", "cure", "fertility", "blight" }) if (Game.Powers.Get(pw) != null || IsTool(pw)) _barSlots[0].Add(pw); }

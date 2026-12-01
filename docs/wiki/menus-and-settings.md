@@ -34,6 +34,8 @@ Your world saves to save slots, so you can keep several galaxies going at once.
 
 ## ⚙️ Settings
 
+In the game, Settings opens from the menu with four tabs across its top: **Screen** (each panel's see-through and size, the screen's size, layouts, toolbar sets, system stats, reset), **Graphics** (always day, waypoints, card use), **Controls** (toolbar keys, edge pan, inverted dragging, drag speed) and **Play** (sound, milestone banners, online). The groups below are the full plan; not every line is built yet.
+
 | Group | What's in it |
 |---|---|
 | 🖼️ **Graphics** | Resolution, render scale (draw at 50% to 200% of the window: lower is faster, higher is sharper), **GPU use** (how much of your graphics card's time the game may use: 10% to 90%, never more; the game measures how busy the card really is and turns the detail up or down to hold it there; the first choice comes from your card's video memory), **GPU and CPU stats** on screen with the frames a second (the processor's and the card's time a frame, the processor's share of every core, memory, the card's memory and how busy it is), quality, detail distance |
