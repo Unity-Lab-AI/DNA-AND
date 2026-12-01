@@ -188,6 +188,18 @@ namespace DnaAnd.Sim
                 }
             return worked == 0 ? 1 : left / worked;
         }
+        /// <summary>How big a thinking kind's power is on the Kardashev scale (TODO "tech-kardashev"), from its place on the 100-step travel
+        /// ladder (content/game/travel.dnat): under 1 before space, Type I (its world's power) from the first steps out, Type II (its star's:
+        /// star-lifting, Dyson swarms and spheres) from step 39, Type III (its galaxy's) from step 75, the galaxy settled; 0 for wild life.</summary>
+        public double Kardashev(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1) return 0; int ts = TravelStep(s), c = CivStep(s);
+            if (ts <= 0) return 0.2 + 0.15 * c;                                     // (tribes 0.35 ... cities 0.8)
+            if (ts < 39) return 1 + (ts - 1) / 38.0;
+            if (ts < 75) return 2 + (ts - 39) / 36.0;
+            return 3;
+        }
+        public double KardashevHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, Kardashev(sp)); return best; }
         public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
         /// <summary>The biome at a spot (TODO "Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and
         /// light"): from the region's warmth, wetness, light and the life living there (no life, bare ground or empty sea: worlds start dead).</summary>
