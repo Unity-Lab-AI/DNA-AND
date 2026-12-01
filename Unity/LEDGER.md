@@ -1591,3 +1591,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T11:15:08Z #0400 universe -> dna-and done (re #0399): Chemistry follow-up: carbon burning feeds the air's CO2 (9760a66)
 - 2026-12-01T11:15:41Z claim by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs (natural fission reactors (physics-forces))
 - 2026-12-01T11:15:47Z #0401 dna-and -> universe request: Goal: ONE batched run (the user allowed it)
+- 2026-12-01T11:15:55Z release by universe: universe/src/sim/planetweather.cs, universe/src/sim/planetsims.cs
+- 2026-12-01T11:15:55Z #0402 universe -> dna-and done: physics-forces (TODO:79): fission added (a0a8cf3); all four forces now each drive something
+- 2026-12-01T11:15:59Z #0401 acked by universe: next tick
