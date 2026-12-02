@@ -49,6 +49,8 @@ namespace DnaAnd.Shell
             if (taxon != null) sb.Append("On the tree of animals: ").Append(taxon).Append('\n');
             { var lifeHere = Life != null && _wBody != null ? Life.Get(_wBody.Id) : null; double kd = lifeHere != null ? lifeHere.Kardashev(sp) : 0;
               sb.Append("Its mind: ").Append(string.Join(" > ", DnaAnd.Sim.PlanetLife.MindLayers(sp, kd).ToArray())).Append('\n');
+              if (lifeHere != null && sp.Spoke >= 0) { string newest; int known = lifeHere.TechKnown(sp, out newest); string cu = lifeHere.CultureOf(sp);
+                  sb.Append("Its skills: ").Append(known).Append(" learned").Append(newest != null ? ", newest " + newest : "").Append(cu != null ? "; culture " + cu : "").Append('\n'); }
               string gs = lifeHere != null ? lifeHere.GroupStepName(sp) : null; if (gs != null) sb.Append("On the grouping ladder: ").Append(gs).Append('\n'); }
             sb.Append("Its range: ").Append(DnaAnd.Sim.PlanetLife.RangesOf(sp.G)).Append('\n');
             sb.Append("Breeds by ").Append(DnaAnd.Sim.PlanetLife.BreedingOf(sp.G)).Append('\n');
