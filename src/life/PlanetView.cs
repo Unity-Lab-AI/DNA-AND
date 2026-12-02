@@ -390,6 +390,7 @@ namespace DnaAnd.Shell
                 if (_plates == null) { _plates = new DnaAnd.Sim.PlanetPlates(_terrain.Radius, DnaAnd.Core.DetMath.Hash(_terrain.GrainSeed, 0x992UL)); DnaAnd.Core.Chunk lc; if (_loaded.TryGetValue("PLAT", out lc)) _plates.Load(lc); }
                 if (_air == null) { _air = new DnaAnd.Sim.PlanetAir(_terrain.Traits.BaseK); if (_loadedAir != null) { _air.Load(_loadedAir); _loadedAir = null; } }
                 _air.Advance(_core, _life.Producers, _life.Microbes, _terrain.HasWater);
+                if (_life.CoalBurned > 0) _air.CO2 += _life.CoalBurned * 0.05;   // (burned coal goes into the air as carbon dioxide, and the world warms)
                 if (_air.Events.Length > 0) { _coreNews = _air.Events; _coreNewsUntil = _time + 8; }
                 _life.WarmerK = _air.TempK - 288; _life.Oxygen = _air.O2;
                 if (_weather == null) { _weather = new DnaAnd.Sim.PlanetWeather(_life.RegionCount, _terrain.Traits.Tides); /* a locked world has almost no tides */ _life.Weather = _weather; DnaAnd.Core.Chunk lw; if (_loaded.TryGetValue("WTHR", out lw)) _weather.Load(lw); }

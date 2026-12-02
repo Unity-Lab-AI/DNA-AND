@@ -489,6 +489,17 @@ namespace DnaAnd.Sim
         /// <summary>Coal laid down (TODO "plant-forests": forests buried become coal), in the world's own measure: a full forest region laying
         /// one part a million years; what its thinking life can later mine and burn.</summary>
         public double Coal { get; private set; }
+        /// <summary>Coal burned this step (plant-forests: thinking life mines and burns the coal): a people of cities or more digs a
+        /// thousandth of what is left each thousand years; the view adds it to the air as carbon dioxide (and the air warms).</summary>
+        public double CoalBurned { get; private set; }
+        public double CoalBurnedAll { get; private set; }
+        private void BurnCoal(double years)
+        {
+            CoalBurned = 0; if (Coal <= 0 || years <= 0) return;
+            int top = 0; foreach (var sp in All.Values) if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp));
+            if (top < 4) return;
+            double take = Coal * Math.Min(0.5, 1e-6 * years * (top - 3)); Coal -= take; CoalBurned = take; CoalBurnedAll += take;
+        }
         private void LayCoal(double years) { if (_forest == null) return; double f = 0; foreach (double v in _forest) f += v; Coal += f * years / 1e6; if (_plankton != null) { double p = 0; foreach (double v in _plankton) p += v; Chalk += p * years / 1e6; } }   // (regions where root-partner fungi branch through the ground)
         public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
         private void CountRotters()
@@ -666,7 +677,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
