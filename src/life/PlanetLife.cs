@@ -301,7 +301,7 @@ namespace DnaAnd.Sim
             {
                 int n = Math.Max(1, (int)Math.Ceiling(ds.Count * p)); var open = ds.GetRange(0, Math.Min(n, ds.Count));
                 string rule = string.Join(" ", SocietyOf(s).ToArray()) + " " + (GovernmentOf(s) ?? "");
-                string tall = rule.Contains("divine") || rule.Contains("theocra") || rule.Contains("church") ? "temple" : rule.Contains("king") || rule.Contains("monarch") || rule.Contains("emper") ? "palace" : rule.Contains("industr") || rule.Contains("capital") || rule.Contains("factor") ? "workshops" : null;
+                int tk = TallOf(s); string tall = tk == 1 ? "temple" : tk == 2 ? "palace" : tk == 3 ? "workshops" : null;
                 o.Add("its districts " + string.Join(", ", open.ToArray()) + (tall != null && open.Exists(d => d.Contains(tall)) ? " (its " + tall + " rising above the rest)" : ""));
             }
             string inf = get("infra", at("infra")); if (inf != null) o.Add("its newest work " + inf);
@@ -328,6 +328,17 @@ namespace DnaAnd.Sim
         // sharing a region are allies, not at war. Revolutions kept by kind (a new government each).
         private readonly Dictionary<int, int> _revolutions = new Dictionary<int, int>();
         public int Revolutions { get; private set; }
+        /// <summary>What a people's society raises above its cities (city-society): 1 temples (the divine rule), 2 palaces (kings), 3
+        /// workshops and factories (industrial trade), 0 none. It acts on the people too (MeetEndings, BurnCoal).</summary>
+        public int TallOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1) return 0;
+            string rule = string.Join(" ", SocietyOf(s).ToArray()) + " " + (GovernmentOf(s) ?? "");
+            return rule.Contains("divine") || rule.Contains("theocra") || rule.Contains("church") || rule.Contains("priest") ? 1 : rule.Contains("king") || rule.Contains("monarch") || rule.Contains("emper") ? 2 : rule.Contains("industr") || rule.Contains("capital") || rule.Contains("factor") ? 3 : 0;
+        }
+        // the society acting on its ends' odds: a faithful people holds together a little better, a court of kings a little worse, an
+        // industrial people's machines and smoke make its ends likelier still
+        private double SocietyOdds(Species s) { int t = TallOf(s); return t == 1 ? 0.9 : t == 2 ? 1.1 : t == 3 ? 1.25 : 1; }
         public int GovKind(Species s)
         {
             string g = GovernmentOf(s); if (g == null) return 0;
@@ -376,7 +387,8 @@ namespace DnaAnd.Sim
             foreach (var kv in Society)
             {
                 int open = Math.Max(1, (int)Math.Ceiling(kv.Value.Count * p)), lo = Math.Max(0, open - 6);   // (the newest few open to it, not the oldest)
-                ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 40503UL) ^ (ulong)kv.Key.GetHashCode();
+                int rev; _revolutions.TryGetValue(s.Id, out rev);   // (a revolution or reform remakes its society too)
+                ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 40503UL) ^ (ulong)kv.Key.GetHashCode() ^ ((ulong)rev * 0x9E37UL);
                 o.Add(kv.Key.ToLowerInvariant().Replace("how they're ", "").Replace("how they ", "").Replace("what they ", "") + ": " + kv.Value[lo + (int)(h % (ulong)(open - lo))].ToLowerInvariant());
             }
             return o;
@@ -529,7 +541,8 @@ namespace DnaAnd.Sim
             CoalBurned = 0; if (Coal <= 0 || years <= 0) return;
             int top = 0; foreach (var sp in All.Values) if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp));
             if (top < 4) return;
-            double take = Coal * Math.Min(0.5, 1e-6 * years * (top - 3)); Coal -= take; CoalBurned = take; CoalBurnedAll += take;
+            bool industry = false; foreach (var sp in All.Values) if (sp.G.Synth == 0 && sp.Spoke >= 0 && CivStep(sp) >= 4 && TallOf(sp) == 3) { industry = true; break; }
+            double take = Coal * Math.Min(0.5, 1e-6 * years * (top - 3) * (industry ? 2 : 1));   // (an industrial people burns twice as much) Coal -= take; CoalBurned = take; CoalBurnedAll += take;
         }
         private void LayCoal(double years) { if (_forest == null) return; double f = 0; foreach (double v in _forest) f += v; Coal += f * years / 1e6; if (_plankton != null) { double p = 0; foreach (double v in _plankton) p += v; Chalk += p * years / 1e6; } }   // (regions where root-partner fungi branch through the ground)
         public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
@@ -1220,7 +1233,7 @@ namespace DnaAnd.Sim
                 if (gk < 0 && _rng.NextDouble() < 1 - Math.Exp(-years / 1000.0 * 0.02))   // (a harsh rule falls to revolution)
                 { string was = GovernmentOf(sp); int rv; _revolutions.TryGetValue(id, out rv); _revolutions[id] = rv + 1; Revolutions++; LastEnding = "Kind " + id + " rose in revolution: its " + was + " fell, now a " + GovernmentOf(sp); }
                 if (c < 3) continue;
-                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2) * (gk < 0 ? 1.5 : gk > 0 ? 0.7 : 1))) continue;
+                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2) * (gk < 0 ? 1.5 : gk > 0 ? 0.7 : 1) * SocietyOdds(sp))) continue;
                 string how = Endings.Count > 0 ? Endings[_rng.Below(Endings.Count)] : "it destroyed itself";
                 string h = how.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (h.Contains(w)) return true; return false; };
                 bool machines = any(new[] { "machine", "robot", "grey goo", "upload", "merging minds", "computer plague" });
@@ -1397,9 +1410,10 @@ namespace DnaAnd.Sim
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
             if (g.Branch > 0.5f && g.Photo > 0.5f) return 4; if (g.Armour > 0.6f && g.Speed < 0.3f) return 5; if (g.Upright > 0.6f) return 6; return 0;
         }
-        public int SettledStep(int region, out int image)
+        public int SettledStep(int region, out int image) { int t; return SettledStep(region, out image, out t); }
+        public int SettledStep(int region, out int image, out int tall)
         {
-            int top = 0; image = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) { int c = CivStep(sp); if (c >= top) { top = c; image = ImageKind(sp.G); } } } }
+            int top = 0; image = 0; tall = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) { int c = CivStep(sp); if (c >= top) { top = c; image = ImageKind(sp.G); tall = c >= 2 ? TallOf(sp) : 0; } } } }
             return top;
         }
         public int SettledStep(int region)

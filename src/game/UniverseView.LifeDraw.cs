@@ -72,7 +72,7 @@ namespace DnaAnd.Shell
                 // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
                 // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
                 {
-                    int img; int step = life.SettledStep(i, out img); if (step >= 5) { spaceN++; spaceImg = img; }
+                    int img, tallK; int step = life.SettledStep(i, out img, out tallK); if (step >= 5) { spaceN++; spaceImg = img; }
                     // trade routes (city-terrain): a road of small lights to each neighbouring region settled by towns or more, following the
                     // ground between them; a settled hill drawn with a ring of wall stones round its lights (hill defences)
                     if (step >= 3 && _spotsDone >= n) foreach (int nb in life.Neighbours(i))
@@ -94,6 +94,9 @@ namespace DnaAnd.Shell
                             double sz = 0.0008 * (1 + step * step) * (img == 2 ? 0.6 : img == 3 ? 1.6 : img == 5 ? 0.8 : 1);
                             float cr = img == 1 ? 0.35f : img == 4 ? 0.45f : img == 3 ? 1f : 1f, cg = img == 1 ? 0.85f : img == 4 ? 0.95f : img == 3 ? 0.65f : 0.82f - 0.06f * step, cb = img == 1 ? 0.95f : img == 4 ? 0.4f : img == 3 ? 0.2f : 0.45f + 0.08f * step;
                             dots.Add(_spotX[j] * hh, _spotY[j] * hh, _spotZ[j] * hh, sz, Cb(cr, cg, cb, 0), Cb(cr, cg, cb, 1), Cb(cr, cg, cb, 2), img == 5 ? 0.6f : 0.9f);
+                            // its society's tall district rising above the rest (city-society): a gold temple, a crimson palace, grey smoking workshops
+                            if (k == 0 && tallK > 0) { double th = hh + 0.004 * step; float tr = tallK == 1 ? 1f : tallK == 2 ? 0.85f : 0.55f, tg = tallK == 1 ? 0.85f : tallK == 2 ? 0.2f : 0.55f, tb = tallK == 1 ? 0.3f : tallK == 2 ? 0.25f : 0.55f;
+                                dots.Add(_spotX[j] * th, _spotY[j] * th, _spotZ[j] * th, sz * 2, Cb(tr, tg, tb, 0), Cb(tr, tg, tb, 1), Cb(tr, tg, tb, 2), 0.95f); }
                         }
                         else dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0006 * (1 + rstep), 0.55f, 0.53f, 0.5f, (float)(0.6 * ruin));
                     }
