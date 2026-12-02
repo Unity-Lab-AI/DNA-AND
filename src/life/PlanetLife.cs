@@ -1069,6 +1069,20 @@ namespace DnaAnd.Sim
             return string.Join("; ", o.ToArray());
         }
         public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
+        /// <summary>Below the order (animals.dnat rule animal-tree): an invented family, genus and species name for a kind, made
+        /// from its line. Kinds from one root share a family, a parent's genus carries to its close daughters, the species is its own.</summary>
+        public static string FullName(Species s)
+        {
+            if (s == null || TaxonOf(s.G) == null) return null;
+            return "family " + Coin(s.Root * 7919 + 13, 3) + "idae, " + Coin(s.Parent * 104729 + s.Root, 3) + " " + Coin(s.Id * 15485863 + 7, 2).ToLowerInvariant() + "is";
+        }
+        private static string Coin(int seed, int syl)
+        {
+            string[] on = { "b", "c", "d", "g", "k", "l", "m", "n", "p", "r", "s", "t", "v", "x", "z", "th", "ph", "ch" }, nu = { "a", "e", "i", "o", "u", "ae", "y" };
+            uint h = (uint)seed * 2654435761u; var b = new System.Text.StringBuilder();
+            for (int k = 0; k < syl; k++) { h ^= h >> 13; h *= 0x5bd1e995; b.Append(on[h % on.Length]); h ^= h >> 15; b.Append(nu[h % nu.Length]); }
+            b[0] = char.ToUpperInvariant(b[0]); return b.ToString();
+        }
         public static string TaxonOf(Genome g)
         {
             if (g.Synth == 1 || g.Stage < 2 || g.Photo > 0.5f) return null;
