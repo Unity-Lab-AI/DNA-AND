@@ -502,6 +502,27 @@ namespace DnaAnd.Sim
             lock (Gate) { int i = RegionAt(x, y, z), id = _nextId++; All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years }); _cells[i][id] = 1; Sparks++; }
         }
         /// <summary>A battle at a landing (War across galaxies): a share of a kind's crowds everywhere dies, paying souls as deaths do.</summary>
+        /// <summary>A nudge brought about on a people (TODO "100 nudges": each nudge's own effect), by what it says: a revolution, a ruler
+        /// toppled or an empire broken gives it a new government and society; a nation or faith split makes part of it a people of its
+        /// own; a war started, a holy war or a broken army costs it a tenth of its crowds; a weapons race stopped or its tech wrecked sets it
+        /// back a step; peace, union, a prophet, a crowned ruler, love or fear of the god lift it a step. Returns what happened.</summary>
+        public string NudgeEffect(Species s, string name)
+        {
+            string n = name.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (n.Contains(w)) return true; return false; };
+            lock (Gate)
+            {
+                if (any(new[] { "split a nation", "split a religion", "break an empire" }))
+                {
+                    for (int i = 0; i < _cells.Length; i++) { double c; if (!_cells[i].TryGetValue(s.Id, out c) || c < 1) continue; int nid = _nextId++; All.Add(nid, new Species { Id = nid, Parent = s.Id, Root = nid, G = s.G, Born = Years, Steps = s.Steps, Spoke = Years }); _cells[i].Remove(s.Id); _cells[i][nid] = c; LastEnding = "Kind " + s.Id + " split: kind " + nid + " a people of its own"; return "part of it splits away as kind " + nid; }
+                    return "it would split, but it holds only one land";
+                }
+                if (any(new[] { "revolution", "topple", "tyrant fall", "turn a prophet into a tyrant" })) { int rv; _revolutions.TryGetValue(s.Id, out rv); _revolutions[s.Id] = rv + 1; Revolutions++; return "a new government: " + (GovernmentOf(s) ?? "none yet"); }
+                if (any(new[] { "start a war", "holy war", "break an army", "sink a fleet", "drown an invasion", "drag on" }) && !any(new[] { "end a", "stop" }))
+                { foreach (var cell in _cells) { double was; if (!cell.TryGetValue(s.Id, out was)) continue; double m = was * 0.9; Died(s.Id, was - m); cell[s.Id] = m; } return "war costs it a tenth of its people"; }
+                if (any(new[] { "stop an arms race", "wreck their", "weapons tech" })) { s.Steps = Math.Max(0, s.Steps - 1); return "it falls back a step"; }
+                s.Steps++; return "it takes a step";
+            }
+        }
         public void Battle(int id, double share) { lock (Gate) foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = was * (1 - share); Died(id, was - n); cell[id] = n; } }
         public int Colonise(Species from)
         {

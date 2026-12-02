@@ -42,8 +42,8 @@ namespace DnaAnd.Shell
                 HashSet<string> cast; if (!_nudgeCast.TryGetValue(key, out cast)) _nudgeCast[key] = cast = new HashSet<string>();
                 cast.Add(power);
                 if (cast.Count < n.Powers.Count) continue;
-                _nudgeDone.Add(key); Game.Milestones.Counts["nudge:" + key] = 1; lock (life.Gate) people.Steps++;   // (kept in the save with the milestones)
-                said = "Nudge: " + n.Name + " (kind " + people.Id + " takes a step)";
+                _nudgeDone.Add(key); Game.Milestones.Counts["nudge:" + key] = 1;   // (kept in the save with the milestones)
+                said = "Nudge: " + n.Name + " (kind " + people.Id + ": " + life.NudgeEffect(people, n.Name) + ")";   // (each nudge its own effect)
             }
             return said;
         }

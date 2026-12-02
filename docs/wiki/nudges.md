@@ -181,6 +181,18 @@ Many nudges lead straight into the [Dark Harvest](dark-harvest.md "100 cruel met
 
 ---
 
+## ✋ What each one does
+
+When you've cast all of a nudge's miracles on a world, it comes about on that world's greatest people, and your hand tells you what happened:
+
+- **A revolution, a toppled ruler or a fallen tyrant:** a new government and a new society.
+- **A nation or faith split, or a broken empire:** part of the people breaks away as a people of its own.
+- **A war started, a holy war, a broken army or a sunk fleet:** the war costs it a tenth of its people.
+- **An arms race stopped or its weapons wrecked:** it falls back a step.
+- **The rest (faiths, prophets, crowned rulers, peace, union, love or fear of you):** it takes a step.
+
+---
+
 ## 🔗 See also
 
 [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)
