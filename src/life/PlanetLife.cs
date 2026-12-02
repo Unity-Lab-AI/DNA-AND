@@ -163,7 +163,16 @@ namespace DnaAnd.Sim
         /// and only those climb to many-celled life (its climb needs all its steps).</summary>
         public const int NucleusAt = 20;
         public static bool HasNucleus(Species s) { return s.G.Stage >= 2 || (s.G.Stage == 1 && s.Steps >= NucleusAt); }
-        public static string StageOf(Species s) { return s.G.Stage == 1 && s.Steps >= NucleusAt ? "cells with a nucleus" : StageNames[Math.Max(0, Math.Min(StageNames.Length - 1, s.G.Stage))]; }
+        // the first steps of their own (TODO "RNA gives way to DNA", "protocells", "chromosomes"): replicators start as bare copying RNA
+        // strands, gather in bubbles (protocells) at their 4th step, and hand their code to DNA read into proteins at their 8th; cells
+        // join their genes into chromosomes at their 10th step, before the nucleus (NucleusAt)
+        public const int ProtocellAt = 4, DnaAt = 8, ChromosomesAt = 10;
+        public static string StageOf(Species s)
+        {
+            if (s.G.Synth == 0 && s.G.Stage == 0) return s.Steps < ProtocellAt ? "RNA world: bare copying strands" : s.Steps < DnaAt ? "protocells: copying strands in bubbles" : "replicators of DNA and proteins (virus-like)";
+            if (s.G.Synth == 0 && s.G.Stage == 1 && s.Steps >= ChromosomesAt && s.Steps < NucleusAt) return "single cells with chromosomes";
+            return s.G.Stage == 1 && s.Steps >= NucleusAt ? "cells with a nucleus" : StageNames[Math.Max(0, Math.Min(StageNames.Length - 1, s.G.Stage))];
+        }
         public static readonly int[] StageSteps = { 12,          40,    16,          16,     30,     10,          0 };
         /// <summary>After communication, an intelligent species goes step by step: it lives wild on the land, then forms tribes,
         /// then villages, towns and cities, then goes into space. Each step comes with its line's own advancing (new species made

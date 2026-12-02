@@ -1952,3 +1952,9 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Build from `content/life/intelligent.dnat`: all 29 entries (Real thinking animals (seeds), Signs of a mind, What pushes a line toward intelligence) and these rules: — in part 2026-12-01: 2 of its 3 rules done; done 2026-12-02: every rule under it done (see each)
 
 - [x] Colonies with castes that do not breed — in part 2026-12-01: hives live as one colony and swarm (the hive layer, PlanetLife.MindLayers); and castes and queens (2026-12-02): every hive kind has a queen who alone breeds and workers who never breed, and by its genes soldiers (armour), winged foragers (wings) and nurses (small bodies); the work divided, the colony does better, a twentieth for each caste (PlanetLife.CastesOf, Fit), told on the gene map ("Its colony")
+
+- [x] Molecules that copy themselves gather in bubbles (protocells) — in part 2026-12-01: the first life is replicators then cells, the first stages of the 100 (GameStageOf); and protocells as a step of their own (2026-12-02): replicators gather in bubbles at their 4th step ("protocells: copying strands in bubbles", PlanetLife.StageOf, ProtocellAt)
+
+- [x] Genes join into chromosomes — in part 2026-12-01: every kind's genes one strand read into traits (Dna); and chromosomes as a step of their own (2026-12-02): single cells join their genes into chromosomes at their 10th step, before the nucleus ("single cells with chromosomes", PlanetLife.StageOf, ChromosomesAt)
+
+- [x] RNA gives way to DNA and proteins (the genetic code) — in part 2026-12-01: life starts as replicators (virus-like) and climbs to cells with the strand read into proteins' traits (Dna.Read); and the RNA world as a step of its own (2026-12-02): replicators start as bare copying RNA strands and hand their code to DNA read into proteins at their 8th step (PlanetLife.StageOf, DnaAt)
