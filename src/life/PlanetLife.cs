@@ -448,7 +448,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton, _hosts;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -468,7 +468,7 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
-            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
+            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
             {
                 double pl = 0, poison = 0; bool hive = false;
@@ -480,6 +480,7 @@ namespace DnaAnd.Sim
                     int top = 0; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp)); }
                     if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept"; }
                 }
+                { double par = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0) par += kv.Value; } _insideParasites[i] = Math.Min(1, par / 50.0); }
                 _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
             }
             _farmers.Clear();
@@ -569,6 +570,13 @@ namespace DnaAnd.Sim
             // the micro world's own rules
             // a virus has no cells of its own: it copies only inside hosts, so where there are none it cannot grow (TODO "virus-not-alive")
             if (g.Stage == 0 && g.Synth == 0 && _hosts != null && i < _hosts.Length) arms *= Math.Min(1, _hosts[i] / 20.0);
+            // parasites inside (TODO "Parasitism", "bacteria-partners"): single cells that hunt live in the animals of their region, draining them a
+            // little (less with defences) and fed well on them
+            if (_insideParasites != null && i < _insideParasites.Length)
+            {
+                if (g.Stage >= 3 && g.Synth == 0) arms *= 1 - 0.12 * _insideParasites[i] * (1 - g.Defence);
+                else if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0 && _hosts != null && _hosts[i] > 20) arms *= 1.3;
+            }
             // partners inside: animals living among rot-eating microbes carry them as gut partners, a little better fed (TODO "bacteria-partners")
             if (g.Stage >= 3 && g.Synth == 0 && RotShare > 0.3) arms *= 1.05;
             // the great oxidation (TODO "bacteria-oxygen"): as light-eaters fill the air with oxygen, the old cells that never met it (no light, no coat) are poisoned
