@@ -43,12 +43,13 @@ namespace DnaAnd.Shell
             return m;
         }
 
+        private static Body Named(Body b, string tail) { b.Name += tail; return b; }
         // one species' body from its genes; touches nothing shared, so many can be built at once
         private static StarVertex[] MakeMesh(Species sp, out float[] fit)
         {
             StarVertex[] m;
-            var body = GeneBody.FromGenome(sp.G, (ulong)sp.Id * 7919UL + 1);
-            m = BodyGen.Build(body, 0, 3, false);
+            var body = GeneBody.FromGenome(sp.G, (ulong)sp.Id * 7919UL + 1); body.Name += " #" + sp.Id;   // (its own name: the shared core keeps one body a name)
+            m = BodyGen.BuildKept(body, 0, 3, false);
             float lo = float.MaxValue, hi = float.MinValue, x0 = float.MaxValue, x1 = float.MinValue;
             foreach (var v in m) { lo = Math.Min(lo, v.Y); hi = Math.Max(hi, v.Y); x0 = Math.Min(x0, v.X); x1 = Math.Max(x1, v.X); }
             fit = new[] { float.IsNaN(body.GroundY) ? lo : body.GroundY, Math.Max(1e-3f, hi - lo), Math.Max(1e-3f, x1 - x0) };
@@ -118,14 +119,14 @@ namespace DnaAnd.Shell
                 // once it has gone into space, a ship of its own hangs over its city
                 var sp = life.All[civ];
                 int what = Math.Min(4, step);                                           // CivGen: 1 camp, 2 village, 3 town, 4 city
-                var body = CivGen.Build(sp.G, what, (ulong)civ);
-                var m = BodyGen.Build(body, 0, 3, false);
+                var body = CivGen.Build(sp.G, what, (ulong)civ); body.Name += " #" + civ;
+                var m = BodyGen.BuildKept(body, 0, 3, false);
                 float lo = float.MaxValue, hi = float.MinValue; foreach (var v in m) { lo = Math.Min(lo, v.X); hi = Math.Max(hi, v.X); }
                 float sc = (float)((0.12 + what * 0.05) / Math.Max(1e-3f, hi - lo));
                 Place(outl, m, body.GroundY, sc, terrain, R, ux, uy, uz, up, north, east, 0, 0.35, 0.3, cx, cy, cz);
                 if (step >= 5)
                 {
-                    var ship = BodyGen.Build(CivGen.Build(sp.G, 5, (ulong)civ), 0, 3, false);
+                    var ship = BodyGen.BuildKept(Named(CivGen.Build(sp.G, 5, (ulong)civ), " ship #" + civ), 0, 3, false);
                     Place(outl, ship, -1.6f, sc * 0.5f, terrain, R, ux, uy, uz, up, north, east, 0.05, 0.3, 1.2, cx, cy, cz);
                 }
                 names.Add(PlanetLife.CivSteps[step] + " of " + PlanetLife.StageNames[sp.G.Stage]);

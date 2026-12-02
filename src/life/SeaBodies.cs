@@ -36,7 +36,7 @@ namespace DnaAnd.Shell
         {
             StarVertex[] m;
             if (_meshes.TryGetValue(sp.Id, out m)) { span = _span[sp.Id]; return m; }
-            m = BodyGen.Build(GeneBody.FromGenome(sp.G, (ulong)sp.Id * 7919UL + 1), 0, 3, false);
+            { var body = GeneBody.FromGenome(sp.G, (ulong)sp.Id * 7919UL + 1); body.Name += " #" + sp.Id; m = BodyGen.BuildKept(body, 0, 3, false); }
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (var v in m) { lo = Math.Min(lo, Math.Min(v.X, Math.Min(v.Y, v.Z))); hi = Math.Max(hi, Math.Max(v.X, Math.Max(v.Y, v.Z))); }
             span = Math.Max(1e-3f, hi - lo);
