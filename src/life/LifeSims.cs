@@ -204,10 +204,11 @@ namespace DnaAnd.Sim
         // a people's colonies on other worlds (home world, home kind, colony world, colony kind); a galactic mind (the galactic-mind layer,
         // Kardashev 3) thinks as one across them (TODO "Galactic mind AI": its colonies thinking as one across worlds): what any of them has
         // learned (its steps up the ladder) all of them know. Kept for this run (colonies made before a reload go on their own).
-        private readonly List<long[]> _links = new List<long[]>();
+        // (each link kept on its home world's life, PlanetLife.ColonyLinks, so it is saved with that world)
         private void OneMind()
         {
-            foreach (var l in _links)
+            var links = new List<long[]>(); foreach (var kv in _lives) lock (kv.Value.Life.Gate) foreach (var cl in kv.Value.Life.ColonyLinks) links.Add(new[] { (long)kv.Key, cl[0], cl[1], cl[2] });
+            foreach (var l in links)
             {
                 Lives a, b; if (!_lives.TryGetValue((ulong)l[0], out a) || !_lives.TryGetValue((ulong)l[2], out b)) continue;
                 Species ha, cb; lock (a.Life.Gate) a.Life.All.TryGetValue((int)l[1], out ha); lock (b.Life.Gate) b.Life.All.TryGetValue((int)l[3], out cb);
@@ -263,7 +264,7 @@ namespace DnaAnd.Sim
                     { var there = to.Value.Life; Species foe = null; lock (there.Gate) foreach (var o in there.All.Values) if (o.Spoke >= 0 && o.G.Synth == 0 && !o.Extinct && o.Root != sp.Root) { foe = o; break; }
                       if (foe != null) { string n1, n2; int a = kv.Value.Life.TechKnown(sp, out n1), b = there.TechKnown(foe, out n2); there.Battle(foe.Id, a > b ? 0.3 : 0.1); Battles++;
                           there.LastWar = "a fleet of kind " + sp.Id + " from another world fought kind " + foe.Id + " at its landing" + (a > b ? " and broke it" : ""); if (b > a + 10) continue; } }   // (a far stronger people throws the fleet back)
-                    int cid = to.Value.Life.Colonise(sp); _links.Add(new[] { (long)kv.Key, sp.Id, (long)to.Key, cid });
+                    int cid = to.Value.Life.Colonise(sp); lock (kv.Value.Life.Gate) kv.Value.Life.ColonyLinks.Add(new[] { (long)sp.Id, (long)to.Key, (long)cid });
                     { string ck = KindOfColony(sp, to.Key, ts); if (ck != null) lock (to.Value.Life.Gate) to.Value.Life.Colonies[cid] = ck; }   // (each colony one of the 100 kinds)
                 }
         }
