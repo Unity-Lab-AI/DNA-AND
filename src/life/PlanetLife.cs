@@ -655,6 +655,7 @@ namespace DnaAnd.Sim
             if (g.Stage <= 1 && g.Synth == 0 && _quorum != null && i < _quorum.Length && _quorum[i]) arms *= 1.2;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
             if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
                 arms *= 1 + 0.3 * _plankton[i] - (_bloomPoison != null && _bloomPoison[i] ? 0.4 : 0);   // (drifting protists feed the sea; a poisonous bloom kills: TODO "protist-food")
+            { var castes = CastesOf(g); if (castes != null) arms *= 1 + 0.05 * castes.Count; }   // (castes: the work divided, the colony does better, more with each caste)
             if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f && g.Synth == 0 && _farmed != null && i < _farmed.Length && (_farmed[i] || (_hiveHere != null && _hiveHere[i]))) arms *= 1.25;   // (fungi farmed by thinking peoples and by hive insects: TODO "fungi-farming")
             // warm and cold bodies: a warm-blooded body eats a tenth more but the cold hurts it far less
             if (WarmBlooded(g)) { arms *= 0.9; if (_warm[i] < 0.35) arms *= 1.5; }
@@ -1290,6 +1291,15 @@ namespace DnaAnd.Sim
             else if (g.Eyes < 0.5f) tools.Add("tools read by touch and sound, not sight");
             if (g.Size >= 2f) tools.Add("all made big"); else if (g.Size < 0.6f) tools.Add("all made small and fine");
             return "it wears " + string.Join(" and ", wear.ToArray()) + "; it makes " + string.Join(", ", tools.ToArray());
+        }
+        /// <summary>A hive's castes (TODO "Colonies with castes that do not breed"): one queen breeds, workers that do not breed feed the
+        /// colony, and its genes add soldiers (armour), foragers (wings) and nurses (a big colony): null for kinds not of the hive layer.</summary>
+        public static List<string> CastesOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 3 || g.Segs < 5 || g.Legs < 2.5f) return null;
+            var c = new List<string> { "a queen who alone breeds", "workers who never breed" };
+            if (g.Armour > 0.4f) c.Add("soldiers"); if (g.Wings > 0.4f) c.Add("winged foragers"); if (g.Size < 0.8f) c.Add("nurses");
+            return c;
         }
         public static int ImageKind(Genome g)
         {
