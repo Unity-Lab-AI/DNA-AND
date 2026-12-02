@@ -127,6 +127,9 @@ namespace DnaAnd.Shell
                             dots.Add(x * km, y * km, z * km, 0.04, Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0.05f); continue;
                         }
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
+                        // drawn by its density field (TODO "Life on the ground"): an individual stands where its kind's smooth field is thick, so
+                        // a crowd thins out toward its edges instead of filling its region evenly
+                        if (crowds > 0 && ((j * 2654435761u) >> 8) % 100 >= 100 * Math.Min(1, life.DensityAt(sp.Id, x, y, z) / crowds + 0.3)) continue;
                         double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
                         // a group-living kind (the group mind layer: movers with eyes) moves as one: packs, flocks and schools drift together on
                         // a shared slow round, each keeping its place in the group, rather than each wobbling on its own
