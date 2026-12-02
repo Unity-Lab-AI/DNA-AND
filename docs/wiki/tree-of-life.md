@@ -220,7 +220,7 @@ Also filter by alive or extinct, by [stage of life](stages-of-life.md "100 stage
 
 Click the panel's top line to sort the tree by **this world**, **its solar system** or **every open world**.
 
-The panel also counts the animal ranks in that scope, each up to 100. Phyla, classes and orders come from the real tree of animals. Families, genera and species are invented by your world as it goes.
+The panel also counts the animal ranks in that scope, each up to 100. Phyla, classes and orders come from the real tree of animals. Families, genera and species are invented by your world as it goes, for every kingdom. Plants, fungi, single cells and viruses are placed in their own kingdoms and groups (mosses, ferns, flowering plants, moulds, archaea and the rest), counted beside the animals.
 
 ---
 

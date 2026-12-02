@@ -1323,7 +1323,7 @@ namespace DnaAnd.Sim
         /// from its line. Kinds from one root share a family, a parent's genus carries to its close daughters, the species is its own.</summary>
         public static string FullName(Species s)
         {
-            if (s == null || TaxonOf(s.G) == null) return null;
+            if (s == null || (TaxonOf(s.G) == null && KingdomOf(s.G) == null)) return null;   // (every kingdom: animals, plants, fungi, cells, viruses)
             return "family " + Coin(s.Root * 7919 + 13, 3) + "idae, " + Coin(s.Parent * 104729 + s.Root, 3) + " " + Coin(s.Id * 15485863 + 7, 2).ToLowerInvariant() + "is";
         }
         private static string Coin(int seed, int syl)

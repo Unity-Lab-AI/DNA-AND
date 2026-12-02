@@ -45,8 +45,8 @@ namespace DnaAnd.Shell
                 foreach (var sp in life.All.Values)
                 {
                     { string kg = DnaAnd.Sim.PlanetLife.KingdomOf(sp.G); if (kg != null) { var kp = kg.Split(new[] { " > " }, StringSplitOptions.None); kingdoms.Add(kp[0]); groups.Add(kg); } }
-                    string tx = DnaAnd.Sim.PlanetLife.TaxonOf(sp.G), fn = DnaAnd.Sim.PlanetLife.FullName(sp); if (tx == null) continue;
-                    var parts = tx.Split(new[] { " > " }, StringSplitOptions.None); for (int q = 0; q < parts.Length && q < 3; q++) ranks[q].Add(parts[q]);
+                    string tx = DnaAnd.Sim.PlanetLife.TaxonOf(sp.G), fn = DnaAnd.Sim.PlanetLife.FullName(sp);
+                    if (tx != null) { var parts = tx.Split(new[] { " > " }, StringSplitOptions.None); for (int q = 0; q < parts.Length && q < 3; q++) ranks[q].Add(parts[q]); }
                     if (fn != null) { var f = fn.Split(','); ranks[3].Add(f[0]); string gsp = f.Length > 1 ? f[1].Trim() : fn; ranks[4].Add(gsp.Split(' ')[0]); ranks[5].Add(gsp); }
                 }
             }
@@ -54,7 +54,7 @@ namespace DnaAnd.Shell
             int dead = lines.Values.Count(l => l.Alive == 0);
             sb.Append(lines.Count).Append(" lines, ").Append(dead).Append(" died out (†: gone for good)\n");
             string[] rn = { "phyla", "classes", "orders", "families", "genera", "species" };
-            sb.Append("Animals ranked: "); for (int q = 0; q < 6; q++) sb.Append(q > 0 ? ", " : "").Append(Math.Min(100, ranks[q].Count)).Append(" of 100 ").Append(rn[q]); sb.Append('\n');
+            sb.Append("Ranked (animals' phyla, classes, orders; every kingdom's families, genera, species): "); for (int q = 0; q < 6; q++) sb.Append(q > 0 ? ", " : "").Append(Math.Min(100, ranks[q].Count)).Append(" of 100 ").Append(rn[q]); sb.Append('\n');
             if (groups.Count > 0) sb.Append("Other kingdoms: ").Append(kingdoms.Count).Append(" kingdoms, ").Append(groups.Count).Append(" groups (").Append(string.Join(", ", groups.Take(6).ToArray())).Append(groups.Count > 6 ? "..." : "").Append(")\n");
             foreach (var l in lines.Values.OrderByDescending(l => l.Alive > 0).ThenByDescending(l => l.Stage).ThenBy(l => l.Born).Take(16))
                 sb.Append(l.Alive == 0 ? "† " : "  ").Append("Line ").Append(l.Root).Append(": ").Append(names[Math.Max(0, Math.Min(names.Length - 1, l.Stage))])
