@@ -26,7 +26,7 @@ That DNA builds the body **and** the behavior. Nothing is hand-made: the game's 
 
 ## 🗺️ The gene map
 
-Open the **gene map** on any creature to see which pieces of its DNA give which traits and skills.
+Cast **Gene scan** on a creature, then open **Gene map** from the menu: every trait of its kind is a bar, with the real genes that build it beside it. It also shows where the kind sits on the tree of animals (phylum, class, order), the old shape it has come to (trilobite-like, sauropod-like...), how a plant makes its food (C3, C4 or CAM), the layers of its mind (chemical, individual, group, hive, species), and the signs of a mind it has earned. **Keep this kind in your Genebank** keeps its DNA on this computer for the Genebank meteorite to bring into another world.
 
 | Example gene piece | What it gives |
 |---|---|
