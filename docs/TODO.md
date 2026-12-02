@@ -93,7 +93,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Our own versioned binary chunks: universe, planets, life, civilizations, player. Built: the format (`src/core/SaveFile.cs`) and the life chunk (`PlanetLife.Save`/`Load`). Still to do: universe, planet, civilization and player chunks, and Save and Load in the game's menu.
 
 ### R4 — Graphics
-- [ ] Full resolution scaling and range: "its got to have full resolution scaling and range"
+- [x] Full resolution scaling and range: "its got to have full resolution scaling and range" — done (checked 2026-12-02): the picture drawn at 50% to 200% of the window (Window.RenderScale), set by --scale, the window menu's scale list or the "render-scale" setting, chosen from the card's memory on first start, and lowered and raised on its own when frames run slow or fast (Program.cs); normal play opens at the screen's full resolution
 **Spec:** `wiki/systems/r04-renderer.md`, `docs/img/README.md`, `wiki/systems/r17-docs-and-capture.md`
 
 - [x] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them" — done 2026-12-01 (Unity Universe, 7561213, #0494): IconForge traces the HUD's 24 icons as solid 3D shapes from rules (content/icons), on a worker at start-up (259 ms), drawn when the setting icons-3d is on (the line icons the fallback until a run shows them); a probe picture made outside the build (Universe docs/icons-3d-probe.png) looked at by DNA-AND: shaded, lit, every icon readable
