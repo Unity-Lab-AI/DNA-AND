@@ -1327,8 +1327,13 @@ namespace DnaAnd.Sim
         public static string FullName(Species s)
         {
             if (s == null || (TaxonOf(s.G) == null && KingdomOf(s.G) == null)) return null;   // (every kingdom: animals, plants, fungi, cells, viruses)
-            return "family " + Coin(s.Root * 7919 + 13, 3) + "idae, " + Coin(s.Parent * 104729 + s.Root, 3) + " " + Coin(s.Id * 15485863 + 7, 2).ToLowerInvariant() + "is";
+            // real plus invented: one line in three of a kingdom with real seeds takes a real genus name from its list (content/life/*.dnat)
+            string genus = Coin(s.Parent * 104729 + s.Root, 3), kg = KingdomOf(s.G); List<string> real;
+            if (kg != null && RealGenera.TryGetValue(kg.Split(' ')[0], out real) && real.Count > 0 && ((uint)s.Root * 2654435761u >> 7) % 3 == 0) genus = real[(int)(((uint)s.Root * 40503u) % (uint)real.Count)];
+            return "family " + Coin(s.Root * 7919 + 13, 3) + "idae, " + genus + " " + Coin(s.Id * 15485863 + 7, 2).ToLowerInvariant() + "is";
         }
+        /// <summary>Real genus (and family) names per kingdom from the seeded lists (fungi, archaea, protists, viruses), loaded with the content.</summary>
+        public static readonly Dictionary<string, List<string>> RealGenera = new Dictionary<string, List<string>>();
         private static string Coin(int seed, int syl)
         {
             string[] on = { "b", "c", "d", "g", "k", "l", "m", "n", "p", "r", "s", "t", "v", "x", "z", "th", "ph", "ch" }, nu = { "a", "e", "i", "o", "u", "ae", "y" };

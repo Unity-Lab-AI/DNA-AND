@@ -32,6 +32,9 @@ namespace DnaAnd.Sim
             PlanetLife.TechTree.Clear(); foreach (var e in content.OfKind("tech.dnat", "tech")) { string g = e.Get("group", ""); List<string> l; if (!PlanetLife.TechTree.TryGetValue(g, out l)) PlanetLife.TechTree[g] = l = new List<string>(); l.Add(e.Get("name", e.Id)); }
             PlanetLife.Customs.Clear(); foreach (var e in content.OfKind("customs.dnat", "custom")) PlanetLife.Customs.Add(e.Get("name", e.Id).ToLowerInvariant());
             ColonyKinds.Clear(); foreach (var e in content.OfKind("colonies.dnat", "colony")) ColonyKinds.Add(e.Get("name", e.Id));   // (the 100 kinds of colony)
+            PlanetLife.RealGenera.Clear();
+            foreach (var kv in new[] { new[] { "fungi", "fungi.dnat", "genus" }, new[] { "archaea", "archaea.dnat", "genus" }, new[] { "single", "protists.dnat", "protist" }, new[] { "viruses", "viruses.dnat", "family" } })
+            { var l = new List<string>(); foreach (var e in content.OfKind("life/" + kv[1], kv[2])) l.Add(e.Get("name", e.Id).Split(' ')[0]); if (l.Count == 0) foreach (var e in content.OfKind(kv[1], kv[2])) l.Add(e.Get("name", e.Id).Split(' ')[0]); PlanetLife.RealGenera[kv[0]] = l; }   // (real names for real plus invented)
             PlanetLife.SpaceTech.Clear(); foreach (var kind in new[] { "habitat", "ship", "mega" }) foreach (var e in content.OfKind("space-tech.dnat", kind)) PlanetLife.SpaceTech.Add(new[] { kind, e.Get("name", e.Id) });   // (every station, ship and megastructure kind)
             PlanetLife.HarvestSteps.Clear(); PlanetLife.HarvestJumps.Clear(); foreach (var e in content.OfKind("ages.dnat", "age")) { PlanetLife.HarvestSteps.Add(e.Get("harvest", e.Get("name", e.Id))); PlanetLife.HarvestJumps.Add(e.Get("jump", "") == "yes"); }   // (the 100 harvest steps)
             PlanetLife.Writing.Clear(); foreach (var e in content.OfKind("languages.dnat", "writing")) PlanetLife.Writing.Add(e.Get("name", e.Id).ToLowerInvariant());
