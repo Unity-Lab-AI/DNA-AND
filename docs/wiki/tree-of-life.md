@@ -218,7 +218,7 @@ Also filter by alive or extinct, by [stage of life](stages-of-life.md "100 stage
 
 ## 🔀 Sorting and ranks
 
-Click the panel's top line to sort the tree by **this world**, **its solar system** or **every open world**.
+Click the panel's top line to sort the tree by **this world**, **its solar system**, **its galaxy** or **every open world**.
 
 The next line opens **the circle of heredity**: the first sparks of life at the middle, each kind further out the later it was born, joined by a line to the kind it came from. Living kinds show in their own colours; died-out kinds stay as faint grey, forever. Click its top line to switch to **the gene tree**: kinds placed by their genes, so kinds that live alike sit together whatever line they come from.
 

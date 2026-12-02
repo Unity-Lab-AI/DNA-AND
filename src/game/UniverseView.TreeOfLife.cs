@@ -10,12 +10,12 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private GodPanel _tree, _rings; private int _treeScope; private bool _ringsGenes;   // (the circle by heredity, or by genes: the gene tree)   // 0 this world, 1 its star system, 2 every open world
+        private GodPanel _tree, _rings; private int _treeScope; private bool _ringsGenes;   // (scope: 0 this world, 1 its solar system, 2 its galaxy, 3 every open world)   // (the circle by heredity, or by genes: the gene tree)   // 0 this world, 1 its star system, 2 every open world
 
         private void AddTreeOfLife()
         {
             _tree = Ui.Add(new GodPanel { Id = "treeoflife", Title = "TREE OF LIFE: this world", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 340, OffsetY = 60, Width = 520, Height = 120, Draggable = true, Visible = false });
-            _tree.Add(new GodLine { Source = () => "Sorted by: " + (_treeScope == 0 ? "this world" : _treeScope == 1 ? "its solar system" : "every open world") + "   (click to change)", OffsetX = 8, OffsetY = 30, Width = 460, SizePx = 14 }).Clicked = w => _treeScope = (_treeScope + 1) % 3;
+            _tree.Add(new GodLine { Source = () => "Sorted by: " + (_treeScope == 0 ? "this world" : _treeScope == 1 ? "its solar system" : _treeScope == 2 ? "its galaxy" : "every open world") + "   (click to change)", OffsetX = 8, OffsetY = 30, Width = 460, SizePx = 14 }).Clicked = w => _treeScope = (_treeScope + 1) % 4;
             _tree.Add(new GodLine { Source = () => "The circle of heredity: every kind from its parent   (click to open)", OffsetX = 8, OffsetY = 56, Width = 460, SizePx = 14 }).Clicked = w => _rings.Visible = !_rings.Visible;
             _tree.Add(new GodBlock { Source = TreeText, Top = 84, SizePx = 14, MinW = 420, MaxW = 700 });
             // the circular family tree (heredity): the first sparks at the middle, each kind further out the later it was born, at an angle
@@ -60,7 +60,9 @@ namespace DnaAnd.Shell
             if (here == null || here.Sparks == 0) return "No life on this world yet.";
             var lives = new List<DnaAnd.Sim.PlanetLife>(); ulong sys = 0;
             foreach (var w in Life.Worlds()) if (w.Item1 == _wBody.Id) sys = w.Item3;
-            foreach (var w in Life.Worlds()) if (_treeScope == 2 || (_treeScope == 1 && w.Item3 == sys) || w.Item1 == _wBody.Id) lives.Add(w.Item2);
+            // a world's galaxy: the one its star system sat in when it was opened (kept by the engine with the system's place)
+            Func<ulong, double> galaxy = f => { double[] at; return _nebAt2.TryGetValue(f, out at) ? at[3] : -1; }; double gal = galaxy(sys);
+            foreach (var w in Life.Worlds()) if (_treeScope == 3 || (_treeScope == 2 && gal >= 0 && galaxy(w.Item3) == gal) || (_treeScope >= 1 && w.Item3 == sys) || w.Item1 == _wBody.Id) lives.Add(w.Item2);
             var lines = new Dictionary<int, Line>();
             // every rank tracked (to species, real plus invented): how many of each the scope holds, to 100 each
             var ranks = new HashSet<string>[6]; for (int q = 0; q < 6; q++) ranks[q] = new HashSet<string>();
