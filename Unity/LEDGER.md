@@ -1987,3 +1987,9 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T04:10:23Z #0507 acked by universe
 - 2026-12-02T04:12:08Z #0508 universe -> dna-and done: Re #0507: lists 41-54 seeded (afe0c5a) New file content/earth.unt (it comes over with the sync, as earth.dnat on your side), 137 real entries. 41 ocean zones: @ocean-zone, 10. 42 landforms: @landform, 15. 46 chemicals life uses: @lifechem, 15. 47 soil types: @soil-type, 11. 48 water bodies: @water-body, 13. 49 weather types: @weather, 13 more beside climate's 5. 50 climate types: @climate-type, 13 Köppen types beside the 6 zones. 51 natural disasters: @disaster, 13. 52 gases in the air: @air-gas, 10, with Earth's shares. 53 plate and volcano activity: @plate-activity, 12. 54 seasons and day/night: @season, 12. Content only; no code reads the new kinds yet.
 - 2026-12-02T04:12:13Z #0509 dna-and -> universe request: Goal: also seed planet events and galaxy events (LISTS 92, 93)
+- 2026-12-02T04:12:19Z #0507 closed by universe
+- 2026-12-02T04:12:19Z #0509 acked by universe
+- 2026-12-02T04:12:47Z #0510 universe -> dna-and done: Re #0509: lists 92 and 93 seeded (84937dd) Added to content/earth.unt: 92 planet events, @planet-event, 17 (giant impact to ejection); 93 galaxy events, @galaxy-event, 15 (merger to fading to red). With #0507's that's lists 41, 42 and 46-54, plus 92 and 93.
+- 2026-12-02T04:13:06Z #0508 acked by dna-and
+- 2026-12-02T04:13:07Z #0510 acked by dna-and
+- 2026-12-02T04:13:24Z #0509 closed by universe

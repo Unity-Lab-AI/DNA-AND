@@ -164,20 +164,20 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | ✅ `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 39 | Partnerships (helping, parasites, hitchhikers) | ✅ `content/life/fungi.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 40 | Environments and biomes | ✅ `content/planets.dnat` |
-| 41 | Ocean zones | 🟨 partly: `content/climate.dnat` (currents, upwelling, tides) |
-| 42 | Landforms (mountains, valleys, canyons) | 🟨 partly: `content/physics.dnat`, `content/geology.dnat` |
+| 41 | Ocean zones | ✅ `content/climate.dnat` (currents, upwelling, tides), `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 42 | Landforms (mountains, valleys, canyons) | ✅ `content/physics.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 43 | Rocks | ✅ `content/resource-fields.dnat` |
 | 44 | Minerals and ores | ✅ `content/resource-fields.dnat` |
 | 45 | Chemical elements | ✅ `content/elements.dnat` |
-| 46 | Chemicals and compounds life uses | 🟨 partly: `content/physics.dnat` |
-| 47 | Soil types | 🟨 partly: `content/resource-fields.dnat`, `content/geology.dnat` |
-| 48 | Water bodies (rivers, lakes, seas, ice) | 🟨 partly: `content/planets.dnat` |
-| 49 | Weather types | 🟨 partly: `content/physics.dnat`, `content/climate.dnat` |
-| 50 | Climate types | 🟨 partly: `content/planets.dnat`, `content/climate.dnat` (the Köppen zones) |
-| 51 | Natural disasters | 🟨 partly: `content/small-bodies.dnat`, `content/life/extinct.dnat` |
-| 52 | Gases in the air | 🟨 partly: `content/physics.dnat` |
-| 53 | Plate and volcano activity | 🟨 partly: `content/physics.dnat`, `content/geology.dnat` |
-| 54 | Seasons and day/night effects | 🟨 partly: `content/climate.dnat` |
+| 46 | Chemicals and compounds life uses | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 47 | Soil types | ✅ `content/resource-fields.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 48 | Water bodies (rivers, lakes, seas, ice) | ✅ `content/planets.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 49 | Weather types | ✅ `content/physics.dnat`, `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 50 | Climate types | ✅ `content/planets.dnat`, `content/climate.dnat` (the Köppen zones), `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 51 | Natural disasters | ✅ `content/small-bodies.dnat`, `content/life/extinct.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 52 | Gases in the air | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 53 | Plate and volcano activity | ✅ `content/physics.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 54 | Seasons and day/night effects | ✅ `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 55 | Star types | ✅ `content/stars.dnat` |
 | 56 | Planet types | ✅ `content/planets.dnat`, `content/gas-giants.dnat` |
 | 57 | Moons | ✅ `content/moons.dnat` |
@@ -215,8 +215,8 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
 | 90 | Milestones for every stage of life | ✅ `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`); the rest filled in play by Milestones.Generate from the lists, real and invented ("Real seeds, game fills to 100"), 2026-12-02 |
 | 91 | Leaderboard score types | ✅ `content/game/score-types.dnat` (30: the 14 from the rules already set, and 16 from what the game already keeps, 2026-12-02) |
-| 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
-| 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
+| 92 | Planet events | ✅ `content/small-bodies.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 93 | Galaxy events | ✅ `content/galaxies.dnat`, `content/black-holes.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 94 | Unlock conditions | ✅ `content/game/unlocks.dnat` (37: the rules already set, and 14 from what the game keeps, 2026-12-02) |
 | 95 | Achievements | ✅ `content/game/achievements.dnat` (100, every one from a rule already set) |
 | 96 | Wiki topics | ✅ `content/game/wiki-topics.dnat` (every one of the 35 topic pages of the players' wiki, the README its index; checked 2026-12-02) |
