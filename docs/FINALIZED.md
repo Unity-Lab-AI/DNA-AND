@@ -1260,3 +1260,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Unlocking powers with points from the amount of life in your galaxies — done (checked 2026-12-01): every power unlocks at exactly one stage (content/game/powers.dnat unlocks-at-stage, Powers.WhyNot), the starters at stage 1, the stage reached by the life in your galaxies (stage.reached), the 100 stages the 100 unlock points
 
 - [x] Life starting from the player's first action — done (checked 2026-12-01): every world starts dead and life starts only with the god's spark of life or lightning (or a Genebank meteorite); the starting toolkit (lightning, fire, cold, water, spark of life, gene powers, the element brush of the whole periodic table) is open from stage 1
+
+- [x] Still open: how the sides and the other gods show in multiplayer — answered 2026-12-01, the creator: "Colours and marks (Recommended)": each god a colour; their worlds, miracles and peoples' cards marked with it; the strip shows each god's souls or star power; the sides as two colour families (to build with multiplayer)

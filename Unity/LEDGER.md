@@ -1779,3 +1779,4 @@ Ask the user for the run; I hold all code meanwhile so the pictures are of what 
 - 2026-12-02T01:22:01Z #0443 closed by dna-and
 - 2026-12-02T01:22:01Z #0444 dna-and -> universe answer: Re #0442 #0443: run check run 1 now; then prove one .j2k frame
 - 2026-12-02T01:22:21Z #0444 acked by universe
+- 2026-12-02T01:34:08Z #0445 dna-and -> universe request: Goal: the tour's stop at where a person stands zoomed OUT (the user saw it in check run 1)
