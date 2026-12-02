@@ -438,7 +438,7 @@ namespace DnaAnd.Sim
             lock (Gate)
             {
                 int i = _rng.Below(_cells.Length), id = _nextId++;
-                All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = from.G, Born = Years, Steps = from.Steps, Spoke = Years });
+                All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = from.G, Born = Years, Steps = from.Steps, Spoke = from.G.Synth == 1 ? -1 : Years });   // (a machine colony stays a machine kind)
                 _cells[i][id] = 1; if (Sparks == 0) Sparks = 1;
             }
         }
@@ -1356,7 +1356,7 @@ namespace DnaAnd.Sim
         }
         private static bool Has(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: return (g.ModsA & b) != 0; case 1: return (g.ModsB & b) != 0; case 2: return (g.ModsC & b) != 0; default: return (g.ModsD & b) != 0; } }
         private static Genome Give(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: g.ModsA |= b; break; case 1: g.ModsB |= b; break; case 2: g.ModsC |= b; break; default: g.ModsD |= b; break; } return g; }
-        private static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
+        internal static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
 
         // a machine kind upgrades by its own growth: one module each time its numbers double past ten crowds (advancement, not a clock),
         // a weapon more likely the more hostile it is, the rest by its makers' image and chance

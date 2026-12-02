@@ -156,7 +156,8 @@ namespace DnaAnd.Sim
             foreach (var kv in all)
                 foreach (var sp in new List<Species>(kv.Value.Life.All.Values))
                 {
-                    int ts = kv.Value.Life.TravelStep(sp); if (ts < 11 || _crng.NextDouble() > 0.02) continue;
+                    int ts = sp.G.Synth == 1 ? (PlanetLife.Modules(sp.G, null) >= 4 ? 30 : 0) : kv.Value.Life.TravelStep(sp);   // (machine kinds of four modules and more spread between worlds and stars like a people: TODO "Spreading like intelligent life")
+                    if (ts < 11 || _crng.NextDouble() > 0.02) continue;
                     var targets = all.FindAll(o => o.Key != kv.Key && (ts >= 26 || o.Value.System == kv.Value.System));
                     if (targets.Count == 0) continue; var to = targets[_crng.Next(targets.Count)];
                     // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
