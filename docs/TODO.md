@@ -116,7 +116,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Tech & machine generator
 - [x] Space tech generator (built in part: ships, stations and colonies in `CivGen`; the Dyson builds from `content/space-tech.dnat`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
 - [~] Galaxy & system generator: galaxies and star systems done (`src/gen/GalaxyGen.cs`, `src/gen/SpaceGen.cs`, from the galaxy, star and system content)
-- [ ] Weather & effect generator
+- [x] Weather & effect generator — done 2026-12-01 (Unity Universe, #0490): the miracles' effects drawn from power.applied (lightning, storms, fire with sparks and smoke, snow, rain, ash), and the world's own weather round you read live from its fields (rain, snow below freezing, thunderstorms with lightning, fog, showers coming and going) below 40 km on a world with air; regressions as touch-ups
 - [ ] Sound generator
 - [ ] Fossil & ruin generator
 
