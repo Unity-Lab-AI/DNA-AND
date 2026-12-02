@@ -72,7 +72,7 @@ Every panel works the same way:
 | ❌ **Click** the x at its top right | Closes it (every panel has one); open it again from the menu |
 | 📌 | The game remembers where you left each panel |
 
-**Panels:** element tree, powers, nudges, tree of life, species, souls and harvest, civilizations, milestones, Genebank and leaderboard, multiplayer, wiki, settings.
+**Panels** (all in the menu, top left): the journal of miracles, the codex of every list, the wiki, settings, the toolbars and the hand, the strip, the element tree, the gene map, the tree of life, the painter, system stats; and under **Cards** the view's own cards (what you picked, the scale, the tour, where you are, the making, notes). The leaderboard is on the landing page. *Coming:* species, civilizations and milestones panels, the Genebank online, multiplayer.
 
 ---
 
