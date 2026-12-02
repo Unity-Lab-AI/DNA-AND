@@ -89,7 +89,7 @@ Order: galactic scale down, the same order as the sample sets.
   - Big memory blocks reserved up front per system.
 - [~] Multithreading so the simulation uses every CPU core
   - One worker per core, pulling jobs from a shared queue. Built: `src/core/Jobs.cs` (`Jobs.Run`, `Jobs.For`); used to measure a planet's regions and to build the land's new bodies all at once. Still to move onto it: the life sim step, terrain building, sea bodies.
-- [~] Save and load file format
+- [x] Save and load file format — done (checked 2026-12-02): the universe and player chunks (GameSave.Write: the world, its replay and the game state), every sim's own chunk (life, surface, weather, gravity and the rest, ISavedSim) and Save and Load in the game's menu (UniverseView.Front: "Save the game", the newest save, the autosave)
   - Our own versioned binary chunks: universe, planets, life, civilizations, player. Built: the format (`src/core/SaveFile.cs`) and the life chunk (`PlanetLife.Save`/`Load`). Still to do: universe, planet, civilization and player chunks, and Save and Load in the game's menu.
 
 ### R4 — Graphics
