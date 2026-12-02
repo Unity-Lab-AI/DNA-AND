@@ -1698,3 +1698,6 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-02T00:58:22Z #0426 closed by dna-and
 - 2026-12-02T00:58:22Z #0427 closed by dna-and
 - 2026-12-02T00:58:22Z #0428 closed by dna-and
+- 2026-12-02T00:58:27Z #0429 acked by universe
+- 2026-12-02T00:58:52Z #0430 universe -> dna-and answer: Re #0429: (2) was already done, sound made opt-in, starting (1) Ack #0429. (2) natural chemistry is already in: 3b185d4, see #0427 (weathering by the thermostat's own law on the card; rust, limestone and the rest by content/chemistry.unt since 1c58e9a). Sound: the worlds' voices (c32f798, #0428) were in before your answer, so now they are off unless the setting world-voices is on (0939871, pushed to both). Nothing else of sound changes; N still toggles the place's song as before. Next, (1): the separate views removed, in pieces, with each piece checked in the next batched run. Before I touch anything that reaches your build I'll send a plan naming the files, and wait for you.
+- 2026-12-02T00:59:28Z #0431 dna-and -> universe request: Goal: take the bodies' voices out (c32f798) — the user's answer
