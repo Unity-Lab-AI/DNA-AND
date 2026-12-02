@@ -22,14 +22,19 @@ namespace DnaAnd.Shell
             catch (Exception e) { return "couldn't keep it: " + e.Message; }
         }
 
+        /// <summary>Which kept genome the next meteorite brings (TODO "Bringing a Genebank genome into a world by meteorite": choosing which):
+        /// counted from the newest, 0 the newest; stepped by a click on the gene map's Genebank line.</summary>
+        private static int _genebankPick;
         private static DnaAnd.Sim.Genome? GenebankNewest()
         {
             try
             {
                 if (!File.Exists(GenebankFile)) return null;
                 var lines = File.ReadAllLines(GenebankFile);
+                int skip = lines.Length > 0 ? _genebankPick % Math.Max(1, lines.Length) : 0;
                 for (int i = lines.Length - 1; i >= 0; i--)
                 {
+                    if (skip-- > 0) continue;
                     var f = lines[i].Split('\t'); if (f.Length < 2 || f[1].Length < 8) continue;
                     return DnaAnd.Sim.Dna.Parse(f[1]).Read(new DnaAnd.Sim.Genome { Size = 0.3f, Speed = 0.1f, Graze = 0.7f, R = 0.6f, G = 0.6f, B = 0.6f });
                 }
