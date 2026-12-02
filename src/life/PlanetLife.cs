@@ -439,6 +439,7 @@ namespace DnaAnd.Sim
             public double Nutrients;   // nutrients left for each plant-like living thing, once the region's crowd shares them
             public double Plants;      // 0..1: how much plant-like life a grazer finds
             public double Prey;        // 0..1: how much animal life a hunter finds
+            public double Hunters;     // 0..1: how many hunters a top hunter finds to eat
             public double Grazed;      // how hard plant-like life is being grazed (per thousand years)
             public double Hunted;      // how hard animal life is being hunted (per thousand years)
             /// <summary>A region nobody lives in yet: all its nutrients, nothing to graze or hunt, nothing eating.</summary>
@@ -542,7 +543,9 @@ namespace DnaAnd.Sim
             double warmth = WarmthAt(i);
             double heat = 1 - Math.Abs(warmth - g.Warm) * 1.2;   // (life bears about 33 C either side of what suits it best: its climate may change under it)
             // food: light and nutrients for plant-like life, plant-like life for grazers, other animals for hunters
-            double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey;
+            double food = g.Photo * _light[i] * (0.4 + w.Nutrients) + g.Graze * (0.3 * w.Nutrients + 0.9 * w.Plants) + g.Hunt * 1.1 * w.Prey
+                + (g.Hunt > 0.6f && g.Size > 2f ? 0.4 * w.Hunters : 0)                                        // (top hunters eat the hunters)
+                + (g.Hunt > 0.3f && g.Hunt <= 0.6f && g.Stage >= 3 ? Math.Min(0.4, 0.06 * Math.Log10(1 + _deadLately)) : 0);   // (scavengers eat the dead)
             // the other real ways to get energy (TODO "Metabolism and energy"): single cells in the deep sea live off the vents' chemicals with no
             // light at all; and with little oxygen in the air, cells that don't eat light ferment what they find
             if (g.Stage <= 1) { if (_wet[i] > 0.8) food += (1 - g.Photo) * 0.25; if (Oxygen < 0.05) food += (1 - g.Photo) * 0.1 * (1 - Oxygen / 0.05); }
@@ -635,7 +638,8 @@ namespace DnaAnd.Sim
                     var g0 = All[id].G; double n0 = cell[id]; if (g0.Synth == 1) continue;
                     pm += n0 * g0.Photo; gm += n0 * g0.Graze; hm += n0 * g0.Hunt; am += n0 * (1 - g0.Photo);
                 }
-                var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + hm + 1),
+                var web = new Web { Nutrients = Nutrients(i) * Room / (pm + Room), Plants = pm / (pm + gm + 1), Prey = am / (am + 10 * hm + 1), Hunters = hm / (hm + 1),   // (energy lost at each step, TODO "Trophic levels": a hunter needs ten times its crowd in prey)
+                   
                     Grazed = 0.5 * gm / (pm + gm + 1), Hunted = 0.6 * hm / (am + hm + 1) };
                 // thinking life harvests for its god (the creator: "later on u get the intelligent sure intelligences using their powers to harvest
                 // life for you"): where a thinking kind lives, its hunting, farming and herding take a share of the other life there, and those
