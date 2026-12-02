@@ -687,7 +687,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1220,6 +1220,29 @@ namespace DnaAnd.Sim
         // plant-farming: a farming people breeds its farmed plants (Selective Breeding, from villages on): bigger, softer, less poisoned; and,
         // in its last ages, engineers them (Genetic Engineering): tougher coats for dry ground and food from light pushed up. A farmed plant
         // is one living mostly in that people's fields.
+        // arms races (TODO "Convergence and arms races"): where hunters and prey share regions each side's traits push the other's over
+        // time: prey hunted hard grow defence and speed, hunters facing armoured, fast prey grow hunting and speed; hosts crowded by
+        // parasites grow tougher coats. Slow: a hundredth of a step each thousand years, never past a trait's top.
+        private void ArmsRace(double years)
+        {
+            if (years <= 0) return; float k = (float)Math.Min(0.02, years * 1e-5);
+            var hunted = new Dictionary<int, double>(); var guard = new Dictionary<int, double>(); var own = new Dictionary<int, double>();
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                double hun = 0, prey = 0, def = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1 || g.Stage < 3) continue; if (g.Hunt > 0.5f) hun += kv.Value; else { prey += kv.Value; def += kv.Value * (g.Defence + g.Armour + g.Speed) / 3; } }
+                if (hun <= 0 || prey <= 0) continue; double press = hun / (hun + prey), dv = def / prey;
+                foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1 || g.Stage < 3) continue; double w; own.TryGetValue(kv.Key, out w); own[kv.Key] = w + kv.Value;
+                    if (g.Hunt > 0.5f) { guard.TryGetValue(kv.Key, out w); guard[kv.Key] = w + kv.Value * dv; } else { hunted.TryGetValue(kv.Key, out w); hunted[kv.Key] = w + kv.Value * press; } }
+            }
+            foreach (int id in Sorted(own.Keys))
+            {
+                var sp = All[id]; var g = sp.G; double all = own[id]; if (all <= 0) continue; double v;
+                if (hunted.TryGetValue(id, out v) && v / all > 0.3) { g.Defence = Math.Min(1f, g.Defence + k); g.Speed = Math.Min(1f, g.Speed + k * 0.5f); }
+                if (guard.TryGetValue(id, out v) && v / all > 0.4) { g.Hunt = Math.Min(1f, g.Hunt + k * 0.5f); g.Speed = Math.Min(1f, g.Speed + k); }
+                if (_insideParasites != null) { double par = 0, n = 0; for (int i = 0; i < _cells.Length && i < _insideParasites.Length; i++) { double c; if (_cells[i].TryGetValue(id, out c)) { par += c * _insideParasites[i]; n += c; } } if (n > 0 && par / n > 0.3) g.Coat = Math.Min(1f, g.Coat + k * 0.5f); }
+                sp.G = g;
+            }
+        }
         private void FarmBreed(double years)
         {
             if (_farmed == null || years <= 0) return;
