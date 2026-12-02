@@ -131,3 +131,75 @@ when: every 11 stages
 name: A power's strength
 says: strength 2 at first, one more step every 12 stages, all 10 by stage 96
 when: every 12 stages
+
+# ── More from rules the game already keeps (2026-12-02) ──
+
+@unlock body-made-elements
+name: Body-made elements
+says: magnesium with light-eaters, calcium with shells and bones, iron with blood, sodium, potassium and chlorine with nerves, silicon with glass-shelled cells
+when: life first uses it (LifeSims.ElementUsed)
+
+@unlock worked-metals
+name: Worked metals
+says: copper, silver, gold and tin at villages; lead, mercury and zinc at towns; the rest to uranium at cities
+when: a people mines and works them (LifeSims.ElementUsed)
+
+@unlock dark-harvest-methods
+name: Dark harvest methods
+says: each of the 100 methods at its age
+when: a world's greatest people reaches the method's age (UniverseView.DarkHarvest)
+
+@unlock nudges
+name: Nudges
+says: a nudge comes about
+when: all of its miracles cast on a world with a thinking people (UniverseView.Nudges)
+
+@unlock machine-powers
+name: Machine god powers
+says: the 100 powers of the machine god
+when: choosing the machines' side, paid in power from their stars
+
+@unlock seed-templates
+name: Seeding as a template
+says: a new world's first life shaped for a chosen template
+when: the template open by its powers (Templates)
+
+@unlock genebank-meteorite
+name: Genebank meteorite
+says: a kept genome brought down on a world
+when: a kind kept in the Genebank
+
+@unlock colony-kinds
+name: Kinds of colony
+says: the 100 kinds of colony, a few from step 11, all by 100
+when: a people's travel step (LifeSims.KindOfColony)
+
+@unlock space-builds
+name: Stations, ships, megastructures
+says: each kind opens along the travel ladder, megastructures from step 39
+when: a people's travel step (PlanetLife.BuildInSpace)
+
+@unlock harvest-steps
+name: Harvest steps
+says: the 100 harvest steps, one per age, the big jumps marked
+when: a people's age (PlanetLife.HarvestStepOf)
+
+@unlock tech-family-choice
+name: Choosing a tech family
+says: your inspiration leaning a people toward a family
+when: a thinking people on the world (Tech tree panel)
+
+@unlock kept-kinds
+name: Kept kinds
+says: herds, mounts, war beasts and subjugated peoples
+when: a people of tribes and up (PlanetLife.Kept)
+
+@unlock revolutions
+name: Revolutions
+says: a harsh rule overthrown
+when: a people under a harsh government (PlanetLife.GovKind)
+
+@unlock galactic-mind
+name: Galactic mind
+says: a people's colonies thinking as one
+when: Kardashev Type III (LifeSims.OneMind)
