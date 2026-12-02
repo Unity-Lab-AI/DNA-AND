@@ -37,8 +37,26 @@ namespace DnaAnd.Shell
                 all.Add(new[] { seed, n(total), n(Game.Score.LifeAlive), n(Game.Score.Harvested), Game.Score.Species.ToString(CultureInfo.InvariantCulture), DateTime.Now.ToString("yyyy-MM-dd") });
                 Directory.CreateDirectory(SavesDir);
                 File.WriteAllLines(ScoresFile, all.OrderByDescending(f => Num(f[1])).Select(f => string.Join("\t", f)).ToArray());
+                SendToSidecar(all.First(f => f[0] == seed));
             }
             catch { }                                                                       // (a board that cannot be written never stops a save)
+        }
+
+        // the leaderboard service as a swappable side car (TODO "Leaderboard service as a swappable side car": "lets keep it as a side car so if
+        // needed we can pop something else in there"): a program of its own, named on the first line of saves/board-sidecar.txt, is handed each
+        // new best score as one tab-separated line on its input (seed, total, life, harvested, kinds, date) and left to send it wherever it
+        // sends (an online board, a file, anything); the game never waits on it, never fails for it, and any other program can be put in its place
+        private static string SidecarFile { get { return Path.Combine(SavesDir, "board-sidecar.txt"); } }
+        private static void SendToSidecar(string[] row)
+        {
+            try
+            {
+                if (row == null || !File.Exists(SidecarFile)) return; string exe = File.ReadAllLines(SidecarFile).FirstOrDefault(l => l.Trim().Length > 0 && !l.StartsWith("#"));
+                if (exe == null || !File.Exists(exe.Trim())) return;
+                var pi = new System.Diagnostics.ProcessStartInfo(exe.Trim()) { UseShellExecute = false, RedirectStandardInput = true, CreateNoWindow = true };
+                var p = System.Diagnostics.Process.Start(pi); if (p == null) return; p.StandardInput.WriteLine(string.Join("\t", row)); p.StandardInput.Close();
+            }
+            catch { }
         }
 
         private void AddBoard()

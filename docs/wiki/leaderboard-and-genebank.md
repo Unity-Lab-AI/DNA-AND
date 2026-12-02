@@ -63,6 +63,14 @@ The leaderboard and Genebank need an internet connection. The rest of the game d
 
 ---
 
+## 🔌 The board's side car
+
+The online board is a separate little program, the **side car**. Name it on the first line of `saves/board-sidecar.txt`, and the game hands it each new best score: seed, score, life, harvested, kinds and date, on one line.
+
+The side car sends the score wherever it sends: an online board, a file, anything. The game never waits on it, and you can swap in any other program.
+
+---
+
 ## 🔗 See also
 
 [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [Tree of Life](tree-of-life.md "Circular family and gene trees of every species") · [Space & Dyson Spheres](space-and-dyson-spheres.md "Leaving home, Dyson spheres, galactic war") · [Multiplayer](multiplayer.md "Co-op, up to 8 players, shared cursors") · [🏠 Wiki home](README.md)

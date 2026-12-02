@@ -570,7 +570,7 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [ ] Our own secure web connection code (approved)
   - TLS 1.3, written from scratch.
-- [ ] Leaderboard service as a swappable side car: "lets keep it as a side car so if needed we can pop something else in there."
+- [x] Leaderboard service as a swappable side car: "lets keep it as a side car so if needed we can pop something else in there." — built 2026-12-02: the board's service is a program of its own, named on the first line of saves/board-sidecar.txt, handed each new best score as one tab-separated line (seed, total, life, harvested, kinds, date); the game never waits on it or fails for it, and any program can be put in its place (UniverseView.SendToSidecar); the local board unchanged
   - Its own small program on the same computer.
 - [ ] Sending scores to jsonbin
 - [x] Score = life in your galaxy + life harvested: "life in your galaxy and life \"havested\"" — done (found built: src/game/Score.cs, life alive by census plus souls harvested); shown 2026-11-30 in the strip: Score, its two parts and the kinds alive
