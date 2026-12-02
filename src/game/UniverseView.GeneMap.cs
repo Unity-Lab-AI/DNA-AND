@@ -59,6 +59,7 @@ namespace DnaAnd.Shell
               if (wy != null) sb.Append("Its ways: ").Append(wy).Append('\n'); }
             if (sp.Spoke >= 0) { string mk = DnaAnd.Sim.PlanetLife.MakesOf(sp.G); if (mk != null) sb.Append("Its make: ").Append(mk).Append('\n'); }
             { var cs = DnaAnd.Sim.PlanetLife.CastesOf(sp.G); if (cs != null) sb.Append("Its colony: ").Append(string.Join(", ", cs.ToArray())).Append('\n'); }
+            { string gr = DnaAnd.Sim.PlanetLife.GrowthOf(sp.G); if (gr != null) sb.Append("It grows: ").Append(gr).Append('\n'); }
             { string bp = DnaAnd.Sim.PlanetLife.BodyPlanOf(sp.G); if (bp != null) sb.Append("Body plan: ").Append(bp).Append('\n'); }
             { string bs = DnaAnd.Sim.PlanetLife.BodySystemsOf(sp.G); if (bs != null) sb.Append("Its body: ").Append(bs).Append('\n'); }
             { double ly = DnaAnd.Sim.PlanetLife.LifespanYears(sp.G); if (ly > 0) sb.Append("Lives about ").Append(ly < 1 ? "a few days" : Math.Round(ly) + " years").Append(DnaAnd.Sim.PlanetLife.WarmBlooded(sp.G) ? ", warm-blooded" : sp.G.Stage >= 3 ? ", cold-blooded" : "").Append('\n'); }

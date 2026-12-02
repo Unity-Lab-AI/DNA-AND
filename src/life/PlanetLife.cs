@@ -1310,6 +1310,20 @@ namespace DnaAnd.Sim
             if (g.Armour > 0.4f) c.Add("soldiers"); if (g.Wings > 0.4f) c.Add("winged foragers"); if (g.Size < 0.8f) c.Add("nurses");
             return c;
         }
+        /// <summary>How a kind grows from small to adult (TODO "Growth and development"), its body built step by step from its genes:
+        /// cells just split; many-celled life from a seed or spore, animals from an egg or womb through an embryo and a young stage (a
+        /// larva that changes its body when many-legged and segmented) to an adult, each stage a share of its lifespan.</summary>
+        public static string GrowthOf(Genome g)
+        {
+            if (g.Synth == 1) return null;
+            if (g.Stage <= 1) return "splits in two, each half grown again at once";
+            if (g.Photo > 0.5f) return "from a " + (g.Coat > 0.4f ? "seed" : "spore") + " sprouts, grows " + (g.Branch > 0.6f ? "tall and branching" : "low") + " to its full size";
+            double life = Math.Max(0.02, LifespanYears(g)); bool warm = WarmBlooded(g), larva = g.Segs >= 5 && g.Legs >= 2.5f;
+            string start = warm && g.Size >= 1f ? "is carried in the womb as an embryo" : "hatches from an egg";
+            string young = larva ? "a larva that later rebuilds its whole body (metamorphosis)" : g.Fins > 0.6f ? "a small young swimmer" : "a small young copy of its parents";
+            double grown = life * (warm ? 0.15 : 0.1);
+            return start + ", lives as " + young + ", and is grown in about " + (grown < 1 ? Math.Max(1, Math.Round(grown * 365)) + " days" : Math.Round(grown) + " years") + (warm && g.Head > 0.6f ? ", raised by its parents" : "");
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
