@@ -21,6 +21,7 @@ namespace DnaAnd.Shell
                     string tax = DnaAnd.Sim.PlanetLife.TaxonOf(g), like = DnaAnd.Sim.PlanetLife.LookAlike(g), path = DnaAnd.Sim.PlanetLife.PhotoPath(g);
                     if (tax != null) add("New kinds", tax.Replace(" > ", ", "));
                     if (like != null) add("New kinds", like + " kind");
+                    { string fn = DnaAnd.Sim.PlanetLife.FullName(sp); if (fn != null) add("New kinds", fn.Substring(0, fn.IndexOf(',') > 0 ? fn.IndexOf(',') : fn.Length)); }   // (invented ones: the families this world makes up)
                     if (g.Legs >= 0.8f) add("Body parts", "legs");
                     if (g.Wings > 0.6f) add("Body parts", "wings");
                     if (g.Fins > 0.6f) add("Body parts", "fins");
