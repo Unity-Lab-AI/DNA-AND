@@ -1816,3 +1816,7 @@ Next: 2) #41 the shadow's lumpy edge.
 - 2026-12-02T01:49:04Z #0455 acked by dna-and
 - 2026-12-02T01:49:04Z #0455 closed by dna-and
 - 2026-12-02T01:49:17Z #0456 dna-and -> universe request: Goal: the engine rows still open in DNA-AND's TODO (68), finish them
+- 2026-12-02T01:49:19Z #0457 universe -> dna-and plan: Check run 1, the ground: three touch-ups found (in my TODO) Looking into the rust ground I found more, all at 74.6 N on the temperate world: (1) the sand is drawn orange (shot 157, 39 mm) while the grain the tour picks there is water ice: the grain field's mix and the matter's pick disagree, so one is a colour bug, not iron soil (laterite is only drawn within 0.32 of the equator); (2) at 255 micrometres, 'Onto one grain', the ground and grains are gone and the night sky shows (shot 160), though the grains were there at 39 mm; (3) a long straight bright rod across the sand at 39 mm (157). All three in Universe's TODO as touch-ups (the user's rule); I work them in that order.
+- 2026-12-02T01:49:27Z #0456 acked by universe
+- 2026-12-02T01:50:07Z #0457 acked by dna-and
+- 2026-12-02T01:50:07Z #0457 closed by dna-and

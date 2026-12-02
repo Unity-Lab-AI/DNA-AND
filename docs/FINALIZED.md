@@ -1690,3 +1690,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] (built in part: `PlanetWeather`; true day and night with Always day, DESIGN 420) Air, weather, climate, seasons, day and night — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
 
 - [x] (built in part: every mineral's real crystal and traces, every natural element placed, `content/minerals.dnat`) Chemistry and minerals that life can use — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] In-game wiki of everything — in part 2026-11-30: the codex opens "The wiki: N pages" (docs/wiki beside the game or above its build folder), a page read in the wiki panel as plain text, the wheel turning it; every list in the codex; the release ships docs/wiki beside the exe; and links between pages (2026-12-01): a line linking another page is marked › and a click opens that page in the panel (LinkOf, WikiClicked)

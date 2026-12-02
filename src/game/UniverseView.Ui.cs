@@ -427,7 +427,7 @@ namespace DnaAnd.Shell
             _journal.Accepts = w => w is GodLine && ((GodLine)w).Tag.StartsWith("slot:");     // a slot dragged back to the journal goes from its bar
             _journal.Dropped = w => RemoveSlot((GodLine)w);
             _wiki = Ui.Add(new GodPanel { Id = "wiki", Title = "WIKI", Anchor = TR, OffsetX = -472, OffsetY = 116, Width = 440, Height = 12 * 28 + 44, Draggable = true, Visible = false, SlideX = 80 });
-            for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }); }
+            for (int k = 0; k < 12; k++) { int kk = k; _wiki.Add(new GodLine { Source = () => WikiLine(kk), OffsetX = 6, OffsetY = 34 + k * 28, Width = 428, SizePx = 16, Dim = kk == 1 }).Clicked = w => WikiClicked(kk); }
             _wiki.Wheeled = (w, notches) => { if (_page != null) _pageFrom = Math.Max(0, _pageFrom - (int)Math.Round(notches) * 4); };
             BuildJournal(0);
             _codex = Ui.Add(new GodPanel { Id = "codex", Title = "CODEX: every list", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });
@@ -917,7 +917,7 @@ namespace DnaAnd.Shell
                 for (int i = _codexFrom; i < pages.Count && i < _codexFrom + Rows - 1; i++)
                 {
                     string pg = pages[i]; var l = _codex.Add(new GodLine { Source = () => PageTitle(pg), OffsetX = 16, OffsetY = y, Width = 416, SizePx = 16 });
-                    l.Clicked = w => { _page = File.ReadAllLines(pg); _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; }; y += 26;
+                    l.Clicked = w => { _page = File.ReadAllLines(pg); _pageFile = pg; _pageFrom = 0; _wikiEntry = null; _wikiOf = null; _wiki.Visible = true; }; y += 26;
                 }
                 _codex.Add(new GodLine { Source = () => "wheel: more  (" + (_codexFrom + 1) + " of " + WikiPages().Count + " pages)", OffsetX = 8, OffsetY = _codex.Height - 28, Width = 424, SizePx = 14, Dim = true });
                 return;
@@ -975,13 +975,28 @@ namespace DnaAnd.Shell
             l = System.Text.RegularExpressions.Regex.Replace(l, @"<!--.*?-->|[*_`#>]|^\s*\|?\s*:?-{2,}.*$", "");
             return l.Replace("|", "  ").Trim();
         }
-        private string[] _page; private int _pageFrom;
+        private string[] _page; private int _pageFrom; private string _pageFile;
+        // the first wiki page a markdown line links to (a "something.md" link beside the page shown), or null
+        private string LinkOf(string raw)
+        {
+            if (_pageFile == null) return null;
+            var m = System.Text.RegularExpressions.Regex.Match(raw ?? "", @"\]\(([^)#\s]+\.md)");
+            if (!m.Success) return null; string f = Path.Combine(Path.GetDirectoryName(_pageFile), m.Groups[1].Value);
+            return File.Exists(f) ? f : null;
+        }
+        // a click on the wiki panel's line k: on a page, follow its link
+        private void WikiClicked(int k)
+        {
+            if (_page == null || _wikiEntry != null || _wikiOf != null) return;
+            int n = 0;
+            for (int i = 0; i < _page.Length; i++) { if (Plain(_page[i]).Length == 0) continue; if (n++ != _pageFrom + k) continue; string to = LinkOf(_page[i]); if (to != null) { _page = File.ReadAllLines(to); _pageFile = to; _pageFrom = 0; } return; }
+        }
         private string WikiLine(int k)
         {
             if (_page != null && _wikiEntry == null && _wikiOf == null)
             {
                 int n = 0;
-                for (int i = 0; i < _page.Length; i++) { string t = Plain(_page[i]); if (t.Length == 0) continue; if (n++ == _pageFrom + k) return t.Length > 46 ? t.Substring(0, 45) + "..." : t; }
+                for (int i = 0; i < _page.Length; i++) { string t = Plain(_page[i]); if (t.Length == 0) continue; if (n++ == _pageFrom + k) { bool link = LinkOf(_page[i]) != null; if (link && t.Length > 44) t = t.Substring(0, 43) + "..."; else if (t.Length > 46) t = t.Substring(0, 45) + "..."; return link ? t + " ›" : t; } }   // (a line linking another page: marked, a click opens it)
                 return "";
             }
             if (_wikiEntry != null)
