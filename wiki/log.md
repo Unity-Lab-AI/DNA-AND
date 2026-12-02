@@ -361,3 +361,4 @@ Docs and capture: both wikis built, the image slots still to fill. Every system 
 
 - 2026-12-02: r08-life-sim: life steps on every core (LifeSims.Tick, Jobs.For).
 - 2026-12-02: r11-god-mode: miracles wording, sides per god in a shared world.
+- 2026-12-02: PlanetView removed (Universe f788a8c + DNA-AND); life takes warmth and oxygen from its world's air (r08); r04/r06 sources updated.

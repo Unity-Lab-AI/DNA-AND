@@ -173,6 +173,7 @@ namespace DnaAnd.Sim
                 // radiation (flare, cosmic rays, a supernova near): it burns life on land and, high, raises its mutations
                 double core = world.Core != null ? world.Core.Radiation : 0.25, uv = world.Air != null ? 1 - world.Air.Shield : 0, burst = world.Weather != null ? world.Weather.Radiation : 0;
                 l.Life.Radiation = Math.Min(1, core * 0.6 + uv * 0.4 + 0.15 * Math.Log10(1 + burst)); l.Life.Burst = burst;
+                if (world.Air != null) { l.Life.WarmerK = world.Air.TempK - 288; l.Life.Oxygen = world.Air.O2; }   // (its air's warmth and oxygen, as the world has them now)
                 l.Life.EventTick = tick; go.Add(Tuple.Create(l, lived, world.Lived));
             }
             if (go.Count == 1) go[0].Item1.Life.Step(go[0].Item2);

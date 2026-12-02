@@ -33,7 +33,7 @@ namespace DnaAnd.Sim
         /// <summary>The highest stage life has reached in this water: only animals that far up the ladder can be here.</summary>
         public int StageHere = 99;
         /// <summary>When the planet's own sea animals swim here, the stock fish are left out.</summary>
-        public bool NoFish;
+        public bool NoFish = false;   // (set by a view that draws its own fish bodies)
 
         public void Update(double viewKm, double camX, double camY, double camZ, Vec3 up, Vec3 ahead, double dt)
         {
