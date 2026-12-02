@@ -735,7 +735,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1291,6 +1291,23 @@ namespace DnaAnd.Sim
         // arms races (TODO "Convergence and arms races"): where hunters and prey share regions each side's traits push the other's over
         // time: prey hunted hard grow defence and speed, hunters facing armoured, fast prey grow hunting and speed; hosts crowded by
         // parasites grow tougher coats. Slow: a hundredth of a step each thousand years, never past a trait's top.
+        // peoples meeting (TODO "Tribes and culture": tribes meeting and trading, culture passing between peoples): where two thinking
+        // peoples of different lines share a region and neither is under a harsh rule (free peoples as allies; others trade between their battles)
+        // they trade, and the one further behind learns from the other: a step up its ladder now and then, its culture borrowed. Peoples
+        // under a harsh rule trade nothing. A tribe within a kind splits off as its own people (PeopleGoals: rebels and splits).
+        public int Trades { get; private set; }
+        private void Meetings(double years)
+        {
+            if (years <= 0) return; double p = 1 - Math.Exp(-years / 5000.0);
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                Species a = null, b = null; foreach (int id in Sorted(_cells[i])) { var sp = All[id]; if (sp.Spoke < 0 || sp.G.Synth == 1 || _cells[i][id] < 0.5) continue; if (a == null) a = sp; else if (sp.Root != a.Root) { b = sp; break; } }
+                if (b == null) continue; int ga = GovKind(a), gb = GovKind(b); if (ga < 0 || gb < 0) continue;   // (a harsh rule makes war, not trade)
+                if (_rng.NextDouble() >= p) continue;
+                var low = a.Steps < b.Steps ? a : b; var high = low == a ? b : a; if (high.Steps > low.Steps) low.Steps++; Trades++;
+                LastEnding = "Kind " + low.Id + " traded with kind " + high.Id + " and learned from it";
+            }
+        }
         private void ArmsRace(double years)
         {
             if (years <= 0) return; float k = (float)Math.Min(0.02, years * 1e-5);
