@@ -213,7 +213,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
 | 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
-| 90 | Milestones for every stage of life | 🟨 partly: `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`) |
+| 90 | Milestones for every stage of life | ✅ `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`); the rest filled in play by Milestones.Generate from the lists, real and invented ("Real seeds, game fills to 100"), 2026-12-02 |
 | 91 | Leaderboard score types | ✅ `content/game/score-types.dnat` (30: the 14 from the rules already set, and 16 from what the game already keeps, 2026-12-02) |
 | 92 | Planet events | 🟨 partly: `content/small-bodies.dnat` |
 | 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
