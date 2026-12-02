@@ -77,6 +77,32 @@ namespace DnaAnd.Sim
         /// <summary>Every open world's life with its star system's frame (the tree of life sorted by world, system or all).</summary>
         public List<Tuple<ulong, PlanetLife, ulong>> Worlds() { var o = new List<Tuple<ulong, PlanetLife, ulong>>(); foreach (var kv in _lives) o.Add(Tuple.Create(kv.Key, kv.Value.Life, kv.Value.System)); return o; }
         /// <summary>Whether a thinking kind on any open world has reached this civilisation step (PlanetLife.CivSteps), e.g. 5: into space.</summary>
+        /// <summary>Whether living things anywhere have first used element z (TODO "Powers and abilities unlocked by the tech of life": each element
+        /// unlocks once living things first use it). Life's own six (H, C, N, O, P, S) with the first life; magnesium with light-eaters (their
+        /// green), calcium with shells and bones, iron with blood, sodium, potassium and chlorine with nerves, silicon with glass-shelled cells;
+        /// the rest as peoples mine and work them: copper, silver, gold and tin from villages, lead, mercury and zinc from towns, the others to
+        /// uranium from cities. Once used, kept open (the one being asked is cached).</summary>
+        public bool ElementUsed(int z)
+        {
+            if (_used.Contains(z)) return true;
+            bool any = false, photo = false, hard = false, blood = false, nerves = false, glass = false; int civ = 0;
+            foreach (var kv in _lives)
+            {
+                var life = kv.Value.Life; if (life.Sparks == 0) continue;
+                lock (life.Gate) foreach (var sp in life.All.Values)
+                {
+                    var g = sp.G; if (g.Synth == 1) continue; any = true;
+                    if (g.Photo > 0.5f) photo = true; if (g.Armour > 0.4f || (g.Stage >= 3 && g.Size >= 0.8f)) hard = true;
+                    if (g.Stage >= 3) { blood = true; nerves = true; } if (g.Stage == 1 && g.Armour > 0.4f) glass = true;
+                    if (sp.Spoke >= 0) civ = Math.Max(civ, life.CivStep(sp) + 1);
+                }
+            }
+            bool used = z == 1 || z == 6 || z == 7 || z == 8 || z == 15 || z == 16 ? any : z == 12 ? photo : z == 20 ? hard : z == 26 ? blood || civ >= 3
+                : z == 11 || z == 19 || z == 17 ? nerves : z == 14 ? glass || civ >= 3 : z == 29 || z == 47 || z == 79 || z == 50 ? civ >= 3
+                : z == 82 || z == 80 || z == 30 ? civ >= 4 : z <= 92 && civ >= 5;
+            if (used) _used.Add(z); return used;
+        }
+        private readonly HashSet<int> _used = new HashSet<int>();
         public bool AnyCivAt(int step)
         {
             foreach (var kv in _lives) { var life = kv.Value.Life; lock (life.Gate) foreach (var sp in life.All.Values) if (sp.G.Synth == 0 && life.CivStep(sp) >= step) return true; }
