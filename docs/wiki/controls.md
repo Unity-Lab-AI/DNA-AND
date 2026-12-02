@@ -31,7 +31,7 @@
 | **M** | Inside a Dyson sphere: the view from the middle, beside its star |
 | **Space** | Pause / unpause |
 | **, .** | Time slower and faster: real time, a minute, an hour, a day, a week or a month a second, a year in 20 seconds, a year or ten years a second (also the Time menu, which has the Gravity switch too) |
-| **1 – 0, -, =** | The first toolbar's slots: pick that miracle (pressed again, put it down); rebindable in layout.txt |
+| **1 – 0, -, =** | The first toolbar's slots: pick that miracle (pressed again, put it down); rebind them in Settings (Controls tab: click Toolbar keys, then press each key) |
 | **Shift + 1 – 9** | Fly to the bookmark of that number (**M** keeps the view) |
 | **1 – 5** (Universe) | Time speeds (1×, 10×, 100×, 1,000×, max); in the game the numbers are the toolbar's, so time is set with **, .** |
 | **H** | The scale bar and the information cards, on or off |
@@ -40,7 +40,7 @@
 | **T** / **R** | The grand tour, from the cosmic web to a quark, ending with how much of the universe it reached: start or carry on / start again |
 | **B** | Among atoms: glide across the bond to the next atom |
 | **F12** / **F9** | A screenshot / start or stop a clip (Clip size on the landing page or under View; a smaller clip's text is drawn larger, so it reads) |
-| **Esc** | Menu |
+| **Esc** | The pause menu (resume, save, load, settings, the landing page, quit) |
 | **F1** | Open or close the in-game wiki (unless F1 is bound to a toolbar slot) |
 | **Ctrl+F**, **F3** | In the document viewer: search all the documents, next match |
 
