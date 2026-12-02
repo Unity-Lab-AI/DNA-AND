@@ -444,14 +444,14 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] Signals: scents (pheromones), calls, song, colour, light, dances
   - [ ] Kin and helping: helping relatives, colonies with workers that do not breed (ants, bees, termites, naked mole rats)
 - **The great steps of life (the major transitions)**
-  - [ ] Molecules that copy themselves gather in bubbles (protocells)
-  - [ ] Genes join into chromosomes
-  - [ ] RNA gives way to DNA and proteins (the genetic code)
-  - [ ] Simple cells become complex cells with a nucleus, by swallowing partners that become their power plants and chloroplasts
-  - [ ] Sex: mixing genes from two parents
-  - [ ] Many-celled life with cells that take on different jobs
-  - [ ] Colonies with castes that do not breed
-  - [ ] Societies held together by language
+  - [~] Molecules that copy themselves gather in bubbles (protocells) — in part 2026-12-01: the first life is replicators then cells, the first stages of the 100 (GameStageOf); protocells as a step of their own still to come
+  - [~] Genes join into chromosomes — in part 2026-12-01: every kind's genes one strand read into traits (Dna); chromosomes as a step of their own still to come
+  - [~] RNA gives way to DNA and proteins (the genetic code) — in part 2026-12-01: life starts as replicators (virus-like) and climbs to cells with the strand read into proteins' traits (Dna.Read); the RNA world as a step of its own still to come
+  - [x] Simple cells become complex cells with a nucleus, by swallowing partners that become their power plants and chloroplasts — done (checked 2026-12-01): single cells gain a nucleus by the swallowed-partners step after their line's steps (PlanetLife.NucleusAt), 'cells with a nucleus'
+  - [x] Sex: mixing genes from two parents — done (checked 2026-12-01): many-celled kinds cross with a close kind, two parents' strands mixed (Dna.Cross), single cells trading genes sideways
+  - [x] Many-celled life with cells that take on different jobs — done (checked 2026-12-01): the many-celled stage of the ladder, its bodies built from the genes with their parts (GeneBody, BodySystemsOf)
+  - [~] Colonies with castes that do not breed — in part 2026-12-01: hives live as one colony and swarm (the hive layer, PlanetLife.MindLayers); castes and queens still to come
+  - [x] Societies held together by language — done (checked 2026-12-01): a kind that speaks (communication, the signs of a mind complete) becomes a people with its society, government, culture and language (PlanetLife.SocietyOf, CultureOf)
 - **Life changes its world, and the world changes life**
   - [x] Life makes rock and soil: reefs, chalk, coal, soil from roots and rot — done 2026-12-01: dead drifting cells lay chalk on the sea floors (PlanetLife.Chalk), buried forests coal (Coal), forests make their soil and the rot-eaters return the dead to it (fungi-recyclers, plant-forests); reefs as the chalk of the shallows
   - [x] The world shapes life: plate movement splits and joins lands, ice ages, warming, impacts and volcanoes — done 2026-12-01: plates raise mountains and part seas that cut kinds off into new kinds (speciation by mountains, distance and sea), ice ages and fast warming or cooling kill and move life, impacts and great eruptions kill round them and world-wide
