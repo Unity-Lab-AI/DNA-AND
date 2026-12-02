@@ -338,8 +338,8 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] fungi-land: root-partner fungi help the first plants move onto land — done 2026-12-01: on land, plants with root-partner fungi do a third better (in water a fifth), so the first land plants spread where fungi went with them (PlanetLife.Fit)
   - [ ] fungi-farming: fungi can be farmed: by ants and termites, and by thinking species for food, drugs and fermenting
 - [ ] Build from `content/life/protists.dnat`: all 25 entries (Supergroups, Protist groups (seeds), How they move) and these rules:
-  - [ ] protist-complex: protists are the first complex cells, with a nucleus and parts inside; they appear after the swallowed-partners stage
-  - [ ] protist-roots: protist lines lead on: green algae to land plants, choanoflagellate-like cells to animals, opisthokont cells to fungi
+  - [x] protist-complex: protists are the first complex cells, with a nucleus and parts inside; they appear after the swallowed-partners stage — done (checked 2026-12-01): single cells gain a nucleus (the complex cell) only after their line has taken its steps as single cells (PlanetLife.NucleusAt, 20 steps: the "cells with a nucleus" stage after the swallowed-partners step), shown as their stage everywhere
+  - [x] protist-roots: protist lines lead on: green algae to land plants, choanoflagellate-like cells to animals, opisthokont cells to fungi — done (checked 2026-12-01): every line climbs the one ladder of life from its single cells (PlanetLife.StageSteps): light-eating lines lead on to plants, grazing and hunting ones to animals, the rooted rot-eaters to fungi, never skipping a step
   - [ ] protist-food: drifting protists are the base of the sea's food chain; their blooms feed everything, and some blooms poison it
   - [ ] protist-rock: chalk and glass shells of dead protists pile up into rock on the sea floor
 - [ ] Build from `content/life/archaea.dnat`: all 12 entries (What makes them different, Extremophiles, Main groups (phyla)) and these rules:
