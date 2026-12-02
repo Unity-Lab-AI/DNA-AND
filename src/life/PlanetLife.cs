@@ -879,7 +879,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeoplePowers(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1481,6 +1481,29 @@ namespace DnaAnd.Sim
         // eyes, shells and skeletons armour, jointed legs, a backbone size; past those each stage a little more head (brains growing)
         private readonly Dictionary<int, int> _stagePassed = new Dictionary<int, int>();
         private double[] _soaked;   // how soaked each region is by the god's water, drying over a few hundred years
+        // peoples using powers of their own (TODO "Tech like god powers within physics": "they just have to obey physics they dont have
+        // omnipresence"): a people of cities or more works its tech on its own lands only, now and then: rain-making and crop science growing
+        // its fields' plants a tenth, and its weapons cutting down peoples of other lines in the lands it shares with them by a tenth
+        private void PeoplePowers(double years)
+        {
+            if (years <= 0) return; double p = 1 - Math.Exp(-years / 2000.0);
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.Spoke < 0 || sp.G.Synth == 1 || CivStep(sp) < 4 || _rng.NextDouble() >= p) continue;
+                bool used = false;
+                for (int i = 0; i < _cells.Length; i++)
+                {
+                    double mine; if (!_cells[i].TryGetValue(id, out mine) || mine < 0.5) continue;
+                    foreach (int o in Sorted(_cells[i]))
+                    {
+                        var og = All[o]; if (og.G.Synth == 1) continue;
+                        if (og.G.Photo > 0.5f) { _cells[i][o] = Math.Min(Room, _cells[i][o] * 1.1); used = true; }   // (its rain-making and crop science)
+                        else if (og.Spoke >= 0 && og.Root != sp.Root && GovKind(sp) <= 0) { double w = _cells[i][o], n = w * 0.9; Died(o, w - n); _cells[i][o] = n; used = true; }   // (its weapons; a free people holds them back)
+                    }
+                }
+                if (used) LastEnding = "Kind " + id + " worked its tech on its lands: rain for its fields" + (GovKind(sp) <= 0 ? ", its weapons on its neighbours" : "");
+            }
+        }
         private void StageSteps100()
         {
             foreach (int id in Sorted(All.Keys))
