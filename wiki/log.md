@@ -346,3 +346,6 @@ Append-only. Newest at the bottom.
 
 ## 2026-12-02 · r09-civilization verified
 Added "As built": where each civilization system lives in the code after the day's work (ages and harvest steps, society, politics, war, trade, tech, own image, endings, kept kinds, space, nudges, Dark Harvest). Status draft → verified at 2c5ee60e.
+
+## 2026-12-02 · r07-genome verified
+Added "As built": the strand, genes between kinds, evolution, what is read from the genes, the gene map and its picture, the heredity charts, the Genebank. Status draft → verified at 2c5ee60e.

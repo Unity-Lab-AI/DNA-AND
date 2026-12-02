@@ -1,8 +1,8 @@
 ---
 title: R7 · Genome
-status: draft
-sources: [docs/DESIGN.md (rounds 1, 4), docs/ROADMAP.md#R7]
-last-verified: none (plan only)
+status: verified
+sources: [docs/DESIGN.md (rounds 1, 4), docs/ROADMAP.md#R7, src/life/Dna.cs, src/life/PlanetLife.cs, src/game/UniverseView.GeneMap.cs, src/game/UniverseView.Genebank.cs, src/game/UniverseView.TreeOfLife.cs]
+last-verified: 2c5ee60e
 ---
 
 # 🧬 R7 · Genome
@@ -30,6 +30,18 @@ The gene map shows which gene pieces give which trait or skill, "like breathing 
 
 ## 🌠 Genebank genomes
 A genome uploaded by a top player reaches other players' worlds by meteorite ([R15](r15-leaderboard-genebank.md)).
+
+## 🔧 As built (2026-12-02)
+
+| Part | Where it lives in the code |
+|---|---|
+| The strand | `Dna`: four letters, two bits each; each trait its own stretch (`Write`, `Read`); a mutation is a change in the letters (`Point`, `Invert`, insertions, losses, doubling, crossing over) |
+| Genes between kinds | viruses carrying genes (`carry-genes`), bacteria swapping (`Transfer`) |
+| Evolution | speciation in `PlanetLife.StepLocked`, arms races (`ArmsRace`), each of the 100 stages changing the body once (`StageSteps100`), farmed crops bred (`FarmBreed`) |
+| Read from the genes | `BodyPlanOf`, `SensesOf`, `GrowthOf`, `WantsOf`, `RangesOf`, `ConditionRangesOf`, `BreedingOf`, `BodySystemsOf`, `LookOf`, `WaysOf`, `CastesOf`, `MakesOf`, `FossilOf`, `TaxonOf`, `KingdomOf`, `FullName` |
+| The gene map | `UniverseView.GeneMap`: every trait a bar with its real genes, and "Its genes as a picture" (`GeneShape`, drawn by `GodRings`) |
+| Heredity charts | `UniverseView.TreeOfLife`: the tree by world, system, galaxy or all; the circle of heredity and the gene tree (`HeredityNodes`) |
+| Genebank | `UniverseView.Genebank`: kinds kept in saves/genebank.txt, the meteorite bringing the chosen one (`_genebankPick`) |
 
 ## 📦 Content (build from these)
 
