@@ -168,9 +168,9 @@ namespace DnaAnd.Shell
             float tx = X + 8 * sc; string icon = Icon != null ? Icon() : null;
             if (!string.IsNullOrEmpty(icon)) { float isz = Height - 6 * sc; if (ui.Icon(icon, X + 4 * sc, Y + 3 * sc, isz, Lit ? GodLook.GoldR : GodLook.EdgeR, Lit ? GodLook.GoldG : GodLook.EdgeG, Lit ? GodLook.GoldB : GodLook.EdgeB, alpha * (Dim ? 0.5f : 1f))) tx = X + isz + 10 * sc; }
             ui.Text(tx, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Lit ? UiWeight.Bold : UiWeight.Regular);
-            if (Hovered && Tip != null)
+            if (Hovered && (Tip != null || Tag == "close"))
             {
-                string t = null; try { t = Tip(); } catch { } if (string.IsNullOrEmpty(t)) return;
+                string t = null; try { t = Tip != null ? Tip() : "Close"; } catch { } if (string.IsNullOrEmpty(t)) return;
                 float ts = 13 * sc, tw = ui.Measure(t, ts) + 16 * sc, th = ts + 12 * sc, bx = X, by = Y + Height + 4 * sc;
                 ui.RoundRect(bx, by, tw, th, 6 * sc, 0.03f, 0.05f, 0.09f, 0.92f * alpha); ui.RoundRectLine(bx, by, tw, th, 6 * sc, 1f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.6f * alpha);
                 ui.Text(bx + 8 * sc, by + 6 * sc, t, ts, 0.9f, 0.97f, 1f, alpha, UiWeight.Regular);
@@ -414,7 +414,7 @@ namespace DnaAnd.Shell
             _menu = Ui.Add(new GodPanel { Id = "menu", Title = "THE GOD'S INSTRUMENTS", Anchor = TL, OffsetX = 16, OffsetY = 72, Width = 330, Height = 10, Visible = false, SlideY = -24 });
             menuLabel.Clicked = w => { _menu.Visible = !_menu.Visible; };
             float my = 34;
-            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id == "genes" ? "journal" : id == "tree" ? "codex" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : id == "genes" ? _geneMap : id == "tree" ? _tree : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; my += 32; };
+            Action<string, Func<string>, Action> item = (id, label, act) => { string ic = id == "bars" ? "toolbars" : id == "elements" ? "codex" : id == "painter" ? "power" : id == "genes" ? "journal" : id == "tree" ? "codex" : id; Func<Widget> of = () => id == "journal" ? _journal : id == "codex" ? _codex : id == "wiki" ? _wiki : id == "settings" ? _settings : id == "bars" ? _bars[0] : id == "strip" ? (Widget)_hudPanel : id == "elements" ? _elements : id == "painter" ? _painter : id == "genes" ? _geneMap : id == "tree" ? _tree : _sysStats; var l = _menu.Add(new GodLine { Id = "menu." + id, Icon = () => ic, Marked = () => { var o = of(); return o != null && o.Visible; }, Source = label, OffsetX = 8, OffsetY = my, Width = 314, SizePx = 18 }); l.Clicked = w => { act(); SaveLayout(); }; l.Tip = () => { var o = of(); return (o != null && o.Visible ? "Click to close" : "Click to open") + "; drag its title bar to move it, its x closes it"; }; my += 32; };
             item("journal", () => Open(_journal) + "Journal: the miracles", () => Drawer(_journal));
             item("codex", () => Open(_codex) + "Codex: every list", () => Drawer(_codex));
             item("wiki", () => Open(_wiki) + "Wiki", () => { _wiki.Visible = !_wiki.Visible; });
