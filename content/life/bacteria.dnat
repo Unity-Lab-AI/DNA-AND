@@ -198,3 +198,103 @@ says: cyanobacteria fill the air with oxygen over time, triggering the great oxi
 @rule bacteria-partners
 real: rule
 says: bacteria live inside other life as gut partners, root partners and parasites
+
+@genus escherichia
+name: Escherichia
+real: yes
+says: E. coli, living in every gut and in every lab
+
+@genus streptococcus
+name: Streptococcus
+real: yes
+says: chains of round cells: sore throats, and the yoghurt makers too
+
+@genus staphylococcus
+name: Staphylococcus
+real: yes
+says: grape-bunch clusters on our skin, some resisting every drug
+
+@genus lactobacillus
+name: Lactobacillus
+real: yes
+says: sours milk into yoghurt and cabbage into sauerkraut
+
+@genus bacillus
+name: Bacillus
+real: yes
+says: soil rods that sleep as spores for centuries
+
+@genus clostridium
+name: Clostridium
+real: yes
+says: airless soil rods making botulism and tetanus poisons
+
+@genus mycobacterium
+name: Mycobacterium
+real: yes
+says: waxy-walled slow growers: tuberculosis and leprosy
+
+@genus streptomyces
+name: Streptomyces
+real: yes
+says: soil threads that make most of our antibiotics and the smell of rain on earth
+
+@genus vibrio
+name: Vibrio
+real: yes
+says: comma-shaped sea bacteria: cholera, and the glowing light organs of squid
+
+@genus rhizobium
+name: Rhizobium
+real: yes
+says: live in root nodules of beans and peas, fixing nitrogen from the air
+
+@genus prochlorococcus
+name: Prochlorococcus
+real: yes
+says: the smallest light-eater and maybe the commonest cell on Earth, making a fifth of the oxygen
+
+@genus deinococcus
+name: Deinococcus
+real: yes
+says: survives radiation thousands of times a deadly dose for people
+
+@genus thermus
+name: Thermus
+real: yes
+says: hot-spring bacteria whose enzyme copies DNA in every lab
+
+@genus yersinia
+name: Yersinia
+real: yes
+says: the Black Death, carried by fleas on rats
+
+@genus treponema
+name: Treponema
+real: yes
+says: corkscrew spirochetes: syphilis
+
+@genus helicobacter
+name: Helicobacter
+real: yes
+says: lives in the stomach's acid and causes ulcers
+
+@genus wolbachia
+name: Wolbachia
+real: yes
+says: lives inside insect cells, changing who their hosts can breed with
+
+@genus pelagibacter
+name: Pelagibacter
+real: yes
+says: tiny ocean cells, perhaps the most numerous living things on Earth
+
+@genus geobacter
+name: Geobacter
+real: yes
+says: breathes metal, passing electricity through tiny wires
+
+@genus nostoc
+name: Nostoc
+real: yes
+says: blue-green jelly balls of cyanobacteria fixing nitrogen
