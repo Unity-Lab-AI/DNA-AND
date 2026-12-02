@@ -540,7 +540,14 @@ namespace DnaAnd.Sim
                 // its care, a fifth better, and serve it; another thinking kind of a weaker people is subjugated as its workers
                 {
                     int top = 0; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp)); }
-                    if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept"; }
+                    if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = (sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept") + " (" + KeptUse(sp.G, sp.Spoke >= 0) + ")"; }
+                }
+                // revolts (TODO "Mixed-species groups and subjugation"): a subjugated people that outnumbers its masters in a region rises and
+                // throws them off: no longer kept, the masters there cut down by a third
+                {
+                    double masters = 0; int topId = -1, topStep = -1; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0 && !Kept.ContainsKey(kv.Key)) { int c = CivStep(sp); masters += kv.Value; if (c > topStep) { topStep = c; topId = kv.Key; } } }
+                    foreach (int kid in Sorted(_cells[i])) { string kept; if (!Kept.TryGetValue(kid, out kept) || !kept.StartsWith("subjugated") || _cells[i][kid] <= masters || topId < 0) continue;
+                        Kept.Remove(kid); double was = _cells[i][topId], cut = was / 3; _cells[i][topId] = was - cut; Died(topId, cut); LastWar = "kind " + kid + " rose against its masters (kind " + topId + ") and threw them off"; break; }
                 }
                 { double par = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0) par += kv.Value; } _insideParasites[i] = Math.Min(1, par / 50.0); }
                 { bool fx = false, cl = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage == 1 && g.Photo < 0.3f && g.Graze > 0.4f && _wet[i] < 0.6 && kv.Value > 1) fx = true; if (g.Stage >= 3 && g.Size < 0.6f && g.Fins > 0.5f && g.Hunt < 0.4f && kv.Value > 0.5) cl = true; } _fixers[i] = fx; _cleaners[i] = cl; double cells = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage <= 1 && g.Synth == 0) cells += kv.Value; } _quorum[i] = cells > 50; }
@@ -1355,6 +1362,17 @@ namespace DnaAnd.Sim
             string young = larva ? "a larva that later rebuilds its whole body (metamorphosis)" : g.Fins > 0.6f ? "a small young swimmer" : "a small young copy of its parents";
             double grown = life * (warm ? 0.15 : 0.1);
             return start + ", lives as " + young + ", and is grown in about " + (grown < 1 ? Math.Max(1, Math.Round(grown * 365)) + " days" : Math.Round(grown) + " years") + (warm && g.Head > 0.6f ? ", raised by its parents" : "");
+        }
+        /// <summary>What a kept kind is used for (TODO "Mixed-species groups and subjugation", the creator: "one species can subjegate another
+        /// in ever way possible this is a 18 plus game"): by its body. A subjugated people labours, and serves its masters' beds; animals big
+        /// grazers are mounts and haulers, hunters war beasts, small ones food.</summary>
+        public static string KeptUse(Genome g, bool people)
+        {
+            if (people) return g.Size >= 1.5f ? "labour and war" : "labour, servants and sex";
+            if (g.Hunt > 0.6f) return "war and the hunt";
+            if (g.Graze > 0.5f && g.Size >= 1.2f) return g.Speed > 0.5f ? "mounts" : "hauling and ploughing";
+            if (g.Wings > 0.6f) return "messengers";
+            return "food";
         }
         public static int ImageKind(Genome g)
         {
