@@ -517,6 +517,8 @@ namespace DnaAnd.Sim
                 string path = PhotoPath(g); bool hot = _warm[i] > 0.7, dry = _wet[i] < 0.3;
                 arms *= path == "CAM" ? (hot && dry ? 1.3 : 0.9) : path == "C4" ? (hot ? 1.15 : 0.95) : (hot && dry ? 0.85 : 1.05);
                 // pollinators (TODO "plant-partners"): where small fliers feed among them, plants set more seed
+                // onto land (TODO "plant-land"): algae (single cells) stay by water; a plant without a seed's tough coat needs the wet
+                if (_wet[i] < 0.6) { if (g.Stage <= 1) arms *= 0.5; if (_wet[i] < 0.3 && g.Coat < 0.4f) arms *= 0.7; }
                 if (_pollinated != null && i < _pollinated.Length && _pollinated[i]) arms *= 1.15;
                 // farmed (TODO "plant-farming"): where a people of villages or more lives, its fields are sown and bred, a quarter better
                 if (_farmed != null && i < _farmed.Length && _farmed[i]) arms *= 1.25;
