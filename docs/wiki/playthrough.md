@@ -38,7 +38,7 @@
 
 | Menu | What it does |
 |---|---|
-| 🌍 **New World** | Random seed or your own, then pick a galaxy size |
+| 🌍 **A new universe** | Random seed or your own, and your galaxy's size |
 | 📂 **Continue / Load** | Your save slots |
 | 👥 **Multiplayer** | Host or join. The host's computer runs the world |
 | 🧬 **Genebank + Leaderboard** | Top players and their uploaded genomes |
@@ -47,7 +47,7 @@
 | 🎖️ **Credits** | The Unity AI Lab team |
 | 🚪 **Quit** | Leave |
 
-Pick **New World**, leave the seed random, and press start. The galaxy builds itself: [stars, planets, solar systems and galaxies](planets-and-templates.md "Stars and planets make solar systems, which make galaxies"). The camera dives toward one rocky world. Your first planet uses the **Earth** template.
+Pick **A new universe** and leave the seed random. The galaxy builds itself: [stars, planets, solar systems and galaxies](planets-and-templates.md "Stars and planets make solar systems, which make galaxies"). The camera dives toward one rocky world. Your first planet uses the **Earth** template.
 
 ---
 

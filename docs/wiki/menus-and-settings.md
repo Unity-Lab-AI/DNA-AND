@@ -11,14 +11,17 @@
 
 | | Button | What it does |
 |:-:|---|---|
-| 🌱 | **New World** | Pick a seed (a number or any words, like "blue dawn": the same words always make the same universe; or random) and start |
-| 📂 | **Continue / Load** | Pick up where you left off, from your save slots |
-| 🤝 | **Multiplayer** | Host or join a shared world |
-| 🏆 | **Genebank + Leaderboard** | Top players and their uploaded genomes |
-| 📖 | **Wiki** | This wiki, inside the game |
+| 🎲 | **Seed** | Type a number or any words ("blue dawn": the same words always make the same universe), or leave it for a random one |
+| ▶️ | **Continue** | Opens your newest save |
+| 🌱 | **A new universe** | Starts a new universe from the seed (or a random one) |
+| 🌌 | **Your galaxy** | Small, Medium, Large or Massive (click to change) |
+| 📂 | **Load a saved game** | Pick any of your saves |
+| 🏆 | **Leaderboard** | Your best universes on this computer (the world's board and the Genebank come when the game goes online) |
+| 📖 | **Wiki and codex** | This wiki and every list, inside the game |
 | ⚙️ | **Settings** | Make the game yours |
 | 💜 | **Credits** | The people who made it |
 | 🚪 | **Quit** | See you soon |
+| 🤝 | *Multiplayer* | Coming: host or join a shared world |
 
 🔞 The main menu shows the game's **18+** rating.
 

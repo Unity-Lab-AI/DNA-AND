@@ -10,7 +10,7 @@
 
 ## 1️⃣ Make a world
 
-From the main menu, pick **New World**.
+From the landing page (the main menu), type a seed or leave it random and pick **A new universe**.
 
 | Choice | What it means |
 |---|---|
