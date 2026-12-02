@@ -1863,3 +1863,5 @@ Earth template 'the full everything list (top 100 lists)': I don't know what it 
 665 'And other things like it' (small streams, ice ages, galaxy collisions, stars born and ageing): small streams (Drainage), galaxy collisions (8b5e3b2), stars born (nebula-birth) and ageing are built; ice ages are not: mine, I add them after #0464's goals and the nebula sight.
 499 space travel, 502 war across galaxies, 573 the leaderboard side car, 680 sides' strengths, 681 kinds' living ranges: the game's: hand back.
 Next: #0464 1) planet saves as wavelet terms.
+- 2026-12-02T01:55:53Z #0467 acked by dna-and
+- 2026-12-02T01:55:53Z #0467 closed by dna-and
