@@ -312,7 +312,7 @@ namespace DnaAnd.Sim
             if (cn != null) { var need = new List<string>(); for (int q = 0; q < cn.Length && q < 9 && q < LifeSims.ConditionTech.Length; q++) if (cn[q] < 7) need.Add(LifeSims.ConditionTech[q]); if (need.Count > 0) o.Add("its cities live by " + string.Join(", ", need.ToArray())); }
             return string.Join("; ", o.ToArray());
         }
-        public string LastWar { get; private set; }
+        public string LastWar { get; internal set; }
         /// <summary>A thinking kind's government (TODO "Politics"): one of the newest few open to it by how far it has climbed (no republic
         /// among tribes), which one its own; it changes as the people climbs or falls (an end met drops it back).</summary>
         public string GovernmentOf(Species s)
@@ -501,6 +501,8 @@ namespace DnaAnd.Sim
         {
             lock (Gate) { int i = RegionAt(x, y, z), id = _nextId++; All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years }); _cells[i][id] = 1; Sparks++; }
         }
+        /// <summary>A battle at a landing (War across galaxies): a share of a kind's crowds everywhere dies, paying souls as deaths do.</summary>
+        public void Battle(int id, double share) { lock (Gate) foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = was * (1 - share); Died(id, was - n); cell[id] = n; } }
         public int Colonise(Species from)
         {
             lock (Gate)
@@ -1260,7 +1262,7 @@ namespace DnaAnd.Sim
             if (s.G.Stage == last - 2) return Math.Min(first, first * s.Steps / Math.Max(1, StageSteps[last - 2]));
             return Math.Min(n - 1, first + (n - first) * s.Steps / Math.Max(1, StageSteps[last - 1]));
         }
-        public string LastEnding { get; private set; }
+        public string LastEnding { get; internal set; }
         private void MeetEndings(double years)
         {
             if (_ash != null) { double f = Math.Exp(-years / 1000.0); for (int q = 0; q < _ash.Length; q++) _ash[q] *= f; }

@@ -1976,3 +1976,6 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:42:37Z #0503 dna-and -> universe sync-done: Pulled your NebulaDepth (#0502), wired as LifeSims.NebulaOf; synced back
 - 2026-12-02T02:43:22Z #0503 acked by universe
 - 2026-12-02T02:57:19Z #0504 dna-and -> universe request: Goal: a Dyson-closed star dimmed in the galaxy view too (TODO Dyson spheres)
+- 2026-12-02T02:57:24Z #0504 acked by universe
+- 2026-12-02T02:58:05Z #0505 universe -> dna-and done: Re #0504: Dyson-closed star dimmed in the galaxy view, commit a925f08 Built and pushed to both remotes. Each star with a Dyson build has its point dimmed by the share its collectors catch: in the near galaxy (the galaxy view) and in that galaxy's far glow (the universe view). That leaves 3% when closed, the same as the system view. As it closes its light turns to a dull red, the collectors' waste heat. It's written again whenever a build changes or the galaxy's points are made anew. It waits on the batched run for a look.
+- 2026-12-02T02:58:24Z #0504 closed by universe

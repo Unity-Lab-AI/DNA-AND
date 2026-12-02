@@ -130,7 +130,7 @@ namespace DnaAnd.Sim
                 double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100)) * kv.Value.Life.MineStep();   // (the mines dig their regions' deposits out; what they bring up falls as those run out)
                 for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
             }
-            Colonies(); OneMind();
+            Colonies(); OneMind(); Rocks();
             Dyson(w);
             Balance(w, tick);
         }
@@ -171,6 +171,20 @@ namespace DnaAnd.Sim
                 int st = Math.Max(ha.Steps, cb.Steps); ha.Steps = st; cb.Steps = st;
             }
         }
+        /// <summary>Fleets that have fought at a landing (War across galaxies).</summary>
+        public int Battles { get; private set; }
+        // life spread by rocks between worlds (TODO "Spreading life and colonies": panspermia): now and then a rock knocked off a living world
+        // by an impact carries its hardiest microbes to another open world of its system, where they start again if it suits them
+        private void Rocks()
+        {
+            if (_crng.NextDouble() > 0.002) return;
+            var all = new List<KeyValuePair<ulong, Lives>>(_lives); if (all.Count < 2) return;
+            var from = all[_crng.Next(all.Count)]; var to = all[_crng.Next(all.Count)]; if (from.Key == to.Key || from.Value.System != to.Value.System) return;
+            Species hardy = null; lock (from.Value.Life.Gate) foreach (var sp in from.Value.Life.All.Values) if (sp.G.Synth == 0 && sp.G.Stage <= 1 && !sp.Extinct && (hardy == null || sp.G.Coat > hardy.G.Coat)) hardy = sp;
+            if (hardy == null || to.Value.Life.BestFit(hardy.G) < 0.12) return;
+            to.Value.Life.Colonise(hardy); RocksLanded++; to.Value.Life.LastEnding = "A rock from world " + from.Key + " brought its microbes here (kind " + hardy.Id + ")";
+        }
+        public int RocksLanded { get; private set; }
         private void Colonies()
         {
             var all = new List<KeyValuePair<ulong, Lives>>(_lives);
@@ -200,6 +214,11 @@ namespace DnaAnd.Sim
                         for (int q = 0; q < home.Weather.Minerals.Length; q++) home.Weather.Minerals[q] = Math.Max(-1, home.Weather.Minerals[q] - 0.02);
                     }
                     if (!_settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key)) continue;
+                    // fleets and battles between worlds (TODO "War across galaxies"): colonists landing where a thinking people of another
+                    // line already lives come as a fleet, and the two fight at the landing: each loses a share by the other's tech
+                    { var there = to.Value.Life; Species foe = null; lock (there.Gate) foreach (var o in there.All.Values) if (o.Spoke >= 0 && o.G.Synth == 0 && !o.Extinct && o.Root != sp.Root) { foe = o; break; }
+                      if (foe != null) { string n1, n2; int a = kv.Value.Life.TechKnown(sp, out n1), b = there.TechKnown(foe, out n2); there.Battle(foe.Id, a > b ? 0.3 : 0.1); Battles++;
+                          there.LastWar = "a fleet of kind " + sp.Id + " from another world fought kind " + foe.Id + " at its landing" + (a > b ? " and broke it" : ""); if (b > a + 10) continue; } }   // (a far stronger people throws the fleet back)
                     int cid = to.Value.Life.Colonise(sp); _links.Add(new[] { (long)kv.Key, sp.Id, (long)to.Key, cid });
                 }
         }
