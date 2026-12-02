@@ -1874,3 +1874,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Many-celled life with cells that take on different jobs — done (checked 2026-12-01): the many-celled stage of the ladder, its bodies built from the genes with their parts (GeneBody, BodySystemsOf)
 
 - [x] Societies held together by language — done (checked 2026-12-01): a kind that speaks (communication, the signs of a mind complete) becomes a people with its society, government, culture and language (PlanetLife.SocietyOf, CultureOf)
+
+- [x] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them" — done 2026-12-01 (Unity Universe, 7561213, #0494): IconForge traces the HUD's 24 icons as solid 3D shapes from rules (content/icons), on a worker at start-up (259 ms), drawn when the setting icons-3d is on (the line icons the fallback until a run shows them); a probe picture made outside the build (Universe docs/icons-3d-probe.png) looked at by DNA-AND: shaded, lit, every icon readable

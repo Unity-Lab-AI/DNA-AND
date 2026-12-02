@@ -96,7 +96,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Full resolution scaling and range: "its got to have full resolution scaling and range"
 **Spec:** `wiki/systems/r04-renderer.md`, `docs/img/README.md`, `wiki/systems/r17-docs-and-capture.md`
 
-- [ ] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"
+- [x] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them" — done 2026-12-01 (Unity Universe, 7561213, #0494): IconForge traces the HUD's 24 icons as solid 3D shapes from rules (content/icons), on a worker at start-up (259 ms), drawn when the setting icons-3d is on (the line icons the fallback until a run shows them); a probe picture made outside the build (Universe docs/icons-3d-probe.png) looked at by DNA-AND: shaded, lit, every icon readable
 - [x] Auto-capture tool that renders the doc images and fills every image slot in the docs — done 2026-12-01 (Unity Universe, #0458): the shots are built (--tour, --shots, --shot, and DNA-AND's --open for panels); the docs' image slots filled from the next batched run's screens
   - A mode of the game exe. It finds every `<!-- IMG: ... -->` marker and renders that image (`docs/img/README.md`).
 - [x] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
@@ -107,7 +107,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r04b-generators.md`
 
 - [ ] No pre-built assets: every asset built live from data arrays as life evolves: "and what about haveing a "crature" city" space tech" generator for everything full on like array dynamic content generation on the fly in the game so we dont pre build and assets but the games program builds them as they get living"
-- [ ] Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes
+- [~] Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes — in part 2026-12-01 (Unity Universe, #0494): GenCore built (data in, hashed, made once, made again only when the data changes, on a worker), the icons on it; the bodies, builds and weather moving onto it next
 - [x] Microbe & virus generator (built in part: `src/sim/MicrobeWorld.cs`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
 - [x] Plant & fungus generator (built in part: `src/shell/LandLife.cs` from the genes) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
 - [x] Creature generator (built in part: `src/gen/GeneBody.cs`, `BodyGen.cs`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go

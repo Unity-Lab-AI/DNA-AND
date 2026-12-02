@@ -2,7 +2,6 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0493 1) DNA-AND TODO line 99 'Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"': every HUD icon (UiFont.IconNames, the miracles' toolbars, the menu's panels) rendered by our own 3D generator from rules at start-up, cached; the current glyphs kept as the fallback until a run shows the new.
 - #0493 2) DNA-AND TODO line 110 'Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes': one core the generators (bodies, builds, weather, icons) share.
 - #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss.
 - Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
@@ -30,6 +29,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0493 1) DNA-AND TODO line 99 'Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"': every HUD icon (UiFont.IconNames, the miracles' toolbars, the menu's panels) rendered by our own 3D generator from rules at start-up, cached; the current glyphs kept as the fallback until a run shows the new. (built 7561213, #0494)
 - #0489 1) DNA-AND TODO line 119 'Weather & effect generator': storms, rain, snow, fog, lightning, fire, smoke, ash drawn live from the world's own weather and the miracles' effects (PlanetWeather has the fields; power.applied has the casts), no pre-made art. Code only, no runs while the user plays. (built a7c43c4, #0490)
 - [x] #0439 3) Q5, the user: 'Dedicated check runs (Recommended)': plan the first check run (~20 rows, the shots and what each shows), send it to DNA-AND. [DONE: plan sent #0443; the run is the user's]
 - [x] #0439 2) Q8, the user: 'Research it again' (C1 with fresh research): the conversion equation, findings written to its doc before any code. [DONE: docs/CONVERSION-C1.md c474573; the question R1+R2 to the user #0442]
