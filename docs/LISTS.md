@@ -129,10 +129,10 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 3 | Archaea (ancient single cells) | ✅ `content/life/archaea.dnat` |
 | 4 | Fungi | ✅ `content/life/fungi.dnat` |
 | 5 | Single-celled creatures (amoebas, algae and so on) | ✅ `content/life/protists.dnat` |
-| 6 | Plants: land | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30) |
+| 6 | Plants: land | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
 | 7 | Plants: water and seaweed | 🟨 partly: `content/life/plants.dnat`, `content/life/protists.dnat` |
-| 8 | Trees | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30) |
-| 9 | Flowers and pollination types | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30) |
+| 8 | Trees | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
+| 9 | Flowers and pollination types | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
 | 10 | Insects | ✅ `content/life/animals.dnat` |
 | 11 | Spiders, scorpions and mites | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
 | 12 | Crustaceans (crabs, shrimp) | 🟨 partly: `content/life/animals.dnat` (+orders, 2026-11-30) |
@@ -157,7 +157,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 31 | Skins, shells, scales, fur and feathers | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 34 | Diseases | 🟨 partly: `content/life/viruses.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 34 | Diseases | ✅ `content/life/viruses.dnat` (18 real virus families: smallpox, herpes, flu, coronaviruses, HIV, Ebola, rabies, measles, dengue...), `content/life/bacteria.dnat` (cholera, tuberculosis, plague, syphilis, ulcers, botulism...), `content/life/protists.dnat` (malaria, toxoplasmosis, giardia, sleeping sickness), `content/life/fungi.dnat` (frog chytrid, ergot, Candida), `content/life/ways.dnat` (2026-12-02) |
 | 35 | Genes and what they do | ✅ `content/game/genes.dnat` (106 real genes, each with the trait it builds; moves to content/life with life) |
 | 36 | Mutation types | 🟨 partly: `content/life/viruses.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat`, `content/life/ways.dnat` (2026-11-30) |
