@@ -69,6 +69,17 @@ namespace DnaAnd.Shell
             {
                 int first = i * SpotsPerRegion; if (first + SpotsPerRegion > _spotsDone) break;   // (its heights not looked up yet)
                 double cx, cy, cz; life.RegionCentre(i, out cx, out cy, out cz);
+                // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
+                // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
+                {
+                    int step = life.SettledStep(i); int rstep; double ruin = life.RuinAt(i, out rstep);
+                    for (int k = 0; k < SpotsPerRegion && (k < step * 3 || (ruin > 0 && k < rstep * 2)); k++)
+                    {
+                        int j = first + k; double h = _spotKm[j] + 0.002;   // (the spot's distance from the middle, as life's dots use)
+                        if (k < step * 3) dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0008 * (1 + step * step), 1f, 0.82f - 0.06f * step, 0.45f + 0.08f * step, 0.9f);
+                        else dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0006 * (1 + rstep), 0.55f, 0.53f, 0.5f, (float)(0.6 * ruin));
+                    }
+                }
                 var here = life.At(cx, cy, cz); if (here.Count == 0) continue;
                 here.Sort((a, c) => c.Value.CompareTo(a.Value));
                 int used = 0;
