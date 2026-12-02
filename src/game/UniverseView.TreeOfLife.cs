@@ -10,12 +10,13 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private GodPanel _tree;
+        private GodPanel _tree; private int _treeScope;   // 0 this world, 1 its star system, 2 every open world
 
         private void AddTreeOfLife()
         {
             _tree = Ui.Add(new GodPanel { Id = "treeoflife", Title = "TREE OF LIFE: this world", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 340, OffsetY = 60, Width = 520, Height = 120, Draggable = true, Visible = false });
-            _tree.Add(new GodBlock { Source = TreeText, OffsetX = 4, OffsetY = 30, SizePx = 14, MinW = 420, MaxW = 700 });
+            _tree.Add(new GodLine { Source = () => "Sorted by: " + (_treeScope == 0 ? "this world" : _treeScope == 1 ? "its solar system" : "every open world") + "   (click to change)", OffsetX = 8, OffsetY = 30, Width = 460, SizePx = 14 }).Clicked = w => _treeScope = (_treeScope + 1) % 3;
+            _tree.Add(new GodBlock { Source = TreeText, OffsetX = 4, OffsetY = 56, SizePx = 14, MinW = 420, MaxW = 700 });
             var cx = _tree.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 520 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _tree.Visible = false;
         }
 
@@ -23,19 +24,35 @@ namespace DnaAnd.Shell
 
         private string TreeText()
         {
-            var life = Life != null && _wBody != null && _planet >= 0 ? Life.Get(_wBody.Id) : null;
-            if (life == null || life.Sparks == 0) return "No life on this world yet.";
+            var here = Life != null && _wBody != null && _planet >= 0 ? Life.Get(_wBody.Id) : null;
+            if (here == null || here.Sparks == 0) return "No life on this world yet.";
+            var lives = new List<DnaAnd.Sim.PlanetLife>(); ulong sys = 0;
+            foreach (var w in Life.Worlds()) if (w.Item1 == _wBody.Id) sys = w.Item3;
+            foreach (var w in Life.Worlds()) if (_treeScope == 2 || (_treeScope == 1 && w.Item3 == sys) || w.Item1 == _wBody.Id) lives.Add(w.Item2);
             var lines = new Dictionary<int, Line>();
+            // every rank tracked (to species, real plus invented): how many of each the scope holds, to 100 each
+            var ranks = new HashSet<string>[6]; for (int q = 0; q < 6; q++) ranks[q] = new HashSet<string>();
             Action<DnaAnd.Sim.Species, bool> add = (sp, alive) =>
             {
                 if (sp.G.Synth == 1) return;
                 Line l; if (!lines.TryGetValue(sp.Root, out l)) lines[sp.Root] = l = new Line { Root = sp.Root, Born = sp.Born };
                 if (alive) l.Alive++; else l.Gone++; l.Stage = Math.Max(l.Stage, sp.G.Stage); l.Born = Math.Min(l.Born, sp.Born);
             };
-            lock (life.Gate) { foreach (var sp in life.All.Values) add(sp, true); foreach (var sp in life.Extinct.Values) add(sp, false); }
+            foreach (var life in lives) lock (life.Gate)
+            {
+                foreach (var sp in life.All.Values) add(sp, true); foreach (var sp in life.Extinct.Values) add(sp, false);
+                foreach (var sp in life.All.Values)
+                {
+                    string tx = DnaAnd.Sim.PlanetLife.TaxonOf(sp.G), fn = DnaAnd.Sim.PlanetLife.FullName(sp); if (tx == null) continue;
+                    var parts = tx.Split(new[] { " > " }, StringSplitOptions.None); for (int q = 0; q < parts.Length && q < 3; q++) ranks[q].Add(parts[q]);
+                    if (fn != null) { var f = fn.Split(','); ranks[3].Add(f[0]); string gsp = f.Length > 1 ? f[1].Trim() : fn; ranks[4].Add(gsp.Split(' ')[0]); ranks[5].Add(gsp); }
+                }
+            }
             var names = DnaAnd.Sim.PlanetLife.StageNames; var sb = new StringBuilder();
             int dead = lines.Values.Count(l => l.Alive == 0);
             sb.Append(lines.Count).Append(" lines, ").Append(dead).Append(" died out (†: gone for good)\n");
+            string[] rn = { "phyla", "classes", "orders", "families", "genera", "species" };
+            sb.Append("Animals ranked: "); for (int q = 0; q < 6; q++) sb.Append(q > 0 ? ", " : "").Append(Math.Min(100, ranks[q].Count)).Append(" of 100 ").Append(rn[q]); sb.Append('\n');
             foreach (var l in lines.Values.OrderByDescending(l => l.Alive > 0).ThenByDescending(l => l.Stage).ThenBy(l => l.Born).Take(16))
                 sb.Append(l.Alive == 0 ? "† " : "  ").Append("Line ").Append(l.Root).Append(": ").Append(names[Math.Max(0, Math.Min(names.Length - 1, l.Stage))])
                   .Append(", ").Append(l.Alive).Append(" kinds alive, ").Append(l.Gone).Append(" died out, from ").Append(Big((long)l.Born)).Append(" years\n");

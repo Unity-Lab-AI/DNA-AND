@@ -74,6 +74,8 @@ namespace DnaAnd.Sim
         }
 
         public PlanetLife Get(ulong frame) { Lives l; return _lives.TryGetValue(frame, out l) ? l.Life : null; }
+        /// <summary>Every open world's life with its star system's frame (the tree of life sorted by world, system or all).</summary>
+        public List<Tuple<ulong, PlanetLife, ulong>> Worlds() { var o = new List<Tuple<ulong, PlanetLife, ulong>>(); foreach (var kv in _lives) o.Add(Tuple.Create(kv.Key, kv.Value.Life, kv.Value.System)); return o; }
         /// <summary>Whether a thinking kind on any open world has reached this civilisation step (PlanetLife.CivSteps), e.g. 5: into space.</summary>
         public bool AnyCivAt(int step)
         {
