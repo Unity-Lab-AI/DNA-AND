@@ -855,7 +855,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1441,6 +1441,7 @@ namespace DnaAnd.Sim
         // cell, sex a wider defence, colonies and cell jobs segments and branching, left and right speed, nerves a head, the gut its feeding,
         // eyes, shells and skeletons armour, jointed legs, a backbone size; past those each stage a little more head (brains growing)
         private readonly Dictionary<int, int> _stagePassed = new Dictionary<int, int>();
+        private double[] _soaked;   // how soaked each region is by the god's water, drying over a few hundred years
         private void StageSteps100()
         {
             foreach (int id in Sorted(All.Keys))
@@ -1735,6 +1736,15 @@ namespace DnaAnd.Sim
                 foreach (int k in ring)
                 {
                     var cell = _cells[k];
+                    // the god moves the world, never the people (the creator: "a rain shower could water crops in the summers and also flood if
+                    // too many showers"): water on a region adds up; past a soaking it floods, drowning a fifth of its land life and its fields
+                    if (effect == "grow" && who == "plants")
+                    {
+                        if (_soaked == null || _soaked.Length != _cells.Length) _soaked = new double[_cells.Length];
+                        _soaked[k] += a;
+                        if (_soaked[k] > 1)
+                        { foreach (int fid in Sorted(cell)) { var fg = All[fid].G; if (fg.Synth == 1 || fg.Fins > 0.6f || fg.Stage <= 1) continue; double w0 = cell[fid], n0 = w0 * 0.8; Died(fid, w0 - n0); cell[fid] = n0; } LastEnding = "Too much rain: a flood drowned the land life and fields of region " + k; continue; }
+                    }
                     foreach (int id in Sorted(cell))
                     {
                         var g = All[id].G;
