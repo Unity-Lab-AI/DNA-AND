@@ -622,6 +622,20 @@ When a civilization reaches the space age, everything changes. For the first tim
 
 > 🐜 **Every species builds in its own image.** Ships, stations, colonies and Dyson spheres are generated from the genes and body plan of the species that builds them. Insects fly insect ships, and wolf-folk build wolf-folk stations.
 
+## 🛰️ What a spacefaring people does
+
+| | |
+|--|--|
+| 🏘️ **Colonies** | Each colony is one of the 100 kinds: a mining outpost, a prison colony, a research station... More kinds open as the people climbs the travel ladder. The world's **Census** lists them |
+| ⏳ **Waiting colonists** | Some set out for worlds you haven't opened yet, and land when you open one, if they can live there |
+| ⚔️ **Fleets** | Colonists landing among another line's people come as a fleet and fight at the landing. A far stronger people throws them back |
+| 🌫️ **Nebulas** | Thick clouds slow ships, but their gas is fuel, sparing the home world's minerals |
+| 🏗️ **Built in space** | Every kind of station, ship and megastructure opens along the travel ladder, and the Census counts what stands |
+| ⛏️ **Stripping worlds** | A Dyson build takes the minerals of the other worlds of its system as it grows |
+| 🚀 **Ships you see** | A people's ships circle its world in its own shape, and its colony ships leave on long runs into the dark |
+
+---
+
 ## 🌞 Dyson spheres
 
 A [Dyson sphere](glossary.md#dyson-sphere "A shell of machines built around a star to catch all its energy") is a giant shell of machines built around a star to catch its energy. It's the mark of a truly advanced civilization.
