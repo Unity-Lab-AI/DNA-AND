@@ -118,7 +118,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [~] Galaxy & system generator: galaxies and star systems done (`src/gen/GalaxyGen.cs`, `src/gen/SpaceGen.cs`, from the galaxy, star and system content)
 - [x] Weather & effect generator — done 2026-12-01 (Unity Universe, #0490): the miracles' effects drawn from power.applied (lightning, storms, fire with sparks and smoke, snow, rain, ash), and the world's own weather round you read live from its fields (rain, snow below freezing, thunderstorms with lightning, fog, showers coming and going) below 40 km on a world with air; regressions as touch-ups
 - [ ] Sound generator
-- [ ] Fossil & ruin generator
+- [x] Fossil & ruin generator — built 2026-12-02: each died-out kind's fossil made from its genes (PlanetLife.FossilOf: mats of cells, leaf prints and petrified trunks, shells, bones and footprints, prints of soft bodies, sized, in the rock its way of life lays down), named in the Census; ruins made live where peoples fell (grey stones fading, PlanetLife.RuinAt, LifeDraw), smoke and ash over their lands
 
 ### R4.5 — Art style samples
 - [ ] Sample sets, galactic scale down, one set at a time, waiting for the creator's input before the next: "and when we do the dsamples we show the non headless and do them galactic scale down one set of samples at a time to take input before doing the next set"

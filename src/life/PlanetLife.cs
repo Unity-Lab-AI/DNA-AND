@@ -1629,6 +1629,17 @@ namespace DnaAnd.Sim
             if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f) o.Add("its place in its group");
             return string.Join(", ", o.ToArray()) + "; death always comes";
         }
+        /// <summary>A died-out kind's fossil, made from its genes (TODO "Fossil & ruin generator"): what stone keeps of it (shell, bone, a
+        /// print of a soft body, a mat of cells), its size and shape, and the rock it lies in by the way it lived.</summary>
+        public static string FossilOf(Species s)
+        {
+            var g = s.G; if (g.Synth == 1) return "rusted parts of a machine kind";
+            string what = g.Stage <= 1 ? "layered mats of cells (stromatolites)" : g.Photo > 0.5f ? (g.Branch > 0.6f ? "petrified trunks and leaf prints" : "leaf and frond prints")
+                : g.Armour > 0.5f ? (g.Segs >= 4 ? "segmented shells" : "shells") : g.Stage >= 3 && g.Size >= 0.8f ? "bones" + (g.Legs >= 1 ? " and footprints" : "") : "prints of a soft body";
+            string size = g.Size >= 2f ? "huge" : g.Size >= 1f ? "large" : g.Size >= 0.5f ? "small" : "tiny";
+            string rock = g.Fins > 0.6f || g.Stage <= 1 ? "sea-floor limestone" : g.Photo > 0.5f ? "coal seams and shale" : "river mudstone";
+            return size + " " + what + (g.Wings > 0.6f ? " with wing bones" : "") + " in " + rock;
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
