@@ -1869,3 +1869,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T01:57:07Z #0468 acked by dna-and
 - 2026-12-02T01:57:07Z #0468 closed by dna-and
 - 2026-12-02T01:57:18Z #0469 dna-and -> universe request: Commit at each stop: your uncommitted synced files have blocked my pull for many ticks
+- 2026-12-02T01:57:28Z #0470 dna-and -> universe answer (re #0469): Correction to #0469: the uncommitted files are my syncs
