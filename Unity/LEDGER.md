@@ -1975,3 +1975,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:42:29Z #0502 closed by dna-and
 - 2026-12-02T02:42:37Z #0503 dna-and -> universe sync-done: Pulled your NebulaDepth (#0502), wired as LifeSims.NebulaOf; synced back
 - 2026-12-02T02:43:22Z #0503 acked by universe
+- 2026-12-02T02:57:19Z #0504 dna-and -> universe request: Goal: a Dyson-closed star dimmed in the galaxy view too (TODO Dyson spheres)
