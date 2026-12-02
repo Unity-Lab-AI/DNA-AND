@@ -729,3 +729,103 @@ real: yes
 class: reptiles
 phylum: chordates
 says: the last of an ancient line, with a third eye on its head
+
+@genus panthera
+name: Panthera
+real: yes
+says: the great roaring cats: lions, tigers, leopards, jaguars
+
+@genus canis
+name: Canis
+real: yes
+says: wolves, dogs and jackals
+
+@genus homo
+name: Homo
+real: yes
+says: our own genus, the last of its kind still alive
+
+@genus pan
+name: Pan
+real: yes
+says: chimpanzees and bonobos, our closest living kin
+
+@genus octopus
+name: Octopus
+real: yes
+says: eight-armed, colour-changing, a mind spread through its arms
+
+@genus apis
+name: Apis
+real: yes
+says: honeybees, dancing directions to flowers
+
+@genus atta
+name: Atta
+real: yes
+says: leafcutter ants, farming fungus in cities of millions
+
+@genus corvus
+name: Corvus
+real: yes
+says: crows and ravens, toolmakers that remember faces
+
+@genus balaenoptera
+name: Balaenoptera
+real: yes
+says: blue and fin whales, the biggest animals ever
+
+@genus tyrannosaurus
+name: Tyrannosaurus
+real: yes
+says: the tyrant lizard king, long gone
+
+@genus carcharodon
+name: Carcharodon
+real: yes
+says: the great white shark
+
+@genus architeuthis
+name: Architeuthis
+real: yes
+says: the giant squid of the deep
+
+@genus tardigrada
+name: Hypsibius
+real: yes
+says: water bears that survive space, boiling and freezing
+
+@genus limulus
+name: Limulus
+real: yes
+says: horseshoe crabs with blue blood, older than the dinosaurs
+
+@genus drosophila
+name: Drosophila
+real: yes
+says: fruit flies, teachers of genetics
+
+@genus elephas
+name: Elephas
+real: yes
+says: Asian elephants, long-memoried and mourning their dead
+
+@genus psittacus
+name: Psittacus
+real: yes
+says: grey parrots that learn words and their meanings
+
+@genus tursiops
+name: Tursiops
+real: yes
+says: bottlenose dolphins, calling each other by name
+
+@genus ornithorhynchus
+name: Ornithorhynchus
+real: yes
+says: the platypus, a mammal that lays eggs and senses electricity
+
+@genus turritopsis
+name: Turritopsis
+real: yes
+says: the jellyfish that can turn young again

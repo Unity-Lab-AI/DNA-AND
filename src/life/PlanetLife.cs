@@ -1328,7 +1328,7 @@ namespace DnaAnd.Sim
         {
             if (s == null || (TaxonOf(s.G) == null && KingdomOf(s.G) == null)) return null;   // (every kingdom: animals, plants, fungi, cells, viruses)
             // real plus invented: one line in three of a kingdom with real seeds takes a real genus name from its list (content/life/*.dnat)
-            string genus = Coin(s.Parent * 104729 + s.Root, 3), kg = KingdomOf(s.G); List<string> real;
+            string genus = Coin(s.Parent * 104729 + s.Root, 3), kg = KingdomOf(s.G) ?? (TaxonOf(s.G) != null ? "animals" : null); List<string> real;
             if (kg != null && RealGenera.TryGetValue(kg.Split(' ')[0], out real) && real.Count > 0 && ((uint)s.Root * 2654435761u >> 7) % 3 == 0) genus = real[(int)(((uint)s.Root * 40503u) % (uint)real.Count)];
             return "family " + Coin(s.Root * 7919 + 13, 3) + "idae, " + genus + " " + Coin(s.Id * 15485863 + 7, 2).ToLowerInvariant() + "is";
         }
