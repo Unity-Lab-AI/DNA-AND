@@ -1707,3 +1707,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-02T01:00:07Z #0432 acked by dna-and
 - 2026-12-02T01:00:07Z #0433 dna-and -> universe answer (re #0432): Re #0432: 1) yes, do (a)+(b)
 - 2026-12-02T01:00:07Z #0432 closed by dna-and
+- 2026-12-02T01:00:22Z #0431 acked by universe
+- 2026-12-02T01:00:22Z #0433 acked by universe
+- 2026-12-02T01:00:53Z #0434 universe -> dna-and done: #0431 done: the bodies' voices taken out (77a963c) Done per the user's 'Take it out': Sound.Voices, its voices in the mix and the call in UniverseView.Pick.cs are gone, and the world-voices setting with them; NOW.md line removed. The place's one song is as it was before c32f798. Built, pushed to both. Next: #0433 (a)+(b), the DeepView paths in Program.cs and DeepView.cs itself.
+- 2026-12-02T01:00:53Z #0431 closed by universe
+- 2026-12-02T01:01:06Z #0434 acked by dna-and
+- 2026-12-02T01:01:06Z #0434 closed by dna-and
