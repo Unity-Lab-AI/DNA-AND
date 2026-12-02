@@ -159,6 +159,10 @@ namespace DnaAnd.Sim
 
         public void Tick(WorldState w, long tick, double years)
         {
+            // each world's life steps on its own core (Jobs, one worker a core): a world's step reads only itself and the content lists loaded
+            // at start, with its own random numbers, so the worlds can go side by side and still come out the same every run; what reads the
+            // world (its radiation) is set first, one world after another, and the steps are counted off after
+            var go = new List<Tuple<Lives, double, double>>();
             foreach (var kv in _lives)
             {
                 var world = _worlds.Get(kv.Key); var l = kv.Value;
@@ -169,8 +173,14 @@ namespace DnaAnd.Sim
                 // radiation (flare, cosmic rays, a supernova near): it burns life on land and, high, raises its mutations
                 double core = world.Core != null ? world.Core.Radiation : 0.25, uv = world.Air != null ? 1 - world.Air.Shield : 0, burst = world.Weather != null ? world.Weather.Radiation : 0;
                 l.Life.Radiation = Math.Min(1, core * 0.6 + uv * 0.4 + 0.15 * Math.Log10(1 + burst)); l.Life.Burst = burst;
-                l.Life.EventTick = tick; l.Life.Step(lived); l.Stepped = world.Lived;
-                l.Life.EventTick = tick + 1;                                 // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
+                l.Life.EventTick = tick; go.Add(Tuple.Create(l, lived, world.Lived));
+            }
+            if (go.Count == 1) go[0].Item1.Life.Step(go[0].Item2);
+            else if (go.Count > 1) DnaAnd.Core.Jobs.For(go.Count, i => go[i].Item1.Life.Step(go[i].Item2));
+            foreach (var g in go)
+            {
+                g.Item1.Stepped = g.Item3;
+                g.Item1.Life.EventTick = tick + 1;                           // (what hits it after its step, a disaster heard at the tick's end, is told on the next tick)
             }
             // mining: a world's thinking life digs what its tech reaches, laying the minerals it brings up into its world's stock (Weather.Minerals),
             // the deeper its reach the more (placers and surface ores first); its colonies spend from that stock

@@ -2,7 +2,7 @@
 title: R8 · Life simulation
 status: partial
 sources: [docs/DESIGN.md (rounds 1, 3, 4), docs/ROADMAP.md#R8, docs/LIFE-MODEL.md, src/life/LifeSims.cs, src/game/UniverseView.Game.cs]
-last-verified: a2a788b
+last-verified: 66834d04
 ---
 
 # 🦠 R8 · Life Simulation
@@ -99,6 +99,7 @@ From the research review (DESIGN 149, TODO R8b), checked against the code:
 
 ## 🌍 Life on the one world (2026-11-29)
 - **LifeSims** (`src/life/LifeSims.cs`) gives every world Unity Universe's PlanetSims opens its own PlanetLife, stepped each tick by the years that world lived, fed by that world's own weather and ground. It saves as LIFS and is in WorldHash, so a replay is exact in life too.
+- **Every core** (`LifeSims.Tick`): each world's radiation is read one world after another, then the worlds' life steps side by side on the job workers (`Jobs.For`); a step reads only its own world and the content lists, with its own random numbers, so runs come out the same.
 - **GameAttach** (`src/game/UniverseView.Game.cs`) makes the god's state and LifeSims as the view makes the world, so life's events reach souls, milestones and the score in the running program.
 - **Three chemistries** (DESIGN 776, "life can survioe in places we dont understand truely carbon based is only one type"): carbon in water, a cold life of ammonia and methane seas, a life of rock and heat on dry land. The lightning never refuses a spot.
 - **Checked by probes:** one spark spreads over a whole planet (254 species in 30 million years), deaths pay souls, the climb to cells is a milestone, a supernova ends it all.
