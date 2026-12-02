@@ -28,6 +28,7 @@ She works on these in `Universe\` and they come back to DNA-AND through `univers
 |---|---|
 | `src/game/` (new) | Gameplay on top of the universe |
 | `content/game/` (new) | Gameplay content |
+| `content/life/`, `src/life/` | Life's code and content (stripped from Universe by universe-sync.cmd: a universe devoid of life) |
 | `docs/` except `docs/release/UNIVERSE-*` and `docs/release/universe/` | DNA-AND's design, TODO, roadmap, wiki and docs |
 | `universe-sync.cmd`, `installer/universe-names.ps1`, `release.cmd`, `build.cmd` | The sync and DNA-AND's builds and releases |
 | `Unity/tools/` | The mailbox and sync tools (changes announced with a `heads-up`) |
