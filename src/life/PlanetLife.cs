@@ -32,6 +32,7 @@ namespace DnaAnd.Sim
         public WorldEvents Events { get; set; } public ulong Frame { get; set; } public long EventTick { get; set; }
         // the ids of a region's species in a fixed order, so sums over them come out the same on every machine and every replay
         private static List<int> Sorted(Dictionary<int, double> cell) { var l = new List<int>(cell.Keys); l.Sort(); return l; }
+        private bool cell2Has(int region, int id) { return region >= 0 && region < _cells.Length && _cells[region].ContainsKey(id); }
         private static List<int> Sorted(IEnumerable<int> keys) { var l = new List<int>(keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step
         public int EverLived { get { return _nextId - 1; } }
@@ -448,7 +449,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton, _hosts, _insideParasites;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -468,7 +469,7 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
-            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
+            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _fixers = new bool[_cells.Length]; _cleaners = new bool[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
             {
                 double pl = 0, poison = 0; bool hive = false;
@@ -481,6 +482,7 @@ namespace DnaAnd.Sim
                     if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept"; }
                 }
                 { double par = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0) par += kv.Value; } _insideParasites[i] = Math.Min(1, par / 50.0); }
+                { bool fx = false, cl = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage == 1 && g.Photo < 0.3f && g.Graze > 0.4f && _wet[i] < 0.6 && kv.Value > 1) fx = true; if (g.Stage >= 3 && g.Size < 0.6f && g.Fins > 0.5f && g.Hunt < 0.4f && kv.Value > 0.5) cl = true; } _fixers[i] = fx; _cleaners[i] = cl; }
                 _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
             }
             _farmers.Clear();
@@ -577,6 +579,11 @@ namespace DnaAnd.Sim
                 if (g.Stage >= 3 && g.Synth == 0) arms *= 1 - 0.12 * _insideParasites[i] * (1 - g.Defence);
                 else if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0 && _hosts != null && _hosts[i] > 20) arms *= 1.3;
             }
+            // more partners (TODO "Mutualism"): nitrogen fixers, single cells in the soil, feed the plants round them; cleaners, small swimmers,
+            // tend the big animals of the sea, both better for it
+            if (g.Photo > 0.5f && g.Synth == 0 && _fixers != null && i < _fixers.Length && _fixers[i]) arms *= 1.15;
+            if (g.Stage >= 3 && g.Size > 2f && _wet[i] >= 0.6 && g.Synth == 0 && _cleaners != null && i < _cleaners.Length && _cleaners[i]) arms *= 1.08;
+            if (g.Stage >= 3 && g.Size < 0.6f && g.Fins > 0.5f && g.Hunt < 0.4f && _wet[i] >= 0.6 && g.Synth == 0) arms *= 1.1;
             // partners inside: animals living among rot-eating microbes carry them as gut partners, a little better fed (TODO "bacteria-partners")
             if (g.Stage >= 3 && g.Synth == 0 && RotShare > 0.3) arms *= 1.05;
             // the great oxidation (TODO "bacteria-oxygen"): as light-eaters fill the air with oxygen, the old cells that never met it (no light, no coat) are poisoned
@@ -727,7 +734,8 @@ namespace DnaAnd.Sim
                             // and, now and then, become a new kind there (allopatric speciation, TODO "Speciation: groups cut off by seas,
                             // mountains or distance become new species")
                             int sid = id;
-                            if (Math.Abs(_wet[i] - _wet[j]) > 0.45 && sp.G.Synth == 0 && _rng.NextDouble() < 0.25)
+                            bool apart = !cell2Has(j, id); if (apart) foreach (int nb in Near[j]) if (nb != i && cell2Has(nb, id)) { apart = false; break; }   // (reaching a region with none of its kind round it: cut off by distance)
+                            if (sp.G.Synth == 0 && ((Math.Abs(_wet[i] - _wet[j]) > 0.45 && _rng.NextDouble() < 0.25) || (apart && _rng.NextDouble() < 0.1)))   // (across a barrier, or far from its own: TODO "Speciation")
                             {
                                 var ng = Dna.Write(Genome.Mutate(sp.G, _rng, 2)).Replicate(_rng, 0.01).Read(sp.G); sid = _nextId++;
                                 All.Add(sid, new Species { Id = sid, Parent = id, Root = sp.Root, G = ng, Born = Years, Steps = sp.Steps + 1, Spoke = sp.Spoke });
