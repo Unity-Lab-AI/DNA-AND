@@ -52,7 +52,7 @@ namespace DnaAnd.Shell
                 if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
             });
             DnaAnd.Sim.LifeSims.ConditionsOf = WorldConditions;
-            DnaAnd.Sim.LifeSims.NebulaOf = frame => 0;   // (clear space until the engine says how deep a system sits in a nebula: asked of Unity Universe)   // (colonists need the tech for each of a world's ten conditions)
+            DnaAnd.Sim.LifeSims.NebulaOf = NebulaDepth;   // (how deep a system sits in a nebula, from the engine: 0 clear space to 1 a thick cloud's heart)
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Text);   // (the last: the hot water there, if any: PlanetTerrain.Springs)
         }
 
