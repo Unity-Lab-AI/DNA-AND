@@ -421,12 +421,21 @@ namespace DnaAnd.Sim
         // death feeds life (TODO "Death feeds life: what dies is eaten by scavengers and rotted by fungi and bacteria back into nutrients"):
         // the world's recent dead rot back into its soil and sea, fading as they are used
         private double _deadLately;
+        /// <summary>The world's recyclers (TODO "fungi-recyclers": fungi rot what dies and return it to the soil; without them dead matter piles
+        /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
+        /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
+        public double RotShare { get; private set; }
+        private void CountRotters()
+        {
+            double rot = 0; foreach (var cell in _cells) foreach (var kv in cell) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f) rot += kv.Value; }
+            RotShare = Math.Min(1, 0.1 + rot / 200.0);
+        }
         private double GodGround(int i)
         {
             if (Weather == null || Weather.Fertile == null) return 1;
             double f = 1 + 0.6 * Weather.Fertile[i] + 0.3 * Weather.Minerals[i] - (_wet[i] > 0.6 ? 0 : 0.7 * Weather.Salt[i]);
             if (Weather.Soup != null) f += 0.8 * Weather.Soup[i];
-            f += Math.Min(0.4, 0.05 * Math.Log10(1 + _deadLately));
+            f += Math.Min(0.4, 0.05 * Math.Log10(1 + _deadLately)) * RotShare;   // (only as fast as the rot-eaters can return it)
             return Math.Max(0.1, f);
         }
 
@@ -487,7 +496,7 @@ namespace DnaAnd.Sim
         /// <summary>Changes when the life's cover on the ground may look different (every 20 steps), so the ground's colour is read again.</summary>
         public int CoverVersion { get; private set; }
         private int _coverSteps;
-        public void Step(double years) { lock (Gate) { StepLocked(years); _deadLately *= Math.Exp(-years / 2000.0); } if (Sparks > 0 && ++_coverSteps % 20 == 0) CoverVersion++; }
+        public void Step(double years) { lock (Gate) { StepLocked(years); CountRotters(); _deadLately *= Math.Exp(-years / 2000.0 * RotShare); } if (Sparks > 0 && ++_coverSteps % 20 == 0) CoverVersion++; }
         private void StepLocked(double years)
         {
             if (Sparks == 0) { Years += years; return; }

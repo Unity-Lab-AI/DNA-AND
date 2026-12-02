@@ -332,7 +332,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] plant-defense: plants fight back with thorns, poisons, bark and chemical warnings to their neighbors
   - [ ] plant-farming: thinking species farm, breed and engineer plants (Farming, Selective Breeding, Genetic Engineering)
 - [ ] Build from `content/life/fungi.dnat`: all 16 entries (Phyla, Body parts, Ways of living) and these rules:
-  - [ ] fungi-recyclers: fungi rot what dies and return it to the soil; without them dead matter piles up
+  - [x] fungi-recyclers: fungi rot what dies and return it to the soil; without them dead matter piles up — done 2026-12-01: what dies feeds the soil and sea only as fast as the world's rot-eaters return it (PlanetLife.RotShare: kinds that eat no light, barely move and graze what lies about, fungi and rot microbes; a tenth with none, all with plenty), and without them the dead pile up and rot slowly
   - [ ] fungi-networks: root-partner fungi link plants underground, sharing food and warnings (the root-network step on the grouping ladder)
   - [ ] fungi-spread: fungi spread by spores on wind and water, and by growing their mycelium through soil and wood
   - [ ] fungi-land: root-partner fungi help the first plants move onto land
