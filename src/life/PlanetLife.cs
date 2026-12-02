@@ -393,6 +393,11 @@ namespace DnaAnd.Sim
 
         /// <summary>Settlers from another world: a thinking kind's colony lands in a random region (its own genes, its climb kept).</summary>
         /// <summary>Life from the Genebank (a kept genome, brought by the Genebank meteorite): a new line of it where it lands, its first crowd.</summary>
+        /// <summary>A Dark Harvest at work (the game's): a share of every thinking people's crowds dies, each death paying as deaths do.</summary>
+        public void HarvestPeoples(double share)
+        {
+            lock (Gate) foreach (var cell in _cells) foreach (int id in Sorted(cell)) { var sp = All[id]; if (sp.Spoke < 0 || sp.G.Synth == 1) continue; double was = cell[id], n = was * (1 - share); Died(id, was - n); cell[id] = n; }
+        }
         public void SeedWith(double x, double y, double z, Genome g)
         {
             lock (Gate) { int i = RegionAt(x, y, z), id = _nextId++; All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years }); _cells[i][id] = 1; Sparks++; }
