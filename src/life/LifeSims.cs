@@ -211,6 +211,8 @@ namespace DnaAnd.Sim
         // by a twentieth, once the world knows the command
         private readonly Dictionary<ulong, double> _dyson = new Dictionary<ulong, double>();
         private long _dysonSeq;
+        /// <summary>How many times a megastructure has stripped a world of its system (tech-resources).</summary>
+        public int StrippedWorlds { get; private set; }
         private void Dyson(WorldState w)
         {
             if (!w.Commands.Knows("dyson.build")) return;
@@ -222,6 +224,13 @@ namespace DnaAnd.Sim
                 double c = Math.Min(1, 0.1 + 0.9 * (k - 2)), had; _dyson.TryGetValue(life.SystemFrame, out had);
                 if (c < had + 0.05 && !(c >= 1 && had < 1)) continue;
                 _dyson[life.SystemFrame] = c;
+                // megastructures strip whole planets (TODO "tech-resources"): each twentieth more of the sphere is taken from the worlds of its
+                // own system, their minerals cut by a tenth (the barest first emptied), the builder's home spared till last
+                {
+                    double take = Math.Max(0.05, c - had);
+                    foreach (var o in _lives) { if (o.Value.System != kv.Value.System || o.Key == kv.Key) continue; var ow = _worlds.Get(o.Key); if (ow == null || ow.Weather == null || ow.Weather.Minerals == null) continue;
+                        for (int q = 0; q < ow.Weather.Minerals.Length; q++) ow.Weather.Minerals[q] = Math.Max(-1, ow.Weather.Minerals[q] - 2 * take); StrippedWorlds++; }
+                }
                 w.Commands.Add(new Command { Tick = w.Tick, Player = 0, Seq = (1L << 41) + (++_dysonSeq), Kind = "dyson.build",
                     Args = new[] { WorldValue.OfId(life.SystemFrame), WorldValue.Of(c), WorldValue.Of("a Type " + (k >= 3 ? "III" : "II") + " people of world " + kv.Key) } });
             }
