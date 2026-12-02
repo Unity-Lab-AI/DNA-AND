@@ -156,6 +156,13 @@ namespace DnaAnd.Shell
                       cg = spaceImg == 1 ? 0.9f : spaceImg == 3 ? 0.65f : spaceImg == 4 ? 0.9f : spaceImg == 5 ? 0.6f : 0.95f,
                       cb = spaceImg == 1 ? 0.9f : spaceImg == 3 ? 0.25f : spaceImg == 4 ? 0.4f : spaceImg == 5 ? 0.62f : 1f;
                 double speed = spaceImg == 5 ? 0.02 : 0.05, size = spaceImg == 2 ? 0.09 : spaceImg == 5 ? 0.07 : 0.05;
+                // ships seen travelling (TODO "Space travel and reaching other planets"): a few leave the world on long straight runs outward,
+                // shrinking into the dark, one after another (its colony ships setting out for other worlds)
+                for (int q = 0; q < Math.Min(4, spaceN); q++)
+                {
+                    double ph = (time * 0.02 + q * 0.25) % 1.0, dist = orbit * (1 + ph * 6), ang = q * 1.7 + world.Id % 7, el = 0.3 * Math.Sin(q * 2.1);
+                    dots.Add(Math.Cos(ang) * Math.Cos(el) * dist, Math.Sin(el) * dist, Math.Sin(ang) * Math.Cos(el) * dist, size * (1 - ph * 0.7), Cb(cr, cg, cb, 0), Cb(cr, cg, cb, 1), Cb(cr, cg, cb, 2), (float)(0.9 * (1 - ph)));
+                }
                 for (int q = 0; q < ships; q++)
                 {
                     double tilt = (q * 0.61803) % 1 * Math.PI, a0 = q * 2.39996 + time * speed * (1 + (q % 3) * 0.2);
