@@ -67,3 +67,84 @@ says: life alive on the life-gods' side, when the sides are chosen (DESIGN Round
 name: Machine side
 says: power from their stars on the machine-gods' side
 
+# ── More from what the game already keeps (2026-12-02) ──
+
+@score highest-stage
+name: Highest stage
+says: the furthest of the 100 stages of life reached
+from: milestones (stage.reached)
+
+@score milestones-reached
+name: Milestones reached
+says: how many of the 10,000 milestones your worlds have made
+from: milestones
+
+@score highest-kardashev
+name: Highest Kardashev
+says: the greatest power a people of yours reached, Type I to III
+from: PlanetLife.Kardashev
+
+@score travel-step
+name: Furthest travel step
+says: the furthest step of the 100-step travel ladder a people climbed
+from: PlanetLife.TravelStep
+
+@score colonies-founded
+name: Colonies founded
+says: how many colonies your peoples planted on other worlds
+from: LifeSims.Colonies
+
+@score dyson-spheres
+name: Dyson spheres closed
+says: stars your peoples closed in a sphere
+from: dyson.built
+
+@score tech-known
+name: Tech known
+says: the most of the 100 tech branches one people knew
+from: PlanetLife.TechKnown
+
+@score nudges-brought
+name: Nudges brought about
+says: how many of the 100 nudges you brought about
+from: UniverseView.NudgeProgress
+
+@score died-out-lines
+name: Lines lost
+says: lines that died out for good, kept as a mark against you
+from: PlanetLife.Extinct
+
+@score revolutions
+name: Revolutions
+says: peoples that threw off a harsh rule
+from: PlanetLife.Revolutions
+
+@score genebank-kept
+name: Genomes kept
+says: kinds kept in your Genebank
+from: Genebank
+
+@score worlds-seeded
+name: Worlds seeded
+says: worlds where you sparked life yourself
+from: life.spark
+
+@score fossils-found
+name: Fossils found
+says: finds your peoples dug up from the rocks
+from: PlanetLife.FossilsFound
+
+@score megastructures
+name: Megastructures
+says: stations, ships and megastructures standing in space
+from: PlanetLife.Built
+
+@score star-power
+name: Power from their stars
+says: a machine god's purse at its height
+from: GameState.StarPower
+
+@score souls-held
+name: Souls at their height
+says: the most souls you held at once
+from: Souls
