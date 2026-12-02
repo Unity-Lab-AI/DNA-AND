@@ -30,7 +30,7 @@ namespace DnaAnd.Shell
         /// <summary>A miracle cast on a world: every nudge it drives there moves on; a nudge whose miracles are all cast comes about. Returns its words, or null.</summary>
         private string NudgeCast(string power, ulong body)
         {
-            if (_nudges == null) LoadNudges();
+            if (_nudges == null) { LoadNudges(); foreach (var kv in Game.Milestones.Counts) if (kv.Key.StartsWith("nudge:")) _nudgeDone.Add(kv.Key.Substring(6)); }
             var life = Life != null ? Life.Get(body) : null; if (life == null) return null;
             DnaAnd.Sim.Species people = null; lock (life.Gate) foreach (var sp in life.All.Values) if (sp.Spoke >= 0 && sp.G.Synth == 0 && (people == null || sp.Steps > people.Steps)) people = sp;
             if (people == null) return null;
@@ -42,7 +42,7 @@ namespace DnaAnd.Shell
                 HashSet<string> cast; if (!_nudgeCast.TryGetValue(key, out cast)) _nudgeCast[key] = cast = new HashSet<string>();
                 cast.Add(power);
                 if (cast.Count < n.Powers.Count) continue;
-                _nudgeDone.Add(key); lock (life.Gate) people.Steps++;
+                _nudgeDone.Add(key); Game.Milestones.Counts["nudge:" + key] = 1; lock (life.Gate) people.Steps++;   // (kept in the save with the milestones)
                 said = "Nudge: " + n.Name + " (kind " + people.Id + " takes a step)";
             }
             return said;

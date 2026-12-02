@@ -13,7 +13,7 @@ namespace DnaAnd.Shell
         private sealed class Harvest { public string Id, Name; public int Age; public List<string> PushedBy = new List<string>(); }
         private List<Harvest> _harvests;
         private readonly Dictionary<ulong, List<string>> _harvesting = new Dictionary<ulong, List<string>>();
-        private int _harvestFrame;
+        private int _harvestFrame; private bool _harvestsRead;
 
         private void LoadHarvests()
         {
@@ -44,13 +44,14 @@ namespace DnaAnd.Shell
             if (people == null) return null;
             int age = AgeOf(life, people); string said = null;
             List<string> on; if (!_harvesting.TryGetValue(body, out on)) _harvesting[body] = on = new List<string>();
-            foreach (var h in _harvests) if (h.PushedBy.Contains(power) && h.Age <= age && !on.Contains(h.Name)) { on.Add(h.Name); said = "Dark harvest: " + h.Name.ToLowerInvariant() + " takes hold"; }
+            foreach (var h in _harvests) if (h.PushedBy.Contains(power) && h.Age <= age && !on.Contains(h.Name)) { on.Add(h.Name); Game.Milestones.Counts["harvest:" + body + ":" + h.Name] = 1; said = "Dark harvest: " + h.Name.ToLowerInvariant() + " takes hold"; }
             return said;
         }
 
         private void RunHarvests()
         {
-            if (++_harvestFrame % 60 != 0 || Life == null) return;
+            if (++_harvestFrame % 60 != 0 || Life == null || Game == null) return;
+            if (!_harvestsRead) { _harvestsRead = true; foreach (var kv in Game.Milestones.Counts) if (kv.Key.StartsWith("harvest:")) { var f = kv.Key.Split(new[] { ':' }, 3); ulong b; if (f.Length == 3 && ulong.TryParse(f[1], out b)) { List<string> on; if (!_harvesting.TryGetValue(b, out on)) _harvesting[b] = on = new List<string>(); if (!on.Contains(f[2])) on.Add(f[2]); } } }   // (from the save)
             foreach (var kv in _harvesting)
             {
                 if (kv.Value.Count == 0) continue; var life = Life.Get(kv.Key); if (life == null) continue;
