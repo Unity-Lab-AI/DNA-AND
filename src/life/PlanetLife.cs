@@ -425,7 +425,11 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard;   // (regions where root-partner fungi branch through the ground)
+        private bool[] _fungiNet; private double[] _plantGuard, _forest;
+        /// <summary>Coal laid down (TODO "plant-forests": forests buried become coal), in the world's own measure: a full forest region laying
+        /// one part a million years; what its thinking life can later mine and burn.</summary>
+        public double Coal { get; private set; }
+        private void LayCoal(double years) { if (_forest == null) return; double f = 0; foreach (double v in _forest) f += v; Coal += f * years / 1e6; }   // (regions where root-partner fungi branch through the ground)
         public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
         private void CountRotters()
         {
@@ -433,6 +437,8 @@ namespace DnaAnd.Sim
             RotShare = Math.Min(1, 0.1 + rot / 200.0);
             if (_fungiNet == null || _fungiNet.Length != _cells.Length) _fungiNet = new bool[_cells.Length];
             if (_plantGuard == null || _plantGuard.Length != _cells.Length) _plantGuard = new double[_cells.Length];
+            if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
+            for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
         }
@@ -442,6 +448,7 @@ namespace DnaAnd.Sim
             double f = 1 + 0.6 * Weather.Fertile[i] + 0.3 * Weather.Minerals[i] - (_wet[i] > 0.6 ? 0 : 0.7 * Weather.Salt[i]);
             if (Weather.Soup != null) f += 0.8 * Weather.Soup[i];
             f += Math.Min(0.4, 0.05 * Math.Log10(1 + _deadLately)) * RotShare;   // (only as fast as the rot-eaters can return it)
+            if (_forest != null && i < _forest.Length) f += 0.25 * _forest[i];   // (a forest makes its own soil, TODO "plant-forests")
             return Math.Max(0.1, f);
         }
 
@@ -521,7 +528,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); Crowding(years); MeetEndings(years);
+            ClimateShock(years); Fossils(years); Crowding(years); MeetEndings(years); LayCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -749,14 +756,15 @@ namespace DnaAnd.Sim
             o.Write(_peakAlive); o.Write(FossilsFound); o.Write(_shockWarm); o.Write(_shockO2);   // (version 4: recovery's peak, fossils found, the climate life knows)
             o.Write(_civWas != null); if (_civWas != null) for (int i = 0; i < _civWas.Length; i++) { o.Write(_civWas[i]); o.Write(_ruin[i]); o.Write(_ruinStep[i]); }   // (version 5: ruins)
             o.Write(RuinsResettled);
+            o.Write(Coal);   // (version 6: the coal laid down)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 5, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 6, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 5) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 6) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -782,6 +790,7 @@ namespace DnaAnd.Sim
                 if (r.ReadBoolean()) { _civWas = new int[_cells.Length]; _ruin = new double[_cells.Length]; _ruinStep = new int[_cells.Length]; for (int i = 0; i < _cells.Length; i++) { _civWas[i] = r.ReadInt32(); _ruin[i] = r.ReadDouble(); _ruinStep[i] = r.ReadInt32(); } }
                 RuinsResettled = r.ReadInt32();
             }
+            Coal = c.Version >= 6 ? r.ReadDouble() : 0;
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
