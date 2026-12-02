@@ -40,6 +40,8 @@ namespace DnaAnd.Sim
             return _maxLand > 0 && Math.Abs(Grid.Land[a] - Grid.Land[b]) > 0.35 * _maxLand;
         }
         /// <summary>A hill region (city-terrain: hills get defences): its ground among the top two fifths of the world's heights.</summary>
+        /// <summary>Microbes there acting together by quorum (more than 50 crowds of cells): films, glowing, joint attacks (drawn so).</summary>
+        public bool QuorumAt(int i) { return _quorum != null && i >= 0 && i < _quorum.Length && _quorum[i]; }
         public bool HillAt(int i) { if (Grid == null || Grid.Land == null || i < 0 || i >= Grid.Land.Length) return false; if (_maxLand < 0) { _maxLand = 0; foreach (double v in Grid.Land) _maxLand = Math.Max(_maxLand, v); } return _maxLand > 0 && Grid.Land[i] > 0.6 * _maxLand; }
         /// <summary>Trade routes (city-terrain): roads between neighbouring regions both settled by towns or more, and hill forts: settled
         /// hill regions walled for defence. Counted for the Census.</summary>

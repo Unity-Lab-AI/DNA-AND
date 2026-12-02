@@ -119,7 +119,13 @@ namespace DnaAnd.Shell
                     {
                         int j = first + used; double km = _spotKm[j], x = _spotX[j], y = _spotY[j], z = _spotZ[j];
                         if (g.Synth == 1) { dots.Add(x * (km + 0.003), y * (km + 0.003), z * (km + 0.003), 0.004, 0.55f, 0.75f, 0.95f, 0.6f); continue; }
-                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0.05f); continue; }   // microbes: a faint tint, never a ball
+                        if (g.Stage <= 1)
+                        {
+                            // microbes: a faint tint, never a ball; where they act together by quorum (Chemical AI) they lie as a thicker film
+                            // and glow, pulsing slowly together (bioluminescence, the swarm's joint signal)
+                            if (life.QuorumAt(i)) { float glow = 0.12f + 0.08f * (float)Math.Sin(time * 0.8 + i); dots.Add(x * km, y * km, z * km, 0.06, Cb(g.R, g.G, g.B, 0) * 0.6f + 0.2f, Cb(g.R, g.G, g.B, 1) * 0.6f + 0.4f, Cb(g.R, g.G, g.B, 2) * 0.6f + 0.4f, glow); continue; }
+                            dots.Add(x * km, y * km, z * km, 0.04, Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0.05f); continue;
+                        }
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
                         double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
                         // a group-living kind (the group mind layer: movers with eyes) moves as one: packs, flocks and schools drift together on
