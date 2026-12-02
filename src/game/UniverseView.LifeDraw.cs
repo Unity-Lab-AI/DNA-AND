@@ -75,12 +75,16 @@ namespace DnaAnd.Shell
                 // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
                 // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
                 {
-                    int img, tallK; float bodySz; int step = life.SettledStep(i, out img, out tallK, out bodySz); if (step >= 5) { spaceN++; spaceImg = img; }
+                    int img, tallK; float bodySz; int step;
+                    // (each region's settlers read once a second and kept, not every frame: their society and body ask a lot of the sim)
+                    if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions || (i == 0 && ++_setFrame % 60 == 1)) { if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions) { _setFor = world.Id; _setStep = new int[PlanetLife.Regions]; _setImg = new int[PlanetLife.Regions]; _setTall = new int[PlanetLife.Regions]; _setSize = new float[PlanetLife.Regions]; _setFrame = 0; for (int q = 0; q < PlanetLife.Regions; q++) _setStep[q] = -1; } }
+                    if (_setStep[i] < 0 || _setFrame % 60 == 1) { _setStep[i] = life.SettledStep(i, out _setImg[i], out _setTall[i], out _setSize[i]); }
+                    step = _setStep[i]; img = _setImg[i]; tallK = _setTall[i]; bodySz = _setSize[i]; if (step >= 5) { spaceN++; spaceImg = img; }
                     // trade routes (city-terrain): a road of small lights to each neighbouring region settled by towns or more, following the
                     // ground between them; a settled hill drawn with a ring of wall stones round its lights (hill defences)
                     if (step >= 3 && _spotsDone >= n) foreach (int nb in life.Neighbours(i))
                     {
-                        if (nb <= i || life.SettledStep(nb) < 3) continue;
+                        if (nb <= i || (_setStep[nb] >= 0 ? _setStep[nb] : life.SettledStep(nb)) < 3) continue;
                         int a0 = first, b0 = nb * SpotsPerRegion;
                         for (int q = 1; q < 8; q++) { double f = q / 8.0, rx = _spotX[a0] + (_spotX[b0] - _spotX[a0]) * f, ry = _spotY[a0] + (_spotY[b0] - _spotY[a0]) * f, rz = _spotZ[a0] + (_spotZ[b0] - _spotZ[a0]) * f, rl = Math.Sqrt(rx * rx + ry * ry + rz * rz), rk = (_spotKm[a0] + (_spotKm[b0] - _spotKm[a0]) * f) + 0.002;
                             dots.Add(rx / rl * rk, ry / rl * rk, rz / rl * rk, 0.0012, 0.95f, 0.8f, 0.5f, 0.55f); }
@@ -175,6 +179,7 @@ namespace DnaAnd.Shell
         // life's colours by Settings' colour mode (Access): 1 high contrast (pushed apart from grey), 2 blue (the red-green difference
         // moved onto blue and orange, for red-green colour blindness); 0 as they are
         private int _harshFrame; private ulong _harshFor; private bool _harsh;
+        private ulong _setFor; private int _setFrame; private int[] _setStep, _setImg, _setTall; private float[] _setSize;
         private static float Cb(float r, float g, float b, int ch)
         {
             int m = GodLook.ColourMode; float o0 = r, o1 = g, o2 = b;
