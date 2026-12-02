@@ -870,6 +870,10 @@ namespace DnaAnd.Sim
                             { string nw; int mine = TechKnown(ws, out nw), best = 0; foreach (int eid in keys) { var es = All[eid]; if (es.Root == ws.Root || es.Spoke < 0 || es.G.Synth == 1 || !cell.ContainsKey(eid)) continue; string n2; best = Math.Max(best, TechKnown(es, out n2)); }
                               if (mine > best) loss *= Math.Max(0.5, 1 - 0.02 * (mine - best)); else if (best > mine) loss *= Math.Min(1.5, 1 + 0.02 * (best - mine)); }
                             if (GovKind(ws) < 0) loss *= 0.8;
+                            // conquest acting in its wars (TODO "Species AI"): a people set on conquest fights to win, losing a fifth less, and
+                            // its foes a fifth more
+                            if (GoalOf(ws) == "conquer") loss *= 0.8;
+                            { bool facing = false; foreach (int eid in keys) { var es = All[eid]; if (es.Root != ws.Root && es.Spoke >= 0 && es.G.Synth == 0 && cell.ContainsKey(eid) && GoalOf(es) == "conquer") { facing = true; break; } } if (facing) loss *= 1.2; }
                             if (wk.Contains("siege") && HillAt(i)) loss *= lines[ws.Root] >= total / 2 ? 0.6 : 1.3;
                             if (wk.Contains("blockade") && lines[ws.Root] < total / 2) loss *= 1.4;
                             if (wk.Contains("world") || wk.Contains("star") || wk.Contains("total")) loss *= 1.5;
@@ -1366,12 +1370,13 @@ namespace DnaAnd.Sim
         /// twice as fast. Kept per kind, chosen once.</summary>
         public string GoalOf(Species s)
         {
-            if (s.Spoke < 0 || s.G.Synth == 1) return null; string g; if (_goals.TryGetValue(s.Id, out g)) return g;
+            if (s.Spoke < 0 || s.G.Synth == 1) return null; string g; int age = CivStep(s);
+            if (_goals.TryGetValue(s.Id, out g) && _goalAge.ContainsKey(s.Id) && _goalAge[s.Id] == age) return g;   // (its goal rethought as it climbs to each new age)
             string rule = (string.Join(" ", SocietyOf(s).ToArray()) + " " + (GovernmentOf(s) ?? "")).ToLowerInvariant();
             g = rule.Contains("trade") || rule.Contains("merchant") || rule.Contains("explor") || rule.Contains("nomad") ? "spread" : rule.Contains("empire") || rule.Contains("conquest") || rule.Contains("war") || rule.Contains("sword") ? "conquer" : "build";
-            _goals[s.Id] = g; return g;
+            _goals[s.Id] = g; _goalAge[s.Id] = age; return g;
         }
-        private readonly Dictionary<int, string> _goals = new Dictionary<int, string>();
+        private readonly Dictionary<int, string> _goals = new Dictionary<int, string>(); private readonly Dictionary<int, int> _goalAge = new Dictionary<int, int>();
         // one mind, one weakness (TODO "Each side's strengths and weaknesses"): a machine kind is one mind with a core, its strongest region;
         // smash the core below a quarter of its best and the whole kind falters, half of it gone everywhere at once (life, many minds, has no such core)
         private readonly Dictionary<int, double> _coreBest = new Dictionary<int, double>();
