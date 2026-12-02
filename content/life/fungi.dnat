@@ -116,3 +116,98 @@ says: root-partner fungi help the first plants move onto land
 @rule fungi-farming
 real: rule
 says: fungi can be farmed: by ants and termites, and by thinking species for food, drugs and fermenting
+
+@phylum microsporidia
+name: Microsporidia
+real: yes
+says: tiny spore-shooting parasites living inside the cells of animals
+
+@phylum blastocladiomycota
+name: Blastocladiomycota
+real: yes
+says: water and soil fungi with swimming spores, some killing frogs
+
+@phylum mucoromycota
+name: Mucoromycota
+real: yes
+says: the bread and fruit moulds, fast growers on fresh food
+
+@genus saccharomyces
+name: Saccharomyces
+real: yes
+says: baker's and brewer's yeast, raising bread and making alcohol
+
+@genus penicillium
+name: Penicillium
+real: yes
+says: the blue-green mould that gave the first antibiotic
+
+@genus aspergillus
+name: Aspergillus
+real: yes
+says: moulds of grain and soil, some making poisons, some making food
+
+@genus armillaria
+name: Armillaria
+real: yes
+says: honey fungus; one in Oregon spreads under almost ten square kilometres, among the largest living things
+
+@genus ophiocordyceps
+name: Ophiocordyceps
+real: yes
+says: takes over an ant's body and makes it climb before bursting from its head
+
+@genus amanita
+name: Amanita
+real: yes
+says: the fly agaric and the death cap, beautiful and deadly
+
+@genus agaricus
+name: Agaricus
+real: yes
+says: the button mushroom eaten all over the world
+
+@genus candida
+name: Candida
+real: yes
+says: yeasts living on and in people, harmless until they overgrow
+
+@genus batrachochytrium
+name: Batrachochytrium
+real: yes
+says: the chytrid killing frogs across the world
+
+@genus trichoderma
+name: Trichoderma
+real: yes
+says: soil moulds that eat other fungi and guard plant roots
+
+@genus pleurotus
+name: Pleurotus
+real: yes
+says: oyster mushrooms, which also trap and eat tiny worms
+
+@genus claviceps
+name: Claviceps
+real: yes
+says: ergot, the grain fungus whose poison drives people mad
+
+@genus glomus
+name: Glomus
+real: yes
+says: root partners feeding most land plants water and phosphorus
+
+@genus xanthoria
+name: Xanthoria
+real: yes
+says: orange lichens, fungus and alga living as one on rocks and walls
+
+@genus tuber
+name: Tuber
+real: yes
+says: truffles, grown underground on tree roots, found by smell
+
+@genus cryptococcus
+name: Cryptococcus
+real: yes
+says: yeasts from bird droppings that can sicken the lungs and brain
