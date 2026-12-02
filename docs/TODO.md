@@ -295,12 +295,12 @@ Order: galactic scale down, the same order as the sample sets.
 ### R7 — Genomes
 **Spec:** `wiki/systems/r07-genome.md`, `docs/wiki/genes-and-dna.md`
 
-- [~] Real-style DNA format — built 2026-11-30: src/life/Dna.cs (A, C, G, T at 2 bits a letter, packed), each new species' strand copied from its parent's
+- [x] Real-style DNA format — built 2026-11-30: src/life/Dna.cs (A, C, G, T at 2 bits a letter, packed), each new species' strand copied from its parent's — done (checked 2026-12-01): every kind carries its own strand of A, C, G and T (src/life/Dna.cs), copied from its parent's with changes, read into its traits, written to the Genebank
   - 2 bits per letter (A, C, G, T).
-- [~] How DNA builds a body and its behavior — in part 2026-11-30: a species' traits are read from its strand (Dna.Read), and GeneBody builds its body from those traits; behaviour from them still to do
-- [~] Mutation and breeding, with and without sex — in part 2026-11-30: Dna.Replicate (a letter swapped, a stretch flipped, doubled, lost or added) used at every new species; Dna.Cross: one time in five a many-celled new species is crossed with a close kind living in its region (fewer than 60 letters apart)
-- [~] Viruses changing genes — in part 2026-11-30: at a new species, one time in ten a virus living in the same region carries one of its genes in (Dna.Transfer)
-- [~] Map of gene pieces to traits ("breathing air to walking upright to photosynethesiis") — in part 2026-11-30: Dna.Map, each trait's stretch of letters (27 genes); content/game/genes.dnat names the real genes behind each trait
+- [x] How DNA builds a body and its behavior — in part 2026-11-30: a species' traits are read from its strand (Dna.Read), and GeneBody builds its body from those traits; behaviour from them still to do — done 2026-12-01: its body from the traits its strand gives (GeneBody), and its behaviour from them too: the mind layers it runs on (chemical, individual, group, hive, species: PlanetLife.MindLayers) and how it fares by them, its grouping step, its signs of a mind
+- [x] Mutation and breeding, with and without sex — in part 2026-11-30: Dna.Replicate (a letter swapped, a stretch flipped, doubled, lost or added) used at every new species; Dna.Cross: one time in five a many-celled new species is crossed with a close kind living in its region (fewer than 60 letters apart) — done 2026-12-01: without sex, single cells copy with changes and trade genes sideways with other cells (bacteria-gene-swap); with sex, many-celled kinds cross with a close kind (Dna.Cross); viruses mutate three times as fast
+- [x] Viruses changing genes — in part 2026-11-30: at a new species, one time in ten a virus living in the same region carries one of its genes in (Dna.Transfer) — done (checked 2026-12-01): viruses carry genes into the kinds they infect at every new kind (Dna.Transfer), and the Viral gene carry miracle moves genes between kinds
+- [x] Map of gene pieces to traits ("breathing air to walking upright to photosynethesiis") — in part 2026-11-30: Dna.Map, each trait's stretch of letters (27 genes); content/game/genes.dnat names the real genes behind each trait — done 2026-12-01: each trait's stretch of letters (Dna.Map, 27 genes), the real genes behind each (content/game/genes.dnat), drawn on the gene map panel as bars with their genes
 
 ### R8 — Life
 **Spec:** `wiki/systems/r08-life-sim.md`, `docs/wiki/stages-of-life.md`, `docs/wiki/milestones.md`, `docs/wiki/groups-and-flocking.md`, `docs/wiki/tree-of-life.md`
