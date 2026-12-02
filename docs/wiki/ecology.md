@@ -73,6 +73,20 @@ Relationships can change as genes change. A partner can turn into a parasite, an
 
 ---
 
+## ⚔️ Living together, pushing each other
+
+| | |
+|--|--|
+| 🏹 **Arms races** | Hunted prey grow defence and speed; hunters facing tough prey grow sharper and faster; hosts crowded by parasites grow tougher skins |
+| 🌸 **Pollinators and fruit** | Flowers and the small fliers that feed on them spread together; soft fruit spreads its seeds through the grazers that eat it |
+| 🌵 **Plants fight back** | Thorns, bark and poison make grazers pick the softer plants; where fungi link the roots, plants warn each other and arm only when bitten |
+| 🦓 **Mixed herds** | Different wild grazers sharing a land herd together, more eyes against hunters |
+| 🐝 **Castes and queens** | A hive has one queen who breeds, workers who never do, and soldiers, foragers and nurses by its genes |
+| 🔬 **Glowing films** | Microbes crowded past a quorum act together, lying as a glowing film |
+| 🧬 **Every stage changes the body** | Passing a stage of life (the nucleus, sex, eyes, shells, legs, a backbone) changes the kind that passes it |
+
+---
+
 ## 🧬 How new species appear
 
 | | Force | What it does |
