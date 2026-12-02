@@ -1186,15 +1186,16 @@ namespace DnaAnd.Sim
             o.Write(LastEnding ?? ""); o.Write(CoalBurnedAll); o.Write(_revolutions.Count); foreach (var kv in _revolutions) { o.Write(kv.Key); o.Write(kv.Value); } o.Write(Revolutions);   // (version 9: the last end, coal burned, revolutions)
             o.Write(Built.Count); foreach (var kv in Built) { o.Write(kv.Key); o.Write(kv.Value); }   // (version 10: what stands in space)
             o.Write(Colonies.Count); foreach (var kv in Colonies) { o.Write(kv.Key); o.Write(kv.Value); }   // (version 11: the colonies' kinds, the god's chosen tech families)
+            o.Write(_volcanic.Count); foreach (int v in _volcanic) o.Write(v);   // (version 12: the volcanic soils)
             o.Write(Favoured.Count); foreach (var kv in Favoured) { o.Write(kv.Key); o.Write(kv.Value); double fp; _favourPush.TryGetValue(kv.Key, out fp); o.Write(fp); }
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 11, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 12, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 11) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 12) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -1224,7 +1225,7 @@ namespace DnaAnd.Sim
             if (c.Version >= 9) { string le = r.ReadString(); LastEnding = le.Length > 0 ? le : null; CoalBurnedAll = r.ReadDouble(); _revolutions.Clear(); int nr = r.ReadInt32(); for (int q = 0; q < nr; q++) { int k = r.ReadInt32(); _revolutions[k] = r.ReadInt32(); } Revolutions = r.ReadInt32(); }
             Built.Clear(); if (c.Version >= 10) { int nb = r.ReadInt32(); for (int q = 0; q < nb; q++) { string k = r.ReadString(); Built[k] = r.ReadInt32(); } }
             Colonies.Clear(); Favoured.Clear(); _favourPush.Clear();
-            if (c.Version >= 11) { int nc = r.ReadInt32(); for (int q = 0; q < nc; q++) { int k = r.ReadInt32(); Colonies[k] = r.ReadString(); } int nf = r.ReadInt32(); for (int q = 0; q < nf; q++) { int k = r.ReadInt32(); Favoured[k] = r.ReadString(); _favourPush[k] = r.ReadDouble(); } }
+            if (c.Version >= 11) { int nc = r.ReadInt32(); for (int q = 0; q < nc; q++) { int k = r.ReadInt32(); Colonies[k] = r.ReadString(); } _volcanic.Clear(); if (c.Version >= 12) { int nv = r.ReadInt32(); for (int q = 0; q < nv; q++) _volcanic.Add(r.ReadInt32()); } int nf = r.ReadInt32(); for (int q = 0; q < nf; q++) { int k = r.ReadInt32(); Favoured[k] = r.ReadString(); _favourPush[k] = r.ReadDouble(); } }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
