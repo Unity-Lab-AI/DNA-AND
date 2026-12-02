@@ -696,7 +696,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
-                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = -0.02 * Math.Min(1, 50 / Math.Max(1, LifespanYears(sp.G))) + (f * (Kept.ContainsKey(id) ? 1.2 : 1) * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
+                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = -0.02 * Math.Min(1, 50 / Math.Max(1, LifespanYears(sp.G))) + (sp.G.Stage >= 3 && sp.G.Synth == 0 ? (WarmBlooded(sp.G) ? -0.01 : 0.01) : 0) + (f * (Kept.ContainsKey(id) ? 1.2 : 1) * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
                     // parental care (TODO "Parental care: from none (millions of eggs) to long care (few young), set by the genes"): big-bodied,
                     // big-headed kinds raise fewer young but lose far fewer of them; small simple ones breed fast and lose most
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
@@ -981,6 +981,30 @@ namespace DnaAnd.Sim
         }
         /// <summary>Warm-blooded (TODO "Warm and cold bodies"): an animal with an insulating coat makes its own heat: it needs more food but lives in the cold.</summary>
         public static bool WarmBlooded(Genome g) { return g.Stage >= 3 && g.Coat > 0.4f && g.Synth == 0 && g.Photo <= 0.5f; }
+        /// <summary>How a kind breeds and grows up (TODO "Reproduction", "Life cycles"), from its genes: cells split, fungi spore, plants seed
+        /// (a seed's coat) or spore, cold-blooded animals lay eggs (winged many-legged ones through larvae to adults), warm-blooded ones bear live young.</summary>
+        public static string BreedingOf(Genome g)
+        {
+            if (g.Synth == 1) return "built by its makers";
+            if (g.Stage == 0) return "copied inside its hosts";
+            if (g.Stage <= 1) return "splits in two";
+            if (g.Photo > 0.5f) return g.Coat > 0.4f ? "seeds, seedlings grown to plants" : "spores, drifting to new ground";
+            if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f) return "spores on the wind and water";
+            if (g.Stage < 3) return "buds and splits";
+            if (g.Segs >= 5 && g.Legs >= 2.5f && g.Wings > 0.5f) return "eggs, larvae, then a change into the winged adult";
+            if (WarmBlooded(g)) return "live young, cared for";
+            return "eggs";
+        }
+        /// <summary>A kind's body systems from its genes (TODO "Body systems from the genes").</summary>
+        public static string BodySystemsOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 3) return null;
+            var o = new List<string>();
+            o.Add(g.Fins > 0.6f && g.Legs < 0.5f ? "gills" : g.Size < 0.4f ? "breathing through its skin" : "lungs");
+            o.Add("a heart and blood"); o.Add(g.Armour > 0.5f && g.Segs >= 4 ? "a shell outside (no bones)" : "a skeleton inside");
+            o.Add(g.Head > 0.5f ? "a brain" : "nerves"); o.Add(g.Photo > 0.5f ? "leaves for food" : g.Hunt > 0.6f ? "a hunter's short gut" : "a long gut for plants");
+            return string.Join(", ", o.ToArray());
+        }
         public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
         public static string TaxonOf(Genome g)
         {
