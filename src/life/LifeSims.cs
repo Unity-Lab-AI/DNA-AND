@@ -191,7 +191,9 @@ namespace DnaAnd.Sim
             if (!w.Commands.Knows("dyson.build")) return;
             foreach (var kv in _lives)
             {
-                var life = kv.Value.Life; double k = life.KardashevHere(); if (k < 2 || life.SystemFrame == 0) continue;
+                var life = kv.Value.Life; double k = life.KardashevHere();
+                lock (life.Gate) foreach (var sp in life.All.Values) if (sp.G.Synth == 1) { int m = PlanetLife.Modules(sp.G, null); if (m >= 6) k = Math.Max(k, Math.Min(3, 2 + 0.1 * (m - 6))); }   // (machines of six modules and more raise Dyson builds of their own)
+                if (k < 2 || life.SystemFrame == 0) continue;
                 double c = Math.Min(1, 0.1 + 0.9 * (k - 2)), had; _dyson.TryGetValue(life.SystemFrame, out had);
                 if (c < had + 0.05 && !(c >= 1 && had < 1)) continue;
                 _dyson[life.SystemFrame] = c;

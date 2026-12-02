@@ -1,7 +1,7 @@
 # Unity DNA-AND: state
 Updated: 2026-12-01
 Branch: feature/next-dna-and (both remotes)
-Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 173 open (59 not started, 114 part built), 510 done
+Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 172 open (59 not started, 113 part built), 511 done
 Now: the user allowed ONE batched run (2026-12-01). Universe runs her sight2 tour first (#0401); when her done comes, I take one --ui-test --shot run with --open menu,elements,painter,genemap,treeoflife,settings,board and tick what the pictures show. No other launches.
 Done lately:
 - 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed
