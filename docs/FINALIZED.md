@@ -1256,3 +1256,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Build from `content/life/archaea.dnat`: all 12 entries (What makes them different, Extremophiles, Main groups (phyla)) and these rules: — done 2026-12-01: every rule under it done (see each)
 
 - [x] Each layer appears only when evolution builds the brain or bond it needs — done 2026-12-01: each layer is read from what evolution has built (nerves for the individual, movement and eyes for the group, a segmented many-legged body for the hive, speech for the species, Type III for the galactic mind; PlanetLife.MindLayers)
+
+- [x] Unlocking powers with points from the amount of life in your galaxies — done (checked 2026-12-01): every power unlocks at exactly one stage (content/game/powers.dnat unlocks-at-stage, Powers.WhyNot), the starters at stage 1, the stage reached by the life in your galaxies (stage.reached), the 100 stages the 100 unlock points
+
+- [x] Life starting from the player's first action — done (checked 2026-12-01): every world starts dead and life starts only with the god's spark of life or lightning (or a Genebank meteorite); the starting toolkit (lightning, fire, cold, water, spark of life, gene powers, the element brush of the whole periodic table) is open from stage 1

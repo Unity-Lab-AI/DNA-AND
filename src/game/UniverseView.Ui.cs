@@ -861,7 +861,8 @@ namespace DnaAnd.Shell
             else if (PickedPower == "lightning" || PickedPower == "spark-of-life") why = Spark(_wBody.Id, x, y, z, 1, ++_seq);
             else why = Game.Cast(PickedPower, _wBody.Id, x, y, z, _area, _strength, 1, ++_seq, BrushWhat());
             LastCast = why == null ? PowerName(PickedPower) + " cast" : PowerName(PickedPower) + ": " + why;
-            if (why == null) { string info = Reading(PickedPower, x, y, z); if (info != null) LastCast = info; }   // (the management miracles answer in the hand)
+            if (why == null) { string info = Reading(PickedPower, x, y, z); if (info != null) LastCast = info; }
+            if (why == null) { string nd = NudgeCast(PickedPower, _wBody.Id); if (nd != null) LastCast = nd; }   // (the 100 nudges: a miracle moves those it drives)   // (the management miracles answer in the hand)
         }
 
         /// <summary>A world rated on the 10 world conditions (TODO "planet-conditions"), each 0 (deadly) to 10 (like Earth): temperature,
