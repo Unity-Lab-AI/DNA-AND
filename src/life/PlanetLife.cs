@@ -1079,6 +1079,14 @@ namespace DnaAnd.Sim
         /// <summary>Regions holding the ruins of a fallen civilisation now, and how many ruins have been settled again.</summary>
         public int Ruins { get { int n = 0; if (_ruin != null) foreach (double v in _ruin) if (v > 0) n++; return n; } }
         public int RuinsResettled { get; private set; }
+        /// <summary>For drawing (Unity Universe's view): the highest civilisation step living in a region (0 none, 1 tribes ... 5 into space), and
+        /// a region's ruins (0 none to 1 fresh) with the step of the people who left them.</summary>
+        public int SettledStep(int region)
+        {
+            int top = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp)); } }
+            return top;
+        }
+        public double RuinAt(int region, out int step) { step = _ruinStep != null && region >= 0 && region < _ruinStep.Length ? _ruinStep[region] : 0; return _ruin != null && region >= 0 && region < _ruin.Length ? _ruin[region] : 0; }
         private void Crowding(double years)
         {
             double k = Math.Min(1, years / 1000.0);
