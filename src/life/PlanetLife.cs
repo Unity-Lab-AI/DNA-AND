@@ -664,7 +664,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _fruited, _mixedHerd, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest, _soilFert; private bool[] _pollinated, _fruited, _mixedHerd, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -729,6 +729,9 @@ namespace DnaAnd.Sim
             // mixed groups among the wild (TODO "Mixed-species groups"): two or more wild grazing kinds sharing a region herd together, more
             // eyes against hunters (as zebra, wildebeest and antelope do)
             for (int i = 0; i < _cells.Length; i++) { int kinds = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Stage >= 3 && g.Graze > 0.5f && All[kv.Key].Spoke < 0 && kv.Value > 0.5) kinds++; } _mixedHerd[i] = kinds >= 2; }
+            // the soil's richness for plants (LISTS 47, its soil named by SoilOf): loam and black earth rich, laterite, desert soil and permafrost poor
+            if (_soilFert == null || _soilFert.Length != _cells.Length) _soilFert = new double[_cells.Length];
+            for (int i = 0; i < _cells.Length; i++) { string so = SoilOf(i); string sk = so == null ? "" : so.ToLowerInvariant(); _soilFert[i] = sk.StartsWith("loam") || sk.StartsWith("chernozem") || sk.StartsWith("volcanic") ? 1.15 : sk.StartsWith("laterite") || sk.StartsWith("desert") || sk.StartsWith("permafrost") ? 0.85 : 1; }
             for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
@@ -851,6 +854,7 @@ namespace DnaAnd.Sim
                 // onto land (TODO "plant-land"): algae (single cells) stay by water; a plant without a seed's tough coat needs the wet
                 if (_wet[i] < 0.6) { if (g.Stage <= 1) arms *= 0.5; if (_wet[i] < 0.3 && g.Coat < 0.4f) arms *= 0.7; }
                 if (_pollinated != null && i < _pollinated.Length && _pollinated[i]) arms *= 1.15;
+                if (_soilFert != null && i < _soilFert.Length) arms *= _soilFert[i];   // (its soil, rich or poor)
                 // fruit: a soft, unpoisoned plant's seeds ride in the grazers that eat its fruit, an eighth better where they walk
                 if (_fruited != null && i < _fruited.Length && _fruited[i] && g.Stage >= 2 && g.Toxin < 0.3f) arms *= 1.125;
                 // farmed (TODO "plant-farming"): where a people of villages or more lives, its fields are sown and bred, a quarter better
