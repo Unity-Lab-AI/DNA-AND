@@ -1204,3 +1204,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] animal-extinction: lines die out; extinct groups like trilobites and dinosaurs stay greyed out on the tree forever — done (checked 2026-12-01): kinds are numbered once and never again, so a dead line never returns (extinct-forever); the menu's Tree of life marks every line died out with † for good; trilobite- and dinosaur-like shapes come again only as new lines (PlanetLife.LookAlike)
 
 - [x] fungi-recyclers: fungi rot what dies and return it to the soil; without them dead matter piles up — done 2026-12-01: what dies feeds the soil and sea only as fast as the world's rot-eaters return it (PlanetLife.RotShare: kinds that eat no light, barely move and graze what lies about, fungi and rot microbes; a tenth with none, all with plenty), and without them the dead pile up and rot slowly
+
+- [x] fungi-networks: root-partner fungi link plants underground, sharing food and warnings (the root-network step on the grouping ladder) — done 2026-12-01: regions where root-partner fungi branch through the ground (kinds that eat no light, barely move and branch: PlanetLife._fungiNet) link and feed the plants there, a fifth better (the root-network step's partnership); sharing warnings still to come with plant-defense
+
+- [x] fungi-land: root-partner fungi help the first plants move onto land — done 2026-12-01: on land, plants with root-partner fungi do a third better (in water a fifth), so the first land plants spread where fungi went with them (PlanetLife.Fit)

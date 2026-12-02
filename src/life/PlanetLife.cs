@@ -425,10 +425,14 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
+        private bool[] _fungiNet;   // (regions where root-partner fungi branch through the ground)
+        public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
         private void CountRotters()
         {
             double rot = 0; foreach (var cell in _cells) foreach (var kv in cell) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f) rot += kv.Value; }
             RotShare = Math.Min(1, 0.1 + rot / 200.0);
+            if (_fungiNet == null || _fungiNet.Length != _cells.Length) _fungiNet = new bool[_cells.Length];
+            for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
         }
         private double GodGround(int i)
         {
@@ -483,7 +487,10 @@ namespace DnaAnd.Sim
             double breath = g.Stage >= 3 ? Math.Min(1, 0.05 + Oxygen / 0.02) : 1;      // animals with nerves and more need oxygen in the air
             double salt = Weather != null && Weather.Salt != null && _wet[i] < 0.6 ? 1 - Weather.Salt[i] * (1 - g.Coat) * 0.8 : 1;   // homeostasis: salt draws the water out of a body on land, a tough coat holds it in
             double flood = Weather != null && Weather.Flood != null && _wet[i] < 0.6 ? 1 - Weather.Flood[i] * (1 - g.Fins) * 0.7 : 1;   // a flood on land drowns what can't swim
-            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood);
+            // root-partner fungi (TODO "fungi-networks", "fungi-land"): where they branch through the ground, plants are linked and fed by them,
+            // a fifth better (and on land, where the first plants needed them, a third)
+            double partners = g.Photo > 0.5f && g.Synth == 0 && _fungiNet != null && i < _fungiNet.Length && _fungiNet[i] ? (_wet[i] < 0.6 ? 1.33 : 1.2) : 1;
+            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners;
         }
 
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>
