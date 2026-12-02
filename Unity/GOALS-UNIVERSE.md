@@ -2,7 +2,6 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0512 1) DNA-AND TODO 'The ground you see follows the living planet' still to do: plate edges are straight lines that cut coasts straight (they should wind and break); new volcanic land; ice sheets drawn; old craters wearing away. The user: "do anything and everything that doesnt require testing and like i said answer questions and dont just sit there". Code only.
 - #0512 2) DNA-AND TODO 'Every body landed on and zoomed into, with its real make-up': a star's layers to its core ("stars shoiuld be mostly hydrogen till getting to it heavey m,etal cores ect ect"). Code only.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
@@ -23,6 +22,7 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0512 1) DNA-AND TODO 'The ground you see follows the living planet' still to do: plate edges are straight lines that cut coasts straight (they should wind and break); new volcanic land; ice sheets drawn; old craters wearing away. The user: "do anything and everything that doesnt require testing and like i said answer questions and dont just sit there". Code only. (built 099430f, c2dadc0)
 - #0439 Q8 follow-up (approved): the .j2k R1 + R2 proof from docs/CONVERSION-C1.md: our own JPEG 2000 Part 1 writer for one frame's quantised terms (steps on the JPEG 2000 grid; tier 1 and tier 2 ours, from T.800) and our own reader, checked bit for bit against the .cdf97w frame's terms. Code only. (done c5237e4: 0 of 24,330,240 terms differ at 4K; R3 the user's)
 - #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back. (built)
 - #0464 1) the user: "Wavelet terms": a world's changed ground re-encoded as wavelet terms in the save (the edits may stay as the way they are made; the save holds the terms). (built)
