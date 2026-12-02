@@ -167,3 +167,88 @@ says: drifting protists are the base of the sea's food chain; their blooms feed 
 @rule protist-rock
 real: rule
 says: chalk and glass shells of dead protists pile up into rock on the sea floor
+
+@protist paramecium
+name: Paramecium
+real: yes
+says: a slipper-shaped ciliate rowing with thousands of hairs, a classroom favourite
+
+@protist plasmodium
+name: Plasmodium
+real: yes
+says: the malaria parasite, carried by mosquitoes, among the deadliest living things for people
+
+@protist giardia
+name: Giardia
+real: yes
+says: a two-faced gut parasite from dirty water
+
+@protist stentor
+name: Stentor
+real: yes
+says: a trumpet-shaped giant ciliate that can regrow from a piece
+
+@protist volvox
+name: Volvox
+real: yes
+says: green balls of hundreds of cells rolling through ponds, a step toward many-celled life
+
+@protist noctiluca
+name: Noctiluca
+real: yes
+says: sea sparkle, dinoflagellates that glow blue in breaking waves
+
+@protist coccolithophore
+name: Coccolithophores
+real: yes
+says: algae armoured in chalk plates; their dead built the white cliffs of Dover
+
+@protist kelp
+name: Kelp
+real: yes
+says: giant brown algae forming undersea forests tens of metres tall
+
+@protist physarum
+name: Physarum
+real: yes
+says: a yellow slime mould that finds the shortest path through a maze
+
+@protist naegleria
+name: Naegleria
+real: yes
+says: the "brain-eating amoeba" of warm fresh water
+
+@protist toxoplasma
+name: Toxoplasma
+real: yes
+says: a cat parasite that makes infected rats lose their fear of cats
+
+@protist dictyostelium
+name: Dictyostelium
+real: yes
+says: amoebas that gather into a crawling slug and a stalk when food runs out
+
+@protist chlamydomonas
+name: Chlamydomonas
+real: yes
+says: a single green cell with two flagella and an eyespot that swims toward light
+
+@protist vorticella
+name: Vorticella
+real: yes
+says: a bell on a spring-loaded stalk that snaps back when touched
+
+@protist karenia
+name: Karenia
+real: yes
+says: the red-tide dinoflagellate whose poison kills fish and sickens shores
+
+@protist nummulites
+name: Nummulites
+real: yes
+says: coin-sized forams whose shells built the stone of the pyramids
+
+@protist porphyra
+name: Porphyra
+real: yes
+says: the red alga dried into nori seaweed
