@@ -620,6 +620,8 @@ namespace DnaAnd.Sim
             if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
                 arms *= 1 + 0.3 * _plankton[i] - (_bloomPoison != null && _bloomPoison[i] ? 0.4 : 0);   // (drifting protists feed the sea; a poisonous bloom kills: TODO "protist-food")
             if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f && g.Synth == 0 && _farmed != null && i < _farmed.Length && (_farmed[i] || (_hiveHere != null && _hiveHere[i]))) arms *= 1.25;   // (fungi farmed by thinking peoples and by hive insects: TODO "fungi-farming")
+            // warm and cold bodies: a warm-blooded body eats a tenth more but the cold hurts it far less
+            if (WarmBlooded(g)) { arms *= 0.9; if (_warm[i] < 0.35) arms *= 1.5; }
             return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
 
@@ -694,7 +696,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
-                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = (f * (Kept.ContainsKey(id) ? 1.2 : 1) * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
+                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = -0.02 * Math.Min(1, 50 / Math.Max(1, LifespanYears(sp.G))) + (f * (Kept.ContainsKey(id) ? 1.2 : 1) * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
                     // parental care (TODO "Parental care: from none (millions of eggs) to long care (few young), set by the genes"): big-bodied,
                     // big-headed kinds raise fewer young but lose far fewer of them; small simple ones breed fast and lose most
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
@@ -967,6 +969,18 @@ namespace DnaAnd.Sim
             double best = -30 + g.Warm * 110, half = 12 + g.Coat * 25;          // (warmth 0 to 1: about -30 to 80 C at its best)
             return "lives best at " + Math.Round(best - half / 2) + " to " + Math.Round(best + half / 2) + " C; deadly below " + Math.Round(best - half * 1.5) + " or above " + Math.Round(best + half * 1.5) + " C" + (g.Stage >= 3 ? ", oxygen " + (g.Stage >= 3 ? "needed" : "") : "");
         }
+        /// <summary>A kind's lifespan in years from its genes (TODO "Lifespan and ageing": every species its own, old age always comes): single cells
+        /// hours to days, small animals a few years, the big and big-brained up to two centuries, the branching plants longest.</summary>
+        public static double LifespanYears(Genome g)
+        {
+            if (g.Synth == 1) return 0;
+            if (g.Stage <= 1) return 0.01;
+            double y = 1 + 12 * g.Size * g.Size + 40 * g.Head * g.Size;
+            if (g.Photo > 0.5f) y *= 1 + 10 * g.Branch;                         // (trees outlive everything)
+            return Math.Min(5000, y);
+        }
+        /// <summary>Warm-blooded (TODO "Warm and cold bodies"): an animal with an insulating coat makes its own heat: it needs more food but lives in the cold.</summary>
+        public static bool WarmBlooded(Genome g) { return g.Stage >= 3 && g.Coat > 0.4f && g.Synth == 0 && g.Photo <= 0.5f; }
         public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
         public static string TaxonOf(Genome g)
         {

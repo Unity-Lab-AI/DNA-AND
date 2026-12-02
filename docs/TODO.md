@@ -405,7 +405,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] Adaptation and evolution: populations change over generations by natural selection; one living thing never "adapts" its genes in its own lifetime — so (checked 2026-11-30): PlanetLife changes only by new species branching off with copied, mistaken strands and the better-fitting crowds growing; no living thing changes its own genes
 - **Life cycles, ageing and death**
   - [ ] Life cycles: eggs, larvae, metamorphosis (caterpillar to butterfly), seeds and seedlings, spores, alternation of generations in plants
-  - [ ] Lifespan and ageing: every species has its own lifespan from its genes and size; old age always comes
+  - [x] Lifespan and ageing: every species has its own lifespan from its genes and size; old age always comes — done 2026-12-01: every kind's lifespan from its genes (single cells days, small animals a few years, the big and big-brained up to two centuries, branching plants longest: PlanetLife.LifespanYears), and old age always comes: the shorter-lived turn over faster in the growth step; on the gene map
   - [x] Parental care: from none (millions of eggs) to long care (few young), set by the genes — done 2026-11-30: from the genes, big-bodied big-headed kinds (nerves and more) grow more slowly but lose far fewer to hunters; small simple ones breed fast and lose most (PlanetLife growth)
   - [x] Death feeds life: what dies is eaten by scavengers and rotted by fungi and bacteria back into nutrients — in part 2026-11-30: a world's recent dead rot back into its soil and sea, feeding its life (PlanetLife._deadLately in GodGround, fading over about 2,000 years); scavengers and decomposers as their own kinds still to come — done 2026-12-01: and the decomposers are kinds of their own: the rot-eaters (no light, barely moving, grazing what lies about) return the dead at the share they make up, the dead piling up without them (fungi-recyclers)
 - **Every kind of species interaction**
@@ -437,7 +437,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] Mass extinction and recovery: after a die-off, survivors spread into the emptied world — done 2026-12-01: the real causes kill (impacts, great eruptions, fast warming and cooling, oxygen loss, peoples), and after a die-off the survivors spread up to three times faster (PlanetLife.Recovery)
 - **Bodies, behaviour and minds**
   - [ ] Body systems from the genes: breathing (gills, lungs, skin), blood and hearts, guts, skeletons, nerves, hormones
-  - [ ] Warm and cold bodies: warm-blooded life needs more food but lives in the cold; cold-blooded life needs the sun
+  - [x] Warm and cold bodies: warm-blooded life needs more food but lives in the cold; cold-blooded life needs the sun — done 2026-12-01: an animal with an insulating coat is warm-blooded (PlanetLife.WarmBlooded): it eats a tenth more but does half again as well in the cold; cold-blooded life needs less; on the gene map
   - [ ] Camouflage, mimicry and warning colours
   - [ ] Behaviour: territory, migration, hibernation, sleep, courtship, nest building, hunting together
   - [ ] Learning and memory: from simple habits up to teaching the young, then culture

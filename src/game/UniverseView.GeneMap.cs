@@ -51,6 +51,7 @@ namespace DnaAnd.Shell
               sb.Append("Its mind: ").Append(string.Join(" > ", DnaAnd.Sim.PlanetLife.MindLayers(sp, kd).ToArray())).Append('\n');
               string gs = lifeHere != null ? lifeHere.GroupStepName(sp) : null; if (gs != null) sb.Append("On the grouping ladder: ").Append(gs).Append('\n'); }
             sb.Append("Its range: ").Append(DnaAnd.Sim.PlanetLife.RangesOf(sp.G)).Append('\n');
+            { double ly = DnaAnd.Sim.PlanetLife.LifespanYears(sp.G); if (ly > 0) sb.Append("Lives about ").Append(ly < 1 ? "a few days" : Math.Round(ly) + " years").Append(DnaAnd.Sim.PlanetLife.WarmBlooded(sp.G) ? ", warm-blooded" : sp.G.Stage >= 3 ? ", cold-blooded" : "").Append('\n'); }
             string pp = DnaAnd.Sim.PlanetLife.PhotoPath(sp.G);
             if (pp != null) sb.Append("Makes its food by ").Append(pp).Append(pp == "CAM" ? " (hot dry places)" : pp == "C4" ? " (hot grasslands)" : " (mild damp places)").Append('\n');
             sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append(like != null ? ", " + like + " (a new line in an old shape)" : "").Append('\n');

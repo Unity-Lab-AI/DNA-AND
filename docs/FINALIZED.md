@@ -1776,3 +1776,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Cells and order: every living thing is one or more cells, or (viruses) uses another's cells — done (checked 2026-12-01): every living kind is cells, single or many (the ladder from single cells up), and viruses copy only inside hosts (virus-not-alive)
 
 - [x] Mass extinction and recovery: after a die-off, survivors spread into the emptied world — done 2026-12-01: the real causes kill (impacts, great eruptions, fast warming and cooling, oxygen loss, peoples), and after a die-off the survivors spread up to three times faster (PlanetLife.Recovery)
+
+- [x] Lifespan and ageing: every species has its own lifespan from its genes and size; old age always comes — done 2026-12-01: every kind's lifespan from its genes (single cells days, small animals a few years, the big and big-brained up to two centuries, branching plants longest: PlanetLife.LifespanYears), and old age always comes: the shorter-lived turn over faster in the growth step; on the gene map
+
+- [x] Warm and cold bodies: warm-blooded life needs more food but lives in the cold; cold-blooded life needs the sun — done 2026-12-01: an animal with an insulating coat is warm-blooded (PlanetLife.WarmBlooded): it eats a tenth more but does half again as well in the cold; cold-blooded life needs less; on the gene map
