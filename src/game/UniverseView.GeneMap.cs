@@ -72,7 +72,7 @@ namespace DnaAnd.Shell
               if (lifeHere != null && sp.Spoke >= 0) { string newest; int known = lifeHere.TechKnown(sp, out newest); string cu = lifeHere.CultureOf(sp);
                   sb.Append("Its skills: ").Append(known).Append(" learned").Append(newest != null ? ", newest " + newest : "").Append(cu != null ? "; culture " + cu : "").Append('\n'); }
               string gs = lifeHere != null ? lifeHere.GroupStepName(sp) : null; if (gs != null) sb.Append("On the grouping ladder: ").Append(gs).Append('\n'); }
-            sb.Append("Its range: ").Append(DnaAnd.Sim.PlanetLife.RangesOf(sp.G)).Append('\n');
+            sb.Append("Its range: ").Append(DnaAnd.Sim.PlanetLife.RangesOf(sp.G)).Append('\n'); sb.Append("Its other ranges: ").Append(DnaAnd.Sim.PlanetLife.ConditionRangesOf(sp.G)).Append('\n');
             sb.Append("Breeds by ").Append(DnaAnd.Sim.PlanetLife.BreedingOf(sp.G)).Append('\n');
             { string lk = DnaAnd.Sim.PlanetLife.LookOf(sp.G), wy = DnaAnd.Sim.PlanetLife.WaysOf(sp.G);
               if (lk != null) sb.Append("Keeps from being eaten by ").Append(lk).Append('\n');

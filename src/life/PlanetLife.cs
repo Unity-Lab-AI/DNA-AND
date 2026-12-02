@@ -1729,6 +1729,21 @@ namespace DnaAnd.Sim
             string rock = g.Fins > 0.6f || g.Stage <= 1 ? "sea-floor limestone" : g.Photo > 0.5f ? "coal seams and shale" : "river mudstone";
             return size + " " + what + (g.Wings > 0.6f ? " with wing bones" : "") + " in " + rock;
         }
+        /// <summary>A kind's best and deadly ends on the world conditions besides warmth (TODO "Optimal and deadly ranges for every
+        /// intelligent and synthetic kind": the ten conditions per kind), from its body: gravity by its size (big bodies crushed by heavy
+        /// worlds, fliers grounded), air by its breathing (thinking and fast bodies need oxygen, cells none), radiation by its coat, water by
+        /// its fins and coat, day length by its eyes. Machines: best airless, cold and dry, deadly only where they melt or rust.</summary>
+        public static string ConditionRangesOf(Genome g)
+        {
+            if (g.Synth == 1) return "gravity any; air none best, wet air rusts it; radiation shielded; water deadly in floods; dark or light alike";
+            var o = new List<string>();
+            o.Add("gravity best " + (g.Size >= 2 ? "light (it is heavy), deadly past twice Earth's" : g.Wings > 0.6f ? "light, a flier grounded past 1.5 Earth's" : "Earth's, deadly past three times"));
+            o.Add(g.Stage <= 1 ? "air: needs none" : "air best with oxygen near Earth's, deadly " + (g.Stage >= 3 ? "below a tenth of it" : "with none"));
+            o.Add("radiation " + (g.Coat > 0.6f ? "borne well (its tough coat)" : "deadly in strong light from space"));
+            o.Add("water " + (g.Fins > 0.6f ? "it must live in" : g.Coat > 0.6f ? "little needed" : "needed close by"));
+            o.Add("day length " + (g.Eyes >= 2 ? "any (its many eyes see in the dark)" : g.Photo > 0.5f ? "long light days best" : "Earth-like best"));
+            return string.Join("; ", o.ToArray());
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
