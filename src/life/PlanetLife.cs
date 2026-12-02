@@ -644,7 +644,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _fruited, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _fruited, _mixedHerd, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -676,6 +676,7 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_fruited == null || _fruited.Length != _cells.Length) _fruited = new bool[_cells.Length];
+            if (_mixedHerd == null || _mixedHerd.Length != _cells.Length) _mixedHerd = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
             if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _fixers = new bool[_cells.Length]; _cleaners = new bool[_cells.Length]; _quorum = new bool[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
@@ -705,6 +706,9 @@ namespace DnaAnd.Sim
             for (int i = 0; i < _cells.Length; i++) { bool p = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && kv.Value > 0.5) { p = true; break; } } _pollinated[i] = p; }
             // fruit (TODO "plant-partners"): walking grazers of middle size carry seeds in their guts; where they live, fruit pays
             for (int i = 0; i < _cells.Length; i++) { bool f = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Stage >= 3 && g.Legs >= 0.5f && g.Size >= 0.6f && g.Size <= 2f && g.Graze > 0.5f && kv.Value > 0.5) { f = true; break; } } _fruited[i] = f; }
+            // mixed groups among the wild (TODO "Mixed-species groups"): two or more wild grazing kinds sharing a region herd together, more
+            // eyes against hunters (as zebra, wildebeest and antelope do)
+            for (int i = 0; i < _cells.Length; i++) { int kinds = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Stage >= 3 && g.Graze > 0.5f && All[kv.Key].Spoke < 0 && kv.Value > 0.5) kinds++; } _mixedHerd[i] = kinds >= 2; }
             for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
@@ -798,6 +802,7 @@ namespace DnaAnd.Sim
             {
                 arms = 1 - 0.5 * guard * (1 - g.Defence);
                 if (g.Legs >= 0.5f && g.Size >= 0.6f && g.Size <= 2f && _fruited != null && i < _fruited.Length && _fruited[i]) arms *= 1.08;   // (and fed by the fruit it spreads)
+                if (_mixedHerd != null && i < _mixedHerd.Length && _mixedHerd[i]) arms *= 1.1;   // (a mixed herd: safer among others' eyes)
             }
             // the micro world's own rules
             // a virus has no cells of its own: it copies only inside hosts, so where there are none it cannot grow (TODO "virus-not-alive")
