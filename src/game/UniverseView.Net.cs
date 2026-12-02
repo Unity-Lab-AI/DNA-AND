@@ -115,13 +115,28 @@ namespace DnaAnd.Shell
 
     internal sealed partial class UniverseView
     {
-        private NetLink _net; private int _netMx, _netMy;
+        private NetLink _net; private int _netMx, _netMy; private long _netSeq;
+        /// <summary>Adds a command this player made and shares it with the other players when playing together.</summary>
+        private void AddShared(DnaAnd.Core.Command c) { World.Commands.Add(c); if (DnaAnd.Game.GameState.Shared != null) DnaAnd.Game.GameState.Shared(c); }
         private void AddNet()
         {
             var av = Environment.GetCommandLineArgs(); int h = Array.IndexOf(av, "--host"), j = Array.IndexOf(av, "--join");
             if (h < 0 && j < 0) return;
             _net = new NetLink(); try { if (h >= 0) _net.Host(); else if (j + 1 < av.Length) _net.Join(av[j + 1]); } catch (Exception e) { _net.Status = "Could not start: " + e.Message; }
             LastCast = _net.Status;
+            // the players' commands carried between the worlds: each command this player makes (miracles, sparks, harvests, machine powers)
+            // goes to the others, and theirs come in to be done here, marked as theirs (each world the same seed, so the worlds stay alike)
+            DnaAnd.Game.GameState.Shared = c => { var ms = new System.IO.MemoryStream(); using (var w = new System.IO.BinaryWriter(ms)) c.Write(w); _net.SendAll(ms.ToArray()); };
+            _net.Received += (who, data) =>
+            {
+                try
+                {
+                    DnaAnd.Core.Command c; using (var r = new System.IO.BinaryReader(new System.IO.MemoryStream(data))) c = DnaAnd.Core.Command.Read(r);
+                    if (!World.Commands.Knows(c.Kind)) return;
+                    c.Tick = World.Tick; c.AppliedAt = long.MinValue; c.Player = who; c.Seq = (1L << 44) + (++_netSeq); World.Commands.Add(c);
+                }
+                catch { }
+            };
             Ui.Add(new GodCursors { Cursors = () => _net.Cursors, Me = () => _net.Me });
             Ui.Add(new GodTicker { Tick = () => { _net.Poll(); _net.Cursor(_netMx, _netMy); } });
         }

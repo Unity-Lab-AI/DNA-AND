@@ -51,7 +51,7 @@ Everyone plays in the same seed universe, set by the host. Life you all grow, an
 
 One player hosts: start the game with `--host` and it shows a **join code** (12 letters and numbers). The others start theirs with `--join` and that code. Up to 8 players.
 
-Each player gets a number (the host is 1) and sees the others' cursors, each a coloured ring marked with its number. One shared world, everyone's miracles in it, comes next.
+Each player gets a number (the host is 1) and sees the others' cursors, each a coloured ring marked with its number. Everyone's miracles, sparks and harvests happen in every player's world too, marked as theirs. Keeping the worlds in exact step comes next.
 
 ---
 

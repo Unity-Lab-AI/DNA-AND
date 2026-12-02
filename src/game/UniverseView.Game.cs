@@ -70,7 +70,7 @@ namespace DnaAnd.Shell
                 if (why != null) return why;
                 if (!Game.Powers.Charge("lightning", 1, 1, Game.StageReached, Game.Souls)) return "the lightning could not be paid for";
             }
-            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "life.spark",
+            AddShared(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "life.spark",
                 Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of(HotWaterAt(x, y, z) ?? "") } });
             return null;
         }
@@ -96,7 +96,7 @@ namespace DnaAnd.Shell
         public string Reap(ulong body, double x, double y, double z, int area, int player, long seq)
         {
             if (Life == null || Life.Get(body) == null) return "there is no open world there to reap";
-            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "harvest.reap",
+            AddShared(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "harvest.reap",
                 Args = new[] { WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area) } });
             return null;
         }
@@ -122,7 +122,7 @@ namespace DnaAnd.Shell
             long cost; if (!_machineCost.TryGetValue(power ?? "", out cost)) return "there is no machine power called " + power;
             if (Life == null || Life.Get(body) == null) return "there is no open world there";
             if (!Game.SpendStarPower(cost)) return "not enough power from their stars: it costs " + (cost / DnaAnd.Game.Souls.PerSoul);
-            World.Commands.Add(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "machine.cast",
+            AddShared(new Command { Tick = World.Tick, Player = player, Seq = seq, Kind = "machine.cast",
                 Args = new[] { WorldValue.Of(power), WorldValue.OfId(body), WorldValue.Of(x), WorldValue.Of(y), WorldValue.Of(z), WorldValue.Of((long)area) } });
             return null;
         }
