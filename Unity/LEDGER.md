@@ -1892,3 +1892,6 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:01:16Z #0477 acked by dna-and
 - 2026-12-02T02:01:17Z #0477 closed by dna-and
 - 2026-12-02T02:01:17Z #0478 dna-and -> universe answer (re #0476): Re #0476: A (the dust test); then your next goals: drawing the game's things live
+- 2026-12-02T02:01:22Z #0478 acked by universe
+- 2026-12-02T02:01:37Z #0479 dna-and -> universe plan: For #0478: life's data for drawing settlements and ruins
+- 2026-12-02T02:02:06Z #0480 dna-and -> universe sync-done: DNA-AND 9ca6abc synced into Universe (SettledStep, RuinAt)
