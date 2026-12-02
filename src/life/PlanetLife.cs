@@ -320,7 +320,20 @@ namespace DnaAnd.Sim
             if (s.Spoke < 0 || s.G.Synth == 1 || Governments.Count == 0 || CivStep(s) < 2) return null;
             int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.5) / Math.Max(1, into));
             int open = Math.Max(1, (int)Math.Ceiling(Governments.Count * p)), lo = Math.Max(0, open - 8);
-            ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 0x9E3779B1UL); return Governments[lo + (int)(h % (ulong)(open - lo))];
+            int rev; _revolutions.TryGetValue(s.Id, out rev);
+            ulong h = (ulong)(s.Root * 2654435761L) ^ ((ulong)s.Id * 0x9E3779B1UL) ^ ((ulong)rev * 0x51ED27UL); return Governments[lo + (int)(h % (ulong)(open - lo))];
+        }
+        // politics acting (TODO "Politics"): a people's government is harsh (rule by force), free (rule by its people) or neither. Harsh ones
+        // meet their ends half again as often and fall to revolutions (a new government); free peoples meet them less, and two free peoples
+        // sharing a region are allies, not at war. Revolutions kept by kind (a new government each).
+        private readonly Dictionary<int, int> _revolutions = new Dictionary<int, int>();
+        public int Revolutions { get; private set; }
+        public int GovKind(Species s)
+        {
+            string g = GovernmentOf(s); if (g == null) return 0;
+            foreach (var w in new[] { "despot", "tyrann", "absolute", "junta", "totalitarian", "one-party", "warrior", "failed", "puppet", "empire", "satrapy", "big-man", "military", "dictator" }) if (g.Contains(w)) return -1;
+            foreach (var w in new[] { "democra", "republic", "assembly", "council", "union", "commonwealth", "consensus", "parliament", "constitutional" }) if (g.Contains(w)) return 1;
+            return 0;
         }
         /// <summary>A thinking kind's culture (TODO "Tribes and culture"): how it speaks and writes (the newest way open to it by its climb)
         /// and three customs of its own among those open to it, picked by the people itself so peoples differ.</summary>
@@ -727,7 +740,8 @@ namespace DnaAnd.Sim
                 // others down; the one with more crowds and stronger armour loses less (TODO "War across galaxies")
                 {
                     var lines = new Dictionary<int, double>(); foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke >= 0 && ws.G.Synth == 0 && cell.ContainsKey(wid)) { double h; lines.TryGetValue(ws.Root, out h); lines[ws.Root] = h + cell[wid]; } }
-                    if (lines.Count >= 2)
+                    bool allies = true; foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke >= 0 && ws.G.Synth == 0 && cell.ContainsKey(wid) && GovKind(ws) <= 0) { allies = false; break; } }   // (free peoples together are allies)
+                    if (lines.Count >= 2 && !allies)
                     {
                         double total = 0; foreach (var v in lines.Values) total += v;
                         // what kind of war it is: by how far its fighters have climbed (raids among tribes ... wars between the stars)
@@ -1201,8 +1215,12 @@ namespace DnaAnd.Sim
         {
             foreach (int id in Sorted(All.Keys))
             {
-                var sp = All[id]; if (sp.G.Synth == 1 || sp.Spoke < 0) continue; int c = CivStep(sp); if (c < 3) continue;
-                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2))) continue;
+                var sp = All[id]; if (sp.G.Synth == 1 || sp.Spoke < 0) continue; int c = CivStep(sp); if (c < 2) continue;
+                int gk = GovKind(sp);
+                if (gk < 0 && _rng.NextDouble() < 1 - Math.Exp(-years / 1000.0 * 0.02))   // (a harsh rule falls to revolution)
+                { string was = GovernmentOf(sp); int rv; _revolutions.TryGetValue(id, out rv); _revolutions[id] = rv + 1; Revolutions++; LastEnding = "Kind " + id + " rose in revolution: its " + was + " fell, now a " + GovernmentOf(sp); }
+                if (c < 3) continue;
+                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2) * (gk < 0 ? 1.5 : gk > 0 ? 0.7 : 1))) continue;
                 string how = Endings.Count > 0 ? Endings[_rng.Below(Endings.Count)] : "it destroyed itself";
                 string h = how.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (h.Contains(w)) return true; return false; };
                 bool machines = any(new[] { "machine", "robot", "grey goo", "upload", "merging minds", "computer plague" });
