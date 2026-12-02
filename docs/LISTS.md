@@ -150,10 +150,10 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 24 | Abilities | ✅ `content/life/intelligent.dnat` |
 | 25 | Body parts and organs | 🟨 partly: `content/life/animals.dnat`, `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 26 | Body plans (shapes life can take) | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 27 | Ways of breathing | 🟨 partly: `content/physics.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 28 | Ways of eating | 🟨 partly: `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 29 | Ways of moving | 🟨 partly: `content/life/protists.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 30 | Ways of reproducing | 🟨 partly: `content/life/plants.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 27 | Ways of breathing | ✅ `content/physics.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 28 | Ways of eating | ✅ `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 29 | Ways of moving | ✅ `content/life/protists.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 30 | Ways of reproducing | ✅ `content/life/plants.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 31 | Skins, shells, scales, fur and feathers | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |

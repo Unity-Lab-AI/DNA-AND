@@ -804,3 +804,123 @@ name: The big brain
 real: yes
 says: a mind that plans and speaks
 when: 2 million years ago
+
+@breathing spiracles
+name: Spiracles
+real: yes
+says: holes along an insect's sides opening onto its air tubes
+
+@breathing swim-bladder-lung
+name: Lung-bladders
+real: yes
+says: lungfish and bichirs gulping air into a swim bladder that works as a lung
+
+@breathing cloacal
+name: Bottom breathing
+real: yes
+says: turtles that breathe through their rear in winter ponds
+
+@breathing water-lungs
+name: Water lungs
+real: yes
+says: sea cucumbers pumping water in and out of tree-like tubes
+
+@breathing plastron
+name: Bubble breathing
+real: yes
+says: water beetles carrying a silver film of air
+
+@breathing root-breathing
+name: Breathing roots
+real: yes
+says: mangroves pushing roots up through the mud to breathe
+
+@eating gleaning
+name: Gleaning
+real: yes
+says: picking insects off leaves and bark
+
+@eating nectar
+name: Nectar feeding
+real: yes
+says: hummingbirds, bees and bats drinking flowers
+
+@eating blood-feeding
+name: Blood feeding
+real: yes
+says: mosquitoes, leeches, vampire bats and ticks
+
+@eating farming
+name: Farming
+real: yes
+says: ants, termites and people growing their own food
+
+@eating kleptoparasitism
+name: Stealing food
+real: yes
+says: skuas and hyenas taking others' kills
+
+@eating symbiotic
+name: Fed by partners
+real: yes
+says: corals and giant clams fed by algae in their flesh
+
+@moving gliding
+name: Gliding
+real: yes
+says: flying squirrels, colugos and flying fish riding the air
+
+@moving brachiation
+name: Swinging
+real: yes
+says: gibbons swinging arm over arm through trees
+
+@moving rolling
+name: Rolling
+real: yes
+says: tumbleweeds and wheel spiders rolling downhill
+
+@moving sailing
+name: Sailing
+real: yes
+says: by-the-wind sailors and man o' war catching the wind
+
+@moving hopping
+name: Hopping
+real: yes
+says: kangaroos and frogs springing on long legs
+
+@moving slithering
+name: Slithering
+real: yes
+says: snakes pushing along on their scales
+
+@reproducing parthenogenesis
+name: Virgin birth
+real: yes
+says: females bearing young with no male: whiptail lizards, some sharks
+
+@reproducing fragmentation
+name: Breaking apart
+real: yes
+says: starfish and worms growing whole again from pieces
+
+@reproducing pouch
+name: Pouches
+real: yes
+says: kangaroos raising tiny young in a pouch
+
+@reproducing male-pregnancy
+name: Father birth
+real: yes
+says: seahorse fathers carrying the young
+
+@reproducing pollination
+name: Pollination
+real: yes
+says: pollen carried by wind, insects, birds and bats to make seeds
+
+@reproducing conjugation
+name: Gene swapping
+real: yes
+says: bacteria passing genes through tubes, no young made
