@@ -147,7 +147,8 @@ namespace DnaAnd.Sim
         public static readonly string[] ConditionTech = { "heated and cooled suits and domes", "exosuits and spin habitats", "pressure domes", "sealed air and breathing masks",
             "shielded roofs and buried cities", "ice mining and water recycling", "light farms", "floating platforms and drills", "magnetic shields", "quarantine and vaccines" };
         /// <summary>The travel step a world's conditions need: each condition at 7 or better none; below, ten steps more for every level
-        /// worse (from step 11, to 90 at the worst), the harshest deciding. The tenth, local life, counts how much lives there (none is no harm), so it is not one of them yet.</summary>
+        /// worse (from step 11, to 90 at the worst), the harshest deciding. The tenth, local life, is a danger only to living colonists (its
+        /// germs): a world thick with life (5 of 10 or more) needs quarantine and vaccines, step 30; machines are immune (see Colonies).</summary>
         public static int TechFor(int[] cond) { int need = 0; for (int i = 0; i < cond.Length && i < 9; i++) if (cond[i] < 7) need = Math.Max(need, Math.Min(90, 11 + (6 - cond[i]) * 10)); return need; }
         private readonly Random _crng = new Random(4242);
         /// <summary>How thick the nebula a star system sits in is, 0 (clear space) to 1 (deep in a dark cloud), by its frame (TODO
@@ -183,7 +184,7 @@ namespace DnaAnd.Sim
                     // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
                     // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
-                    if (ConditionsOf != null) { var cond = ConditionsOf(to.Key); if (cond != null) need = Math.Max(need, TechFor(cond)); }   // (each of the ten conditions its own tech: the creator's choice)
+                    if (ConditionsOf != null) { var cond = ConditionsOf(to.Key); if (cond != null) { need = Math.Max(need, TechFor(cond)); if (cond.Length > 9 && cond[9] >= 5 && sp.G.Synth == 0) need = Math.Max(need, 30); } }   // (native life's germs: quarantine and vaccines for the living)   // (each of the ten conditions its own tech: the creator's choice)
                     if (ts < need) continue;
                     // thick nebulas slow travel (TODO "nebula-travel"): a ship out of or into a thick cloud goes slower, so fewer set out; and
                     // a people in or reaching a nebula gathers its gas (fuel), which spares its home world's minerals
