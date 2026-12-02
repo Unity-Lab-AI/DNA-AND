@@ -72,11 +72,19 @@ namespace DnaAnd.Shell
                 // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
                 // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
                 {
-                    int step = life.SettledStep(i); int rstep; double ruin = life.RuinAt(i, out rstep);
+                    int img; int step = life.SettledStep(i, out img); int rstep; double ruin = life.RuinAt(i, out rstep);
                     for (int k = 0; k < SpotsPerRegion && (k < step * 3 || (ruin > 0 && k < rstep * 2)); k++)
                     {
                         int j = first + k; double h = _spotKm[j] + 0.002;   // (the spot's distance from the middle, as life's dots use)
-                        if (k < step * 3) dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0008 * (1 + step * step), 1f, 0.82f - 0.06f * step, 0.45f + 0.08f * step, 0.9f);
+                        if (k < step * 3)
+                        {
+                            // built in the settler's own image (mind-own-image): sea domes glow blue-green on the sea floor, fliers' towers stand
+                            // high and thin, hive cells cluster amber and wide, living groves glow green, burrows sit low and dim, the rest warm
+                            double hh = img == 1 ? _spotKm[j] - 0.0005 : img == 2 ? h + 0.004 : img == 5 ? _spotKm[j] + 0.0005 : h;
+                            double sz = 0.0008 * (1 + step * step) * (img == 2 ? 0.6 : img == 3 ? 1.6 : img == 5 ? 0.8 : 1);
+                            float cr = img == 1 ? 0.35f : img == 4 ? 0.45f : img == 3 ? 1f : 1f, cg = img == 1 ? 0.85f : img == 4 ? 0.95f : img == 3 ? 0.65f : 0.82f - 0.06f * step, cb = img == 1 ? 0.95f : img == 4 ? 0.4f : img == 3 ? 0.2f : 0.45f + 0.08f * step;
+                            dots.Add(_spotX[j] * hh, _spotY[j] * hh, _spotZ[j] * hh, sz, Cb(cr, cg, cb, 0), Cb(cr, cg, cb, 1), Cb(cr, cg, cb, 2), img == 5 ? 0.6f : 0.9f);
+                        }
                         else dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0006 * (1 + rstep), 0.55f, 0.53f, 0.5f, (float)(0.6 * ruin));
                     }
                 }

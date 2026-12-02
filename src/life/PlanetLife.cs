@@ -1265,6 +1265,18 @@ namespace DnaAnd.Sim
         public int RuinsResettled { get; private set; }
         /// <summary>For drawing (Unity Universe's view): the highest civilisation step living in a region (0 none, 1 tribes ... 5 into space), and
         /// a region's ruins (0 none to 1 fresh) with the step of the people who left them.</summary>
+        /// <summary>Which of OwnImage's shapes a body builds in: 1 sea domes, 2 fliers' towers, 3 hive cells, 4 living groves, 5 burrows,
+        /// 6 upright walls, 0 its own sizing (mind-own-image: the settlement drawn from the settler's body).</summary>
+        public static int ImageKind(Genome g)
+        {
+            if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
+            if (g.Branch > 0.5f && g.Photo > 0.5f) return 4; if (g.Armour > 0.6f && g.Speed < 0.3f) return 5; if (g.Upright > 0.6f) return 6; return 0;
+        }
+        public int SettledStep(int region, out int image)
+        {
+            int top = 0; image = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) { int c = CivStep(sp); if (c >= top) { top = c; image = ImageKind(sp.G); } } } }
+            return top;
+        }
         public int SettledStep(int region)
         {
             int top = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp)); } }
