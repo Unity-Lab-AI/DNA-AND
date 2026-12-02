@@ -76,6 +76,24 @@ You're a god, not a lab tech. You **nudge**:
 
 ---
 
+## 📜 What the gene map tells you
+
+Cast **Gene scan** on a world's life and open the gene map. Above the bars of every trait, it reads the kind from its genes:
+
+| | |
+|--|--|
+| 🏷️ **Named** | Its family, genus and species: real names for some lines, invented ones for the rest |
+| 🦴 **Body plan** | Round or two-sided, layers, segments, skeleton, limbs, eyes and skin |
+| 👁️ **Senses** | From tasting the water to eyes, ears, smell and an electric sense |
+| 🐣 **How it grows** | Splitting, seeds, eggs or a womb; young, larva and adult |
+| ❤️ **What it wants** | Food, safety, a mate before it dies; death always comes |
+| 🌡️ **Its ranges** | Best and deadly warmth, gravity, air, radiation, water and day length |
+| 🐝 **Its colony** | A hive's queen, workers, soldiers, foragers and nurses |
+| 🛠️ **Its make** | A people's clothing and tools, made for its own body; a machine's parts |
+| 🎓 **Its skills** | The tech a people has learned, its newest, and its culture |
+
+---
+
 ## 🎨 Genes as a picture
 
 On the gene map, **Its genes as a picture** opens the kind's own shape. Every trait is a spoke round a circle, reaching out as far as its value runs, and the spokes' ends are joined, in the kind's own colour. Two kinds that live alike have shapes alike.
