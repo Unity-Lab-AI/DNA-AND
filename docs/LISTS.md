@@ -175,7 +175,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 49 | Weather types | ✅ `content/physics.dnat`, `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 50 | Climate types | ✅ `content/planets.dnat`, `content/climate.dnat` (the Köppen zones), `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: each region's climate named in the Census (PlanetLife.ClimateOf) |
 | 51 | Natural disasters | ✅ `content/small-bodies.dnat`, `content/life/extinct.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: they strike regions by their weather (PlanetLife.NaturalDisasters) |
-| 52 | Gases in the air | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 52 | Gases in the air | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: the Census sets a world's air against Earth's shares |
 | 53 | Plate and volcano activity | ✅ `content/physics.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 54 | Seasons and day/night effects | ✅ `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 55 | Star types | ✅ `content/stars.dnat` |
