@@ -249,6 +249,21 @@ namespace DnaAnd.Sim
         public static readonly List<string> Customs = new List<string>(), Writing = new List<string>();
         /// <summary>The 100 governments (content/game/governments.dnat) in their historical order.</summary>
         public static readonly List<string> Governments = new List<string>();
+        /// <summary>The 100 harvest steps, one per age (content/game/ages.dnat "harvest:"), and which are the big jumps ("jump: yes").</summary>
+        public static readonly List<string> HarvestSteps = new List<string>(); public static readonly List<bool> HarvestJumps = new List<bool>();
+        /// <summary>A thinking people's harvest step (0-99) by how far it has climbed, as its other ladders are (TODO "Endgame": the 100 harvest
+        /// steps, one per age); -1 for wild life.</summary>
+        public int HarvestStepOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1 || HarvestSteps.Count == 0) return -1;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.6) / Math.Max(1, into + 40));
+            return Math.Max(0, Math.Min(HarvestSteps.Count - 1, (int)Math.Ceiling(HarvestSteps.Count * p) - 1));
+        }
+        /// <summary>How hard a people harvests life at its step: a little more each age, and a quarter more again for each big jump behind it.</summary>
+        public static double HarvestWeight(int step)
+        {
+            if (step < 0) return 1; double w = 1 + step / 50.0; for (int q = 0; q <= step && q < HarvestJumps.Count; q++) if (HarvestJumps[q]) w *= 1.25; return w;
+        }
         /// <summary>The 100 kinds of conflict (content/game/wars.dnat), raids and feuds first; and the last war fought on this world, told.</summary>
         public static readonly List<string> Wars = new List<string>();
         /// <summary>The 100 tamed kinds of content/game/domesticated.dnat (dog, sheep, goat...), for naming what a people keeps.</summary>
@@ -865,7 +880,8 @@ namespace DnaAnd.Sim
                 double thinkers = 0; foreach (int tid in keys) { var tg = All[tid]; if (tg.Spoke >= 0 && tg.G.Synth == 0) thinkers += cell[tid]; }
                 if (thinkers > 0)
                 {
-                    double share = Math.Min(0.5, 0.05 * (years / 1000.0) * Math.Min(1, thinkers / 10));
+                    int hs = -1; foreach (int tid in keys) { var tg = All[tid]; if (tg.Spoke >= 0 && tg.G.Synth == 0) hs = Math.Max(hs, HarvestStepOf(tg)); }
+                    double share = Math.Min(0.5, 0.05 * (years / 1000.0) * Math.Min(1, thinkers / 10) * HarvestWeight(hs));   // (harder at each harvest step, the big jumps most)
                     foreach (int oid in keys) { var og = All[oid]; if (og.Spoke >= 0 || og.G.Synth == 1 || !cell.ContainsKey(oid)) continue; double was = cell[oid], take = was * share; if (take <= 0) continue; cell[oid] = was - take; Died(oid, take); }
                 }
                 double viruses = 0; foreach (int vid in keys) { var vg = All[vid].G; if (vg.Stage == 0 && vg.Synth == 0) viruses += cell[vid]; }   // (the replicators here: the viruses of the region's life)

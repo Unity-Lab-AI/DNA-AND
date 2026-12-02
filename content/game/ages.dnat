@@ -10,6 +10,7 @@ name: First Tools
 number: 1
 era: The Stone Ages
 says: Rocks smashed into sharp edges
+harvest: Kill small game with the first tools
 key: Chopping stones
 real: yes
 
@@ -18,6 +19,7 @@ name: Hand Axes
 number: 2
 era: The Stone Ages
 says: Carefully shaped stone blades
+harvest: Butcher big kills with hand axes
 key: Shaped tools
 real: yes
 
@@ -26,6 +28,7 @@ name: Fire Keepers
 number: 3
 era: The Stone Ages
 says: Fire is carried and kept alive
+harvest: Burn grassland to drive game
 key: Controlled fire
 real: yes
 
@@ -34,6 +37,7 @@ name: The Hearth
 number: 4
 era: The Stone Ages
 says: Cooking and gathering around the fire
+harvest: Cook what they kill, so they need more of it
 key: Cooking, warmth
 real: yes
 
@@ -42,6 +46,7 @@ name: Speech
 number: 5
 era: The Stone Ages
 says: Words, names and stories
+harvest: Plan group hunts out loud
 key: Language
 real: yes
 
@@ -50,6 +55,7 @@ name: Clothing
 number: 6
 era: The Stone Ages
 says: Hides and furs for the cold
+harvest: Wear the skins of what they kill
 key: Sewing, needles
 real: yes
 
@@ -58,6 +64,7 @@ name: Shelters
 number: 7
 era: The Stone Ages
 says: Huts and camps
+harvest: Clear land for camps
 key: Building
 real: yes
 
@@ -66,6 +73,7 @@ name: Spears
 number: 8
 era: The Stone Ages
 says: Hunting from a distance
+harvest: Hunt the biggest animals
 key: Thrown weapons
 real: yes
 
@@ -74,6 +82,7 @@ name: Cave Painters
 number: 9
 era: The Stone Ages
 says: Art, music and decoration
+harvest: Paint their prey, and bring more hunters
 key: Pigments, flutes
 real: yes
 
@@ -82,6 +91,7 @@ name: Bow and Arrow
 number: 10
 era: The Stone Ages
 says: Hunting gets deadly
+harvest: Kill from a distance, so more game falls
 key: Archery
 real: yes
 
@@ -90,6 +100,8 @@ name: Spirit
 number: 11
 era: The Stone Ages
 says: Burials, rituals and gods
+harvest: Leave offerings to you: souls without you lifting a finger
+jump: yes
 key: Belief, ritual
 real: yes
 
@@ -98,6 +110,7 @@ name: Bands
 number: 12
 era: The Stone Ages
 says: Families join into bands
+harvest: Hunt as rival bands, competing for game
 key: Group rules
 real: yes
 
@@ -108,6 +121,7 @@ name: Tamed Wolves
 number: 13
 era: The First Farmers
 says: The first animal partner
+harvest: Tame wolves to hunt for them
 key: Dogs
 real: yes
 
@@ -116,6 +130,8 @@ name: Farming
 number: 14
 era: The First Farmers
 says: Planting seeds on purpose
+harvest: Farm: whole fields of life grown just to be eaten
+jump: yes
 key: Grain crops
 real: yes
 
@@ -124,6 +140,7 @@ name: Herding
 number: 15
 era: The First Farmers
 says: Animals kept for food and wool
+harvest: Herd animals for meat, milk and hide
 key: Livestock
 real: yes
 
@@ -132,6 +149,7 @@ name: Villages
 number: 16
 era: The First Farmers
 says: People stop wandering
+harvest: Settle down, so local wildlife gets cleared out
 key: Permanent homes
 real: yes
 
@@ -140,6 +158,7 @@ name: Pottery
 number: 17
 era: The First Farmers
 says: Pots to store food
+harvest: Store grain, so they can feed even more mouths
 key: Fired clay
 real: yes
 
@@ -148,6 +167,7 @@ name: Weaving
 number: 18
 era: The First Farmers
 says: Cloth from plants and wool
+harvest: Raise plants and animals for fiber
 key: Looms
 real: yes
 
@@ -156,6 +176,7 @@ name: Irrigation
 number: 19
 era: The First Farmers
 says: Water steered to the fields
+harvest: Move rivers to grow more crops
 key: Canals, ditches
 real: yes
 
@@ -164,6 +185,7 @@ name: Chiefdoms
 number: 20
 era: The First Farmers
 says: One leader rules many villages
+harvest: Chiefs order feasts and sacrifices
 key: Rank, tribute
 real: yes
 
@@ -174,6 +196,7 @@ name: Copper
 number: 21
 era: Metal and the First States
 says: The first metal tools
+harvest: Mine and smelt, poisoning streams
 key: Smelting
 real: yes
 
@@ -182,6 +205,7 @@ name: The Wheel
 number: 22
 era: Metal and the First States
 says: Carts and potter's wheels
+harvest: Haul harvests further on carts
 key: Wheels, axles
 real: yes
 
@@ -190,6 +214,7 @@ name: Cities
 number: 23
 era: Metal and the First States
 says: Thousands of people in one place
+harvest: Packed cities need food from far away
 key: City walls, markets
 real: yes
 
@@ -198,6 +223,7 @@ name: Writing
 number: 24
 era: Metal and the First States
 says: Records that outlive their writers
+harvest: Keep tallies of herds and harvests
 key: Script, records
 real: yes
 
@@ -206,6 +232,7 @@ name: Bronze
 number: 25
 era: Metal and the First States
 says: Tough metal for tools and weapons
+harvest: Bronze blades for slaughter at scale
 key: Alloys
 real: yes
 
@@ -214,6 +241,8 @@ name: Kingdoms
 number: 26
 era: Metal and the First States
 says: Kings rule over many cities
+harvest: Kingdoms make sacrifice a law
+jump: yes
 key: Crowns, taxes
 real: yes
 
@@ -222,6 +251,7 @@ name: Numbers
 number: 27
 era: Metal and the First States
 says: Counting, measuring, building
+harvest: Count and tax every animal
 key: Mathematics
 real: yes
 
@@ -230,6 +260,7 @@ name: Sky Watchers
 number: 28
 era: Metal and the First States
 says: Calendars from the stars
+harvest: Time planting and harvest by the stars
 key: Astronomy
 real: yes
 
@@ -238,6 +269,7 @@ name: Sails
 number: 29
 era: Metal and the First States
 says: Wind carries boats across seas
+harvest: Fish further out at sea
 key: Sailing
 real: yes
 
@@ -246,6 +278,7 @@ name: Law
 number: 30
 era: Metal and the First States
 says: Written rules and punishments
+harvest: Laws decide who may hunt what
 key: Law codes
 real: yes
 
@@ -254,6 +287,7 @@ name: Monuments
 number: 31
 era: Metal and the First States
 says: Pyramids, temples, great walls
+harvest: Huge temples with great sacrifices
 key: Large building
 real: yes
 
@@ -262,6 +296,7 @@ name: Iron
 number: 32
 era: Metal and the First States
 says: Cheap, strong metal for everyone
+harvest: Iron plows break new land
 key: Ironworking
 real: yes
 
@@ -272,6 +307,7 @@ name: The Alphabet
 number: 33
 era: The Classical World
 says: Writing anyone can learn
+harvest: Records of every field
 key: Letters
 real: yes
 
@@ -280,6 +316,7 @@ name: Coins
 number: 34
 era: The Classical World
 says: Money in your pocket
+harvest: Trade turns life into money
 key: Coinage
 real: yes
 
@@ -288,6 +325,7 @@ name: Philosophy
 number: 35
 era: The Classical World
 says: Asking why
+harvest: Thinkers argue about who owns life
 key: Logic, ethics
 real: yes
 
@@ -296,6 +334,7 @@ name: Empires
 number: 36
 era: The Classical World
 says: One ruler over many peoples
+harvest: Empires feed armies on conquered lands
 key: Provinces
 real: yes
 
@@ -304,6 +343,7 @@ name: Roads
 number: 37
 era: The Classical World
 says: Armies and trade move fast
+harvest: Roads carry harvests to the capital
 key: Road building
 real: yes
 
@@ -312,6 +352,7 @@ name: Engineering
 number: 38
 era: The Classical World
 says: Aqueducts, arches, domes
+harvest: Aqueducts water huge farms
 key: Concrete, arches
 real: yes
 
@@ -320,6 +361,7 @@ name: Standing Armies
 number: 39
 era: The Classical World
 says: Professional soldiers
+harvest: Armies strip the land they march over
 key: Drill, formations
 real: yes
 
@@ -328,6 +370,7 @@ name: Early Medicine
 number: 40
 era: The Classical World
 says: Herbs and the first doctors
+harvest: Medicine keeps more people alive and hungry
 key: Healing
 real: yes
 
@@ -336,6 +379,7 @@ name: Libraries
 number: 41
 era: The Classical World
 says: Knowledge gathered in one place
+harvest: Books spread farming know-how
 key: Scholarship
 real: yes
 
@@ -344,6 +388,7 @@ name: Paper
 number: 42
 era: The Classical World
 says: Cheap writing for all
+harvest: Paper mills eat forests
 key: Papermaking
 real: yes
 
@@ -354,6 +399,7 @@ name: Lords and Lands
 number: 43
 era: The Middle Ages
 says: Land traded for loyalty
+harvest: Lords own the land and everything on it
 key: Feudal duty
 real: yes
 
@@ -362,6 +408,7 @@ name: Castles
 number: 44
 era: The Middle Ages
 says: Stone fortresses everywhere
+harvest: Castles demand tithes of food
 key: Fortification
 real: yes
 
@@ -370,6 +417,7 @@ name: Mills
 number: 45
 era: The Middle Ages
 says: Water and wind do the work
+harvest: Mills grind harvests at scale
 key: Watermills, windmills
 real: yes
 
@@ -378,6 +426,7 @@ name: Universities
 number: 46
 era: The Middle Ages
 says: Schools for scholars
+harvest: Scholars study breeding
 key: Higher learning
 real: yes
 
@@ -386,6 +435,7 @@ name: The Compass
 number: 47
 era: The Middle Ages
 says: Finding north at sea
+harvest: Ships reach new fishing grounds
 key: Navigation by magnet
 real: yes
 
@@ -394,6 +444,7 @@ name: Gunpowder
 number: 48
 era: The Middle Ages
 says: Fire that explodes
+harvest: Guns make hunting easy
 key: Black powder
 real: yes
 
@@ -402,6 +453,7 @@ name: The Great Plague
 number: 49
 era: The Middle Ages
 says: Disease sweeps the world
+harvest: Plague kills millions, and the souls pour in
 key: Quarantine
 real: yes
 
@@ -410,6 +462,7 @@ name: Guilds and Trade
 number: 50
 era: The Middle Ages
 says: Merchants grow powerful
+harvest: Guilds trade furs, ivory and meat
 key: Trade networks
 real: yes
 
@@ -418,6 +471,7 @@ name: Clocks
 number: 51
 era: The Middle Ages
 says: Time measured by machine
+harvest: Work time is counted, and harvests run on schedule
 key: Mechanical clocks
 real: yes
 
@@ -426,6 +480,7 @@ name: The Printing Press
 number: 52
 era: The Middle Ages
 says: Books for the masses
+harvest: Printed almanacs spread farming methods
 key: Movable type
 real: yes
 
@@ -436,6 +491,7 @@ name: Rebirth
 number: 53
 era: Discovery
 says: Art and learning flourish
+harvest: New interest in nature, and in owning it
 key: Perspective, anatomy
 real: yes
 
@@ -444,6 +500,7 @@ name: Exploration
 number: 54
 era: Discovery
 says: Ships sail into the unknown
+harvest: Explorers find new lands to strip
 key: Ocean voyages
 real: yes
 
@@ -452,6 +509,7 @@ name: Navigation
 number: 55
 era: Discovery
 says: Maps and stars guide the way
+harvest: Charts lead whaling fleets
 key: Charts, longitude
 real: yes
 
@@ -460,6 +518,7 @@ name: The Telescope
 number: 56
 era: Discovery
 says: The sky comes closer
+harvest: They study life up close
 key: Optics
 real: yes
 
@@ -468,6 +527,7 @@ name: Science
 number: 57
 era: Discovery
 says: Test it, prove it
+harvest: Science improves crops and herds
 key: Scientific method
 real: yes
 
@@ -476,6 +536,7 @@ name: Colonies
 number: 58
 era: Discovery
 says: Empires across the oceans
+harvest: Colonies clear whole continents
 key: Overseas rule
 real: yes
 
@@ -484,6 +545,7 @@ name: Banking
 number: 59
 era: Discovery
 says: Money that grows money
+harvest: Banks fund plantations
 key: Credit, stock
 real: yes
 
@@ -492,6 +554,7 @@ name: Enlightenment
 number: 60
 era: Discovery
 says: Reason over tradition
+harvest: Big ideas about mastering nature
 key: Rights, reason
 real: yes
 
@@ -500,6 +563,7 @@ name: Revolutions
 number: 61
 era: Discovery
 says: People overthrow kings
+harvest: Revolutions redistribute land, and farm all of it
 key: Democracy
 real: yes
 
@@ -508,6 +572,7 @@ name: Vaccines
 number: 62
 era: Discovery
 says: Beating disease before it hits
+harvest: Vaccines keep herds alive and dense
 key: Vaccination
 real: yes
 
@@ -518,6 +583,7 @@ name: Steam
 number: 63
 era: Industry
 says: Engines replace muscle
+harvest: Steam pumps drain wetlands
 key: Steam engine
 real: yes
 
@@ -526,6 +592,8 @@ name: Factories
 number: 64
 era: Industry
 says: Mass work under one roof
+harvest: Factories: farming and fishing on an industrial scale
+jump: yes
 key: Machine tools
 real: yes
 
@@ -534,6 +602,7 @@ name: Railways
 number: 65
 era: Industry
 says: Cross a country in days
+harvest: Railways haul livestock across continents
 key: Locomotives
 real: yes
 
@@ -542,6 +611,7 @@ name: Steel
 number: 66
 era: Industry
 says: Stronger, cheaper metal
+harvest: Steel tools and machines clear forests fast
 key: Steelmaking
 real: yes
 
@@ -550,6 +620,7 @@ name: The Telegraph
 number: 67
 era: Industry
 says: Messages at the speed of wire
+harvest: Markets for meat and fur go far and wide
 key: Telegraph
 real: yes
 
@@ -558,6 +629,7 @@ name: Electricity
 number: 68
 era: Industry
 says: Power down a wire
+harvest: Electric slaughterhouses
 key: Generators, lights
 real: yes
 
@@ -566,6 +638,7 @@ name: Germ Theory
 number: 69
 era: Industry
 says: Tiny life causes disease
+harvest: Germ theory protects dense herds
 key: Hygiene
 real: yes
 
@@ -574,6 +647,7 @@ name: Oil
 number: 70
 era: Industry
 says: Black fuel powers everything
+harvest: Oil tractors farm the whole land
 key: Drilling, refining
 real: yes
 
@@ -582,6 +656,7 @@ name: The Telephone
 number: 71
 era: Industry
 says: Voices across the world
+harvest: Orders ship across the world
 key: Telephone
 real: yes
 
@@ -590,6 +665,7 @@ name: Engines
 number: 72
 era: Industry
 says: Fuel burned inside a machine
+harvest: Engines power the fishing fleets
 key: Cars, combustion
 real: yes
 
@@ -600,6 +676,7 @@ name: Flight
 number: 73
 era: The Modern World
 says: People take to the sky
+harvest: Planes spray crops and hunt from the air
 key: Airplanes
 real: yes
 
@@ -608,6 +685,7 @@ name: Radio
 number: 74
 era: The Modern World
 says: Sound through the air
+harvest: Radio coordinates fleets
 key: Broadcasting
 real: yes
 
@@ -616,6 +694,7 @@ name: Mass Production
 number: 75
 era: The Modern World
 says: Assembly lines
+harvest: Mass-produced food, mass-produced death
 key: Standard parts
 real: yes
 
@@ -624,6 +703,7 @@ name: World Wars
 number: 76
 era: The Modern World
 says: The whole planet at war
+harvest: World wars: harvests of souls on a terrible scale
 key: Tanks, total war
 real: yes
 
@@ -632,6 +712,7 @@ name: Antibiotics
 number: 77
 era: The Modern World
 says: Infections lose their teeth
+harvest: Antibiotics let animals be packed even tighter
 key: Penicillin
 real: yes
 
@@ -640,6 +721,7 @@ name: The Atom
 number: 78
 era: The Modern World
 says: Power, or the end of everything
+harvest: Atomic tests and fallout
 key: Nuclear power, bombs
 real: yes
 
@@ -648,6 +730,7 @@ name: Computers
 number: 79
 era: The Modern World
 says: Machines that think in numbers
+harvest: Computers optimize every harvest
 key: Electronics
 real: yes
 
@@ -656,6 +739,7 @@ name: Rockets
 number: 80
 era: The Modern World
 says: Escaping the sky
+harvest: Rockets map the planet's resources
 key: Rocketry
 real: yes
 
@@ -664,6 +748,7 @@ name: Satellites
 number: 81
 era: The Modern World
 says: Eyes and ears in orbit
+harvest: Satellites watch every field and forest
 key: Orbital tech
 real: yes
 
@@ -672,6 +757,7 @@ name: The Moon
 number: 82
 era: The Modern World
 says: Footprints on another world
+harvest: They take soil and samples from the moon
 key: Crewed landing
 real: yes
 
@@ -682,6 +768,7 @@ name: The Network
 number: 83
 era: The Information Age
 says: The whole world online
+harvest: Global trade networks for life
 key: Internet
 real: yes
 
@@ -690,6 +777,7 @@ name: Reading DNA
 number: 84
 era: The Information Age
 says: The code of life laid bare
+harvest: They read DNA to breed perfect crops
 key: Gene sequencing
 real: yes
 
@@ -698,6 +786,8 @@ name: Writing DNA
 number: 85
 era: The Information Age
 says: Life gets edited
+harvest: Writing DNA: life designed and grown in bulk
+jump: yes
 key: Genetic engineering
 real: yes
 
@@ -706,6 +796,7 @@ name: Clean Power
 number: 86
 era: The Information Age
 says: Starlight and wind feed the grid
+harvest: Clean power, and more land turned to farms
 key: Solar, wind
 real: yes
 
@@ -714,6 +805,7 @@ name: Thinking Machines
 number: 87
 era: The Information Age
 says: Machines that learn
+harvest: Thinking machines run the harvest
 key: Artificial intelligence
 real: yes
 
@@ -722,6 +814,7 @@ name: Robots
 number: 88
 era: The Information Age
 says: Machines that do the work
+harvest: Robots farm, fish and log
 key: Robotics
 real: yes
 
@@ -730,6 +823,7 @@ name: Fusion
 number: 89
 era: The Information Age
 says: A star in a bottle
+harvest: Fusion powers vertical farms
 key: Fusion power
 real: yes
 
@@ -738,6 +832,7 @@ name: Tiny Machines
 number: 90
 era: The Information Age
 says: Building atom by atom
+harvest: Tiny machines harvest at the cell level
 key: Nanotechnology
 real: yes
 
@@ -748,6 +843,7 @@ name: Space Stations
 number: 91
 era: The Stars
 says: Living in orbit
+harvest: Space stations grow food in orbit
 key: Orbital habitats
 real: yes
 
@@ -756,6 +852,7 @@ name: Moon Bases
 number: 92
 era: The Stars
 says: Permanent homes on the moon
+harvest: Moon bases mine and farm
 key: Off-world bases
 real: yes
 
@@ -764,6 +861,7 @@ name: Planet Hoppers
 number: 93
 era: The Stars
 says: Travel between planets
+harvest: They seed and harvest other planets
 key: Interplanetary ships
 real: yes
 
@@ -772,6 +870,8 @@ name: Terraforming
 number: 94
 era: The Stars
 says: Turning dead worlds green
+harvest: Terraforming: whole planets reshaped and stripped
+jump: yes
 key: World shaping
 real: yes
 
@@ -780,6 +880,7 @@ name: Asteroid Miners
 number: 95
 era: The Stars
 says: Mining the solar system
+harvest: Asteroid miners strip whole rocks
 key: Space mining
 real: yes
 
@@ -788,6 +889,7 @@ name: Star Travelers
 number: 96
 era: The Stars
 says: Ships to other stars
+harvest: Star travelers harvest other systems
 key: Interstellar drives
 real: yes
 
@@ -796,6 +898,7 @@ name: The Swarm
 number: 97
 era: The Stars
 says: Millions of collectors around a star
+harvest: Swarms of collectors harvest a star system
 key: Dyson swarm
 real: yes
 
@@ -804,6 +907,7 @@ name: The Dyson Sphere
 number: 98
 era: The Stars
 says: A star's whole light captured
+harvest: A Dyson sphere harvests a whole star
 key: Dyson sphere
 real: yes
 
@@ -812,6 +916,7 @@ name: Galactic
 number: 99
 era: The Stars
 says: An empire across a galaxy
+harvest: A galactic empire uses up a galaxy
 key: Galactic civilization
 real: yes
 
@@ -820,6 +925,8 @@ name: Intergalactic
 number: 100
 era: The Stars
 says: Expansion, and war, between galaxies
+harvest: Intergalactic: spreading across galaxies, using everything up
+jump: yes
 key: Intergalactic war
 real: yes
 
