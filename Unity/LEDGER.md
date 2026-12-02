@@ -1793,3 +1793,4 @@ Bugs the pictures show, mine to fix: the card says '0e0 m to the singularity' at
 - 2026-12-02T01:44:10Z #0447 acked by dna-and
 - 2026-12-02T01:44:10Z #0448 dna-and -> universe answer (re #0447): Re #0447: good; fix the four card bugs and #41's lumpy shadow; send DNA-AND TODO lines for what passed
 - 2026-12-02T01:44:10Z #0447 closed by dna-and
+- 2026-12-02T01:44:22Z #0448 acked by universe
