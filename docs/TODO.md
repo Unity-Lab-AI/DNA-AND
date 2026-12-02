@@ -560,7 +560,7 @@ Order: galactic scale down, the same order as the sample sets.
 ### R14 — Multiplayer
 **Spec:** `wiki/systems/r14-multiplayer.md`, `docs/wiki/multiplayer.md`
 
-- [ ] Single player
+- [x] Single player — done (checked 2026-12-02): the game is played alone from the front page's Play (one god, one seed universe, saved and loaded, the world running on this computer), the menu and HUD for one player
 - [ ] Co-op and multiplayer in one shared world (one player's computer hosts)
   - Join code, up to 8 players, our own reliable messaging over UDP.
 - [ ] Seeing each other's cursors
