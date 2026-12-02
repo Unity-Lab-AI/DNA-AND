@@ -829,3 +829,158 @@ says: the platypus, a mammal that lays eggs and senses electricity
 name: Turritopsis
 real: yes
 says: the jellyfish that can turn young again
+
+@genus latrodectus
+name: Latrodectus
+real: yes
+says: black widows, their bite a nerve poison
+
+@genus araneus
+name: Araneus
+real: yes
+says: orb weavers spinning the classic round web
+
+@genus pandinus
+name: Pandinus
+real: yes
+says: emperor scorpions, glowing blue under ultraviolet
+
+@genus ixodes
+name: Ixodes
+real: yes
+says: ticks that carry Lyme disease
+
+@genus phidippus
+name: Phidippus
+real: yes
+says: jumping spiders with sharp eyes that plan their hunts
+
+@genus homarus
+name: Homarus
+real: yes
+says: lobsters, which hardly age
+
+@genus euphausia
+name: Euphausia
+real: yes
+says: krill, the swarms that feed the great whales
+
+@genus birgus
+name: Birgus
+real: yes
+says: coconut crabs, the biggest land arthropods
+
+@genus odontodactylus
+name: Odontodactylus
+real: yes
+says: mantis shrimp, punching like a bullet, seeing colours we cannot
+
+@genus daphnia
+name: Daphnia
+real: yes
+says: water fleas, tiny pond crustaceans
+
+@genus lumbricus
+name: Lumbricus
+real: yes
+says: earthworms, turning soil for every farm
+
+@genus hirudo
+name: Hirudo
+real: yes
+says: medicinal leeches
+
+@genus riftia
+name: Riftia
+real: yes
+says: giant tube worms living on vent bacteria in the dark
+
+@genus caenorhabditis
+name: Caenorhabditis
+real: yes
+says: a tiny roundworm, the first animal whose every cell was mapped
+
+@genus nautilus
+name: Nautilus
+real: yes
+says: a shelled cousin of the octopus, unchanged for millions of years
+
+@genus tridacna
+name: Tridacna
+real: yes
+says: giant clams farming algae in their flesh
+
+@genus conus
+name: Conus
+real: yes
+says: cone snails that harpoon fish with poison
+
+@genus sepia
+name: Sepia
+real: yes
+says: cuttlefish, flashing colour like a screen
+
+@genus acropora
+name: Acropora
+real: yes
+says: branching reef-building corals
+
+@genus physalia
+name: Physalia
+real: yes
+says: the Portuguese man o' war, a floating colony
+
+@genus chironex
+name: Chironex
+real: yes
+says: the box jellyfish, among the most venomous animals
+
+@genus hydra
+name: Hydra
+real: yes
+says: tiny freshwater polyps that never seem to age
+
+@genus ambystoma
+name: Ambystoma
+real: yes
+says: the axolotl, regrowing lost limbs
+
+@genus dendrobates
+name: Dendrobates
+real: yes
+says: poison dart frogs, bright as a warning
+
+@genus andrias
+name: Andrias
+real: yes
+says: giant salamanders as long as a person
+
+@genus rana
+name: Rana
+real: yes
+says: true frogs of ponds the world over
+
+@genus crocodylus
+name: Crocodylus
+real: yes
+says: crocodiles, ambush hunters older than birds
+
+@genus chelonia
+name: Chelonia
+real: yes
+says: green sea turtles crossing whole oceans
+
+@genus varanus
+name: Varanus
+real: yes
+says: monitor lizards, the Komodo dragon among them
+
+@genus python
+name: Python
+real: yes
+says: pythons, squeezing their prey
+
+@genus sphenodon
+name: Sphenodon
+real: yes
+says: the tuatara, last of a line older than the dinosaurs
