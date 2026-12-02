@@ -134,6 +134,11 @@ namespace DnaAnd.Shell
                         double t = flock ? time * (0.15 + g.Speed * 0.3) + sp.Id * 0.37 : time * (0.3 + g.Speed) + j * 1.7;
                         if (flock) wobble *= 6;   // (the whole group's round, wider than one creature's fidget)
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
+                        // moving by its mind layers (TODO "Gene-driven ant-like behavior"): hive kinds march in trails between two of their spots
+                        // (ants between nest and food), hunters circle wider and faster on the prowl, the rest as above
+                        if (g.Segs >= 5 && g.Legs >= 2.5f && g.Synth == 0 && used + 1 < SpotsPerRegion)
+                        { int j2 = first + ((used + 1) % SpotsPerRegion); double f = (time * 0.05 + k * 0.137) % 1.0; wx = x + (_spotX[j2] - x) * f; wy = y + (_spotY[j2] - y) * f; wz = z + (_spotZ[j2] - z) * f; double l2 = Math.Sqrt(wx * wx + wy * wy + wz * wz); wx /= l2; wy /= l2; wz /= l2; }
+                        else if (g.Hunt > 0.6f && animal) { double hr = wobble * 3; wx = x + Math.Sin(time * (0.6 + g.Speed) + j) * hr; wy = y + Math.Cos(time * (0.6 + g.Speed) + j) * hr; }
                         double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3) * (animal && k % 4 == 3 ? 0.5 : 1) * (0.85 + 0.3 * ((j * 2654435761u >> 16) % 100) / 100.0),   /* (each one its own: a little bigger or smaller than its kind) */   /* (one in four young, half grown: TODO "Growth and development") */ Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
                 }
