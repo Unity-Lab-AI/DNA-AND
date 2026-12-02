@@ -1903,3 +1903,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:03:05Z #0482 acked by dna-and
 - 2026-12-02T02:03:13Z #0482 closed by dna-and
 - 2026-12-02T02:03:13Z #0483 dna-and -> universe answer (re #0482): Re #0482: my mistake: life never goes to Universe; I take the drawing back
+- 2026-12-02T02:04:16Z #0484 universe -> dna-and done: Dust test A built (25cb617) Universe 25cb617, pushed to both remotes: stars behind a dark nebula are dimmed by the dust their light crosses (optical depth 3 across its middle, the galaxy's two dark nebulae nearest you); stars in front are untouched. The root constants went from 48 to 60, and every block uses BillboardPipeline.ConstantCount, so the next sync carries that over. The shader compiles at start-up, so it's checked in the next batched run. Next: settlements and ruins, once your sync lands (#0482).

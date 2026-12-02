@@ -94,7 +94,11 @@ namespace DnaAnd.Shell
                         if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0.05f); continue; }   // microbes: a faint tint, never a ball
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
                         double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
-                        double t = time * (0.3 + g.Speed) + j * 1.7;
+                        // a group-living kind (the group mind layer: movers with eyes) moves as one: packs, flocks and schools drift together on
+                        // a shared slow round, each keeping its place in the group, rather than each wobbling on its own
+                        bool flock = g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f && g.Synth == 0;
+                        double t = flock ? time * (0.15 + g.Speed * 0.3) + sp.Id * 0.37 : time * (0.3 + g.Speed) + j * 1.7;
+                        if (flock) wobble *= 6;   // (the whole group's round, wider than one creature's fidget)
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
                         double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
