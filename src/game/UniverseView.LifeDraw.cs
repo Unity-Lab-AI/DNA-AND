@@ -77,7 +77,7 @@ namespace DnaAnd.Shell
                 {
                     int img, tallK; float bodySz; int step;
                     // (each region's settlers read once a second and kept, not every frame: their society and body ask a lot of the sim)
-                    if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions || (i == 0 && ++_setFrame % 60 == 1)) { if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions) { _setFor = world.Id; _setStep = new int[PlanetLife.Regions]; _setImg = new int[PlanetLife.Regions]; _setTall = new int[PlanetLife.Regions]; _setSize = new float[PlanetLife.Regions]; _setFrame = 0; for (int q = 0; q < PlanetLife.Regions; q++) _setStep[q] = -1; } }
+                    if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions || (i == 0 && ++_setFrame % 60 == 1)) { if (_setFor != world.Id || _setStep == null || _setStep.Length != PlanetLife.Regions) { _setFor = world.Id; _setStep = new int[PlanetLife.Regions]; _setImg = new int[PlanetLife.Regions]; _setTall = new int[PlanetLife.Regions]; _setSize = new float[PlanetLife.Regions]; _setFrame = 0; _keepDot = null; for (int q = 0; q < PlanetLife.Regions; q++) _setStep[q] = -1; } }
                     if (_setStep[i] < 0 || _setFrame % 60 == 1) { _setStep[i] = life.SettledStep(i, out _setImg[i], out _setTall[i], out _setSize[i]); }
                     step = _setStep[i]; img = _setImg[i]; tallK = _setTall[i]; bodySz = _setSize[i]; if (step >= 5) { spaceN++; spaceImg = img; }
                     // trade routes (city-terrain): a road of small lights to each neighbouring region settled by towns or more, following the
@@ -133,7 +133,13 @@ namespace DnaAnd.Shell
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
                         // drawn by its density field (TODO "Life on the ground"): an individual stands where its kind's smooth field is thick, so
                         // a crowd thins out toward its edges instead of filling its region evenly
-                        if (crowds > 0 && ((j * 2654435761u) >> 8) % 100 >= 100 * Math.Min(1, life.DensityAt(sp.Id, x, y, z) / crowds + 0.3)) continue;
+                        if (crowds > 0)
+                        {
+                            // (decided once a second per spot and kept: the field is smooth and slow, read for every creature every frame it costs)
+                            if (_keepDot == null || _keepDot.Length != n) { _keepDot = new sbyte[n]; }
+                            if (_keepDot[j] == 0 || _setFrame % 60 == 1) _keepDot[j] = (sbyte)(((j * 2654435761u) >> 8) % 100 >= 100 * Math.Min(1, life.DensityAt(sp.Id, x, y, z) / crowds + 0.3) ? -1 : 1);
+                            if (_keepDot[j] < 0) continue;
+                        }
                         double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
                         // a group-living kind (the group mind layer: movers with eyes) moves as one: packs, flocks and schools drift together on
                         // a shared slow round, each keeping its place in the group, rather than each wobbling on its own
@@ -179,7 +185,7 @@ namespace DnaAnd.Shell
         // life's colours by Settings' colour mode (Access): 1 high contrast (pushed apart from grey), 2 blue (the red-green difference
         // moved onto blue and orange, for red-green colour blindness); 0 as they are
         private int _harshFrame; private ulong _harshFor; private bool _harsh;
-        private ulong _setFor; private int _setFrame; private int[] _setStep, _setImg, _setTall; private float[] _setSize;
+        private sbyte[] _keepDot; private ulong _setFor; private int _setFrame; private int[] _setStep, _setImg, _setTall; private float[] _setSize;
         private static float Cb(float r, float g, float b, int ch)
         {
             int m = GodLook.ColourMode; float o0 = r, o1 = g, o2 = b;
