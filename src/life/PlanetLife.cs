@@ -591,7 +591,11 @@ namespace DnaAnd.Sim
             double guard = _plantGuard != null && i < _plantGuard.Length ? _plantGuard[i] : 0, arms = 1;
             if (g.Photo > 0.5f && g.Synth == 0)
             {
-                arms = 1 - 0.15 * (g.Armour + g.Toxin) / 2;
+                // plant-defense: arms cost growth, but less where the fungal net carries chemical warnings (a plant arms when its neighbours
+                // are bitten, not always); and grazers eat kind by kind, so a plant softer than its region's average is eaten more, a harder one less
+                double own = (g.Armour + g.Toxin) / 2; bool warned = _fungiNet != null && i < _fungiNet.Length && _fungiNet[i];
+                arms = 1 - (warned ? 0.075 : 0.15) * own;
+                if (_plantGuard != null && i < _plantGuard.Length) arms *= 1 + 0.2 * Math.Max(-1, Math.Min(1, own - _plantGuard[i]));
                 // its way of making food suits its climate (TODO "plant-climate"): CAM in hot dry places, C4 in hot ones, C3 in mild damp ones
                 string path = PhotoPath(g); bool hot = _warm[i] > 0.7, dry = _wet[i] < 0.3;
                 arms *= path == "CAM" ? (hot && dry ? 1.3 : 0.9) : path == "C4" ? (hot ? 1.15 : 0.95) : (hot && dry ? 0.85 : 1.05);
