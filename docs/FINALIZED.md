@@ -2138,3 +2138,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Fill each approved category with its top 100 entries — "real and dynamic invented combo procedurally" — done 2026-12-02 by the creator's rule ("Real seeds, game fills to 100"): every category's real seeds written (docs/LISTS.md all ✅), and the live generators fill each to 100 in play (invented names for every kingdom's families, genera and species, customs, milestones, colonies...)
 
 - [x] Seeing each other's cursors — built 2026-12-02: every frame each player sends where its mouse is (unreliable, the next replacing a lost one, through the host), and the others' cursors are drawn as a ring with "P" and their number in their own colour (GodCursors, NetLink.Cursor); runs fix regressions as touch-ups
+
+- Correction 2026-12-02 to "Spreading life and colonies" (above): the life spread by rocks between worlds (LifeSims.Rocks) was taken out, as it broke the creator's rule "to get to other planbets intelligent life has to get there first"; life reaches other worlds only with thinking life or by the god's own hand.

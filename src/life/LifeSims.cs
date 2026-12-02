@@ -171,7 +171,7 @@ namespace DnaAnd.Sim
                 double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100)) * kv.Value.Life.MineStep();   // (the mines dig their regions' deposits out; what they bring up falls as those run out)
                 for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
             }
-            Colonies(); OneMind(); Rocks();
+            Colonies(); OneMind();
             Dyson(w);
             Balance(w, tick);
         }
@@ -214,18 +214,6 @@ namespace DnaAnd.Sim
         }
         /// <summary>Fleets that have fought at a landing (War across galaxies).</summary>
         public int Battles { get; private set; }
-        // life spread by rocks between worlds (TODO "Spreading life and colonies": panspermia): now and then a rock knocked off a living world
-        // by an impact carries its hardiest microbes to another open world of its system, where they start again if it suits them
-        private void Rocks()
-        {
-            if (_crng.NextDouble() > 0.002) return;
-            var all = new List<KeyValuePair<ulong, Lives>>(_lives); if (all.Count < 2) return;
-            var from = all[_crng.Next(all.Count)]; var to = all[_crng.Next(all.Count)]; if (from.Key == to.Key || from.Value.System != to.Value.System) return;
-            Species hardy = null; lock (from.Value.Life.Gate) foreach (var sp in from.Value.Life.All.Values) if (sp.G.Synth == 0 && sp.G.Stage <= 1 && !sp.Extinct && (hardy == null || sp.G.Coat > hardy.G.Coat)) hardy = sp;
-            if (hardy == null || to.Value.Life.BestFit(hardy.G) < 0.12) return;
-            to.Value.Life.Colonise(hardy); RocksLanded++; to.Value.Life.LastEnding = "A rock from world " + from.Key + " brought its microbes here (kind " + hardy.Id + ")";
-        }
-        public int RocksLanded { get; private set; }
         // colonists waiting for worlds not yet open: (their system, the kind, its travel step); a few kept, the oldest given up first
         /// <summary>The 100 kinds of colony (content/game/colonies.dnat), in order: a colony's kind is one of those open to its people by
         /// its travel step (the first ones from step 11, all by step 100), picked by the people and the world it lands on.</summary>

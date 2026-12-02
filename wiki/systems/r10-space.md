@@ -29,7 +29,7 @@ Civilizations from different worlds can meet, trade or fight across solar system
 | Part | Where it lives in the code |
 |---|---|
 | The travel ladder | `TravelStep`, colonies from step 11 and 26, the tech per condition (`TechFor`, `ConditionTech`) |
-| Colonies | `LifeSims.Colonies`, 100 kinds (`KindOfColony`, saved), waiting colonists for worlds not yet open, fleets fighting at landings, rocks carrying microbes (`Rocks`) |
+| Colonies | `LifeSims.Colonies`, 100 kinds (`KindOfColony`, saved), waiting colonists for worlds not yet open, fleets fighting at landings |
 | Built in space | `BuildInSpace`: every station, ship and megastructure kind of content/space-tech, saved |
 | Kardashev and Dyson | `Kardashev`, `LifeSims.Dyson` (dyson.build to the engine), megastructures stripping worlds, a galaxy of spheres for Type III |
 | Nebulas | slow travel and gas (`LifeSims.NebulaOf`, from the engine's `NebulaDepth`) |
