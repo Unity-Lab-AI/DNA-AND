@@ -469,6 +469,10 @@ namespace DnaAnd.Shell
             // ── system stats (bottom right, clear of the drawer and the toolbars): the frames a second, the processor, the card, memory and detail, each shown or not ──
             _sysStats = Ui.Add(new GodPanel { Id = "sysstats", Title = "SYSTEM STATS", Anchor = DnaAnd.Platform.Anchor.BottomRight, OffsetX = -16, OffsetY = -16, Width = 300, Height = 60, Draggable = true, Visible = false });
             _sysStats.Add(new GodBlock { Source = SysStatsText, OffsetX = 4, OffsetY = 30, SizePx = 15, MinW = 220, MaxW = 520 });
+            // subtitles (Settings, Access): what is heard, written above the toolbars while the sound is on
+            { var sub = Ui.Add(new GodPanel { Id = "subtitles", Anchor = B, OffsetY = -16 - Bars * 52 - 80, Width = 620, Height = 40, Visible = false });
+              sub.Add(new GodLine { Source = SubtitleText, OffsetX = 10, OffsetY = 8, Width = 600, SizePx = 16, Dim = true });
+              Ui.Add(new GodTicker { Tick = () => sub.Visible = DnaAnd.Platform.Settings.Get("subtitles", false) && DnaAnd.Platform.Sound.On && (_landing == null || !_landing.Visible) }); }
             AddElementTree(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts }); Ui.Add(new GodTicker { Tick = RunHarvests });
 
             // ── settings: each panel's see-through amount, and reset ──
@@ -543,6 +547,7 @@ namespace DnaAnd.Shell
             sy += 32;
             _settings.Add(new GodLine { Source = () => "Accessibility, colours: " + new[] { "normal (cyan)", "high contrast (yellow)", "blue (for red-green colour blindness)" }[GodLook.ColourMode] + "   (click: the next)", OffsetX = 8, OffsetY = sy, Width = 424 }).Clicked = w => DnaAnd.Platform.Settings.Set("colour-mode", (GodLook.ColourMode + 1) % 3);
             sy += 32;
+            flip("subtitles", "Accessibility, subtitles", false, "click: what the sound is, written above the toolbars");
             flip("reduced-motion", "Accessibility, reduced motion", false, "click: panels open in place, nothing slides in");
             _settings.Add(new GodLine { Source = () => "Accessibility, text size: the Screen tab's Size of the screen (80 to 150%)", OffsetX = 8, OffsetY = sy, Width = 424, Dim = true });
             sy += 32;
@@ -974,6 +979,13 @@ namespace DnaAnd.Shell
             l = System.Text.RegularExpressions.Regex.Replace(l, @"\[([^\]]*)\]\([^)]*\)", "$1");
             l = System.Text.RegularExpressions.Regex.Replace(l, @"<!--.*?-->|[*_`#>]|^\s*\|?\s*:?-{2,}.*$", "");
             return l.Replace("|", "  ").Trim();
+        }
+        private string SubtitleText()
+        {
+            var life = Life != null && _wBody != null && _planet >= 0 ? Life.Get(_wBody.Id) : null;
+            if (life != null && life.Sparks > 0) return "♪ this world sings: its waves, with a voice for each stage of its life (" + life.Alive + " kinds)";
+            if (_wBody != null && _planet >= 0) return "♪ this world sings: its own waves, no life yet";
+            return "♪ the universe sings: the waves of the place you are in";
         }
         private string[] _page; private int _pageFrom; private string _pageFile;
         // the first wiki page a markdown line links to (a "something.md" link beside the page shown), or null
