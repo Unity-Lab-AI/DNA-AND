@@ -457,7 +457,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners; private double[] _plankton, _hosts, _insideParasites;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -477,7 +477,7 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
-            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _fixers = new bool[_cells.Length]; _cleaners = new bool[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
+            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _fixers = new bool[_cells.Length]; _cleaners = new bool[_cells.Length]; _quorum = new bool[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
             {
                 double pl = 0, poison = 0; bool hive = false;
@@ -490,7 +490,7 @@ namespace DnaAnd.Sim
                     if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept"; }
                 }
                 { double par = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage == 1 && g.Hunt > 0.5f && g.Synth == 0) par += kv.Value; } _insideParasites[i] = Math.Min(1, par / 50.0); }
-                { bool fx = false, cl = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage == 1 && g.Photo < 0.3f && g.Graze > 0.4f && _wet[i] < 0.6 && kv.Value > 1) fx = true; if (g.Stage >= 3 && g.Size < 0.6f && g.Fins > 0.5f && g.Hunt < 0.4f && kv.Value > 0.5) cl = true; } _fixers[i] = fx; _cleaners[i] = cl; }
+                { bool fx = false, cl = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage == 1 && g.Photo < 0.3f && g.Graze > 0.4f && _wet[i] < 0.6 && kv.Value > 1) fx = true; if (g.Stage >= 3 && g.Size < 0.6f && g.Fins > 0.5f && g.Hunt < 0.4f && kv.Value > 0.5) cl = true; } _fixers[i] = fx; _cleaners[i] = cl; double cells = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage <= 1 && g.Synth == 0) cells += kv.Value; } _quorum[i] = cells > 50; }
                 _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
             }
             _farmers.Clear();
@@ -602,7 +602,9 @@ namespace DnaAnd.Sim
             if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f && g.Synth == 0) arms *= 1.1;
             if (g.Stage >= 3 && g.Segs >= 5 && g.Legs >= 2.5f && g.Synth == 0) arms *= 1.15;
             bool extreme = _warm[i] > 0.85 || _warm[i] < 0.15 || _wet[i] < 0.1 || (Weather != null && Weather.Salt != null && i < Weather.Salt.Length && Weather.Salt[i] > 0.5);
-            if (g.Stage <= 1 && g.Synth == 0 && extreme) arms *= g.Coat > 0.5f ? 1.4 : 0.8;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
+            if (g.Stage <= 1 && g.Synth == 0 && extreme) arms *= g.Coat > 0.5f ? 1.4 : 0.8;
+            // quorum sensing (TODO "Chemical AI for brainless life"): past a crowd, single cells act together (a film, glowing, a joint attack)
+            if (g.Stage <= 1 && g.Synth == 0 && _quorum != null && i < _quorum.Length && _quorum[i]) arms *= 1.2;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
             if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
                 arms *= 1 + 0.3 * _plankton[i] - (_bloomPoison != null && _bloomPoison[i] ? 0.4 : 0);   // (drifting protists feed the sea; a poisonous bloom kills: TODO "protist-food")
             if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f && g.Synth == 0 && _farmed != null && i < _farmed.Length && (_farmed[i] || (_hiveHere != null && _hiveHere[i]))) arms *= 1.25;   // (fungi farmed by thinking peoples and by hive insects: TODO "fungi-farming")
@@ -732,6 +734,9 @@ namespace DnaAnd.Sim
                         continue;
                     }
                     cell[id] = n;
+                    // a hive grown past half its region's room swarms (TODO "Hive AI": swarming): a share flies off to found a colony next door
+                    if (sp.G.Stage >= 3 && sp.G.Segs >= 5 && sp.G.Legs >= 2.5f && sp.G.Synth == 0 && n > Room * 0.5)
+                    { int sw = Neighbour(i); double go = n * 0.2; cell[id] = n - go; double had; _cells[sw].TryGetValue(id, out had); _cells[sw][id] = had + go; n = cell[id]; }
                     // spreading: a share drifts into a neighbouring region, faster in water
                     if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery))   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
                     {
