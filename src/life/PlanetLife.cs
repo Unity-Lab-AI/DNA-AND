@@ -879,7 +879,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeoplePowers(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeoplePowers(years); GroupEvents(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1502,6 +1502,32 @@ namespace DnaAnd.Sim
                     }
                 }
                 if (used) LastEnding = "Kind " + id + " worked its tech on its lands: rain for its fields" + (GovKind(sp) <= 0 ? ", its weapons on its neighbours" : "");
+            }
+        }
+        // the grouping ladder as events (TODO "All things flock together": groups merging and splitting, each kind's steps one by one as
+        // events): a kind climbing a step of the 100 is told ("kind 12 became a pack"); and two kinds of one line sharing a region, both
+        // group-living and alike in body, merge into one group there, the smaller joining the larger (a split is the rebels' and splits')
+        private readonly Dictionary<int, int> _groupAt = new Dictionary<int, int>();
+        public int Merges { get; private set; }
+        private void GroupEvents()
+        {
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.G.Synth == 1) continue; int k = GroupStep(sp), was;
+                if (_groupAt.TryGetValue(id, out was) && k > was) { string nm = GroupStepName(sp); if (nm != null) LastEnding = "Kind " + id + " climbed the grouping ladder: " + nm; }
+                _groupAt[id] = k;
+            }
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                var ids = Sorted(_cells[i]);
+                for (int a = 0; a < ids.Count; a++) for (int b = a + 1; b < ids.Count; b++)
+                {
+                    Species x, y; if (!All.TryGetValue(ids[a], out x) || !All.TryGetValue(ids[b], out y) || x.Root != y.Root || x.G.Synth == 1 || y.G.Synth == 1) continue;
+                    if (!_cells[i].ContainsKey(ids[a]) || !_cells[i].ContainsKey(ids[b])) continue;
+                    if (GroupStep(x) < 11 || GroupStep(y) < 11 || Math.Abs(x.G.Size - y.G.Size) > 0.1f || Math.Abs(x.G.Speed - y.G.Speed) > 0.1f || Math.Abs(x.G.Hunt - y.G.Hunt) > 0.1f) continue;
+                    int big = _cells[i][ids[a]] >= _cells[i][ids[b]] ? ids[a] : ids[b], small = big == ids[a] ? ids[b] : ids[a];
+                    _cells[i][big] += _cells[i][small]; _cells[i].Remove(small); Merges++; LastEnding = "Kind " + small + "'s group merged into kind " + big + "'s in region " + i;
+                }
             }
         }
         private void StageSteps100()
