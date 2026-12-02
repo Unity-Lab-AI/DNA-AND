@@ -140,10 +140,16 @@ namespace DnaAnd.Sim
             _lives[world.Frame] = l;
             // colonies in worlds not open (TODO "Spreading life and colonies"): colonists who set out for worlds beyond the open ones land when
             // a world opens: those of its own system first, then those that cross between the stars (step 26 and on), if they can live there
-            for (int q = _pendingColonists.Count - 1; q >= 0; q--)
+            foreach (var hv in _lives)   // (each home world keeps its own waiting colonists, saved with it)
             {
-                var pc = _pendingColonists[q]; if (pc.Item1 != systemFrame && pc.Item3 < 26) continue;
-                if (life.BestFit(pc.Item2.G) < 0.05) continue; int pid = life.Colonise(pc.Item2); string pk = KindOfColony(pc.Item2, world.Frame, pc.Item3); if (pk != null) life.Colonies[pid] = pk; _pendingColonists.RemoveAt(q); break;
+                if (hv.Key == world.Frame) continue; var home = hv.Value.Life; bool landed = false;
+                lock (home.Gate) for (int q = home.Outbound.Count - 1; q >= 0; q--)
+                {
+                    var ob = home.Outbound[q]; Species sp; if (!home.All.TryGetValue((int)ob[0], out sp)) { home.Outbound.RemoveAt(q); continue; }
+                    if (hv.Value.System != systemFrame && ob[1] < 26) continue; if (life.BestFit(sp.G) < 0.05) continue;
+                    int pid = life.Colonise(sp); string pk = KindOfColony(sp, world.Frame, (int)ob[1]); if (pk != null) life.Colonies[pid] = pk; home.Outbound.RemoveAt(q); landed = true; break;
+                }
+                if (landed) break;
             }
             return life;
         }
@@ -219,7 +225,6 @@ namespace DnaAnd.Sim
         }
         /// <summary>Fleets that have fought at a landing (War across galaxies).</summary>
         public int Battles { get; private set; }
-        // colonists waiting for worlds not yet open: (their system, the kind, its travel step); a few kept, the oldest given up first
         /// <summary>The 100 kinds of colony (content/game/colonies.dnat), in order: a colony's kind is one of those open to its people by
         /// its travel step (the first ones from step 11, all by step 100), picked by the people and the world it lands on.</summary>
         public static readonly List<string> ColonyKinds = new List<string>();
@@ -228,7 +233,6 @@ namespace DnaAnd.Sim
             if (ColonyKinds.Count == 0) return null; int open = Math.Max(1, Math.Min(ColonyKinds.Count, ColonyKinds.Count * Math.Max(1, ts) / 100));
             ulong h = (ulong)(sp.Root * 2654435761L) ^ (world * 0x9E3779B97F4A7C15UL); return ColonyKinds[(int)(h % (ulong)open)];
         }
-        private readonly List<Tuple<ulong, Species, int>> _pendingColonists = new List<Tuple<ulong, Species, int>>();
         private void Colonies()
         {
             var all = new List<KeyValuePair<ulong, Lives>>(_lives);
@@ -239,7 +243,7 @@ namespace DnaAnd.Sim
                     if (ts < 11 || _crng.NextDouble() > 0.02) continue;
                     var targets = all.FindAll(o => o.Key != kv.Key && (ts >= 26 || o.Value.System == kv.Value.System));
                     if (targets.Count == 0 || _crng.NextDouble() < 0.3)   // (some set out for worlds not yet open, landing when one opens)
-                    { if (!_pendingColonists.Exists(pc => pc.Item2.Root == sp.Root)) { _pendingColonists.Add(Tuple.Create(kv.Value.System, sp, ts)); if (_pendingColonists.Count > 16) _pendingColonists.RemoveAt(0); } if (targets.Count == 0) continue; } var to = targets[_crng.Next(targets.Count)];
+                    { var ho = kv.Value.Life; lock (ho.Gate) if (!ho.Outbound.Exists(o => o[0] == sp.Id)) { ho.Outbound.Add(new long[] { sp.Id, ts }); if (ho.Outbound.Count > 8) ho.Outbound.RemoveAt(0); } if (targets.Count == 0) continue; } var to = targets[_crng.Next(targets.Count)];
                     // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
                     // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
