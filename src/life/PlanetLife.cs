@@ -425,7 +425,10 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed;
+        private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
+        private bool CivStepOfGenome(Genome g) { return _farmers.Contains(g.R + g.G * 7 + g.B * 49 + g.Head); }
+        public int FarmedRegions { get { int n = 0; if (_farmed != null) foreach (bool b in _farmed) if (b) n++; return n; } }
         /// <summary>Coal laid down (TODO "plant-forests": forests buried become coal), in the world's own measure: a full forest region laying
         /// one part a million years; what its thinking life can later mine and burn.</summary>
         public double Coal { get; private set; }
@@ -439,6 +442,9 @@ namespace DnaAnd.Sim
             if (_plantGuard == null || _plantGuard.Length != _cells.Length) _plantGuard = new double[_cells.Length];
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
+            if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
+            _farmers.Clear();
+            for (int i = 0; i < _cells.Length; i++) { bool f = false; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && CivStep(sp) >= 2) { f = true; _farmers.Add(sp.G.R + sp.G.G * 7 + sp.G.B * 49 + sp.G.Head); } } _farmed[i] = f; }
             for (int i = 0; i < _cells.Length; i++) { bool p = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && kv.Value > 0.5) { p = true; break; } } _pollinated[i] = p; }
             for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
@@ -512,7 +518,10 @@ namespace DnaAnd.Sim
                 arms *= path == "CAM" ? (hot && dry ? 1.3 : 0.9) : path == "C4" ? (hot ? 1.15 : 0.95) : (hot && dry ? 0.85 : 1.05);
                 // pollinators (TODO "plant-partners"): where small fliers feed among them, plants set more seed
                 if (_pollinated != null && i < _pollinated.Length && _pollinated[i]) arms *= 1.15;
+                // farmed (TODO "plant-farming"): where a people of villages or more lives, its fields are sown and bred, a quarter better
+                if (_farmed != null && i < _farmed.Length && _farmed[i]) arms *= 1.25;
             }
+            else if (g.Synth == 0 && _farmed != null && i < _farmed.Length && _farmed[i] && CivStepOfGenome(g)) arms *= 1.2;   // (a farming people eats from its fields)
             else if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && _forest != null && i < _forest.Length)
                 arms *= 1 + 0.3 * Math.Min(1, _forest[i] + 0.3);   // (and the pollinators are fed by the flowers: the two evolve together)
             else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
