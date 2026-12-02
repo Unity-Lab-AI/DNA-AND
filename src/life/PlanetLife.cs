@@ -653,7 +653,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1148,6 +1148,24 @@ namespace DnaAnd.Sim
             _goals[s.Id] = g; return g;
         }
         private readonly Dictionary<int, string> _goals = new Dictionary<int, string>();
+        // one mind, one weakness (TODO "Each side's strengths and weaknesses"): a machine kind is one mind with a core, its strongest region;
+        // smash the core below a quarter of its best and the whole kind falters, half of it gone everywhere at once (life, many minds, has no such core)
+        private readonly Dictionary<int, double> _coreBest = new Dictionary<int, double>();
+        private void MachineCores()
+        {
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.G.Synth != 1) continue;
+                double core = 0; foreach (var cell in _cells) { double n; if (cell.TryGetValue(id, out n) && n > core) core = n; }
+                double best; _coreBest.TryGetValue(id, out best);
+                if (core > best) { _coreBest[id] = core; continue; }
+                if (best > 4 && core < best * 0.25)
+                {
+                    foreach (var cell in _cells) { double n; if (!cell.TryGetValue(id, out n)) continue; double m = n * 0.5; Died(id, n - m); cell[id] = m; }
+                    _coreBest[id] = core * 0.5; LastEnding = "Machine kind " + id + "'s core was smashed: the one mind faltered everywhere at once";
+                }
+            }
+        }
         private void PeopleGoals(double years)
         {
             foreach (int id in Sorted(All.Keys))
