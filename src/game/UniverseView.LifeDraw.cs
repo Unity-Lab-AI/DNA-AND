@@ -64,7 +64,7 @@ namespace DnaAnd.Shell
             // the ground's height under the spots, a few hundred a frame (each costs the terrain's noise), kept for this world
             for (int b = 0; b < 300 && _spotsDone < n; b++, _spotsDone++) _spotKm[_spotsDone] = ground.SurfaceKm(_spotX[_spotsDone], _spotY[_spotsDone], _spotZ[_spotsDone]);
 
-            double r = ground.RadiusKm;
+            double r = ground.RadiusKm; int spaceN = 0, spaceImg = 0;
             for (int i = 0; i < PlanetLife.Regions; i++)
             {
                 int first = i * SpotsPerRegion; if (first + SpotsPerRegion > _spotsDone) break;   // (its heights not looked up yet)
@@ -72,7 +72,7 @@ namespace DnaAnd.Shell
                 // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
                 // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
                 {
-                    int img; int step = life.SettledStep(i, out img); int rstep; double ruin = life.RuinAt(i, out rstep);
+                    int img; int step = life.SettledStep(i, out img); if (step >= 5) { spaceN++; spaceImg = img; } int rstep; double ruin = life.RuinAt(i, out rstep);
                     for (int k = 0; k < SpotsPerRegion && (k < step * 3 || (ruin > 0 && k < rstep * 2)); k++)
                     {
                         int j = first + k; double h = _spotKm[j] + 0.002;   // (the spot's distance from the middle, as life's dots use)
@@ -110,6 +110,24 @@ namespace DnaAnd.Shell
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
                         double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
+                }
+            }
+            // ships (mind-own-image): a spacefaring people's ships circle its world in low orbit, two for each of its regions (up to forty),
+            // each built in its makers' image: sea peoples' sealed hulls blue-green, fliers' winged ships pale and wide, hive peoples'
+            // segmented hulls in amber strings, grown seed-pods green, armoured hulls slow and grey, the rest bright hulls
+            if (spaceN > 0)
+            {
+                int ships = Math.Min(40, spaceN * 2); double orbit = r * 1.03;
+                float cr = spaceImg == 1 ? 0.4f : spaceImg == 3 ? 1f : spaceImg == 4 ? 0.5f : spaceImg == 5 ? 0.6f : 0.95f,
+                      cg = spaceImg == 1 ? 0.9f : spaceImg == 3 ? 0.65f : spaceImg == 4 ? 0.9f : spaceImg == 5 ? 0.6f : 0.95f,
+                      cb = spaceImg == 1 ? 0.9f : spaceImg == 3 ? 0.25f : spaceImg == 4 ? 0.4f : spaceImg == 5 ? 0.62f : 1f;
+                double speed = spaceImg == 5 ? 0.02 : 0.05, size = spaceImg == 2 ? 0.09 : spaceImg == 5 ? 0.07 : 0.05;
+                for (int q = 0; q < ships; q++)
+                {
+                    double tilt = (q * 0.61803) % 1 * Math.PI, a0 = q * 2.39996 + time * speed * (1 + (q % 3) * 0.2);
+                    int segs = spaceImg == 3 ? 3 : 1;
+                    for (int sg = 0; sg < segs; sg++) { double back = a0 - sg * 0.0004; double bx = Math.Cos(back), by = Math.Sin(back) * Math.Cos(tilt), bz = Math.Sin(back) * Math.Sin(tilt);
+                        dots.Add(bx * orbit, by * orbit, bz * orbit, size, Cb(cr, cg, cb, 0), Cb(cr, cg, cb, 1), Cb(cr, cg, cb, 2), 0.95f); }
                 }
             }
         }
