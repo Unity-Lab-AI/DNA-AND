@@ -425,7 +425,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated;
         /// <summary>Coal laid down (TODO "plant-forests": forests buried become coal), in the world's own measure: a full forest region laying
         /// one part a million years; what its thinking life can later mine and burn.</summary>
         public double Coal { get; private set; }
@@ -438,6 +438,8 @@ namespace DnaAnd.Sim
             if (_fungiNet == null || _fungiNet.Length != _cells.Length) _fungiNet = new bool[_cells.Length];
             if (_plantGuard == null || _plantGuard.Length != _cells.Length) _plantGuard = new double[_cells.Length];
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
+            if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
+            for (int i = 0; i < _cells.Length; i++) { bool p = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && kv.Value > 0.5) { p = true; break; } } _pollinated[i] = p; }
             for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
@@ -508,7 +510,11 @@ namespace DnaAnd.Sim
                 // its way of making food suits its climate (TODO "plant-climate"): CAM in hot dry places, C4 in hot ones, C3 in mild damp ones
                 string path = PhotoPath(g); bool hot = _warm[i] > 0.7, dry = _wet[i] < 0.3;
                 arms *= path == "CAM" ? (hot && dry ? 1.3 : 0.9) : path == "C4" ? (hot ? 1.15 : 0.95) : (hot && dry ? 0.85 : 1.05);
+                // pollinators (TODO "plant-partners"): where small fliers feed among them, plants set more seed
+                if (_pollinated != null && i < _pollinated.Length && _pollinated[i]) arms *= 1.15;
             }
+            else if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && _forest != null && i < _forest.Length)
+                arms *= 1 + 0.3 * Math.Min(1, _forest[i] + 0.3);   // (and the pollinators are fed by the flowers: the two evolve together)
             else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
             return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
