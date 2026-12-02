@@ -780,9 +780,13 @@ namespace DnaAnd.Sim
         public static readonly List<string> SoilTypes = new List<string>();
         /// <summary>A region's soil by its warmth, wetness and life (LISTS 47): permafrost in the cold, desert soil where dry, laterite in hot
         /// wet lands, peat in cold wet ones, black earth under grassland life, loam under forest, the rest sandy, silty or clay by wetness.</summary>
+        private readonly HashSet<int> _volcanic = new HashSet<int>();
+        /// <summary>A great eruption's region: its soil volcanic from now on, rich for plants (the ash weathering into andosol).</summary>
+        public void MarkVolcanic(double x, double y, double z) { _volcanic.Add(RegionAt(x, y, z)); }
         public string SoilOf(int i)
         {
-            if (SoilTypes.Count == 0) return null; double w = _warm[i], d = _wet[i]; double f = _forest != null && i < _forest.Length ? _forest[i] : 0;
+            if (SoilTypes.Count == 0) return null;
+            if (_volcanic.Contains(i)) foreach (var c in SoilTypes) if (c.ToLowerInvariant().StartsWith("volcanic")) return c; double w = _warm[i], d = _wet[i]; double f = _forest != null && i < _forest.Length ? _forest[i] : 0;
             string key = w < 0.15 ? "permafrost" : d < 0.25 ? "desert" : w > 0.75 && d > 0.6 ? "laterite" : w < 0.4 && d > 0.7 ? "peat" : f > 0.4 ? "loam" : RegionProducers(i) > 5 && d < 0.5 ? "chernozem" : d > 0.65 ? "clay" : d > 0.45 ? "silty" : "sandy";
             foreach (var c in SoilTypes) if (c.ToLowerInvariant().StartsWith(key)) return c;
             return null;

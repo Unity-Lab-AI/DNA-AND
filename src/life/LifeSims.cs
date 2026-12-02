@@ -75,6 +75,7 @@ namespace DnaAnd.Sim
                 lock (l.Life.Gate)
                 {
                     l.Life.Disaster(e.Args[2].D, e.Args[3].D, e.Args[4].D, Math.Min(0.95, 0.15 * (vei - 4)));
+                    l.Life.MarkVolcanic(e.Args[2].D, e.Args[3].D, e.Args[4].D);   // (and leaves rich volcanic soil behind)
                     if (vei >= 7) l.Life.GlobalKill(vei >= 8 ? 0.3 : 0.05);
                 }
             });
