@@ -1230,3 +1230,17 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] bacteria-fast: bacteria split in two fast; populations explode when food is there and crash when it runs out — done 2026-12-01: single cells grow and die twice as fast: they boom where there is food and crash when it runs out (PlanetLife, the growth step)
 
 - [x] bacteria-everywhere: bacteria live everywhere life can, from vents to guts, and recycle everything that dies — done 2026-12-01: single cells live everywhere life can: the first life at any spot takes the chemistry it allows, tough ones fill the extremes (archaea-extremes), vents feed them, and the rot-eating ones return the dead to the soil (fungi-recyclers)
+
+- [x] archaea-swallowed: an archaean swallowing a bacterium is one route to complex cells (the "swallowed partners" stage) — done (checked 2026-12-01): complex cells come by the swallowed-partners step: single cells gain a nucleus after their line's steps (PlanetLife.NucleusAt), shown as "cells with a nucleus"
+
+- [x] archaea-methane: methane makers warm young planets by filling the air with methane — done (checked 2026-12-01): early microbes fill the air with methane, which warms a young world and which oxygen later destroys (Unity Universe's PlanetAir.Advance, fed the world's microbes by life)
+
+- [x] bacteria-gene-swap: bacteria trade genes sideways, so useful traits like drug resistance spread fast between species — done 2026-12-01: single cells trade genes sideways: a new kind of cells takes a gene from another kind of cells living with it three times in ten (Dna.Transfer in the speciation step), so a useful trait spreads fast between them
+
+- [x] bacteria-oxygen: cyanobacteria fill the air with oxygen over time, triggering the great oxidation and poisoning oxygen-hating life — done 2026-12-01: the light-eaters fill the air with oxygen (Unity Universe's PlanetAir, from the world's producers) and as it rises the old cells that never met it (no light, no coat) are poisoned, down to four tenths (PlanetLife.Fit): the great oxidation
+
+- [x] virus-not-alive: viruses have no cells and no metabolism; they only copy themselves inside a host — done 2026-12-01: a virus (a replicator, stage 0) copies only inside hosts: where no cells or bodies live it cannot grow (PlanetLife.Fit, _hosts)
+
+- [x] virus-chemistry-ai: viruses run on the chemistry layer of the mini AI only: latch on, inject, copy, burst — done (checked 2026-12-01): viruses carry no mind or behaviour of their own in the life model: they only latch on (their surface fitting a host's), carry genes in, copy and kill, no AI layer above the chemistry
+
+- [x] virus-mutation: RNA viruses mutate fastest; viruses jump between species when they mutate to fit a new host's cells — done 2026-12-01: viruses mutate three times as fast as other life (Genome.Mutate in the speciation step), and fitting a new host's surface they infect it (virus-host-range)

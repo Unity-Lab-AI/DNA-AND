@@ -425,7 +425,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton, _hosts;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -445,11 +445,12 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
-            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
+            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
             {
                 double pl = 0, poison = 0; bool hive = false;
                 foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage <= 1 && _wet[i] >= 0.6 && g.Photo > 0.4f) { pl += kv.Value; poison += kv.Value * g.Toxin; } if (g.Segs >= 5 && g.Legs >= 2.5f && g.Stage >= 3) hive = true; }
+                double hosts = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage >= 1 && g.Synth == 0) hosts += kv.Value; } _hosts[i] = hosts;
                 _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
             }
             _farmers.Clear();
@@ -537,6 +538,12 @@ namespace DnaAnd.Sim
                 arms *= 1 + 0.3 * Math.Min(1, _forest[i] + 0.3);   // (and the pollinators are fed by the flowers: the two evolve together)
             else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
             // the micro world's own rules
+            // a virus has no cells of its own: it copies only inside hosts, so where there are none it cannot grow (TODO "virus-not-alive")
+            if (g.Stage == 0 && g.Synth == 0 && _hosts != null && i < _hosts.Length) arms *= Math.Min(1, _hosts[i] / 20.0);
+            // partners inside: animals living among rot-eating microbes carry them as gut partners, a little better fed (TODO "bacteria-partners")
+            if (g.Stage >= 3 && g.Synth == 0 && RotShare > 0.3) arms *= 1.05;
+            // the great oxidation (TODO "bacteria-oxygen"): as light-eaters fill the air with oxygen, the old cells that never met it (no light, no coat) are poisoned
+            if (g.Stage <= 1 && g.Synth == 0 && g.Photo < 0.3f && g.Coat < 0.3f && Oxygen > 0.02) arms *= Math.Max(0.4, 1 - 2.5 * Oxygen);
             bool extreme = _warm[i] > 0.85 || _warm[i] < 0.15 || _wet[i] < 0.1 || (Weather != null && Weather.Salt != null && i < Weather.Salt.Length && Weather.Salt[i] > 0.5);
             if (g.Stage <= 1 && g.Synth == 0 && extreme) arms *= g.Coat > 0.5f ? 1.4 : 0.8;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
             if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
@@ -693,10 +700,12 @@ namespace DnaAnd.Sim
                     // a new species: copies drift far enough from the parent (about once in two million years per region)
                     if (n > 2 && _rng.NextDouble() < (1 - Math.Exp(-kyr * 0.0005)) / keys.Count)
                     {
-                        var g = Genome.Mutate(sp.G, _rng, 3);                            // the traits drift a little...
+                        var g = Genome.Mutate(sp.G, _rng, sp.G.Stage == 0 ? 9 : 3);       // the traits drift a little... (viruses, RNA copiers, three times as fast: TODO "virus-mutation")
                         var strand = Steady.Contains(id) ? Dna.Write(g) : Dna.Write(g).Replicate(_rng, 0.005 * (1 + Math.Min(20, Burst)) * (1 + Math.Min(4, 2 / Math.Max(0.5, n))));   // (genetic drift: a small group's letters change more by chance)
                         if (g.Stage >= 2 && _rng.NextDouble() < 0.2)                       // many-celled life breeds with two parents: now and then the new kind's strand is crossed with a close kind's living here
                             foreach (int mid in cell.Keys) { var m = All[mid]; if (mid != id && m.G.Stage == g.Stage && m.G.Synth == g.Synth && Dna.Distance(strand, Dna.Write(m.G)) < 60) { strand = Dna.Cross(strand, Dna.Write(m.G), _rng); break; } }
+                        if (g.Stage == 1 && g.Synth == 0 && _rng.NextDouble() < 0.3)    // single cells trade genes sideways with another kind of cells here (TODO "bacteria-gene-swap")
+                            foreach (int bid in cell.Keys) { var b = All[bid]; if (bid != id && b.G.Stage == 1 && b.G.Synth == 0) { strand.Transfer(Dna.Write(b.G), _rng); break; } }
                         if (_rng.NextDouble() < 0.1)                                      // now and then a virus living here has carried a gene in
                             foreach (int vid in cell.Keys) { var v = All[vid]; if (v.G.Stage == 0 && vid != id) { strand.Transfer(Dna.Write(v.G), _rng); break; } }
                         g = strand.Read(g);
