@@ -958,6 +958,15 @@ namespace DnaAnd.Sim
         /// read from its body plan; null for what is not an animal (plants, microbes, machines). A guide to its shape, not its line: its line is its own.</summary>
         /// <summary>How a plant makes its food (TODO "plant-climate"): CAM (stores the day's carbon by night: a tough coat and warmth),
         /// C4 (warmth-loving grasses), else C3; null for what makes no food from light.</summary>
+        /// <summary>A kind's optimal and deadly ranges (TODO "Optimal and deadly ranges for every intelligent and synthetic kind"): the warmth
+        /// it likes best from its genes, how wide it is comfortable (a tough coat widens it), and where it dies; machines best cold and in vacuum,
+        /// deadly only where they melt. "with enough tech u can live anyehre": a people beyond its range lives there by the tech for each condition.</summary>
+        public static string RangesOf(Genome g)
+        {
+            if (g.Synth == 1) return "best cold and airless, in the dark between worlds (-200 to 40 C); deadly only above about 600 C, where its parts melt";
+            double best = -30 + g.Warm * 110, half = 12 + g.Coat * 25;          // (warmth 0 to 1: about -30 to 80 C at its best)
+            return "lives best at " + Math.Round(best - half / 2) + " to " + Math.Round(best + half / 2) + " C; deadly below " + Math.Round(best - half * 1.5) + " or above " + Math.Round(best + half * 1.5) + " C" + (g.Stage >= 3 ? ", oxygen " + (g.Stage >= 3 ? "needed" : "") : "");
+        }
         public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
         public static string TaxonOf(Genome g)
         {
