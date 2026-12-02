@@ -86,3 +86,78 @@ says: an archaean swallowing a bacterium is one route to complex cells (the "swa
 @rule archaea-methane
 real: rule
 says: methane makers warm young planets by filling the air with methane
+
+@phylum nanoarchaeota
+name: Nanoarchaeota
+real: yes
+says: tiny archaea that live riding on other archaea, among the smallest cells known
+
+@phylum korarchaeota
+name: Korarchaeota
+real: yes
+says: found only in hot springs, an old branch of the archaeal tree
+
+@phylum aigarchaeota
+name: Aigarchaeota
+real: yes
+says: hot-spring and deep-ground archaea, close to the thaumarchaea
+
+@phylum bathyarchaeota
+name: Bathyarchaeota
+real: yes
+says: common in sea-floor mud, living on what little is buried there
+
+@genus methanobrevibacter
+name: Methanobrevibacter
+real: yes
+says: methane makers that live in the guts of animals, people included
+
+@genus halobacterium
+name: Halobacterium
+real: yes
+says: purple salt lovers that colour salt ponds red and pink
+
+@genus sulfolobus
+name: Sulfolobus
+real: yes
+says: live in boiling acid springs, eating sulfur
+
+@genus pyrococcus
+name: Pyrococcus
+real: yes
+says: grow best at the boiling point of water, at deep-sea vents
+
+@genus methanopyrus
+name: Methanopyrus
+real: yes
+says: one of the hottest-living cells known, growing near 120 degrees
+
+@genus nitrosopumilus
+name: Nitrosopumilus
+real: yes
+says: tiny ocean archaea that turn ammonia into nitrite, among the most common cells in the sea
+
+@genus lokiarchaeum
+name: Lokiarchaeum
+real: yes
+says: an Asgard archaeon from deep-sea mud whose genes look like the ancestor of complex cells
+
+@genus thermococcus
+name: Thermococcus
+real: yes
+says: heat lovers of the deep-sea vents
+
+@genus picrophilus
+name: Picrophilus
+real: yes
+says: live in acid stronger than battery acid
+
+@genus haloquadratum
+name: Haloquadratum
+real: yes
+says: square, flat cells of the saltiest waters
+
+@genus methanosarcina
+name: Methanosarcina
+real: yes
+says: methane makers that can eat many foods, and may have helped cause the Great Dying
