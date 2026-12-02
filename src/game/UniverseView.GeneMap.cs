@@ -47,6 +47,8 @@ namespace DnaAnd.Shell
             object g = sp.G; var sb = new StringBuilder();
             string like = DnaAnd.Sim.PlanetLife.LookAlike(sp.G), taxon = DnaAnd.Sim.PlanetLife.TaxonOf(sp.G);
             if (taxon != null) sb.Append("On the tree of animals: ").Append(taxon).Append('\n');
+            { var lifeHere = Life != null && _wBody != null ? Life.Get(_wBody.Id) : null; double kd = lifeHere != null ? lifeHere.Kardashev(sp) : 0;
+              sb.Append("Its mind: ").Append(string.Join(" > ", DnaAnd.Sim.PlanetLife.MindLayers(sp, kd).ToArray())).Append('\n'); }
             string pp = DnaAnd.Sim.PlanetLife.PhotoPath(sp.G);
             if (pp != null) sb.Append("Makes its food by ").Append(pp).Append(pp == "CAM" ? " (hot dry places)" : pp == "C4" ? " (hot grasslands)" : " (mild damp places)").Append('\n');
             sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append(like != null ? ", " + like + " (a new line in an old shape)" : "").Append('\n');

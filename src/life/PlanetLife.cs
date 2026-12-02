@@ -544,6 +544,9 @@ namespace DnaAnd.Sim
             if (g.Stage >= 3 && g.Synth == 0 && RotShare > 0.3) arms *= 1.05;
             // the great oxidation (TODO "bacteria-oxygen"): as light-eaters fill the air with oxygen, the old cells that never met it (no light, no coat) are poisoned
             if (g.Stage <= 1 && g.Synth == 0 && g.Photo < 0.3f && g.Coat < 0.3f && Oxygen > 0.02) arms *= Math.Max(0.4, 1 - 2.5 * Oxygen);
+            // the mind layers acting (TODO "Group AI", "Hive AI"): a group hunts and guards together, a hive packs a colony close
+            if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f && g.Synth == 0) arms *= 1.1;
+            if (g.Stage >= 3 && g.Segs >= 5 && g.Legs >= 2.5f && g.Synth == 0) arms *= 1.15;
             bool extreme = _warm[i] > 0.85 || _warm[i] < 0.15 || _wet[i] < 0.1 || (Weather != null && Weather.Salt != null && i < Weather.Salt.Length && Weather.Salt[i] > 0.5);
             if (g.Stage <= 1 && g.Synth == 0 && extreme) arms *= g.Coat > 0.5f ? 1.4 : 0.8;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
             if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
@@ -902,6 +905,21 @@ namespace DnaAnd.Sim
             if (g.Fins > 0.3f && g.Legs >= 1) return "chordates > amphibians";
             if (!warm) return "chordates > reptiles";
             return "chordates > mammals > " + (g.Wings > 0.3f ? "bats" : g.Fins > 0.4f ? "whales and hoofed kin" : g.Upright > 0.5f && g.Head > 0.5f ? "primates" : g.Size > 2.5f ? "elephants" : g.Hunt > 0.6f ? "carnivores" : g.Size < 0.5f ? "rodents" : "hoofed and grazing kin");
+        }
+        /// <summary>The layers of mini mind a kind runs on (TODO "Layered mini AIs"; each appears only when evolution builds the brain or bond it
+        /// needs): chemical (every living kind: drawn to food, away from poison), individual (nerves: the selfish gene, eat, flee, breed before death),
+        /// group (movers with eyes: pack, flock, school), hive (segmented many-legged kinds living as one colony), species (a speaking kind: its
+        /// people plans as one), galactic mind (a Type III people). Bigger steers smaller.</summary>
+        public static List<string> MindLayers(Species s, double kardashev)
+        {
+            var o = new List<string>(); var g = s.G; if (g.Synth == 1) { o.Add("machine mind"); return o; }
+            o.Add("chemical");
+            if (g.Stage >= 3) o.Add("individual");
+            if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f) o.Add("group");
+            if (g.Stage >= 3 && g.Segs >= 5 && g.Legs >= 2.5f) o.Add("hive");
+            if (s.Spoke >= 0) o.Add("species");
+            if (kardashev >= 3) o.Add("galactic mind");
+            return o;
         }
         public static string LookAlike(Genome g)
         {

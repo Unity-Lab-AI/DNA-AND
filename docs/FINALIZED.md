@@ -1254,3 +1254,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Build from `content/life/protists.dnat`: all 25 entries (Supergroups, Protist groups (seeds), How they move) and these rules: — done 2026-12-01: every rule under it done (see each)
 
 - [x] Build from `content/life/archaea.dnat`: all 12 entries (What makes them different, Extremophiles, Main groups (phyla)) and these rules: — done 2026-12-01: every rule under it done (see each)
+
+- [x] Each layer appears only when evolution builds the brain or bond it needs — done 2026-12-01: each layer is read from what evolution has built (nerves for the individual, movement and eyes for the group, a segmented many-legged body for the hive, speech for the species, Type III for the galactic mind; PlanetLife.MindLayers)
