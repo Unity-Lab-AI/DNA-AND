@@ -219,7 +219,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 93 | Galaxy events | 🟨 partly: `content/galaxies.dnat`, `content/black-holes.dnat` |
 | 94 | Unlock conditions | ✅ `content/game/unlocks.dnat` (37: the rules already set, and 14 from what the game keeps, 2026-12-02) |
 | 95 | Achievements | ✅ `content/game/achievements.dnat` (100, every one from a rule already set) |
-| 96 | Wiki topics | 🟨 partly: `content/game/wiki-topics.dnat` (all 35 pages of the players' wiki) |
+| 96 | Wiki topics | ✅ `content/game/wiki-topics.dnat` (every one of the 35 topic pages of the players' wiki, the README its index; checked 2026-12-02) |
 | 97 | Camera views and zoom levels | ✅ `content/views.dnat` (the engine's ladder: 15 scales and 4 views, by Unity Universe) |
 | 98 | Sounds of nature | ✅ `content/game/sounds.dnat` (100, a young planet to a newborn's cry) |
 | 99 | Colors and patterns of life | ✅ `content/game/patterns.dnat` (100, the first pigment to a god's mark) |
