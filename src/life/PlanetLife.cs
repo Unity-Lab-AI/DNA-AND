@@ -1333,6 +1333,17 @@ namespace DnaAnd.Sim
             for (int k = 0; k < syl; k++) { h ^= h >> 13; h *= 0x5bd1e995; b.Append(on[h % on.Length]); h ^= h >> 15; b.Append(nu[h % nu.Length]); }
             b[0] = char.ToUpperInvariant(b[0]); return b.ToString();
         }
+        /// <summary>Where a plant, fungus or single cell sits on its own tree (the tree of life's other kingdoms, content/life/plants.dnat,
+        /// fungi.dnat, bacteria.dnat): kingdom > group, from its genes. Null for animals and machines (TaxonOf places animals).</summary>
+        public static string KingdomOf(Genome g)
+        {
+            if (g.Synth == 1) return null;
+            if (g.Stage == 0) return "viruses > " + (g.Coat > 0.4f ? "enveloped viruses" : "bare viruses");
+            if (g.Stage <= 1) return g.Photo > 0.5f ? "single cells > algae and light-eaters" : g.Warm > 0.8f || g.Chem != 0 ? "archaea > lovers of the extremes" : "bacteria > " + (g.Hunt > 0.5f ? "hunting cells" : "eaters of what is round them");
+            if (g.Photo > 0.5f) return "plants > " + (g.Stage < 2 ? "green algae" : g.Coat < 0.3f ? "mosses and liverworts" : g.Branch < 0.4f ? "ferns" : g.Coat < 0.6f ? "conifers and cycads" : "flowering plants");
+            if (g.Photo < 0.3f && g.Speed < 0.15f) return "fungi > " + (g.Branch > 0.6f ? "mushroom-makers" : g.Graze > 0.5f ? "moulds" : "yeasts");
+            return null;
+        }
         public static string TaxonOf(Genome g)
         {
             if (g.Synth == 1 || g.Stage < 2 || g.Photo > 0.5f) return null;
