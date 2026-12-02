@@ -50,7 +50,6 @@ namespace DnaAnd.Game
             world.Events.Hear("stage.reached", e =>
             {
                 if (e.Args.Length >= 2 && e.Args[1].Kind == WorldValue.Kinds.Long && e.Args[1].L > StageReached && e.Args[1].L <= 100) StageReached = (int)e.Args[1].L;
-                if (e.Args.Length >= 2 && e.Args[0].Kind == WorldValue.Kinds.Id && e.Args[1].Kind == WorldValue.Kinds.Long) Milestones.WorldReached(e.Args[0].Id, (int)e.Args[1].L);   // (each world's stage: the stage's milestones)
             });
         }
 

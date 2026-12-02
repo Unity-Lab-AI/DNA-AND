@@ -106,15 +106,20 @@ namespace DnaAnd.Game
 
         /// <summary>How far each family has come on each stage (stage * 100 + family): the 99 milestones reached, kept in the save.</summary>
         public readonly Dictionary<int, int> Steps = new Dictionary<int, int>();
-        /// <summary>Milestones for every stage of life (TODO: "100 per stage (10,000)"): the 1st, 2nd ... 100th world whose life reaches a
-        /// stage are its 100 milestones; the worlds counted once each.</summary>
+        /// <summary>Milestones for every stage of life (TODO "100 per stage (10,000)"): see First below.</summary>
         private readonly HashSet<string> _worldStages = new HashSet<string>();
         private readonly Dictionary<int, int> _worldsAt = new Dictionary<int, int>();
-        public void WorldReached(ulong body, int stage)
+        // a stage's milestones 1-99 are the firsts life makes while the game is at it (docs/wiki/milestones.md: 10 families of 10:
+        // new kinds, body parts, senses, abilities, moving, eating, breathing and skin, places, behaviours and groups, defences),
+        // each first once a game; 100 is the stage's headline. Kept as "stage:family:what".
+        private readonly HashSet<string> _firstsSeen = new HashSet<string>();
+        public int First(int stage, string family, string what)
         {
-            if (stage < 1 || stage > 100 || !_worldStages.Add(body + ":" + stage)) return;
-            int n; _worldsAt.TryGetValue(stage, out n); _worldsAt[stage] = n + 1;
+            if (stage < 1 || stage > 100 || !_firstsSeen.Add(family + ":" + what)) return 0;
+            int n; _worldsAt.TryGetValue(stage, out n); if (n >= 99) return 0;
+            _worldsAt[stage] = n + 1; _worldStages.Add(stage + ":" + family + ":" + what); LastFirst = "Milestone " + (n + 1) + " of stage " + stage + ": first " + what; return n + 1;
         }
+        public string LastFirst { get; private set; }
         public int StageMilestones(int stage) { int n; return _worldsAt.TryGetValue(stage, out n) ? Math.Min(100, n) : 0; }
         public int AllMilestones { get { int t = 0; foreach (var kv in _worldsAt) t += Math.Min(100, kv.Value); return t; } }
         public IList<Reached> All { get { return _reached.AsReadOnly(); } }
@@ -135,8 +140,8 @@ namespace DnaAnd.Game
             int n = r.ReadInt32(); for (int i = 0; i < n; i++) { var x = new Reached { Stage = r.ReadInt32(), Tick = r.ReadInt64() }; _reached.Add(x); _have.Add(x.Stage); }
             int c = r.ReadInt32(); for (int i = 0; i < c; i++) Counts[r.ReadString()] = r.ReadInt64();
             if (v >= 2) { int m = r.ReadInt32(); for (int i = 0; i < m; i++) { int k = r.ReadInt32(); Steps[k] = r.ReadInt32(); } }
-            _worldStages.Clear(); _worldsAt.Clear();
-            if (v >= 3) { int w = r.ReadInt32(); for (int i = 0; i < w; i++) { string key = r.ReadString(); _worldStages.Add(key); int st; if (int.TryParse(key.Substring(key.IndexOf(':') + 1), out st)) { int wn; _worldsAt.TryGetValue(st, out wn); _worldsAt[st] = wn + 1; } } }
+            _worldStages.Clear(); _worldsAt.Clear(); _firstsSeen.Clear();
+            if (v >= 3) { int w = r.ReadInt32(); for (int i = 0; i < w; i++) { string key = r.ReadString(); _worldStages.Add(key); { int c2 = key.IndexOf(':'); if (c2 >= 0) _firstsSeen.Add(key.Substring(c2 + 1)); } int st; if (int.TryParse(key.Substring(0, Math.Max(0, key.IndexOf(':'))), out st)) { int wn; _worldsAt.TryGetValue(st, out wn); _worldsAt[st] = wn + 1; } } }
         }
     }
 }

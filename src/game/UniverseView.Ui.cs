@@ -469,7 +469,7 @@ namespace DnaAnd.Shell
             // ── system stats (bottom right, clear of the drawer and the toolbars): the frames a second, the processor, the card, memory and detail, each shown or not ──
             _sysStats = Ui.Add(new GodPanel { Id = "sysstats", Title = "SYSTEM STATS", Anchor = DnaAnd.Platform.Anchor.BottomRight, OffsetX = -16, OffsetY = -16, Width = 300, Height = 60, Draggable = true, Visible = false });
             _sysStats.Add(new GodBlock { Source = SysStatsText, OffsetX = 4, OffsetY = 30, SizePx = 15, MinW = 220, MaxW = 520 });
-            AddElementTree(); AddPainter(); AddGeneMap(); AddTreeOfLife();
+            AddElementTree(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts });
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;
