@@ -1660,3 +1660,33 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Build from `content/life/bacteria.dnat`: all 31 entries (Shapes, Cell parts, How they get energy and food, Main groups (phyla), Group life, Swapping genes) and these rules: — in part 2026-12-01: 4 of its 5 rules done — done 2026-12-01: every rule under it done
 
 - [x] Build from `content/life/viruses.dnat`: all 22 entries (Baltimore groups (how a virus's genes get read), Shapes and parts, Who they infect, Life cycles) and these rules: — in part 2026-12-01: 4 of its 6 rules done — done 2026-12-01: every rule under it done
+
+- [x] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] Microbe & virus generator (built in part: `src/sim/MicrobeWorld.cs`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] Plant & fungus generator (built in part: `src/shell/LandLife.cs` from the genes) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] Creature generator (built in part: `src/gen/GeneBody.cs`, `BodyGen.cs`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] Intelligent creature generator (built in part: `GeneBody`, `CivGen`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] City generator (built in part: `src/gen/CivGen.cs`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] Space tech generator (built in part: ships, stations and colonies in `CivGen`; the Dyson builds from `content/space-tech.dnat`) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] How long each step of an intelligent species lasts (wild, tribes, villages, towns, cities, space): not a set time, it follows how much the god helps; a player who keeps at it gets there quicker: "its not a set time... its all based on how the god helps the life to evolve if ur on it you can get there quicker". The god's ways of helping are not built yet; until then each step takes an even share of the last stage's hour. Asked about: "yeah intelligent species live on the land before they ever village and tribe up before going into theri tech and stuff" — 2026-11-30: built in part: each nudge that grows a thinking kind moves it one step on (Steps + 1 per cast, StepsPerCivStep 4 to a civilisation step), so a god who keeps helping gets there quicker; and the helping miracles act: inspiration, wisdom, prophet and ambition move a thinking kind one step, a golden age two, spark of mind lifts brained life toward thinking (life-effect: advance) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: the living planet's changes as wavelet terms over the six faces, `PlanetTerrain.BakeChanges`) Planet ground: the height and colour fields of each planet as wavelet equations per cube face; the living planet's changes (drift, erosion, craters, sea level) written as term edits; ground pieces rebuilt from the level that fits their size (fixes the coarse, blocky ground seen from orbit at native resolution) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: the star's surface and its plasma dived into) Stars up close: surface plasma as a wavelet field with mode-E detail — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: see R6b) Ground, plates, mountains, oceans, rivers, ice — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: `PlanetCore`, `PlanetPlates`; see R6b) Planet interiors: core, mantle, crust, magma, convection, plate tectonics or stagnant lid, volcanoes, geodynamo and magnetic field, magnetosphere and auroras — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: `PlanetAir`; see R6b) Atmospheres: layers, pressure, makeup, greenhouse and runaway greenhouse, and air escaping (thermal, hydrodynamic, non-thermal) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: `PlanetWeather`; true day and night with Always day, DESIGN 420) Air, weather, climate, seasons, day and night — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
+
+- [x] (built in part: every mineral's real crystal and traces, every natural element placed, `content/minerals.dnat`) Chemistry and minerals that life can use — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
