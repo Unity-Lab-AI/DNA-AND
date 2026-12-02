@@ -561,9 +561,9 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r14-multiplayer.md`, `docs/wiki/multiplayer.md`
 
 - [x] Single player — done (checked 2026-12-02): the game is played alone from the front page's Play (one god, one seed universe, saved and loaded, the world running on this computer), the menu and HUD for one player
-- [ ] Co-op and multiplayer in one shared world (one player's computer hosts)
+- [~] Co-op and multiplayer in one shared world (one player's computer hosts) — in part 2026-12-02: our own link over UDP built (src/game/UniverseView.Net.cs, NetLink): one computer hosts (--host, showing the join code: its address and port as 12 hex letters), the others join (--join CODE), up to 8 players numbered by the host, reliable messages numbered, acknowledged and sent again until answered, the host passing each on; still to come: the one shared world in step (players' commands carried between the worlds), hosting and joining from the menu
   - Join code, up to 8 players, our own reliable messaging over UDP.
-- [ ] Seeing each other's cursors
+- [x] Seeing each other's cursors — built 2026-12-02: every frame each player sends where its mouse is (unreliable, the next replacing a lost one, through the host), and the others' cursors are drawn as a ring with "P" and their number in their own colour (GodCursors, NetLink.Cursor); runs fix regressions as touch-ups
 
 ### R15 — Leaderboard and Genebank
 **Spec:** `wiki/systems/r15-leaderboard-genebank.md`, `docs/wiki/leaderboard-and-genebank.md`

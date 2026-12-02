@@ -47,6 +47,14 @@ Everyone plays in the same seed universe, set by the host. Life you all grow, an
 
 ---
 
+## 🔌 Playing together today
+
+One player hosts: start the game with `--host` and it shows a **join code** (12 letters and numbers). The others start theirs with `--join` and that code. Up to 8 players.
+
+Each player gets a number (the host is 1) and sees the others' cursors, each a coloured ring marked with its number. One shared world, everyone's miracles in it, comes next.
+
+---
+
 ## 🔗 See also
 
 [Menus & Settings](menus-and-settings.md "Main menu, saving and settings") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Controls](controls.md "Mouse, keys, and zooming from the cosmic web to the quarks") · [FAQ](faq.md "Common questions") · [🏠 Wiki home](README.md)

@@ -507,7 +507,7 @@ namespace DnaAnd.Shell
             { var sub = Ui.Add(new GodPanel { Id = "subtitles", Anchor = B, OffsetY = -16 - Bars * 52 - 80, Width = 620, Height = 40, Visible = false });
               sub.Add(new GodLine { Source = SubtitleText, OffsetX = 10, OffsetY = 8, Width = 600, SizePx = 16, Dim = true });
               Ui.Add(new GodTicker { Tick = () => sub.Visible = DnaAnd.Platform.Settings.Get("subtitles", false) && DnaAnd.Platform.Sound.On && (_landing == null || !_landing.Visible) }); }
-            AddElementTree(); AddTechPanel(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts }); Ui.Add(new GodTicker { Tick = RunHarvests });
+            AddElementTree(); AddTechPanel(); AddNet(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts }); Ui.Add(new GodTicker { Tick = RunHarvests });
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;
@@ -695,7 +695,7 @@ namespace DnaAnd.Shell
         /// <summary>The first toolbar's keys, slot by slot: 1 to 0, then - and = (rebindable: the "keys" line of layout.txt, virtual-key codes).</summary>
         private readonly int[] _barKeys = { '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xBD, 0xBB };
         /// <summary>A key on the first toolbar's slots picks (or, pressed again, puts down) that slot's miracle; true when one was taken.</summary>
-        partial void GameKeys(DnaAnd.Platform.Input input, ref bool handled) { if (_bars[0] != null && (_landing == null || !_landing.Visible) && BarKeys(input)) handled = true; }   // (the view's own keys wait: with Shift the numbers stay the bookmarks')
+        partial void GameKeys(DnaAnd.Platform.Input input, ref bool handled) { _netMx = input.MouseX; _netMy = input.MouseY; if (_bars[0] != null && (_landing == null || !_landing.Visible) && BarKeys(input)) handled = true; }   // (the view's own keys wait: with Shift the numbers stay the bookmarks')
         private int _rebind = -1;                                               // the slot being rebound (Settings), or -1
         private string KeyNames() { var o = new List<string>(); foreach (int k in _barKeys) o.Add(k == 0 ? "-" : k == 0xBD ? "-" : k == 0xBB ? "=" : k >= 0x70 && k <= 0x87 ? "F" + (k - 0x6F) : ((char)k).ToString()); return string.Join(" ", o.ToArray()); }
         internal bool BarKeys(DnaAnd.Platform.Input input)
