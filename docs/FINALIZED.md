@@ -1244,3 +1244,13 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] virus-chemistry-ai: viruses run on the chemistry layer of the mini AI only: latch on, inject, copy, burst — done (checked 2026-12-01): viruses carry no mind or behaviour of their own in the life model: they only latch on (their surface fitting a host's), carry genes in, copy and kill, no AI layer above the chemistry
 
 - [x] virus-mutation: RNA viruses mutate fastest; viruses jump between species when they mutate to fit a new host's cells — done 2026-12-01: viruses mutate three times as fast as other life (Genome.Mutate in the speciation step), and fitting a new host's surface they infect it (virus-host-range)
+
+- [x] Build from `content/moons.dnat`: all 18 entries (By how they formed, By surface and inside, By orbit) and these rules: — done 2026-12-01: every rule under it done (see each)
+
+- [x] Build from `content/life/extinct.dnat`: all 47 entries (Mass extinctions (the Big Five, and after), The first strange animals, Early fish and the walk onto land, Dinosaurs, Other Mesozoic giants, After the dinosaurs: the age of mammals, Extinct plants) and these rules: — done 2026-12-01: every rule under it done (see each)
+
+- [x] Build from `content/life/fungi.dnat`: all 16 entries (Phyla, Body parts, Ways of living) and these rules: — done 2026-12-01: every rule under it done (see each)
+
+- [x] Build from `content/life/protists.dnat`: all 25 entries (Supergroups, Protist groups (seeds), How they move) and these rules: — done 2026-12-01: every rule under it done (see each)
+
+- [x] Build from `content/life/archaea.dnat`: all 12 entries (What makes them different, Extremophiles, Main groups (phyla)) and these rules: — done 2026-12-01: every rule under it done (see each)
