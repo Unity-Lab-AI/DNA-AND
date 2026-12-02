@@ -386,7 +386,7 @@ Order: galactic scale down, the same order as the sample sets.
   - A circular family tree (heredity) and a gene tree. Sortable by planet, solar system or galaxy. Extinct branches are kept.
   - Every rank, from domain to species, is tracked to 100: real plus invented.
 - [x] Top 100 nutrients list — done 2026-11-30: `content/life/nutrients.dnat` (100: elements, vitamins, amino acids, sugars, fats, others)
-- [ ] Milestones for every stage of life: 100 per stage (10,000), built from the lists (`docs/wiki/milestones.md`)
+- [~] Milestones for every stage of life: 100 per stage (10,000), built from the lists (`docs/wiki/milestones.md`) — in part 2026-12-01: each of the 100 stages has 100 milestones, the 1st to the 100th world whose life reaches it (10,000 in all), counted from life's stage.reached and kept in the save (Milestones.WorldReached, version 3); the menu tells how many of the 10,000 and of the stage now. Still to come: each milestone named from the lists (docs/wiki/milestones.md) and shown as a banner
   - All 100 stages (`docs/wiki/stages-of-life.md`). Each stage is one of the 100 unlock points. Every power unlocks at exactly one stage.
 
 ### R8b — What real life does, needs and is (research review)

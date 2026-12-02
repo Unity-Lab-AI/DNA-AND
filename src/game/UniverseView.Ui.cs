@@ -418,8 +418,9 @@ namespace DnaAnd.Shell
             item("painter", () => "Painter: the brushes", () => { _painter.Visible = !_painter.Visible; });
             item("stats", () => "System stats", () => { _sysStats.Visible = !_sysStats.Visible; });
             _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
+            _menu.Add(new GodLine { Source = () => "Milestones: " + Big(Game.Milestones.AllMilestones) + " of 10,000 (stage " + Game.StageReached + ": " + Game.Milestones.StageMilestones(Game.StageReached) + " of 100)", OffsetX = 8, OffsetY = my + 50, Width = 314, SizePx = 14, Dim = true });
             _menu.Add(new GodLine { Source = () => "Worlds you can seed: " + Game.Templates.OpenCount(Game.StageReached) + " of " + Game.Templates.All.Count, OffsetX = 8, OffsetY = my + 28, Width = 314, SizePx = 14, Dim = true });
-            _menu.Height = my + 62;
+            _menu.Height = my + 84;
 
             // ── the drawer (right): the journal, the codex or the settings, one at a time; the wiki beside it ──
             _journal = Ui.Add(new GodPanel { Id = "journal", Title = "JOURNAL: the god's miracles", Anchor = TR, OffsetX = -16, OffsetY = 116, Width = 440, Height = 760, Draggable = true, Visible = false, SlideX = 80 });

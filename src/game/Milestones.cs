@@ -106,23 +106,37 @@ namespace DnaAnd.Game
 
         /// <summary>How far each family has come on each stage (stage * 100 + family): the 99 milestones reached, kept in the save.</summary>
         public readonly Dictionary<int, int> Steps = new Dictionary<int, int>();
+        /// <summary>Milestones for every stage of life (TODO: "100 per stage (10,000)"): the 1st, 2nd ... 100th world whose life reaches a
+        /// stage are its 100 milestones; the worlds counted once each.</summary>
+        private readonly HashSet<string> _worldStages = new HashSet<string>();
+        private readonly Dictionary<int, int> _worldsAt = new Dictionary<int, int>();
+        public void WorldReached(ulong body, int stage)
+        {
+            if (stage < 1 || stage > 100 || !_worldStages.Add(body + ":" + stage)) return;
+            int n; _worldsAt.TryGetValue(stage, out n); _worldsAt[stage] = n + 1;
+        }
+        public int StageMilestones(int stage) { int n; return _worldsAt.TryGetValue(stage, out n) ? Math.Min(100, n) : 0; }
+        public int AllMilestones { get { int t = 0; foreach (var kv in _worldsAt) t += Math.Min(100, kv.Value); return t; } }
         public IList<Reached> All { get { return _reached.AsReadOnly(); } }
         public bool HasReached(int stage) { return _have.Contains(stage); }
         public Stage StageInfo(int n) { Stage s; return _stages.TryGetValue(n, out s) ? s : null; }
 
         public void Write(BinaryWriter o)
         {
-            o.Write(2); o.Write(_reached.Count); foreach (var r in _reached) { o.Write(r.Stage); o.Write(r.Tick); }
+            o.Write(3); o.Write(_reached.Count); foreach (var r in _reached) { o.Write(r.Stage); o.Write(r.Tick); }
             o.Write(Counts.Count); foreach (var kv in Counts) { o.Write(kv.Key); o.Write(kv.Value); }
             var keys = new List<int>(Steps.Keys); keys.Sort(); o.Write(keys.Count); foreach (var k in keys) { o.Write(k); o.Write(Steps[k]); }
+            var ws = new List<string>(_worldStages); ws.Sort(StringComparer.Ordinal); o.Write(ws.Count); foreach (var w in ws) o.Write(w);   // (version 3: the worlds at each stage)
         }
         public void Read(BinaryReader r)
         {
-            int v = r.ReadInt32(); if (v < 1 || v > 2) throw new InvalidDataException("milestones version " + v);
+            int v = r.ReadInt32(); if (v < 1 || v > 3) throw new InvalidDataException("milestones version " + v);
             _reached.Clear(); _have.Clear(); Counts.Clear(); Steps.Clear();
             int n = r.ReadInt32(); for (int i = 0; i < n; i++) { var x = new Reached { Stage = r.ReadInt32(), Tick = r.ReadInt64() }; _reached.Add(x); _have.Add(x.Stage); }
             int c = r.ReadInt32(); for (int i = 0; i < c; i++) Counts[r.ReadString()] = r.ReadInt64();
             if (v >= 2) { int m = r.ReadInt32(); for (int i = 0; i < m; i++) { int k = r.ReadInt32(); Steps[k] = r.ReadInt32(); } }
+            _worldStages.Clear(); _worldsAt.Clear();
+            if (v >= 3) { int w = r.ReadInt32(); for (int i = 0; i < w; i++) { string key = r.ReadString(); _worldStages.Add(key); int st; if (int.TryParse(key.Substring(key.IndexOf(':') + 1), out st)) { int wn; _worldsAt.TryGetValue(st, out wn); _worldsAt[st] = wn + 1; } } }
         }
     }
 }
