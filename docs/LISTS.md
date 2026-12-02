@@ -154,15 +154,15 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 28 | Ways of eating | ✅ `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 29 | Ways of moving | ✅ `content/life/protists.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 30 | Ways of reproducing | ✅ `content/life/plants.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
-| 31 | Skins, shells, scales, fur and feathers | 🟨 partly: `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 32 | Defenses (poison, camouflage, armor) | 🟨 partly: `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 33 | Behaviors and instincts | 🟨 partly: `content/life/intelligent.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 31 | Skins, shells, scales, fur and feathers | ✅ `content/life/animals.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 32 | Defenses (poison, camouflage, armor) | ✅ `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 33 | Behaviors and instincts | ✅ `content/life/intelligent.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 34 | Diseases | ✅ `content/life/viruses.dnat` (18 real virus families: smallpox, herpes, flu, coronaviruses, HIV, Ebola, rabies, measles, dengue...), `content/life/bacteria.dnat` (cholera, tuberculosis, plague, syphilis, ulcers, botulism...), `content/life/protists.dnat` (malaria, toxoplasmosis, giardia, sleeping sickness), `content/life/fungi.dnat` (frog chytrid, ergot, Candida), `content/life/ways.dnat` (2026-12-02) |
 | 35 | Genes and what they do | ✅ `content/game/genes.dnat` (106 real genes, each with the trait it builds; moves to content/life with life) |
 | 36 | Mutation types | 🟨 partly: `content/life/viruses.dnat`, `content/life/ways.dnat` (2026-11-30) |
 | 37 | Evolutionary milestones (breathing air, walking upright, photosynthesis…) | 🟨 partly: `content/life/extinct.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | 🟨 partly: `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
-| 39 | Partnerships (helping, parasites, hitchhikers) | 🟨 partly: `content/life/fungi.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30) |
+| 38 | Food chain roles (hunter, grazer, scavenger, decomposer) | ✅ `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
+| 39 | Partnerships (helping, parasites, hitchhikers) | ✅ `content/life/fungi.dnat`, `content/life/bacteria.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real ways, 2026-12-02 |
 | 40 | Environments and biomes | ✅ `content/planets.dnat` |
 | 41 | Ocean zones | 🟨 partly: `content/climate.dnat` (currents, upwelling, tides) |
 | 42 | Landforms (mountains, valleys, canyons) | 🟨 partly: `content/physics.dnat`, `content/geology.dnat` |

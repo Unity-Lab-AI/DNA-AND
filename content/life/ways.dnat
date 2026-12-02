@@ -924,3 +924,153 @@ says: pollen carried by wind, insects, birds and bats to make seeds
 name: Gene swapping
 real: yes
 says: bacteria passing genes through tubes, no young made
+
+@covering quills
+name: Quills
+real: yes
+says: porcupine and hedgehog spines, hair turned to weapons
+
+@covering bark
+name: Bark
+real: yes
+says: trees' dead outer skin, shielding from fire and insects
+
+@covering mucus
+name: Slime
+real: yes
+says: hagfish and snails sliding in slime
+
+@covering chitin
+name: Chitin
+real: yes
+says: the tough coat of insects and the walls of fungi
+
+@covering scutes
+name: Scutes
+real: yes
+says: bony plates on crocodiles and turtle shells
+
+@covering wax
+name: Wax
+real: yes
+says: a waxy skin keeping desert plants and insects from drying out
+
+@defence autotomy
+name: Dropping a tail
+real: yes
+says: lizards leaving a wriggling tail behind
+
+@defence ink
+name: Ink
+real: yes
+says: octopus and squid clouds to escape behind
+
+@defence playing-dead
+name: Playing dead
+real: yes
+says: opossums and beetles going still
+
+@defence spray
+name: Chemical spray
+real: yes
+says: skunks and bombardier beetles spraying burning liquid
+
+@defence mobbing
+name: Mobbing
+real: yes
+says: small birds ganging up to drive off a hawk
+
+@defence mimicry
+name: Mimicry
+real: yes
+says: harmless flies dressed as wasps
+
+@behavior migration
+name: Migration
+real: yes
+says: arctic terns flying pole to pole each year
+
+@behavior hibernation
+name: Hibernation
+real: yes
+says: bears and bats sleeping through winter
+
+@behavior courtship
+name: Courtship
+real: yes
+says: dances, songs and displays to win a mate
+
+@behavior tool-use
+name: Tool use
+real: yes
+says: crows bending wire, chimps fishing for termites
+
+@behavior nest-building
+name: Nest building
+real: yes
+says: weaver birds knotting hanging nests
+
+@behavior echolocation
+name: Echolocation
+real: yes
+says: bats and dolphins seeing by sound
+
+@role pollinator
+name: Pollinator
+real: yes
+says: carrying pollen from flower to flower
+
+@role seed-disperser
+name: Seed disperser
+real: yes
+says: animals spreading seeds in their droppings
+
+@role apex-predator
+name: Top predator
+real: yes
+says: nothing hunts it; it keeps the hunted in balance
+
+@role ecosystem-engineer
+name: World shaper
+real: yes
+says: beavers and corals building homes for many others
+
+@role nitrogen-fixer
+name: Nitrogen fixer
+real: yes
+says: turning air into food for plants
+
+@role keystone
+name: Keystone
+real: yes
+says: a kind whose loss collapses everything round it
+
+@partnership cleaner
+name: Cleaners
+real: yes
+says: cleaner fish picking parasites off big fish
+
+@partnership lichen-pair
+name: Lichen pairs
+real: yes
+says: fungus and alga living as one
+
+@partnership gut-microbes
+name: Gut partners
+real: yes
+says: microbes digesting what their hosts cannot
+
+@partnership ant-acacia
+name: Guards for a home
+real: yes
+says: ants guarding acacia trees that house and feed them
+
+@partnership mycorrhiza
+name: Root partners
+real: yes
+says: fungi trading water for plant sugar
+
+@partnership brood-parasite
+name: Brood parasites
+real: yes
+says: cuckoos laying their eggs in others' nests
