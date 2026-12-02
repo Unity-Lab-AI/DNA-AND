@@ -1719,3 +1719,4 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-02T01:03:08Z #0435 closed by dna-and
 - 2026-12-02T01:03:08Z #0436 acked by dna-and
 - 2026-12-02T01:03:08Z #0436 closed by dna-and
+- 2026-12-02T01:03:28Z #0437 dna-and -> universe request: Goal: list the decisions your open rows wait on
