@@ -360,3 +360,4 @@ Time and the game shell verified; multiplayer partial (single player and per-pla
 Docs and capture: both wikis built, the image slots still to fill. Every system page is now verified, partial or (r01a, the retired seed) stale.
 
 - 2026-12-02: r08-life-sim: life steps on every core (LifeSims.Tick, Jobs.For).
+- 2026-12-02: r11-god-mode: miracles wording, sides per god in a shared world.
