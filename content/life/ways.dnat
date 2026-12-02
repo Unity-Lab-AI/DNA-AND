@@ -1074,3 +1074,123 @@ says: fungi trading water for plant sugar
 name: Brood parasites
 real: yes
 says: cuckoos laying their eggs in others' nests
+
+@organ liver
+name: Liver
+real: yes
+says: cleans the blood and stores food
+
+@organ kidney
+name: Kidneys
+real: yes
+says: filter waste and keep the water balanced
+
+@organ swim-bladder
+name: Swim bladder
+real: yes
+says: a gas bag letting fish float at any depth
+
+@organ electric-organ
+name: Electric organ
+real: yes
+says: eels and rays making shocks from stacked muscle
+
+@organ venom-gland
+name: Venom glands
+real: yes
+says: snakes, spiders and cone snails making poison
+
+@organ photophore
+name: Light organs
+real: yes
+says: deep-sea fish glowing with lamps of their own
+
+@body-plan radial
+name: Round
+real: yes
+says: jellies and starfish built round a centre
+
+@body-plan modular
+name: Colonies of copies
+real: yes
+says: corals and siphonophores made of many joined bodies
+
+@body-plan segmented-plan
+name: Segmented
+real: yes
+says: worms and insects built of repeated rings
+
+@body-plan asymmetric
+name: Shapeless
+real: yes
+says: sponges with no front, back or sides
+
+@body-plan tentacled
+name: Tentacled
+real: yes
+says: octopuses with arms round the mouth
+
+@body-plan branching
+name: Branching
+real: yes
+says: plants and fungi growing by branching tips
+
+@mutation point
+name: Point mutation
+real: yes
+says: one letter of the code changed
+
+@mutation duplication
+name: Gene doubling
+real: yes
+says: a gene copied twice, the spare free to become something new
+
+@mutation inversion
+name: Inversion
+real: yes
+says: a stretch of code flipped end to end
+
+@mutation polyploidy
+name: Whole-genome doubling
+real: yes
+says: every chromosome doubled at once, common in plants
+
+@mutation transposon
+name: Jumping genes
+real: yes
+says: pieces of code that copy themselves about the genome
+
+@mutation horizontal
+name: Borrowed genes
+real: yes
+says: genes taken from another kind, as bacteria do
+
+@milestone first-flight
+name: First flight
+real: yes
+says: insects took to the air, then pterosaurs, birds and bats
+
+@milestone first-eye
+name: First eyes
+real: yes
+says: light-sensing patches became eyes in the Cambrian
+
+@milestone land-walk
+name: Walking onto land
+real: yes
+says: fish with leg-fins crawled ashore
+
+@milestone warm-blood
+name: Warm blood
+real: yes
+says: birds and mammals making their own heat
+
+@milestone first-seed
+name: First seeds
+real: yes
+says: plants freed from water to breed
+
+@milestone language
+name: Language
+real: yes
+says: words, then writing, carrying knowledge between generations
