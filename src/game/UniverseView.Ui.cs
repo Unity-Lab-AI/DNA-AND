@@ -383,6 +383,7 @@ namespace DnaAnd.Shell
         public int InstrumentLevel { get { return 1 + Game.StageReached / 10; } }
         /// <summary>The powers' reach and force open as the god advances (by stage, never a clock), not the biggest from the start:
         /// area 1 at first and one more step every 11 stages (all 10 by stage 99); strength 2 at first, one more every 12 (10 by 96).</summary>
+        private string _seedAs;   // the planet template the next world's first life is shaped for (null: by its spot)
         public int AreaOpen { get { return Math.Min(Powers.MaxStep, 1 + Game.StageReached / 11); } }
         public int StrengthOpen { get { return Math.Min(Powers.MaxStep, 2 + Game.StageReached / 12); } }
 
@@ -429,7 +430,10 @@ namespace DnaAnd.Shell
             item("stats", () => "System stats", () => { _sysStats.Visible = !_sysStats.Visible; });
             _menu.Add(new GodLine { Source = () => "Instruments level " + InstrumentLevel + (SlotsOpen < BarSlots ? ", more at stage " + (InstrumentLevel * 10) : ""), OffsetX = 8, OffsetY = my + 6, Width = 314, SizePx = 14, Dim = true });
             _menu.Add(new GodLine { Source = () => "Milestones: " + Big(Game.Milestones.AllMilestones) + " of 10,000 (stage " + Game.StageReached + ": " + Game.Milestones.StageMilestones(Game.StageReached) + " of 100)", OffsetX = 8, OffsetY = my + 50, Width = 314, SizePx = 14, Dim = true });
-            _menu.Add(new GodLine { Source = () => "Worlds you can seed: " + Game.Templates.OpenCount(Game.StageReached) + " of " + Game.Templates.All.Count, OffsetX = 8, OffsetY = my + 28, Width = 314, SizePx = 14, Dim = true });
+            { var tl = _menu.Add(new GodLine { Source = () => "Worlds you can seed: " + Game.Templates.OpenCount(Game.StageReached) + " of " + Game.Templates.All.Count + (_seedAs != null ? "; seed as " + _seedAs : ""), OffsetX = 8, OffsetY = my + 28, Width = 314, SizePx = 14, Dim = true });
+              tl.Tip = () => "Click to choose the template your next world's first life is shaped for";
+              tl.Clicked = w => { var open = Game.Templates.All.FindAll(t => Game.Templates.IsOpen(t, Game.StageReached)); if (open.Count == 0) return; int at = _seedAs == null ? -1 : open.FindIndex(t => t.Name == _seedAs); _seedAs = at + 1 >= open.Count ? null : open[at + 1].Name;
+                  if (Life != null && _wBody != null) { var lf = Life.Get(_wBody.Id); if (lf != null) lf.SeedTemplate = _seedAs; } LastCast = _seedAs == null ? "Your next life is shaped by its spot" : "Your next life will be shaped for a " + _seedAs + " world"; }; }
             _menu.Height = my + 84;
 
             // ── the drawer (right): the journal, the codex or the settings, one at a time; the wiki beside it ──

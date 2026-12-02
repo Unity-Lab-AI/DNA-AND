@@ -606,12 +606,27 @@ namespace DnaAnd.Sim
                 _cells[i][id] = 1; if (Sparks == 0) Sparks = 1; return id;
             }
         }
+        /// <summary>The planet template the god has chosen to seed this world as (TODO "Unlockable other planet templates": choosing a template
+        /// for a new world): the first life sparked here is shaped for it, then it lives as it can. Null: as the spot allows.</summary>
+        public string SeedTemplate;
+        private static Genome ShapeFor(Genome g, string t)
+        {
+            if (string.IsNullOrEmpty(t)) return g; t = t.ToLowerInvariant();
+            if (t.Contains("ocean") || t.Contains("water")) { g.Fins = Math.Max(g.Fins, 0.5f); }
+            if (t.Contains("desert") || t.Contains("dry")) { g.Coat = Math.Max(g.Coat, 0.6f); g.Warm = Math.Max(g.Warm, 0.75f); }
+            if (t.Contains("ice") || t.Contains("frozen") || t.Contains("cold")) { g.Warm = Math.Min(g.Warm, 0.15f); g.Coat = Math.Max(g.Coat, 0.5f); }
+            if (t.Contains("jungle") || t.Contains("forest")) g.Photo = Math.Max(g.Photo, 0.4f);
+            if (t.Contains("volcan") || t.Contains("lava")) g.Warm = Math.Max(g.Warm, 0.9f);
+            if (t.Contains("tidally")) g.Warm = 0.5f;
+            return g;
+        }
         public bool Spark(double x, double y, double z, bool hotWater = false)
         {
             int i = RegionAt(x, y, z);
             // no spot is too dry or too cold for every kind of life: the first cells take the chemistry the spot allows (DESIGN 776)
             var g = new Genome { Chem = ChemFor(i), Stage = 0, Size = 0.3f, Speed = 0.1f, Photo = 0.1f, Graze = 0.7f, Hunt = 0, Toxin = 0, Defence = 0.05f, Coat = 0.1f, Warm = (float)WarmthAt(i),
                 Surface = _rng.Below(64), Shape = 0, R = _rng.Range(0.3f, 1f), G = _rng.Range(0.3f, 1f), B = _rng.Range(0.3f, 1f) };
+            g = ShapeFor(g, SeedTemplate);   // (shaped for the template the god chose)
             int id = _nextId++;
             All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years });
             _cells[i][id] = hotWater ? 5 : 1;                                      // (at hot water, vents or springs: life starts best, more of it at once)

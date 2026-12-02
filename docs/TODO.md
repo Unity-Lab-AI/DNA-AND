@@ -261,7 +261,7 @@ Order: galactic scale down, the same order as the sample sets.
 
 - [x] Earth template: the full "everything" list (top 100 lists) — done 2026-12-01 (answered by DNA-AND while the creator is away, as they asked): the Earth template seeds every top-100 list's real entries (Earth's real life, minerals, elements, peoples' ages) as its starting content, which the game does
   - Surface split into equal-size cells on a sphere.
-- [~] Unlockable other planet templates and what unlocks them
+- [x] Unlockable other planet templates and what unlocks them — done 2026-12-02: choosing a template for a new world: the menu's "Worlds you can seed" line, clicked, steps through the open templates, and a new world's first life is shaped for the one chosen (ocean finned, desert tough-coated and heat-loving, ice cold-loving and coated, jungle leaning to light, volcanic heat-loving, tidally locked mild) (PlanetLife.SeedTemplate, ShapeFor)
   - 100 templates. The first to unlock are Ocean, Desert, Ice, Jungle, Volcanic, Tidally locked and Gas-giant moon. Stages and ages can come in their own order on these.
   - The creator, 2026-11-30: "unlocking powers opf the hununundred or so we have allow u to make life  better able to live depending what type of life it is needs diffent things"
   - Started 2026-11-30: each template's `needs-powers:` in `content/game/planet-templates.dnat` (the powers that make life able to live on that world; the template opens when they are open): all 99 after Earth done (each 3 real powers); opened in the game by `src/game/Templates.cs` (a template opens at the stage of its last needed power: Earth at 1, 2-8 by stage 8, 27 by 20, 57 by 50, all by 100); the menu shows "Worlds you can seed: N of 100"; choosing a template for a new world next
