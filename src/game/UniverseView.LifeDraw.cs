@@ -80,15 +80,25 @@ namespace DnaAnd.Shell
                     {
                         int j = first + used; double km = _spotKm[j], x = _spotX[j], y = _spotY[j], z = _spotZ[j];
                         if (g.Synth == 1) { dots.Add(x * (km + 0.003), y * (km + 0.003), z * (km + 0.003), 0.004, 0.55f, 0.75f, 0.95f, 0.6f); continue; }
-                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, g.R, g.G, g.B, 0.05f); continue; }   // microbes: a faint tint, never a ball
+                        if (g.Stage <= 1) { dots.Add(x * km, y * km, z * km, 0.04, Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0.05f); continue; }   // microbes: a faint tint, never a ball
                         bool animal = g.Photo <= 0.5f && g.Stage >= 3;
                         double up = animal ? 0.0008 * (1 + g.Size) : 0.0002, wobble = animal ? 0.000004 * (1 + g.Speed * 4) : 0;
                         double t = time * (0.3 + g.Speed) + j * 1.7;
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
-                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), g.R * 0.8f, g.G * 0.8f, g.B * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
+                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3), Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
                 }
             }
         }
+        // life's colours by Settings' colour mode (Access): 1 high contrast (pushed apart from grey), 2 blue (the red-green difference
+        // moved onto blue and orange, for red-green colour blindness); 0 as they are
+        private static float Cb(float r, float g, float b, int ch)
+        {
+            int m = GodLook.ColourMode; float o0 = r, o1 = g, o2 = b;
+            if (m == 1) { float avg = (r + g + b) / 3; o0 = Clamp(avg + (r - avg) * 1.6f); o1 = Clamp(avg + (g - avg) * 1.6f); o2 = Clamp(avg + (b - avg) * 1.6f); }
+            else if (m == 2) { float rg = r - g; o0 = Clamp((r + g) / 2 + rg * 0.5f); o1 = Clamp((r + g) / 2); o2 = Clamp(b * 0.5f + Math.Max(0, -rg) + 0.2f * g); }
+            return ch == 0 ? o0 : ch == 1 ? o1 : o2;
+        }
+        private static float Clamp(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     }
 }
