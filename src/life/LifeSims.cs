@@ -130,7 +130,7 @@ namespace DnaAnd.Sim
                 double add = 0.0005 * Math.Min(10, 1 + Math.Log10(1 + reach * 100)) * kv.Value.Life.MineStep();   // (the mines dig their regions' deposits out; what they bring up falls as those run out)
                 for (int q = 0; q < world.Weather.Minerals.Length; q++) world.Weather.Minerals[q] = Math.Min(1, world.Weather.Minerals[q] + add);
             }
-            Colonies();
+            Colonies(); OneMind();
             Dyson(w);
             Balance(w, tick);
         }
@@ -155,6 +155,21 @@ namespace DnaAnd.Sim
         public static Func<ulong, double> NebulaOf;
         /// <summary>Gas gathered from nebulas by spacefaring peoples (nebula-travel: rich in gas resources), in the world's own measure.</summary>
         public double GasGathered { get; private set; }
+        // a people's colonies on other worlds (home world, home kind, colony world, colony kind); a galactic mind (the galactic-mind layer,
+        // Kardashev 3) thinks as one across them (TODO "Galactic mind AI": its colonies thinking as one across worlds): what any of them has
+        // learned (its steps up the ladder) all of them know. Kept for this run (colonies made before a reload go on their own).
+        private readonly List<long[]> _links = new List<long[]>();
+        private void OneMind()
+        {
+            foreach (var l in _links)
+            {
+                Lives a, b; if (!_lives.TryGetValue((ulong)l[0], out a) || !_lives.TryGetValue((ulong)l[2], out b)) continue;
+                Species ha, cb; lock (a.Life.Gate) a.Life.All.TryGetValue((int)l[1], out ha); lock (b.Life.Gate) b.Life.All.TryGetValue((int)l[3], out cb);
+                if (ha == null || cb == null || ha.Spoke < 0 || ha.Extinct || cb.Extinct) continue;
+                if (!PlanetLife.MindLayers(ha, a.Life.Kardashev(ha)).Contains("galactic mind") && !PlanetLife.MindLayers(cb, b.Life.Kardashev(cb)).Contains("galactic mind")) continue;
+                int st = Math.Max(ha.Steps, cb.Steps); ha.Steps = st; cb.Steps = st;
+            }
+        }
         private void Colonies()
         {
             var all = new List<KeyValuePair<ulong, Lives>>(_lives);
@@ -184,7 +199,7 @@ namespace DnaAnd.Sim
                         for (int q = 0; q < home.Weather.Minerals.Length; q++) home.Weather.Minerals[q] = Math.Max(-1, home.Weather.Minerals[q] - 0.02);
                     }
                     if (!_settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key)) continue;
-                    to.Value.Life.Colonise(sp);
+                    int cid = to.Value.Life.Colonise(sp); _links.Add(new[] { (long)kv.Key, sp.Id, (long)to.Key, cid });
                 }
         }
 

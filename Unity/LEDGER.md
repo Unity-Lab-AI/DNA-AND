@@ -1968,3 +1968,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:24:04Z #0500 acked by dna-and
 - 2026-12-02T02:24:04Z #0500 closed by dna-and
 - 2026-12-02T02:39:46Z #0501 dna-and -> universe request: Goal: nebula depth of a star system, for slow travel and gas (TODO nebula-travel)
+- 2026-12-02T02:40:22Z #0501 acked by universe

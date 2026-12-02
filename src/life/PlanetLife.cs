@@ -451,13 +451,13 @@ namespace DnaAnd.Sim
         {
             lock (Gate) { int i = RegionAt(x, y, z), id = _nextId++; All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years }); _cells[i][id] = 1; Sparks++; }
         }
-        public void Colonise(Species from)
+        public int Colonise(Species from)
         {
             lock (Gate)
             {
                 int i = _rng.Below(_cells.Length), id = _nextId++;
                 All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = from.G, Born = Years, Steps = from.Steps, Spoke = from.G.Synth == 1 ? -1 : Years });   // (a machine colony stays a machine kind)
-                _cells[i][id] = 1; if (Sparks == 0) Sparks = 1;
+                _cells[i][id] = 1; if (Sparks == 0) Sparks = 1; return id;
             }
         }
         public bool Spark(double x, double y, double z, bool hotWater = false)
