@@ -98,6 +98,8 @@ Cast **Gene scan** on a world's life and open the gene map. Above the bars of ev
 
 On the gene map, **Its genes as a picture** opens the kind's own shape. Every trait is a spoke round a circle, reaching out as far as its value runs, and the spokes' ends are joined, in the kind's own colour. Two kinds that live alike have shapes alike.
 
+🎨 **Skin patterns:** a creature's colour genes and its surface gene paint its skin. Depending on the surface gene it comes out mottled, striped, spotted, or dark on the back and pale underneath, and no two families wear quite the same pattern.
+
 ---
 
 ## 🔗 See also

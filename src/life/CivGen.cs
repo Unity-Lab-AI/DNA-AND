@@ -60,6 +60,8 @@ namespace DnaAnd.Gen
             }
             float k = tier == 3 ? 0.35f : 0.25f;
             wr = Mix(g.R, wr, k); wg = Mix(g.G, wg, k); wb = Mix(g.B, wb, k);
+            { double wv = DnaAnd.Core.Waveform.Octaves(at.X * 3, 0, at.Z * 3, 0xB17D + g.Surface * 977L + tier, 1, 0.12, 0.5, 4);   // the walls' weathering: a small wavelet field over the settlement
+              float wk = (float)(1 + wv); wr = Math.Min(1, wr * wk); wg = Math.Min(1, wg * wk); wb = Math.Min(1, wb * wk); }
             rr = Mix(g.R, tier == 1 ? 0.85f : 0.45f, 0.5f); rg = Mix(g.G, tier == 1 ? 0.72f : 0.3f, 0.5f); rb = Mix(g.B, tier == 1 ? 0.3f : 0.25f, 0.5f);
             float glow = tier >= 3 ? 0.35f : 0;
             float h = s * tall;

@@ -133,6 +133,23 @@ namespace DnaAnd.Gen
             r = Math.Min(1, r); gr = Math.Min(1, gr); b = Math.Min(1, b);
         }
 
+        /// <summary>The skin's pattern: a small wavelet field over the body (the stored CDF 9/7 octaves, Waveform.Octaves), keyed by the
+        /// family's colour and surface genes, read where a part sits. The surface gene picks how it shows: a mottle, stripes across
+        /// the body, spots, or a dark back over a pale belly with a mottle; the field scales the part's skin colour.</summary>
+        public static void Patterned(Genome g, Vec3 at, float r, float gr, float b, out float pr, out float pg, out float pb)
+        {
+            long key = 0x5C1 + g.Surface * 131 + (long)(g.R * 97) * 7919 + (long)(g.G * 89) * 104729 + (long)(g.B * 83) * 1299709;
+            double f = DnaAnd.Core.Waveform.Octaves(at.X * 2.5, at.Y * 2.5, at.Z * 2.5, key, 1, 1, 0.5, 6), k;
+            switch (g.Surface & 3)
+            {
+                case 1: k = 0.82 + 0.28 * Math.Sign(Math.Sin(at.X * 14 + f * 3)); break;                 // stripes across the body
+                case 2: k = f > 0.25 ? 0.55 : 1.05; break;                                             // spots
+                case 3: k = (at.Y > 0 ? 0.7 : 1.15) + 0.12 * f; break;                                 // dark back, pale belly
+                default: k = 1 + 0.22 * f; break;                                                      // a mottle
+            }
+            pr = (float)Math.Max(0.03, Math.Min(1, r * k)); pg = (float)Math.Max(0.03, Math.Min(1, gr * k)); pb = (float)Math.Max(0.03, Math.Min(1, b * k));
+        }
+
         private static void Animal(Body b, Genome g)
         {
             float cr, cg, cb; Skin(g, out cr, out cg, out cb);
@@ -153,7 +170,7 @@ namespace DnaAnd.Gen
             {
                 pts[k] = start + dir * (k * step);
                 float sr = seg * (0.85f + 0.3f * (float)Math.Sin((k + 0.5) / segs * Math.PI));
-                b.Limb(pts[k] - dir * (step * 0.45f), pts[k] + dir * (step * 0.45f), sr, cr, cg, cb);
+                { float pr, pg, pb; Patterned(g, pts[k], cr, cg, cb, out pr, out pg, out pb); b.Limb(pts[k] - dir * (step * 0.45f), pts[k] + dir * (step * 0.45f), sr, pr, pg, pb); }
                 if (g.Armour > 0.4f) b.Cone(pts[k] + new Vec3(0, sr * 0.8f, 0), new Vec3(-0.3f, 1, 0), sr * g.Armour * 1.2f, sr * 0.35f, cr * 0.6f, cg * 0.6f, cb * 0.5f);   // plates and spikes
                 if (g.Toxin > 0.5f) b.Blob(pts[k] + new Vec3(0, sr * 0.7f, sr * 0.45f), sr * 0.28f, sr * 0.2f, sr * 0.28f, 1f, 0.85f, 0.1f);                                 // warning spots
             }
@@ -163,7 +180,7 @@ namespace DnaAnd.Gen
             var headAt = front + neckDir * (0.05f + g.Neck * 0.5f);
             if (g.Neck > 0.1f) b.Limb(front, headAt, seg * 0.5f, cr, cg, cb);
             float hs = seg * (0.8f + g.Head * 0.6f + g.Stage * 0.08f);       // bigger brains, bigger heads
-            b.Blob(headAt + new Vec3(hs * 0.4f, 0, 0), hs * 1.1f, hs * 0.85f, hs * 0.85f, cr, cg, cb);
+            { float pr, pg, pb; Patterned(g, headAt, cr, cg, cb, out pr, out pg, out pb); b.Blob(headAt + new Vec3(hs * 0.4f, 0, 0), hs * 1.1f, hs * 0.85f, hs * 0.85f, pr, pg, pb); }
             for (int e = 0; e < eyePairs; e++)
                 for (int side = -1; side <= 1; side += 2)
                     b.Blob(headAt + new Vec3(hs * (0.95f - e * 0.25f), hs * (0.35f + e * 0.12f), side * hs * 0.55f), hs * 0.17f, hs * 0.17f, hs * 0.17f, 0.05f, 0.05f, 0.06f);
