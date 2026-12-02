@@ -355,3 +355,6 @@ Synthetic life and space verified; leaderboard and Genebank partial (the online 
 
 ## 2026-12-02 · r12, r13, r14 as built
 Time and the game shell verified; multiplayer partial (single player and per-player sides built, the shared world to come). At 2c5ee60e.
+
+## 2026-12-02 · r17 partial; no draft pages left
+Docs and capture: both wikis built, the image slots still to fill. Every system page is now verified, partial or (r01a, the retired seed) stale.
