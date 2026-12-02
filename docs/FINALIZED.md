@@ -1218,3 +1218,15 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] protist-complex: protists are the first complex cells, with a nucleus and parts inside; they appear after the swallowed-partners stage — done (checked 2026-12-01): single cells gain a nucleus (the complex cell) only after their line has taken its steps as single cells (PlanetLife.NucleusAt, 20 steps: the "cells with a nucleus" stage after the swallowed-partners step), shown as their stage everywhere
 
 - [x] protist-roots: protist lines lead on: green algae to land plants, choanoflagellate-like cells to animals, opisthokont cells to fungi — done (checked 2026-12-01): every line climbs the one ladder of life from its single cells (PlanetLife.StageSteps): light-eating lines lead on to plants, grazing and hunting ones to animals, the rooted rot-eaters to fungi, never skipping a step
+
+- [x] fungi-farming: fungi can be farmed: by ants and termites, and by thinking species for food, drugs and fermenting — done 2026-12-01: fungi do a quarter better where a thinking people farms and where hive insects live (ants and termites farm them) (PlanetLife.Fit)
+
+- [x] protist-food: drifting protists are the base of the sea's food chain; their blooms feed everything, and some blooms poison it — done 2026-12-01: drifting light-eating single cells in the sea (plankton) feed its animals, up to a third better, and a great bloom of poisonous ones kills them (PlanetLife.Fit, _plankton)
+
+- [x] protist-rock: chalk and glass shells of dead protists pile up into rock on the sea floor — done 2026-12-01: dead drifting cells lay chalk and glass on the sea floors over the millions of years (PlanetLife.Chalk, saved: LIFE version 7), the Census telling it
+
+- [x] archaea-extremes: archaea fill the worst places first (vents, acid, salt, ice), so they're often the first life on hard worlds — done 2026-12-01: tough single cells (a thick coat) do best in the worst places, very hot, very cold, dry or salt, where others do worse, so they are the first life on hard worlds (PlanetLife.Fit)
+
+- [x] bacteria-fast: bacteria split in two fast; populations explode when food is there and crash when it runs out — done 2026-12-01: single cells grow and die twice as fast: they boom where there is food and crash when it runs out (PlanetLife, the growth step)
+
+- [x] bacteria-everywhere: bacteria live everywhere life can, from vents to guts, and recycle everything that dies — done 2026-12-01: single cells live everywhere life can: the first life at any spot takes the chemistry it allows, tough ones fill the extremes (archaea-extremes), vents feed them, and the rot-eating ones return the dead to the soil (fungi-recyclers)

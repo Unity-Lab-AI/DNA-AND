@@ -425,14 +425,16 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere; private double[] _plankton;
+        /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
+        public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
         private bool CivStepOfGenome(Genome g) { return _farmers.Contains(g.R + g.G * 7 + g.B * 49 + g.Head); }
         public int FarmedRegions { get { int n = 0; if (_farmed != null) foreach (bool b in _farmed) if (b) n++; return n; } }
         /// <summary>Coal laid down (TODO "plant-forests": forests buried become coal), in the world's own measure: a full forest region laying
         /// one part a million years; what its thinking life can later mine and burn.</summary>
         public double Coal { get; private set; }
-        private void LayCoal(double years) { if (_forest == null) return; double f = 0; foreach (double v in _forest) f += v; Coal += f * years / 1e6; }   // (regions where root-partner fungi branch through the ground)
+        private void LayCoal(double years) { if (_forest == null) return; double f = 0; foreach (double v in _forest) f += v; Coal += f * years / 1e6; if (_plankton != null) { double p = 0; foreach (double v in _plankton) p += v; Chalk += p * years / 1e6; } }   // (regions where root-partner fungi branch through the ground)
         public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
         private void CountRotters()
         {
@@ -443,6 +445,13 @@ namespace DnaAnd.Sim
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
+            if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
+            for (int i = 0; i < _cells.Length; i++)
+            {
+                double pl = 0, poison = 0; bool hive = false;
+                foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage <= 1 && _wet[i] >= 0.6 && g.Photo > 0.4f) { pl += kv.Value; poison += kv.Value * g.Toxin; } if (g.Segs >= 5 && g.Legs >= 2.5f && g.Stage >= 3) hive = true; }
+                _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
+            }
             _farmers.Clear();
             for (int i = 0; i < _cells.Length; i++) { bool f = false; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && CivStep(sp) >= 2) { f = true; _farmers.Add(sp.G.R + sp.G.G * 7 + sp.G.B * 49 + sp.G.Head); } } _farmed[i] = f; }
             for (int i = 0; i < _cells.Length; i++) { bool p = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && kv.Value > 0.5) { p = true; break; } } _pollinated[i] = p; }
@@ -527,6 +536,12 @@ namespace DnaAnd.Sim
             else if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && _forest != null && i < _forest.Length)
                 arms *= 1 + 0.3 * Math.Min(1, _forest[i] + 0.3);   // (and the pollinators are fed by the flowers: the two evolve together)
             else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
+            // the micro world's own rules
+            bool extreme = _warm[i] > 0.85 || _warm[i] < 0.15 || _wet[i] < 0.1 || (Weather != null && Weather.Salt != null && i < Weather.Salt.Length && Weather.Salt[i] > 0.5);
+            if (g.Stage <= 1 && g.Synth == 0 && extreme) arms *= g.Coat > 0.5f ? 1.4 : 0.8;   // (tough single cells, archaea, fill the worst places first: TODO "archaea-extremes")
+            if (g.Stage >= 3 && g.Synth == 0 && _wet[i] >= 0.6 && _plankton != null && i < _plankton.Length)
+                arms *= 1 + 0.3 * _plankton[i] - (_bloomPoison != null && _bloomPoison[i] ? 0.4 : 0);   // (drifting protists feed the sea; a poisonous bloom kills: TODO "protist-food")
+            if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f && g.Synth == 0 && _farmed != null && i < _farmed.Length && (_farmed[i] || (_hiveHere != null && _hiveHere[i]))) arms *= 1.25;   // (fungi farmed by thinking peoples and by hive insects: TODO "fungi-farming")
             return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
 
@@ -600,7 +615,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
-                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = f * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care);
+                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = (f * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
                     // parental care (TODO "Parental care: from none (millions of eggs) to long care (few young), set by the genes"): big-bodied,
                     // big-headed kinds raise fewer young but lose far fewer of them; small simple ones breed fast and lose most
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
@@ -774,14 +789,15 @@ namespace DnaAnd.Sim
             o.Write(_civWas != null); if (_civWas != null) for (int i = 0; i < _civWas.Length; i++) { o.Write(_civWas[i]); o.Write(_ruin[i]); o.Write(_ruinStep[i]); }   // (version 5: ruins)
             o.Write(RuinsResettled);
             o.Write(Coal);   // (version 6: the coal laid down)
+            o.Write(Chalk);  // (version 7: the chalk)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 6, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 7, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 6) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 7) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -807,7 +823,7 @@ namespace DnaAnd.Sim
                 if (r.ReadBoolean()) { _civWas = new int[_cells.Length]; _ruin = new double[_cells.Length]; _ruinStep = new int[_cells.Length]; for (int i = 0; i < _cells.Length; i++) { _civWas[i] = r.ReadInt32(); _ruin[i] = r.ReadDouble(); _ruinStep[i] = r.ReadInt32(); } }
                 RuinsResettled = r.ReadInt32();
             }
-            Coal = c.Version >= 6 ? r.ReadDouble() : 0;
+            Coal = c.Version >= 6 ? r.ReadDouble() : 0; Chalk = c.Version >= 7 ? r.ReadDouble() : 0;
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
