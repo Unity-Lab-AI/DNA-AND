@@ -497,6 +497,37 @@ namespace DnaAnd.Sim
         {
             lock (Gate) foreach (var cell in _cells) foreach (int id in Sorted(cell)) { var sp = All[id]; if (sp.Spoke < 0 || sp.G.Synth == 1) continue; double was = cell[id], n = was * (1 - share); Died(id, was - n); cell[id] = n; }
         }
+        /// <summary>One Dark Harvest method at work, killing its own way (TODO "Build the Dark Harvest system": each method's own way of
+        /// killing): beasts set on the world (stampedes, man-eaters, culls, burnt habitats) kill the wild animals twice as hard and the
+        /// peoples among them; plagues, blights and foul water kill hardest where crowds are thickest; wars, sieges, massacres and games
+        /// kill the peoples, a doomsday weapon all life a little too; laws, purges and slavery fall hardest on the kept and subjugated;
+        /// the rest on the peoples evenly. Every death pays as deaths do.</summary>
+        public void HarvestBy(string method, double share)
+        {
+            string m = method.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (m.Contains(w)) return true; return false; };
+            bool beasts = any(new[] { "animal", "stampede", "man-eater", "beast", "hunting", "cull", "waterhole", "habitat", "blood sport" });
+            bool plague = any(new[] { "plague", "disease", "blight", "dirty water", "medicine", "mind-rot", "spread" });
+            bool doom = any(new[] { "doomsday" }); bool laws = any(new[] { "law", "purge", "trial", "slavery", "persecution" });
+            lock (Gate)
+            {
+                double most = 1; if (plague) { most = 0; foreach (var cell in _cells) { double t = 0; foreach (var v in cell.Values) t += v; most = Math.Max(most, t); } }
+                foreach (var cell in _cells)
+                {
+                    double crowd = 0; if (plague) foreach (var v in cell.Values) crowd += v;
+                    foreach (int id in Sorted(cell))
+                    {
+                        var sp = All[id]; if (sp.G.Synth == 1) continue; bool people = sp.Spoke >= 0; double k;
+                        if (beasts) k = people ? share : sp.G.Stage >= 3 ? share * 2 : 0;
+                        else if (doom) k = people ? share * 2 : share * 0.5;
+                        else if (!people) continue;
+                        else if (plague) k = share * 2 * (most > 0 ? crowd / most : 1);
+                        else if (laws) k = Kept.ContainsKey(id) ? share * 3 : share * 0.5;
+                        else k = share;
+                        if (k <= 0) continue; double was = cell[id], n = was * (1 - Math.Min(0.5, k)); Died(id, was - n); cell[id] = n;
+                    }
+                }
+            }
+        }
         public void SeedWith(double x, double y, double z, Genome g)
         {
             lock (Gate) { int i = RegionAt(x, y, z), id = _nextId++; All.Add(id, new Species { Id = id, Parent = 0, Root = id, G = g, Born = Years }); _cells[i][id] = 1; Sparks++; }

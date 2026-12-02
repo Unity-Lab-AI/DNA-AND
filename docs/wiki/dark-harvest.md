@@ -214,6 +214,17 @@ Eras: I Stone (ages 1–12) · II First Farmers (13–20) · III Metal (21–32)
 
 ---
 
+## 💀 How each one kills
+
+- **Beasts** (stampedes, man-eaters, culls, burnt habitats): the wild animals die twice as fast, and the peoples among them too.
+- **Plagues** (diseases, blights, foul water): hardest where the crowds are thickest.
+- **Wars** (sieges, massacres, games): the peoples. A doomsday weapon takes a little of all life as well.
+- **Laws** (purges, trials, slavery): hardest on the kept and the subjugated.
+
+Every death pays as deaths do.
+
+---
+
 ## 🔗 See also
 
 [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [Tech Tree](tech-tree.md "100 branches and 100 harvest steps") · [Nudges](nudges.md "100 ways to nudge civilization") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [🏠 Wiki home](README.md)

@@ -55,7 +55,7 @@ namespace DnaAnd.Shell
             foreach (var kv in _harvesting)
             {
                 if (kv.Value.Count == 0) continue; var life = Life.Get(kv.Key); if (life == null) continue;
-                life.HarvestPeoples(Math.Min(0.05, 0.002 * kv.Value.Count));
+                foreach (string method in kv.Value) life.HarvestBy(method, 0.002);   // (each method killing its own way)
             }
         }
         internal List<string> HarvestsOn(ulong body) { List<string> on; return _harvesting.TryGetValue(body, out on) ? on : null; }
