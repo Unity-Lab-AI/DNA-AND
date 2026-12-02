@@ -338,6 +338,12 @@ namespace DnaAnd.Sim
         }
         // the society acting on its ends' odds: a faithful people holds together a little better, a court of kings a little worse, an
         // industrial people's machines and smoke make its ends likelier still
+        // the people's own tech on its ends' odds (TODO "Ways civilizations destroy themselves"): the more it knows, the more ways it has
+        // to end itself, up to half again as likely
+        private double TechOdds(Species s) { string nw; return 1 + Math.Min(0.5, TechKnown(s, out nw) / 200.0); }
+        /// <summary>Smoke and ash where a people met its end (drawn on the world), 0..1 per region, fading over a thousand years or so.</summary>
+        private double[] _ash;
+        public double AshAt(int i) { return _ash != null && i >= 0 && i < _ash.Length ? _ash[i] : 0; }
         private double SocietyOdds(Species s) { int t = TallOf(s); return t == 1 ? 0.9 : t == 2 ? 1.1 : t == 3 ? 1.25 : 1; }
         public int GovKind(Species s)
         {
@@ -983,14 +989,15 @@ namespace DnaAnd.Sim
             o.Write(Coal);   // (version 6: the coal laid down)
             o.Write(Chalk);  // (version 7: the chalk)
             o.Write(_topGame);  // (version 8: the highest of the 100 stages told)
+            o.Write(LastEnding ?? ""); o.Write(CoalBurnedAll); o.Write(_revolutions.Count); foreach (var kv in _revolutions) { o.Write(kv.Key); o.Write(kv.Value); } o.Write(Revolutions);   // (version 9: the last end, coal burned, revolutions)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 8, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 9, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 8) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 9) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -1017,6 +1024,7 @@ namespace DnaAnd.Sim
                 RuinsResettled = r.ReadInt32();
             }
             Coal = c.Version >= 6 ? r.ReadDouble() : 0; Chalk = c.Version >= 7 ? r.ReadDouble() : 0; _topGame = c.Version >= 8 ? r.ReadInt32() : 0;
+            if (c.Version >= 9) { string le = r.ReadString(); LastEnding = le.Length > 0 ? le : null; CoalBurnedAll = r.ReadDouble(); _revolutions.Clear(); int nr = r.ReadInt32(); for (int q = 0; q < nr; q++) { int k = r.ReadInt32(); _revolutions[k] = r.ReadInt32(); } Revolutions = r.ReadInt32(); }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
@@ -1236,6 +1244,7 @@ namespace DnaAnd.Sim
         public string LastEnding { get; private set; }
         private void MeetEndings(double years)
         {
+            if (_ash != null) { double f = Math.Exp(-years / 1000.0); for (int q = 0; q < _ash.Length; q++) _ash[q] *= f; }
             foreach (int id in Sorted(All.Keys))
             {
                 var sp = All[id]; if (sp.G.Synth == 1 || sp.Spoke < 0) continue; int c = CivStep(sp); if (c < 2) continue;
@@ -1243,7 +1252,7 @@ namespace DnaAnd.Sim
                 if (gk < 0 && _rng.NextDouble() < 1 - Math.Exp(-years / 1000.0 * 0.02))   // (a harsh rule falls to revolution)
                 { string was = GovernmentOf(sp); int rv; _revolutions.TryGetValue(id, out rv); _revolutions[id] = rv + 1; Revolutions++; LastEnding = "Kind " + id + " rose in revolution: its " + was + " fell, now a " + GovernmentOf(sp); }
                 if (c < 3) continue;
-                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2) * (gk < 0 ? 1.5 : gk > 0 ? 0.7 : 1) * SocietyOdds(sp))) continue;
+                if (_rng.NextDouble() >= 1 - Math.Exp(-years / 1000.0 * 0.01 * (c - 2) * (gk < 0 ? 1.5 : gk > 0 ? 0.7 : 1) * SocietyOdds(sp) * TechOdds(sp))) continue;
                 string how = Endings.Count > 0 ? Endings[_rng.Below(Endings.Count)] : "it destroyed itself";
                 string h = how.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (h.Contains(w)) return true; return false; };
                 bool machines = any(new[] { "machine", "robot", "grey goo", "upload", "merging minds", "computer plague" });
@@ -1254,6 +1263,8 @@ namespace DnaAnd.Sim
                 else if (any(new[] { "plague", "lab leak", "gene weapon", "immunity", "antibiotic" }))
                     foreach (var cell in _cells) foreach (int o in Sorted(cell)) { if (o == id || All[o].G.Stage < 3 || All[o].G.Synth == 1) continue; double w0 = cell[o], n0 = w0 * 0.85; Died(o, w0 - n0); cell[o] = n0; }
                 else if (any(new[] { "warming", "cooling", "poison", "famine", "seas", "deforest", "desert", "pollinator", "invasive", "soil", "waste", "stripped", "rising seas" })) GlobalKill(0.08);
+                if (_ash == null || _ash.Length != _cells.Length) _ash = new double[_cells.Length];
+                for (int q = 0; q < _cells.Length; q++) if (_cells[q].ContainsKey(id)) _ash[q] = 1;   // (its lands left in smoke and ash)
                 foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = gone ? 0 : was * 0.2; Died(id, was - n); if (n < 0.01) cell.Remove(id); else cell[id] = n; }
                 sp.Steps = Math.Max(0, sp.Steps - 2 * StepsPerCivStep);
                 LastEnding = "Kind " + id + (gone ? " ended altogether: " : " fell back two ages: ") + how;

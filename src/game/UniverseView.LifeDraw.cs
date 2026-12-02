@@ -106,6 +106,8 @@ namespace DnaAnd.Shell
                         else dots.Add(_spotX[j] * h, _spotY[j] * h, _spotZ[j] * h, 0.0006 * (1 + rstep), 0.55f, 0.53f, 0.5f, (float)(0.6 * ruin));
                     }
                 }
+                // smoke and ash where a people met its end (TODO "Ways civilizations destroy themselves"): a grey pall over its lands, fading
+                { double ash = life.AshAt(i); if (ash > 0.02) for (int q = 0; q < 4 && q < SpotsPerRegion; q++) { int j3 = first + q * 2; double ah = _spotKm[j3] + 0.006 + 0.002 * Math.Sin(time * 0.3 + q); dots.Add(_spotX[j3] * ah, _spotY[j3] * ah, _spotZ[j3] * ah, 0.006, 0.35f, 0.33f, 0.32f, (float)(0.5 * ash)); } }
                 var here = life.At(cx, cy, cz); if (here.Count == 0) continue;
                 here.Sort((a, c) => c.Value.CompareTo(a.Value));
                 int used = 0;
