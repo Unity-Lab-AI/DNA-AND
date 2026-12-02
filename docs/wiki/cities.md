@@ -101,6 +101,22 @@ Everything here starts from real science and real life. The game builds every on
 
 ---
 
+## 👁️ What you see on the world
+
+Every settlement is drawn live from the people who live there. Nothing is pre-made.
+
+| | |
+|--|--|
+| 🐙 **In its makers' image** | Sea peoples build blue-green domes on the sea floor, fliers high thin towers, hive peoples wide amber cells, plant peoples green groves, shelled peoples low burrows; giants build huge, small kinds small and dense |
+| 🛕 **Its society on top** | A gold temple, a crimson palace or grey workshops rise above the lights |
+| 🛣️ **Trade routes** | Roads of small lights run between neighbouring towns, over the land between them |
+| 🏰 **Hill forts** | A settled hill gets a ring of wall stones |
+| 🫧 **Domes** | On a harsh world, every settlement sits under a faint dome |
+| 🔥 **Its age** | Lights turn from firelight in the first ages to the cold white glow of a modern city |
+| 🪨 **Its fall** | Ruins stay as grey stones, and a pall of smoke and ash hangs over a fallen people's lands |
+
+---
+
 ## 🔗 See also
 
 [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages") · [Groups & Flocking](groups-and-flocking.md "Camp, hamlet, village, town, city") · [🏠 Wiki home](README.md)
