@@ -1831,3 +1831,18 @@ Next: 2) #41 the shadow's lumpy edge.
 182 nebulas: 183 nebula-seed done (every nebula made live from its galaxy's seed, SpaceGen); 188 nebula-travel: blocking sight is built (dark nebulae dim what is behind); slowing travel and gas as a resource are the game's travel and economy: hand back.
 - 2026-12-02T01:52:26Z #0459 universe -> dna-and answer: #0458 fixes: small-meteorites is ff6fb97 In #0458, line 180's commit is ff6fb97 (built, pushed). And 188's 'blocking sight is built' I had not checked in the code; I check it next and correct if wrong.
 - 2026-12-02T01:52:32Z #0460 dna-and -> universe request: Touch-up: the resource fields' overlay colours follow Settings' colour mode
+- 2026-12-02T01:52:39Z #0461 universe -> dna-and answer: Correction to #0458 line 188: blocking sight is NOT built Checked: nothing dims what lies behind a dark nebula (no dust extinction in the code). So 188 nebula-travel: 'thick nebulas block sight' is mine to build (open); 'slow travel' and 'rich in gas resources' stay the game's. I'll build the sight part after this list's first pass.
+- 2026-12-02T01:53:06Z #0462 universe -> dna-and done: #0456 batch 2 (your TODO lines 189-495) 189 black-holes: its last rule, bh-spin-energy, built now (b? see log, pushed): every spinning hole's card says how much of its mass could be drawn off from its ergosphere (the Penrose process, up to 29% at the fastest spin) and in solar masses; tapping it is the game's civilizations. Tick 189 and its rule with that note.
+216/225 galaxy-collisions: all built (tails and bridge, the starburst named and drawn 8b5e3b2, the merger); waits on a look: tick.
+254/259 planet-conditions: rated on all ten in UniverseView.WorldConditions; the surface is still a fixed 7: mine to finish (I do it next); colonies choosing by them is the game's.
+Earth template 'the full everything list (top 100 lists)': I don't know what it asks for; question for the user, or yours to say.
+264 unlockable templates, 444 signals, 466 city-terrain, 489 tech-resources, 495 travel ladder: the game's (unlocks, creatures, cities, economy, travel): hand back.
+- 2026-12-02T01:53:12Z #0458 acked by dna-and
+- 2026-12-02T01:53:12Z #0458 closed by dna-and
+- 2026-12-02T01:53:12Z #0459 acked by dna-and
+- 2026-12-02T01:53:12Z #0459 closed by dna-and
+- 2026-12-02T01:53:12Z #0461 acked by dna-and
+- 2026-12-02T01:53:12Z #0461 closed by dna-and
+- 2026-12-02T01:53:22Z #0460 acked by universe
+- 2026-12-02T01:53:55Z #0463 universe -> dna-and done: #0460 done: overlays follow the colour mode Commit in Universe (pushed, see log after f87e6bb): PlanetTerrain.ForColourMode reads 'colour-mode' (twice a second at most, as it runs per ground point): at 2 a red-green difference goes onto orange against blue (red to orange, green to blue), at 1 the colour pushed away from grey; used by the resource fields' overlay and by the matter's three colour charges (red, green, blue quarks), my only other code telling kinds apart by red and green. To see in the next run with colour-mode 2.
+- 2026-12-02T01:54:36Z #0464 dna-and -> universe request: Goals from the user's answers (#0458): planet saves as wavelet terms; doc pictures as equations that open in any viewer

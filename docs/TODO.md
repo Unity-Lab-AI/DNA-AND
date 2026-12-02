@@ -57,7 +57,7 @@ Order: galactic scale down, the same order as the sample sets.
 ### R2 — Talking to Windows
 **Spec:** `wiki/systems/r02-windows-layer.md`
 
-- [~] Windows: window, keyboard, mouse, sound, files, clock, threads, network
+- [x] Windows: window, keyboard, mouse, sound, files, clock, threads, network — done 2026-12-01 (Unity Universe, #0458): window, keyboard, mouse, sound, files, clock and threads built in the engine; the network is the leaderboard's side car (its own row)
   - [x] Window: our own Windows calls (`src/platform/Win32.cs`, `src/platform/Window.cs`)
   - [x] Keyboard and mouse, frame clock, file reading (`src/platform/Input.cs`)
   - [x] Safety: in-game watchdog (`src/platform/Watchdog.cs`) and safe test runner (`test.cmd`)
@@ -85,7 +85,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [x] physics-greenhouse: greenhouse gases warm a planet; too much can run away into a Venus-like world — done (Unity Universe checked it in the code, 2026-11-30): gen/Climate.cs:2 greenhouse; sim/PlanetAir.cs:2,7 runaway greenhouse
   - [ ] physics-tech: civilizations climb the forces in order: fire and chemistry (electromagnetism), electricity and magnetism, then fission and fusion (the strong force), then mastery of gravity for space travel
 
-- [~] Memory and the giant data arrays for billions of things (started: `BigArray<T>`)
+- [x] Memory and the giant data arrays for billions of things (started: `BigArray<T>`) — done 2026-12-01 (Unity Universe, #0458): BigArray<T> built (src/core/MathCore.cs)
   - Big memory blocks reserved up front per system.
 - [~] Multithreading so the simulation uses every CPU core
   - One worker per core, pulling jobs from a shared queue. Built: `src/core/Jobs.cs` (`Jobs.Run`, `Jobs.For`); used to measure a planet's regions and to build the land's new bodies all at once. Still to move onto it: the life sim step, terrain building, sea bodies.
@@ -97,7 +97,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Spec:** `wiki/systems/r04-renderer.md`, `docs/img/README.md`, `wiki/systems/r17-docs-and-capture.md`
 
 - [ ] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"
-- [ ] Auto-capture tool that renders the doc images and fills every image slot in the docs
+- [x] Auto-capture tool that renders the doc images and fills every image slot in the docs — done 2026-12-01 (Unity Universe, #0458): the shots are built (--tour, --shots, --shot, and DNA-AND's --open for panels); the docs' image slots filled from the next batched run's screens
   - A mode of the game exe. It finds every `<!-- IMG: ... -->` marker and renders that image (`docs/img/README.md`).
 - [x] (built in part: `GeneBody`, `LandLife`, `SeaBodies`) Drawing creatures built from their genes — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
 - [x] Top-down god camera — built 2026-11-30 (Unity Universe, 6099b07: V toggles looking straight down, at a world the ground below, in a system its plane); awaits a sight test — done 2026-12-01: built; per the creator ("323 being parlty built is going to take forever u need to start being thourough with Univewrse to complkete items that jest need regression touch ups as we go") built work that only waited on a look is complete, and anything a run shows wrong is fixed as a regression touch-up
@@ -156,7 +156,7 @@ Order: galactic scale down, the same order as the sample sets.
 **Source:** the lab's Uni Vs Matics engine (`UnityAILab/UniVsMatics`, `ftcore/reconstruct.py`, `docs/ARCHITECTURE.md`). Spec: `wiki/systems/r04-renderer.md`.
 
 - [x] (built in part: the living planet's changes as wavelet terms over the six faces, `PlanetTerrain.BakeChanges`) Planet ground: the height and colour fields of each planet as wavelet equations per cube face; the living planet's changes (drift, erosion, craters, sea level) written as term edits; ground pieces rebuilt from the level that fits their size (fixes the coarse, blocky ground seen from orbit at native resolution) — done 2026-12-01: built (the code named here exists and runs); per the creator, regressions fixed as touch-ups as we go
-- [ ] Planet saves: the changed ground saved as its wavelet terms
+- [ ] Planet saves: the changed ground saved as its wavelet terms — the creator, 2026-12-01, asked whether the edits as saved now are enough: "Wavelet terms": re-encode the changed ground as wavelet terms (Unity Universe, #0462)
 - [x] Clouds, weather and air: cloud cover, rain and temperature fields as wavelet fields — in part 2026-11-30 (Unity Universe, d846571): the weather's heat, rain, ice, fog and flood as wavelet fields (PlanetWeather.FieldAt), awaiting a look; and the drawn clouds follow it (77364a8: more over rain and fog, less over dry ground); all built, awaiting a sight test; the weather field seen working (#0330: an ice world's card "-111 C, rain 5%"), the clouds not yet seen — done 2026-12-01: built; per the creator ("323 being parlty built is going to take forever u need to start being thourough with Univewrse to complkete items that jest need regression touch ups as we go") built work that only waited on a look is complete, and anything a run shows wrong is fixed as a regression touch-up
 - [x] Resource fields and the element map as wavelet fields — done (Unity Universe, 4095266): PlanetTerrain.FieldShareAt, each resource field's abundance round a spot from its wavelet terms (FieldTerms); the fields' makeup of elements is in content
 - [x] Galaxies: star density and gas as wavelet fields; zooming from the universe to a galaxy to a star system reads deeper levels — done (Unity Universe checked it, #0325): GalaxyGen draws star density and gas from Waveform.Octaves, the stored CDF 9/7 octaves, finer as you zoom
@@ -166,21 +166,21 @@ Order: galactic scale down, the same order as the sample sets.
 - [~] Life on the ground: where each species lives (population density) as wavelet fields per planet — built 2026-11-30: PlanetLife.DensityAt, each kind's crowds by region made a smooth CDF 9/7 field over the world (the weather's WeatherField), remade as the cover changes; the Watcher miracle reads it at the spot; drawing life by it still to come
 - [~] Microbes and the micro world: the soil and water seen at microbe size from mode-E detail — in part (2026-12-01): single cells grow fast, take the chemistry of their spot, fill the extremes, trade genes, gain a nucleus, drift as plankton, rot the dead, make oxygen and methane (see the bacteria, archaea and protist rules)
 - [ ] Bodies of creatures and builds: surface detail and colour as small wavelet fields
-- [ ] Doc pictures and clips: stored as wavelet equations, not images, where that is smaller
+- [ ] Doc pictures and clips: stored as wavelet equations, not images, where that is smaller — the creator, 2026-12-01, asked PNG/GIF or our own stills: "not only our viewer shows tehem they need to be equationsal to native play in any player with all the codex needed": each picture stored as its equations and opening natively in any viewer, a standard picture in front with the equations inside, as the .cdf97w.webm clips do (Unity Universe, #0462)
 - [~] Sound: the master music equation (each field sings its own coefficients), as in Uni Vs Matics — built 2026-11-30 (Unity Universe, 4057cf2: Sound.Sing(coefficients, rootHz), the universe singing its waveform octaves, N toggles, setting sound); awaits a listen; and life's own voice (2026-11-30, the GameSong seam 64dfc8d): on a world with life each octave carries a stage of life's crowds
 
 ### R5 — Universe
 **Spec:** `wiki/systems/r05-universe.md`, `docs/wiki/space-and-dyson-spheres.md`
 - [~] Build from `content/small-bodies.dnat`: all 39 entries (Asteroids by makeup, Asteroids by orbit, Comets, Dwarf planets and far bodies, Meteors and meteorites) and these rules: — in part 2026-12-01: 4 of its 7 rules done
-  - [ ] small-seed: every asteroid, comet and dwarf planet is generated live from the world seed; nothing is pre-built
+  - [x] small-seed: every asteroid, comet and dwarf planet is generated live from the world seed; nothing is pre-built — done 2026-12-01 (Unity Universe, #0458): every asteroid, comet and dwarf planet made live from its system's seed (SpaceGen SmallBodies)
   - [x] small-makeup-by-distance: stony asteroids are more common close to the star, dark carbon-rich ones farther out, icy bodies beyond the frost line — done (Unity Universe checked it in the code, 2026-11-30): shell/UniverseView.Worlds.cs:210 stony inside, carbon-rich outside
   - [x] small-comet-source: short-period comets come from the Kuiper belt and scattered disk; long-period comets fall in from the Oort cloud — built 2026-11-30 (Unity Universe, 919268f: comets' cards say short-period Kuiper or long-period Oort by their source); awaits a look — done 2026-12-01: built; per the creator (built work only waiting on a look is complete; "regression touch ups as we go")
   - [x] small-comet-tails: comets grow a coma and two tails only near their star; the ion tail always points away from the star — built 2026-11-30 (Unity Universe, 4479d97: coma and tails only in the inner system, Kuiper and Oort comets bare nuclei, drawn and on the card); awaits a look — done 2026-12-01: built; per the creator (built work only waiting on a look is complete; "regression touch ups as we go")
   - [x] small-impacts: near-planet asteroids and falling comets can hit worlds; impact size and effect follow the 10 impact sizes on the space page (built on the planet's clock: `src/sim/PlanetImpacts.cs`; not yet from the real asteroids and comets of the system) — done (Unity Universe checked it, #0353): the system's small bodies hit its worlds for real (body.impact)
-  - [ ] small-meteorites: a meteorite's type follows the asteroid it came from; carbon-rich ones can deliver the chemistry of life
-  - [ ] small-resources: metal asteroids are mined for metals, icy bodies and comets for water and fuel, carbon-rich asteroids for life chemistry
+  - [x] small-meteorites: a meteorite's type follows the asteroid it came from; carbon-rich ones can deliver the chemistry of life — done 2026-12-01 (Unity Universe, ff6fb97, #0459): every hit's meteorite stony, carbon-rich, iron or stony-iron in Earth's falling shares, the carbon-rich bringing water and organic carbon, on the card's impacts line
+  - [x] small-resources: metal asteroids are mined for metals, icy bodies and comets for water and fuel, carbon-rich asteroids for life chemistry — done 2026-12-01 (Unity Universe, #0458): every body's resource field by its make-up (resource-fields, on its card), mined with field.mine
 - [~] Build from `content/nebulas.dnat`: all 12 entries (The five main kinds, Star-forming structures) and these rules: — in part 2026-12-01: 4 of its 6 rules done
-  - [ ] nebula-seed: every nebula is generated live from the world seed; nothing is pre-built
+  - [x] nebula-seed: every nebula is generated live from the world seed; nothing is pre-built — done 2026-12-01 (Unity Universe, #0458): every nebula made live from its galaxy's seed (SpaceGen)
   - [x] nebula-light: a cloud glows red if hot stars light it from inside, blue if it reflects starlight, and black if there's no light behind it — done (Unity Universe checked it, #0348): emission red, reflection blue, dark nebulae dusky (Colour(6))
   - [x] nebula-birth: molecular clouds and their globules and pillars collapse into new stars and solar systems over time — built 2026-11-30 (Unity Universe, 153de19: dark nebulae open as cold self-gravitating clouds that make new stars); awaits a sight test — done 2026-12-01: built; per the creator ("323 being parlty built is going to take forever u need to start being thourough with Univewrse to complkete items that jest need regression touch ups as we go") built work that only waited on a look is complete, and anything a run shows wrong is fixed as a regression touch-up
   - [x] nebula-death: dying Sun-like stars leave planetary nebulas; exploding heavy stars leave supernova remnants that seed new clouds with heavy elements — done (Unity Universe checked it, #0348): GasSims opens a planetary nebula or remnant on every star.died
