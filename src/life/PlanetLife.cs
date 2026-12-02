@@ -39,6 +39,15 @@ namespace DnaAnd.Sim
             if (_maxLand < 0) { _maxLand = 0; foreach (double v in Grid.Land) _maxLand = Math.Max(_maxLand, v); }
             return _maxLand > 0 && Math.Abs(Grid.Land[a] - Grid.Land[b]) > 0.35 * _maxLand;
         }
+        /// <summary>A hill region (city-terrain: hills get defences): its ground among the top two fifths of the world's heights.</summary>
+        public bool HillAt(int i) { if (Grid == null || Grid.Land == null || i < 0 || i >= Grid.Land.Length) return false; if (_maxLand < 0) { _maxLand = 0; foreach (double v in Grid.Land) _maxLand = Math.Max(_maxLand, v); } return _maxLand > 0 && Grid.Land[i] > 0.6 * _maxLand; }
+        /// <summary>Trade routes (city-terrain): roads between neighbouring regions both settled by towns or more, and hill forts: settled
+        /// hill regions walled for defence. Counted for the Census.</summary>
+        public void Roads(out int routes, out int forts)
+        {
+            routes = 0; forts = 0;
+            for (int i = 0; i < _cells.Length; i++) { int si = SettledStep(i); if (si >= 2 && HillAt(i)) forts++; if (si < 3) continue; foreach (int j in Near[i]) if (j > i && SettledStep(j) >= 3) routes++; }
+        }
         private bool cell2Has(int region, int id) { return region >= 0 && region < _cells.Length && _cells[region].ContainsKey(id); }
         private static List<int> Sorted(IEnumerable<int> keys) { var l = new List<int>(keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step

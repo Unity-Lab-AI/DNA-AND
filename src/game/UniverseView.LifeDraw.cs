@@ -72,7 +72,17 @@ namespace DnaAnd.Shell
                 // settlements and ruins (TODO "city-grows", "city-fall", drawn live, no models): a people's settlement as warm lights on the
                 // region's ground, more and bigger the higher it has climbed (tribes' fires to a city's glow); ruins as faint grey stones, fading
                 {
-                    int img; int step = life.SettledStep(i, out img); if (step >= 5) { spaceN++; spaceImg = img; } int rstep; double ruin = life.RuinAt(i, out rstep);
+                    int img; int step = life.SettledStep(i, out img); if (step >= 5) { spaceN++; spaceImg = img; }
+                    // trade routes (city-terrain): a road of small lights to each neighbouring region settled by towns or more, following the
+                    // ground between them; a settled hill drawn with a ring of wall stones round its lights (hill defences)
+                    if (step >= 3 && _spotsDone >= n) foreach (int nb in life.Neighbours(i))
+                    {
+                        if (nb <= i || life.SettledStep(nb) < 3) continue;
+                        int a0 = first, b0 = nb * SpotsPerRegion;
+                        for (int q = 1; q < 8; q++) { double f = q / 8.0, rx = _spotX[a0] + (_spotX[b0] - _spotX[a0]) * f, ry = _spotY[a0] + (_spotY[b0] - _spotY[a0]) * f, rz = _spotZ[a0] + (_spotZ[b0] - _spotZ[a0]) * f, rl = Math.Sqrt(rx * rx + ry * ry + rz * rz), rk = (_spotKm[a0] + (_spotKm[b0] - _spotKm[a0]) * f) + 0.002;
+                            dots.Add(rx / rl * rk, ry / rl * rk, rz / rl * rk, 0.0012, 0.95f, 0.8f, 0.5f, 0.55f); }
+                    }
+                    if (step >= 2 && life.HillAt(i)) for (int q = 0; q < SpotsPerRegion && q < 6; q++) { int j2 = first + SpotsPerRegion - 1 - q; double h2 = _spotKm[j2] + 0.003; dots.Add(_spotX[j2] * h2, _spotY[j2] * h2, _spotZ[j2] * h2, 0.0015, 0.6f, 0.58f, 0.55f, 0.85f); } int rstep; double ruin = life.RuinAt(i, out rstep);
                     for (int k = 0; k < SpotsPerRegion && (k < step * 3 || (ruin > 0 && k < rstep * 2)); k++)
                     {
                         int j = first + k; double h = _spotKm[j] + 0.002;   // (the spot's distance from the middle, as life's dots use)
