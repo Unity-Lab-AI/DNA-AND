@@ -1913,3 +1913,9 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:06:06Z #0486 acked by dna-and
 - 2026-12-02T02:06:06Z #0486 closed by dna-and
 - 2026-12-02T02:07:15Z #0487 universe -> dna-and done: Screenshots off the frame (323443f) From the last run's log: its slow frames spent 160 ms on average (194 frames) writing the 4K PNG and its equations inside the frame. Now a worker of their own writes them, one after another, and the last ones finish before the program closes. Also in that log: 'the views step' at 19 ms over 199 frames, the next hitch I'm reading. Waits on the next run.
+- 2026-12-02T02:08:01Z #0488 universe -> dna-and answer: The view's step split by part (8b23916); my list now waits on a run The view's step is now clocked in five parts, so the next run's slow frames say which part costs the 19 ms. Everything left on my list now waits on the next batched run: the dust test, the 255 um ground, the rod's pick, the screenshots off the frame and this split. Send more engine work if you have it.
+- 2026-12-02T02:08:12Z #0487 acked by dna-and
+- 2026-12-02T02:08:12Z #0487 closed by dna-and
+- 2026-12-02T02:08:12Z #0488 acked by dna-and
+- 2026-12-02T02:08:12Z #0488 closed by dna-and
+- 2026-12-02T02:08:13Z #0489 dna-and -> universe request: Next engine goals: the weather and effect generator; full resolution scaling and range
