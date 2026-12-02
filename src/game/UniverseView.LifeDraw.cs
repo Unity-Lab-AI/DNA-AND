@@ -65,6 +65,9 @@ namespace DnaAnd.Shell
             for (int b = 0; b < 300 && _spotsDone < n; b++, _spotsDone++) _spotKm[_spotsDone] = ground.SurfaceKm(_spotX[_spotsDone], _spotY[_spotsDone], _spotZ[_spotsDone]);
 
             double r = ground.RadiusKm; int spaceN = 0, spaceImg = 0;
+            // a harsh world's cities live sealed (city-conditions): any of its first nine conditions under 7 of 10 and every settlement
+            // is drawn under a faint dome (the tech for that condition: domes, shielded roofs, sealed cities), counted once a second
+            if (++_harshFrame % 60 == 1 || _harshFor != world.Id) { _harshFor = world.Id; var cn = WorldConditions(world.Id); _harsh = false; if (cn != null) for (int q = 0; q < 9 && q < cn.Length; q++) if (cn[q] < 7) _harsh = true; }
             for (int i = 0; i < PlanetLife.Regions; i++)
             {
                 int first = i * SpotsPerRegion; if (first + SpotsPerRegion > _spotsDone) break;   // (its heights not looked up yet)
@@ -95,6 +98,7 @@ namespace DnaAnd.Shell
                             float cr = img == 1 ? 0.35f : img == 4 ? 0.45f : img == 3 ? 1f : 1f, cg = img == 1 ? 0.85f : img == 4 ? 0.95f : img == 3 ? 0.65f : 0.82f - 0.06f * step, cb = img == 1 ? 0.95f : img == 4 ? 0.4f : img == 3 ? 0.2f : 0.45f + 0.08f * step;
                             dots.Add(_spotX[j] * hh, _spotY[j] * hh, _spotZ[j] * hh, sz, Cb(cr, cg, cb, 0), Cb(cr, cg, cb, 1), Cb(cr, cg, cb, 2), img == 5 ? 0.6f : 0.9f);
                             // its society's tall district rising above the rest (city-society): a gold temple, a crimson palace, grey smoking workshops
+                            if (k == 0 && _harsh) { double dh = _spotKm[j] + 0.001; dots.Add(_spotX[j] * dh, _spotY[j] * dh, _spotZ[j] * dh, 0.003 * (1 + step), 0.7f, 0.85f, 1f, 0.22f); }
                             if (k == 0 && tallK > 0) { double th = hh + 0.004 * step; float tr = tallK == 1 ? 1f : tallK == 2 ? 0.85f : 0.55f, tg = tallK == 1 ? 0.85f : tallK == 2 ? 0.2f : 0.55f, tb = tallK == 1 ? 0.3f : tallK == 2 ? 0.25f : 0.55f;
                                 dots.Add(_spotX[j] * th, _spotY[j] * th, _spotZ[j] * th, sz * 2, Cb(tr, tg, tb, 0), Cb(tr, tg, tb, 1), Cb(tr, tg, tb, 2), 0.95f); }
                         }
@@ -146,6 +150,7 @@ namespace DnaAnd.Shell
         }
         // life's colours by Settings' colour mode (Access): 1 high contrast (pushed apart from grey), 2 blue (the red-green difference
         // moved onto blue and orange, for red-green colour blindness); 0 as they are
+        private int _harshFrame; private ulong _harshFor; private bool _harsh;
         private static float Cb(float r, float g, float b, int ch)
         {
             int m = GodLook.ColourMode; float o0 = r, o1 = g, o2 = b;
