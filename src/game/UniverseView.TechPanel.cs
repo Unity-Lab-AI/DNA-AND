@@ -17,7 +17,14 @@ namespace DnaAnd.Shell
             Ui.Add(new GodTicker { Tick = WatchDiscoveries });
         }
 
+        private DnaAnd.Sim.Species _topCached; private DnaAnd.Sim.PlanetLife _topLife; private int _topAt = -1000;
         private DnaAnd.Sim.Species TopPeople(DnaAnd.Sim.PlanetLife life)
+        {
+            // (found once a second and kept: every line of the panel asks for it every frame)
+            int now = Environment.TickCount / 1000; if (life == _topLife && now == _topAt) return _topCached;
+            _topLife = life; _topAt = now; _topCached = FindTop(life); return _topCached;
+        }
+        private DnaAnd.Sim.Species FindTop(DnaAnd.Sim.PlanetLife life)
         {
             DnaAnd.Sim.Species top = null; double best = -1;
             lock (life.Gate) foreach (var sp in life.All.Values) { if (sp.Spoke < 0 || sp.G.Synth == 1) continue; double k = life.Kardashev(sp) + sp.Steps * 1e-3; if (k > best) { best = k; top = sp; } }
