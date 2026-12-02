@@ -151,3 +151,93 @@ says: a virus can only infect hosts whose cells its spikes can latch onto
 @rule virus-plagues
 real: rule
 says: dense populations let viruses spread fast; immunity, isolation and medicine slow them
+
+@family poxviridae
+name: Poxviruses
+real: yes
+says: big brick-shaped viruses, smallpox among them, wiped out by vaccines in 1980
+
+@family herpesviridae
+name: Herpesviruses
+real: yes
+says: hide in nerves for life and wake again: cold sores, chickenpox and shingles
+
+@family orthomyxoviridae
+name: Influenza viruses
+real: yes
+says: the flu, its genes in eight pieces that shuffle into new strains
+
+@family coronaviridae
+name: Coronaviruses
+real: yes
+says: crowned with spikes; colds, SARS and COVID-19
+
+@family retroviridae
+name: Retroviruses
+real: yes
+says: write their genes into their host's DNA; HIV among them, and old ones fill our own genome
+
+@family picornaviridae
+name: Picornaviruses
+real: yes
+says: tiny viruses of colds, polio and foot-and-mouth
+
+@family filoviridae
+name: Filoviruses
+real: yes
+says: long threads; Ebola and Marburg
+
+@family rhabdoviridae
+name: Rhabdoviruses
+real: yes
+says: bullet-shaped; rabies, which drives its host to bite
+
+@family papillomaviridae
+name: Papillomaviruses
+real: yes
+says: cause warts, and some cancers
+
+@family paramyxoviridae
+name: Paramyxoviruses
+real: yes
+says: measles and mumps, spreading through the air
+
+@family flaviviridae
+name: Flaviviruses
+real: yes
+says: carried by mosquitoes and ticks: dengue, yellow fever, Zika
+
+@family mimiviridae
+name: Mimiviruses
+real: yes
+says: giants bigger than some bacteria, living in amoebas
+
+@family tobamovirus
+name: Tobacco mosaic virus
+real: yes
+says: the first virus found, mottling tobacco leaves
+
+@family myoviridae
+name: T4 phages
+real: yes
+says: bacteriophages like little landers that inject their genes into bacteria
+
+@family geminiviridae
+name: Geminiviruses
+real: yes
+says: twin-shelled plant viruses spread by whiteflies, ruining crops
+
+@family hepadnaviridae
+name: Hepatitis B viruses
+real: yes
+says: infect the liver, among the commonest viruses in people
+
+@family reoviridae
+name: Rotaviruses
+real: yes
+says: wheel-shaped, the commonest cause of diarrhoea in young children
+
+@family virophages
+name: Virophages
+real: yes
+says: viruses that infect giant viruses, saving the amoeba host
