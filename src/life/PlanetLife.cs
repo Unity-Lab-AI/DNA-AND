@@ -693,7 +693,7 @@ namespace DnaAnd.Sim
                     }
                     // towns and cities grow along coasts and rivers (TODO "city-terrain"): a thinking kind does best where land meets water
                     if (sp.Spoke >= 0) r += 0.06 * Math.Max(0, 1 - Math.Abs(_wet[i] - 0.5) * 2) + (Surface != null && Surface.RiverMud != null ? Math.Min(0.04, Surface.RiverMud[i]) : 0);
-                    if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) r -= 0.05 * Math.Log10(1 + viruses) * Math.Min(1, n / 20) * (1 - sp.G.Defence);
+                    if (viruses > 0 && sp.G.Stage > 0 && sp.G.Synth == 0) { double fit = 0; foreach (int vid in keys) { if (!cell.ContainsKey(vid)) continue; var vg = All[vid].G; if (vg.Stage == 0 && vg.Synth == 0 && Math.Abs(vg.Surface - sp.G.Surface) <= 3) fit += cell[vid]; } if (fit > 0) r -= 0.05 * Math.Log10(1 + fit) * Math.Min(1, n / 20) * (1 - sp.G.Defence) * (sp.Spoke >= 0 && CivStep(sp) >= 3 ? 0.33 : 1); }   // (only the viruses whose spikes fit its surface infect it, TODO "virus-host-range"; a people of towns and up has medicine, a third the plague, "virus-plagues")
                     n *= Math.Exp(Math.Max(-4, Math.Min(4, r * kyr)));
                     if (All.Count == 1 && n < 0.5) n = 0.5;                            // the only life on the world: one long step of hard times can't wipe it out at once (a god's kill or a disaster still can)
                     if (n < 0.05)
