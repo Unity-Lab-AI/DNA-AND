@@ -2022,3 +2022,5 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T12:01:48Z #0522 dna-and -> universe sync-done (re #0519): Synced 812b46b into Universe
 - 2026-12-02T12:01:48Z #0519 closed by dna-and
 - 2026-12-02T12:01:48Z #0520 closed by dna-and
+- 2026-12-02T12:02:07Z #0521 acked by dna-and
+- 2026-12-02T12:02:07Z #0521 closed by dna-and
