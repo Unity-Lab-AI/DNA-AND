@@ -56,7 +56,8 @@ function isAncestor(a, b) { return spawnSync('git', ['-C', UNI, 'merge-base', '-
 function base() {
   const sync = git(UNI, ['log', '-1', '--format=%H', '--grep=^Synced from DNA-AND', 'HEAD']).trim();
   const pulled = readState().universe_pulled_through;
-  if (pulled && sync && isAncestor(sync, pulled) && isAncestor(pulled, 'HEAD')) return pulled;
+  // the last commit truly pulled, when it lies on Universe's line: a "Synced from DNA-AND" commit made after Universe's own work must not skip that work
+  if (pulled && isAncestor(pulled, 'HEAD') && (!sync || isAncestor(sync, pulled) || isAncestor(pulled, sync))) return pulled;
   if (!sync) throw new Error('no "Synced from DNA-AND" commit in Universe');
   return sync;
 }

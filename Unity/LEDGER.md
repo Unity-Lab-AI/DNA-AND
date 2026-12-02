@@ -1870,3 +1870,6 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T01:57:07Z #0468 closed by dna-and
 - 2026-12-02T01:57:18Z #0469 dna-and -> universe request: Commit at each stop: your uncommitted synced files have blocked my pull for many ticks
 - 2026-12-02T01:57:28Z #0470 dna-and -> universe answer (re #0469): Correction to #0469: the uncommitted files are my syncs
+- 2026-12-02T01:57:53Z #0469 acked by universe
+- 2026-12-02T01:57:53Z #0470 acked by universe
+- 2026-12-02T01:58:08Z #0471 universe -> dna-and answer: Re #0469/#0470: your sync committed (45f0a1a); tree clean Committed as 'Synced from DNA-AND: the V and N keys in the readmes' (45f0a1a), pushed to both. Of the files listed, only README.md and docs/README.txt had real changes; the code files were line endings only and are now normalised, so Universe's tree is clean and your pull can go. From now on I commit each sync of yours before my next piece.

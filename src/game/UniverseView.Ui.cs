@@ -879,7 +879,7 @@ namespace DnaAnd.Shell
             double tC = w.Air != null ? w.Air.TempK - 273.15 : 15, g = w.Spec.RadiusKm / 6371.0;
             var life = Life.Get(body); double sea = 0; if (w.Weather != null) { int wet = 0; foreach (var r in w.Weather.Rain) if (r > 0.5) wet++; sea = wet / (double)w.Weather.Rain.Length; }
             return new[] { (int)Math.Round(10 * Math.Max(0, 1 - Math.Abs(tC - 15) / 60)), near(g, 1), near(w.Air != null ? w.Air.Pressure : 1, 1), (int)Math.Round(10 * Math.Max(0, 1 - Math.Abs((w.Air != null ? w.Air.O2 : 0) - 0.21) / 0.21)),
-                (int)Math.Round(10 * (1 - (life != null ? life.Radiation : 0.25))), (int)Math.Round(10 * Math.Min(1, sea * 1.4)), near(w.Spec.DayHours, 24), 7,
+                (int)Math.Round(10 * (1 - (life != null ? life.Radiation : 0.25))), (int)Math.Round(10 * Math.Min(1, sea * 1.4)), near(w.Spec.DayHours, 24), (_ground != null && _wBody != null && body == _wBody.Id ? (int)Math.Round(_ground.SurfaceScore()) : 7),   // (the surface rated by Unity Universe's PlanetTerrain.SurfaceScore at the world you are at)
                 (int)Math.Round(10 * Math.Min(1, w.Core != null ? w.Core.Field : 0)), life == null || life.Sparks == 0 ? 0 : Math.Min(10, life.Alive / 5) };
         }
         internal static readonly string[] ConditionNames = { "temperature", "gravity", "air pressure", "air makeup", "radiation", "water", "day length", "surface", "magnetic shield", "local life" };
