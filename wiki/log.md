@@ -349,3 +349,6 @@ Added "As built": where each civilization system lives in the code after the day
 
 ## 2026-12-02 · r07-genome verified
 Added "As built": the strand, genes between kinds, evolution, what is read from the genes, the gene map and its picture, the heredity charts, the Genebank. Status draft → verified at 2c5ee60e.
+
+## 2026-12-02 · r22, r10, r15 as built
+Synthetic life and space verified; leaderboard and Genebank partial (the online parts still to come). Each page given its "As built" table at 2c5ee60e.

@@ -1,8 +1,8 @@
 ---
 title: R22 · Synthetic life and the fight for control
-status: draft
-sources: [docs/DESIGN.md#round-24, docs/ROADMAP.md#R22, docs/wiki/synthetic-life.md, docs/SYNTHETIC-MODEL.md, src/life/PlanetLife.cs]
-last-verified: b6a251f
+status: verified
+sources: [docs/DESIGN.md#round-24, docs/ROADMAP.md#R22, docs/wiki/synthetic-life.md, docs/SYNTHETIC-MODEL.md, src/life/PlanetLife.cs, src/life/LifeSims.cs, src/game/UniverseView.DarkHarvest.cs, src/game/GameState.cs]
+last-verified: 2c5ee60e
 ---
 
 # 🤖 R22 · Synthetic Life and the Fight for Control
@@ -20,6 +20,15 @@ Plan only: nothing is built yet. Every decision is in DESIGN Round 24.
 | R11 · God mode | The one rule read right (powers affect life, never control it); souls only from natural death, none from murder by a thinking killer; the second currency, power from their stars, and 100 machine god powers |
 | R14 · Multiplayer | The imbalance moments: every player picks a side, rivals in one galaxy; when one side is left, each god chooses who to stick with |
 | Content | Four top-100 lists: kinds of synthetic life, machine goals and wants, machine god powers, synthetic tech lines |
+
+## 🔧 As built (2026-12-02)
+
+| Part | Where it lives in the code |
+|---|---|
+| Machine kinds | Genome `Synth`, modules (`Modules`, `MachineOf`: seed machine to swarm-mind), merging by taking others in |
+| Against the god | machines resist the god's powers (`Nudge`), one mind with one weakness (`MachineCores`) |
+| Spreading | machine kinds of four modules and more colonise (`LifeSims.Colonies`), six and more raise Dyson builds |
+| The sides | imbalance asks the god to choose (`_askSide`, `player.side`), the side marked in the header, a machine god paid in power from their stars, harvests paying it too (`PayStarPower`) |
 
 ## 🌌 What the Universe engine owes it
 Nothing new. The sterile universe has no life and no machines. The machines live by the physics it already runs: power, matter, heat, vacuum, radiation. Each kind has an optimal range, and conditions outside it are deadly.

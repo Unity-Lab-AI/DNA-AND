@@ -1,8 +1,8 @@
 ---
 title: R15 · Leaderboard + Genebank
-status: draft
-sources: [docs/DESIGN.md (rounds 1-4), docs/ROADMAP.md#R15]
-last-verified: none (plan only)
+status: partial
+sources: [docs/DESIGN.md (rounds 1-4), docs/ROADMAP.md#R15, src/game/UniverseView.Board.cs, src/game/UniverseView.Genebank.cs]
+last-verified: 2c5ee60e
 ---
 
 # 🏆 R15 · Leaderboard + Genebank
@@ -33,6 +33,14 @@ jsonbin is the **only outside service**. The game never talks to it directly. Ev
 
 To swap services, replace only the side car.
 ✅ The side car runs as its own small program that we write, and the game talks to it on the same computer. The Genebank top three is locked in weekly ("Genome of the Week").
+
+## 🔧 As built (2026-12-02)
+
+| Part | Where it lives in the code |
+|---|---|
+| Local board | saves/scores.txt, each universe's best, ranked in the Leaderboard panel |
+| Side car | `SendToSidecar`: any program named in saves/board-sidecar.txt handed each best score (the online board still to come) |
+| Genebank | kinds kept in saves/genebank.txt; the meteorite brings the chosen one (the online Genebank still to come) |
 
 ## 🔒 Secure connection
 Reaching jsonbin needs encrypted web traffic (HTTPS). That's **written from scratch**, which was approved in round 2.

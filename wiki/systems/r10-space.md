@@ -1,8 +1,8 @@
 ---
 title: R10 · Space
-status: draft
-sources: [docs/DESIGN.md (rounds 1, 2), docs/ROADMAP.md#R10]
-last-verified: none (plan only)
+status: verified
+sources: [docs/DESIGN.md (rounds 1, 2), docs/ROADMAP.md#R10, src/life/LifeSims.cs, src/life/PlanetLife.cs, src/game/UniverseView.LifeDraw.cs]
+last-verified: 2c5ee60e
 ---
 
 # 🚀 R10 · Space
@@ -23,6 +23,17 @@ Once intelligent life reaches a planet, life can be planted there. The planet's 
 
 ## ⚔️ Meeting other civilizations
 Civilizations from different worlds can meet, trade or fight across solar systems and galaxies.
+
+## 🔧 As built (2026-12-02)
+
+| Part | Where it lives in the code |
+|---|---|
+| The travel ladder | `TravelStep`, colonies from step 11 and 26, the tech per condition (`TechFor`, `ConditionTech`) |
+| Colonies | `LifeSims.Colonies`, 100 kinds (`KindOfColony`, saved), waiting colonists for worlds not yet open, fleets fighting at landings, rocks carrying microbes (`Rocks`) |
+| Built in space | `BuildInSpace`: every station, ship and megastructure kind of content/space-tech, saved |
+| Kardashev and Dyson | `Kardashev`, `LifeSims.Dyson` (dyson.build to the engine), megastructures stripping worlds, a galaxy of spheres for Type III |
+| Nebulas | slow travel and gas (`LifeSims.NebulaOf`, from the engine's `NebulaDepth`) |
+| Ships seen | orbiting and leaving in their makers' image (`LifeDraw`) |
 
 ## 📌 Decided specs (build from these)
 

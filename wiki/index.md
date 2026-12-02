@@ -26,7 +26,7 @@ How the game gets built, system by system, all from scratch. 🟢 = verified aga
 | 🟢 | [R7 · Genome](systems/r07-genome.md "Real-style DNA") | DNA, mutation, breeding, viruses |
 | 🟠 | [R8 · Life sim](systems/r08-life-sim.md "Viruses to animals, grouped populations") | Layered selfish-gene mini AIs, 100-step grouping ladder, tree of life, populations, evolution; food web per region; the real-life checklist of what is still missing |
 | 🟢 | [R9 · Civilization](systems/r09-civilization.md "Tribes, culture, politics, war, tech") | Intelligent life of any species, 100 ages, tech tree |
-| 🟡 | [R10 · Space](systems/r10-space.md "Travel, colonies, Dyson spheres") | Spreading across galaxies |
+| 🟢 | [R10 · Space](systems/r10-space.md "Travel, colonies, Dyson spheres") | Spreading across galaxies |
 
 ## 🎮 The game
 | | Page | What it covers |
@@ -35,8 +35,8 @@ How the game gets built, system by system, all from scratch. 🟢 = verified aga
 | 🟡 | [R12 · Time](systems/r12-time.md "Pause + 5 speeds, milestone slow-downs") | Clock and pacing |
 | 🟡 | [R13 · Game shell](systems/r13-game-shell.md "Menus, wiki, settings, saves") | Everything around the world |
 | 🟡 | [R14 · Multiplayer](systems/r14-multiplayer.md "Host-based, shared cursors") | Single, co-op, multi |
-| 🟡 | [R22 · Synthetic life](systems/r22-synthetic-life.md "Life's machines, and god, life and machines fighting for control") | Plan: machines made by life, assimilation, the machine-loving god, choosing sides |
-| 🟡 | [R15 · Leaderboard + Genebank](systems/r15-leaderboard-genebank.md "jsonbin behind a swappable side car") | Scores and shared genomes |
+| 🟢 | [R22 · Synthetic life](systems/r22-synthetic-life.md "Life's machines, and god, life and machines fighting for control") | Plan: machines made by life, assimilation, the machine-loving god, choosing sides |
+| 🟠 | [R15 · Leaderboard + Genebank](systems/r15-leaderboard-genebank.md "jsonbin behind a swappable side car") | Scores and shared genomes |
 | 🟠 | [R16 · Packaging](systems/r16-packaging.md "The Windows exe and installer") | Shipping: built (the installer, the zip, both release pages, the Universe project, the Linux script); native Mac and Linux later |
 | 🟠 | [R17 · Docs + image capture](systems/r17-docs-and-capture.md "Docs, wikis, auto-filled image slots") | Docs written and kept current; the image "botting" tool still to build |
 
