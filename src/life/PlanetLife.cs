@@ -882,7 +882,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeoplePowers(years); GroupEvents(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); NaturalDisasters(years); Fossils(years); MachineCores(); if (_soaked != null) { double dry = Math.Exp(-years / 300.0); for (int q = 0; q < _soaked.Length; q++) _soaked[q] *= dry; } FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeoplePowers(years); GroupEvents(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1800,6 +1800,27 @@ namespace DnaAnd.Sim
         }
 
         private double _shockWarm = double.NaN, _shockO2 = double.NaN;
+        /// <summary>The natural disasters (content/earth.dnat @disaster, the earth-science seeds): names kept in content order.</summary>
+        public static readonly List<string> Disasters = new List<string>();
+        // natural disasters (LISTS 51): now and then one strikes a region, picked by its weather (drought and deadly heat where it is hot and
+        // dry, blizzards where cold, floods where wet, the rest anywhere), cutting the land life there by a fifth; the sea's life is spared
+        private void NaturalDisasters(double years)
+        {
+            if (Disasters.Count == 0 || years <= 0 || _rng.NextDouble() >= 1 - Math.Exp(-years / 3000.0)) return;
+            int i = _rng.Below(_cells.Length); var fit = new List<string>();
+            foreach (var d in Disasters)
+            {
+                string n = d.ToLowerInvariant();
+                if ((n.Contains("drought") || n.Contains("heat") || n.Contains("wildfire")) && !(_warm[i] > 0.6 && _wet[i] < 0.4)) continue;
+                if (n.Contains("blizzard") && _warm[i] > 0.35) continue;
+                if ((n.Contains("flood") || n.Contains("tsunami") || n.Contains("hurricane")) && _wet[i] < 0.5) continue;
+                if (n.Contains("impact") || n.Contains("solar")) continue;   // (the great ones are the god's and the sky's, not the weather's)
+                fit.Add(d);
+            }
+            if (fit.Count == 0) return; string what = fit[_rng.Below(fit.Count)];
+            foreach (int id in Sorted(_cells[i])) { var g = All[id].G; if (g.Synth == 1 || g.Fins > 0.6f) continue; double was = _cells[i][id], n = was * 0.8; Died(id, was - n); _cells[i][id] = n; }
+            LastEnding = what + " struck region " + i;
+        }
         private void ClimateShock(double years)
         {
             if (double.IsNaN(_shockWarm)) { _shockWarm = WarmerK; _shockO2 = Oxygen; return; }

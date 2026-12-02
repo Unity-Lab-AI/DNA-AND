@@ -174,7 +174,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 48 | Water bodies (rivers, lakes, seas, ice) | ✅ `content/planets.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 49 | Weather types | ✅ `content/physics.dnat`, `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 50 | Climate types | ✅ `content/planets.dnat`, `content/climate.dnat` (the Köppen zones), `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
-| 51 | Natural disasters | ✅ `content/small-bodies.dnat`, `content/life/extinct.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 51 | Natural disasters | ✅ `content/small-bodies.dnat`, `content/life/extinct.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: they strike regions by their weather (PlanetLife.NaturalDisasters) |
 | 52 | Gases in the air | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 53 | Plate and volcano activity | ✅ `content/physics.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 54 | Seasons and day/night effects | ✅ `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
