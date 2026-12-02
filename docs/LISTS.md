@@ -4,7 +4,7 @@
 
 **Status: APPROVED** ("Use them as is"). Below are the 100 categories. Each one gets **real seed entries** written by hand, as many as it takes to teach its generator, and the game's live generators invent the rest, so every category reaches **100 in play**, different in every world ("Real seeds, game fills to 100 (Suggested)"). The categories you named yourself are marked ★.
 
-📖 Player wiki versions: [Elements](wiki/elements.md) · [Stages of Life](wiki/stages-of-life.md) · [Groups & Flocking](wiki/groups-and-flocking.md) · [Tree of Life](wiki/tree-of-life.md) · [God Powers](wiki/god-powers.md)
+📖 Player wiki versions: [Elements](wiki/elements.md) · [Stages of Life](wiki/stages-of-life.md) · [Groups & Flocking](wiki/groups-and-flocking.md) · [Tree of Life](wiki/tree-of-life.md) · [Miracles](wiki/god-powers.md)
 
 ## Life
 1. ★ Virus types
@@ -105,7 +105,7 @@
 88. Social structures (tribes, kingdoms, nations)
 
 ## Game
-89. God powers (see `docs/POWERS.md`)
+89. Miracles (see `docs/POWERS.md`)
 90. Milestones for every stage of life
 91. Leaderboard score types
 92. Planet events
@@ -212,7 +212,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 86 | Transport | ✅ `content/game/transport.dnat` (100 on the world, walking to fusion drives), and `content/space-tech.dnat` |
 | 87 | Cities and settlement types | ✅ `content/cities.dnat` |
 | 88 | Social structures (tribes, kingdoms, nations) | ✅ `content/cities.dnat` |
-| 89 | God powers (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
+| 89 | Miracles (see `docs/POWERS.md`) | ✅ `content/game/powers.dnat` (all 100) |
 | 90 | Milestones for every stage of life | ✅ `content/game/milestones.dnat` (all 100 for stage 58, the worked example; the headline for every stage in `stages.dnat`); the rest filled in play by Milestones.Generate from the lists, real and invented ("Real seeds, game fills to 100"), 2026-12-02 |
 | 91 | Leaderboard score types | ✅ `content/game/score-types.dnat` (30: the 14 from the rules already set, and 16 from what the game already keeps, 2026-12-02) |
 | 92 | Planet events | ✅ `content/small-bodies.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
@@ -250,7 +250,7 @@ On top of the 100 categories, these also get a top 100 each: "every thing blows 
 | 100 grouping steps, 100 ways species mix | `docs/wiki/groups-and-flocking.md` |
 | 100 planet templates | `docs/wiki/planets-and-templates.md` |
 | 100 space objects, 100-cell world matrix, 100-step travel ladder, 100 space resources, 100 kinds of colony | `docs/wiki/space-and-dyson-spheres.md` |
-| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md`; seeds in `content/game/synthetic-kinds.dnat` (52), `machine-goals.dnat` (40), `machine-powers.dnat` (32), `synthetic-tech.dnat` (40) |
+| 100 kinds of synthetic life, 100 machine goals and wants, 100 machine miracles, 100 synthetic tech lines (DESIGN Round 24: "100 kinds of synthetic life (Recommended), 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines") | `docs/wiki/synthetic-life.md`; seeds in `content/game/synthetic-kinds.dnat` (52), `machine-goals.dnat` (40), `machine-powers.dnat` (32), `synthetic-tech.dnat` (40) |
 | 100 glossary terms | `docs/wiki/glossary.md` |
 | 100 FAQ questions | `docs/wiki/faq.md` |
 

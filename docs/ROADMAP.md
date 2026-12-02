@@ -300,14 +300,14 @@ Everything the Universe program still owes on its own, apart from the game. Each
 - **It comes from their own tech:** any intelligent species can make it once its tech reaches computing, robotics and AI. It's never guaranteed, and each kind is built in its makers' image.
 - **Its own mini AIs**, with morphing, procedurally generated goals and wants: from benevolent (helps life fight the bad ones) to the most extreme (wipe out all life, not just its makers).
 - **Assimilation:** of other machines, living bodies (cyborgs), worlds and stars, and its makers' knowledge, resources and tech.
-- **It spreads like intelligent life:** Dyson spheres, killing machines, expanding control. With tech it gets things like god powers, but it obeys physics and has no omnipresence.
+- **It spreads like intelligent life:** Dyson spheres, killing machines, expanding control. With tech it gets things like miracles, but it obeys physics and has no omnipresence.
 - **Orphans:** benevolent AI is tied to its makers, but it can be marooned or orphaned (a major node lost in battle) and take on its own goals, propagate its creators, or be assimilated. Every isolated thing tries to propagate: "be fruitful".
 - **Conquest:** each side has its own tech lines. Conquering gives techs by what was conquered (a synthetic home world, an orb, a cube, nanobots), and conquered machines become a resource for life.
 - **Strengths and weaknesses** for each side, tailored through the whole game (the DESIGN Round 24 table). Each side has an optimal range, with conditions outside it bad up to the point of death, and enough tech lets either live anywhere.
 - **God's bane:** synthetic life kills life, and murder pays no souls. Advanced machines sense and resist powers.
 - **The machine-loving god:** fed by power from their stars. The Dark Harvest is that god's path, and its open-ended endgame is organics ground for iron and calcium.
 - **Choosing a side:** in multiplayer, everyone is in the host's seed universe. Imbalances between life and synthetic life are moments when every player chooses a side, rivals in one galaxy.
-- **Four new top-100 lists** (top level only, the 100 rule): kinds of synthetic life, machine goals and wants, machine god powers, synthetic tech lines.
+- **Four new top-100 lists** (top level only, the 100 rule): kinds of synthetic life, machine goals and wants, machine miracles, synthetic tech lines.
 - **Universe side:** none. The sterile universe has no life and no machines. The physics the machines obey (power, matter, radiation, vacuum, heat) is already the engine's.
 
 ### [ ] R23 — The visual upgrade: National Geographic, not blocks (planned, no work yet)
@@ -321,7 +321,7 @@ Scope: "everything but vegitation and life thats god's job to start that off". I
 - **The ground:** no blocks. Smooth terrain shaped by erosion, with rock, sand, ice, lava, water and sky at walking scale (no vegetation or life).
 - **Camera and effects:** physical exposure, bloom, lens flare, depth of field, motion blur, grain, and colour as a real photograph.
 
-**Unity DNA-AND (the game's own looks):** life and DNA, synthetic life and machines, cities and Dyson builds, and the look of every god power.
+**Unity DNA-AND (the game's own looks):** life and DNA, synthetic life and machines, cities and Dyson builds, and the look of every miracle.
 
 **Answered (DESIGN Round 25):** it's an engine revamp first: "the pysice and laws of naturee actually efficving matter not just drawn gas cloauds that never move and stars swirling ouround black holes that have nor solar system to them and commets and asteriods that are jsut all the same and gravity isnt real and the levels and cordinate system from everything down to atoms all needs solves for the laws and gravity and physics to really work". The look comes from the physics (starburst, glare, fog, weather, smoke, fire, heat, star plasma, fusion and fission), "30 fps is fine", and it stays "tiny and small", with no supercomputer. **The plan:** [docs/ENGINE-REVAMP.md](ENGINE-REVAMP.md), by Unity Universe. **S1, S5, S4 and S7 done** (2026-11-29), and life rides on each open world (LifeSims); **S2 + S3 + S6 (the lights of the heavens in their courses) next**, in creation's order. Seven stages, each shipping on its own at 30 fps: S1 one world state and one coordinate system, S2 gravity everywhere by scale, S3 systems for every star, S4 gas that moves, S5 stars that burn, S6 small bodies of their own, S7 worlds that run on it. The look rides along with each stage. Fine near the camera, statistical but lawful far away. Its six open questions go to the creator.
 

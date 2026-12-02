@@ -52,7 +52,7 @@ Assimilation is a fight, settled by the sim. A big enough difference in power wi
 
 ## 7. Sides and the machine-loving god
 - The sim tracks the share of life against the share of synthetic life per galaxy. When it crosses a threshold, it emits `imbalance` (COMMANDS-AND-EVENTS 3), and each player answers with `player.side`.
-- A god on the machine side is fed by **power from their stars**: a share of the energy the kinds harvest (Dyson builds, stripped stars, ground organics). It buys the 100 machine god powers. The Dark Harvest is this side's path.
+- A god on the machine side is fed by **power from their stars**: a share of the energy the kinds harvest (Dyson builds, stripped stars, ground organics). It buys the 100 machine miracles. The Dark Harvest is this side's path.
 
 ## 8. Order (after the life model's steps 1-5)
 1. Kinds in the species store, marked synthetic; a kind made by tech 97/99.
@@ -61,7 +61,7 @@ Assimilation is a fight, settled by the sim. A big enough difference in power wi
 4. Links, nodes and orphans.
 5. Assimilation.
 6. Imbalance, sides and power from their stars.
-7. The machine god powers.
+7. The machine miracles.
 
 ## Built: the first piece (2026-11-29)
 

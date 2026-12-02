@@ -78,7 +78,7 @@ None right now. Rounds 1–5 below answer everything asked so far. New questions
 - **The only outside service:** jsonbin. It plugs in as a swappable piece (a "side car"), so another service can replace it later without touching the rest of the game.
 - **Gladiators** is a web page inside an outside program (Electron) with many outside packages. DNA-AND can't be built that way. What carries over is how it ships: a single setup exe on a release page, and a README with a banner and screenshots.
 - **The lists:** the top 100 categories, each holding its top 100 entries (`docs/LISTS.md`).
-- **God powers:** 100 of them, each with uses, pluses and minuses (`docs/POWERS.md`).
+- **Miracles:** 100 of them, each with uses, pluses and minuses (`docs/POWERS.md`).
 - **Multiplayer:** one player's computer hosts.
 - **The game never ends** until the player restarts with a new world and galaxy.
 - **Two wikis:** one inside the game, one for us builders.
@@ -520,9 +520,9 @@ The asks:
 - **It comes from their own tech.** Any intelligent species can make it once its tech reaches the computing, robotics and AI branches. It's never guaranteed, and each kind is built in its makers' image. At first there is no life of any kind until a god starts it.
 - **Its own mini AIs**, with morphing, dynamic, procedurally generated goals and wants. The most extreme want to wipe out *all* life, not just their makers. Others are benevolent and help life fight the bad ones, with every shade in between. It isn't individualistic: it upgrades by **assimilation** of other machines, living bodies (cyborgs), worlds and stars, and its makers' knowledge, resources and technology.
 - **Benevolent AI** is tied to the life that made it. But it can be marooned or orphaned and take on its own goals, propagate its creators, or be assimilated itself. The same goes for AIs and their AIs: a major node destroyed in a battle cuts AIs off, and they form their own communications, techs, flight and travel. Every isolated thing tries to propagate, as life does: "be fruitful".
-- **It spreads and expands control just like intelligent life**: it builds Dyson spheres and killing machines. With tech, both life and machines get things like god powers, but they have to obey physics. They have no omnipresence.
+- **It spreads and expands control just like intelligent life**: it builds Dyson spheres and killing machines. With tech, both life and machines get things like miracles, but they have to obey physics. They have no omnipresence.
 - **Conquest:** each side has its own tech lines. Conquering the other gives techs based on what was conquered (a synthetic home world, a space orb or cube, nanobots). Machines a living species conquers become resources it can use.
-- **Its four top-100 lists:** 100 kinds of synthetic life, 100 machine goals and wants, 100 machine god powers, 100 synthetic tech lines.
+- **Its four top-100 lists:** 100 kinds of synthetic life, 100 machine goals and wants, 100 machine miracles, 100 synthetic tech lines.
 
 ### Strengths and weaknesses, each side tailored through the whole game
 | | Strengths | Weaknesses |

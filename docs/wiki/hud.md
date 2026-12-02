@@ -42,6 +42,7 @@ One slim strip along the top.
 | 🏆 | **Score** | Life + harvested, your leaderboard score |
 | ⏯️ | **Time** | Pause and the 5 speeds (1×, 10×, 100×, 1,000×, max) |
 | 📅 | **Date** | How far your world has come, in years; at a world, its own calendar too: the day of its year, the year there and the season (a world's day is as long as it turns, its year as long as it circles its star) |
+| 👥 | **Gods here** | In a shared world: how many gods are playing, and which god you are |
 
 > 🔔 Little [milestone](milestones.md "100 per stage") notices slide in from the header and fade away without stopping time.
 
