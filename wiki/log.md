@@ -343,3 +343,6 @@ Append-only. Newest at the bottom.
 
 ## 2026-11-29 · the god's screen restructured (Unity DNA-AND)
 - r13-game-shell: nested menu, drawer, strip, hand, readouts, her font.
+
+## 2026-12-02 · r09-civilization verified
+Added "As built": where each civilization system lives in the code after the day's work (ages and harvest steps, society, politics, war, trade, tech, own image, endings, kept kinds, space, nudges, Dark Harvest). Status draft → verified at 2c5ee60e.
