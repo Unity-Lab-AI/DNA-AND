@@ -1766,3 +1766,13 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] city-fall: collapsed civilizations leave ruins that decay and can be resettled — in part 2026-12-01: a region where villages or more stood and no thinking life is left keeps the ruins of its people, fading over some thousands of years (the grander the people, the longer: 1,500 years a step); a people settling there finds them and learns from them (a step up its ladder); the Census says how many regions hold ruins and how many were settled again; kept in the save (LIFE version 5) (PlanetLife.Crowding). The ruins drawn too (2026-12-01): faint grey stones on the ground, fading as the ruins do (PlanetLife.RuinAt)
 
 - [x] Group AI (pack, flock, school, colony) — in part 2026-12-01: each kind runs the mind layers its genes and climb have built (PlanetLife.MindLayers), listed on the gene map; movers with eyes have the group layer and hunt and guard together, a tenth better (PlanetLife.Fit). and drawn moving as groups (2026-12-01): a group-living kind's creatures drift together on one shared round, each keeping its place, packs, flocks and schools alike (UniverseView.LifeDraw)
+
+- [x] system-seed: every system is generated live from the world seed; nothing is pre-built — done (checked 2026-12-01): every system made live from its seed (SpaceGen.System), nothing stored
+
+- [x] giant-seed: every giant is generated live from the world seed; nothing is pre-built — done (checked 2026-12-01): every giant made live from its system's seed (SpaceGen), nothing stored
+
+- [x] mind-ai-layers: thinking species get the species AI layer, and can later grow a galactic mind — done 2026-12-01: a speaking kind runs the species layer and a Type III people the galactic mind (PlanetLife.MindLayers, GoalOf, PeopleGoals)
+
+- [x] Cells and order: every living thing is one or more cells, or (viruses) uses another's cells — done (checked 2026-12-01): every living kind is cells, single or many (the ladder from single cells up), and viruses copy only inside hosts (virus-not-alive)
+
+- [x] Mass extinction and recovery: after a die-off, survivors spread into the emptied world — done 2026-12-01: the real causes kill (impacts, great eruptions, fast warming and cooling, oxygen loss, peoples), and after a die-off the survivors spread up to three times faster (PlanetLife.Recovery)
