@@ -32,6 +32,13 @@ namespace DnaAnd.Sim
         public WorldEvents Events { get; set; } public ulong Frame { get; set; } public long EventTick { get; set; }
         // the ids of a region's species in a fixed order, so sums over them come out the same on every machine and every replay
         private static List<int> Sorted(Dictionary<int, double> cell) { var l = new List<int>(cell.Keys); l.Sort(); return l; }
+        private double _maxLand = -1;
+        private bool Mountains(int a, int b)
+        {
+            if (Grid == null || Grid.Land == null) return false;
+            if (_maxLand < 0) { _maxLand = 0; foreach (double v in Grid.Land) _maxLand = Math.Max(_maxLand, v); }
+            return _maxLand > 0 && Math.Abs(Grid.Land[a] - Grid.Land[b]) > 0.35 * _maxLand;
+        }
         private bool cell2Has(int region, int id) { return region >= 0 && region < _cells.Length && _cells[region].ContainsKey(id); }
         private static List<int> Sorted(IEnumerable<int> keys) { var l = new List<int>(keys); l.Sort(); return l; }
         public int Climbs;                                         // how many lineages have climbed a step
@@ -735,7 +742,8 @@ namespace DnaAnd.Sim
                             // mountains or distance become new species")
                             int sid = id;
                             bool apart = !cell2Has(j, id); if (apart) foreach (int nb in Near[j]) if (nb != i && cell2Has(nb, id)) { apart = false; break; }   // (reaching a region with none of its kind round it: cut off by distance)
-                            if (sp.G.Synth == 0 && ((Math.Abs(_wet[i] - _wet[j]) > 0.45 && _rng.NextDouble() < 0.25) || (apart && _rng.NextDouble() < 0.1)))   // (across a barrier, or far from its own: TODO "Speciation")
+                            bool range = Mountains(i, j);   // (a mountain range between them: a big jump in the ground's height)
+                            if (sp.G.Synth == 0 && ((Math.Abs(_wet[i] - _wet[j]) > 0.45 && _rng.NextDouble() < 0.25) || ((apart || range) && _rng.NextDouble() < 0.1)))   // (across a barrier, or far from its own: TODO "Speciation")
                             {
                                 var ng = Dna.Write(Genome.Mutate(sp.G, _rng, 2)).Replicate(_rng, 0.01).Read(sp.G); sid = _nextId++;
                                 All.Add(sid, new Species { Id = sid, Parent = id, Root = sp.Root, G = ng, Born = Years, Steps = sp.Steps + 1, Spoke = sp.Spoke });
