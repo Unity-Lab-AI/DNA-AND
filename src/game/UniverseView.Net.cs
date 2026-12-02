@@ -118,11 +118,37 @@ namespace DnaAnd.Shell
         private NetLink _net; private int _netMx, _netMy; private long _netSeq;
         /// <summary>Adds a command this player made and shares it with the other players when playing together.</summary>
         private void AddShared(DnaAnd.Core.Command c) { World.Commands.Add(c); if (DnaAnd.Game.GameState.Shared != null) DnaAnd.Game.GameState.Shared(c); }
+        // the clipboard as text (Windows' own calls), for a join code copied from the host
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool OpenClipboard(IntPtr owner);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool CloseClipboard();
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr GetClipboardData(uint format);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool EmptyClipboard();
+        [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern IntPtr SetClipboardData(uint format, IntPtr mem);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern IntPtr GlobalLock(IntPtr mem);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")] private static extern bool GlobalUnlock(IntPtr mem);
+        private static string ClipText()
+        {
+            if (!OpenClipboard(IntPtr.Zero)) return null;
+            try { var hd = GetClipboardData(13); if (hd == IntPtr.Zero) return null; var p = GlobalLock(hd); try { return System.Runtime.InteropServices.Marshal.PtrToStringUni(p); } finally { GlobalUnlock(hd); } }
+            finally { CloseClipboard(); }
+        }
+        private static void ClipSet(string t)
+        {
+            if (!OpenClipboard(IntPtr.Zero)) return;
+            try { EmptyClipboard(); var mem = System.Runtime.InteropServices.Marshal.StringToHGlobalUni(t); SetClipboardData(13, mem); } finally { CloseClipboard(); }
+        }
+        /// <summary>Hosting or joining from the menu: hosting copies the join code to the clipboard to send to friends; joining reads the code
+        /// a friend sent from the clipboard.</summary>
+        internal string NetHost() { if (_net != null) return _net.Status; StartNet(true, null); var m = System.Text.RegularExpressions.Regex.Match(_net.Status, "[0-9A-F]{12}"); if (m.Success) ClipSet(m.Value); return _net.Status + (m.Success ? " (copied: paste it to your friends)" : ""); }
+        internal string NetJoin() { if (_net != null) return _net.Status; string c = ClipText(); if (c == null || !System.Text.RegularExpressions.Regex.IsMatch(c.Trim(), "^[0-9A-Fa-f]{12}$")) return "Copy a friend's 12-letter join code first, then choose Join"; StartNet(false, c.Trim()); return _net.Status; }
         private void AddNet()
         {
             var av = Environment.GetCommandLineArgs(); int h = Array.IndexOf(av, "--host"), j = Array.IndexOf(av, "--join");
-            if (h < 0 && j < 0) return;
-            _net = new NetLink(); try { if (h >= 0) _net.Host(); else if (j + 1 < av.Length) _net.Join(av[j + 1]); } catch (Exception e) { _net.Status = "Could not start: " + e.Message; }
+            if (h >= 0) StartNet(true, null); else if (j >= 0 && j + 1 < av.Length) StartNet(false, av[j + 1]);
+        }
+        private void StartNet(bool host, string code)
+        {
+            _net = new NetLink(); try { if (host) _net.Host(); else _net.Join(code); } catch (Exception e) { _net.Status = "Could not start: " + e.Message; }
             LastCast = _net.Status;
             // the players' commands carried between the worlds: each command this player makes (miracles, sparks, harvests, machine powers)
             // goes to the others, and theirs come in to be done here, marked as theirs (each world the same seed, so the worlds stay alike)

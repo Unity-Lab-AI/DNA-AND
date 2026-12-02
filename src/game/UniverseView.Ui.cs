@@ -443,6 +443,8 @@ namespace DnaAnd.Shell
             item("bars", () => Open(_bars[0]) + "Toolbars and the hand", () => { _bars[0].Visible = !_bars[0].Visible; _hand.Visible = _bars[0].Visible; RebuildBar(); });
             item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
             item("elements", () => "Element tree: the periodic table", () => { _elements.Visible = !_elements.Visible; });
+            item("nethost", () => _net == null ? "Play together: host (copies the join code)" : _net.Status, () => { LastCast = NetHost(); });
+            item("netjoin", () => _net == null ? "Play together: join (the code you copied)" : "Playing together", () => { LastCast = NetJoin(); });
             item("techtree", () => "Tech tree: the greatest people's 100 branches", () => { _techPanel.Visible = !_techPanel.Visible; });
             item("genes", () => "Gene map: the last kind scanned", () => { _geneMap.Visible = !_geneMap.Visible; });
             item("tree", () => "Tree of life: this world", () => { _tree.Visible = !_tree.Visible; });
