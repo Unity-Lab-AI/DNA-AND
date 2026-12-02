@@ -387,6 +387,14 @@ Every one of the 100 ages adds a new way for your people to harvest life, and th
 
 ---
 
+## 🖥️ In the game
+
+Open **Tech tree** from the menu to see the greatest thinking people of the world you're at. Each of the ten families is a bar of how many of its branches that people knows, with the newest one beside it. When it learns a branch, the god's line says so.
+
+Click a family to choose it for that people (a star marks it). Your helping miracles, inspiration, wisdom and the rest, then lean it further along that family.
+
+---
+
 ## 🔗 See also
 
 [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Elements](elements.md "All 118 elements and what they do") · [🏠 Wiki home](README.md)
