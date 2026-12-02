@@ -405,6 +405,9 @@ namespace DnaAnd.Sim
             {
                 int open = Math.Max(3, (int)Math.Ceiling(Customs.Count * p)); var picked = new List<string>(); ulong h = (ulong)(s.Root * 2654435761L) ^ 0x9E3779B97F4A7C15UL;
                 for (int k = 0; k < 3 && picked.Count < open; k++) { h ^= h >> 29; h *= 0xBF58476D1CE4E5B9UL; string c = Customs[(int)(h % (ulong)Math.Min(open, Customs.Count))]; if (!picked.Contains(c)) picked.Add(c); }
+                // invented on top of the real ones (TODO "Procedural generator that invents new entries on top of the real ones"): a people
+                // half way up its ages makes a custom of its own, a blend of two real ones, named for it
+                if (p >= 0.5 && Customs.Count >= 2) { h ^= h >> 31; int c1 = (int)(h % (ulong)Customs.Count), c2 = (int)((h >> 17) % (ulong)Customs.Count); if (c2 == c1) c2 = (c1 + 1) % Customs.Count; picked.Add("its own " + Coin(s.Root * 31 + 7, 2).ToLowerInvariant() + " custom (" + Customs[c1] + " blended with " + Customs[c2] + ")"); }
                 o.Add("keeps " + string.Join(", ", picked.ToArray()));
             }
             return string.Join("; ", o.ToArray());

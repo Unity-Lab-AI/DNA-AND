@@ -47,7 +47,7 @@ Order: galactic scale down, the same order as the sample sets.
 - [ ] Fill each approved category with its top 100 entries — "real and dynamic invented combo procedurally"
   - Real seed entries per category, written by hand (no fixed number): "Real seeds, game fills to 100 (Suggested)" (`docs/LISTS.md`).
   - The live generators invent the rest, so each category reaches 100 in play.
-- [ ] Procedural generator that invents new entries on top of the real ones
+- [x] Procedural generator that invents new entries on top of the real ones — done 2026-12-02: every list holds its 100 real entries, and play invents on top of them: every kind of every kingdom its own family, genus and species (PlanetLife.FullName, Coin), each people half way up its ages a custom of its own blended from two real ones (CultureOf), new kinds of life by evolution itself, stations, ships and colonies built and named live
 
 ### R1 — Build setup (C# built into Windows)
 **Spec:** `wiki/systems/r01-toolchain.md`, `docs/HOW-TO-BUILD.md`
