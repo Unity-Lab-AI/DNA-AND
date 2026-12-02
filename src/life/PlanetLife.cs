@@ -372,13 +372,19 @@ namespace DnaAnd.Sim
         /// the first so many branches (never one without the one before it), more as it climbs the ages and the travel ladder, its own
         /// leaning putting it ahead in some families and behind in others. Returns how many it knows and its newest branch.</summary>
         /// <summary>How many of each tech family's branches a people knows, in content order (the tech tree panel): family, known, of.</summary>
+        /// <summary>The family of tech the god has chosen for a people (the tech tree panel: click a family), by its line; each helping
+        /// miracle (inspiration, wisdom...) on that people then leans it toward that family, up to two fifths further along it (TODO
+        /// "Technology tree": the god's nudges choosing branches).</summary>
+        public readonly Dictionary<int, string> Favoured = new Dictionary<int, string>();
+        private readonly Dictionary<int, double> _favourPush = new Dictionary<int, double>();
+        private double FavourLean(int root, string family) { string f; double p; return Favoured.TryGetValue(root, out f) && f == family && _favourPush.TryGetValue(root, out p) ? Math.Min(0.4, p * 0.05) : 0; }
         public List<Tuple<string, int, int>> TechByFamily(Species s)
         {
             var o = new List<Tuple<string, int, int>>(); if (s.Spoke < 0 || s.G.Synth == 1) return o;
             int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.6) / Math.Max(1, into + 40));
             foreach (var kv in TechTree)
             {
-                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2;
+                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2 + FavourLean(s.Root, kv.Key);
                 int k = Math.Max(0, Math.Min(kv.Value.Count, (int)Math.Floor(kv.Value.Count * Math.Min(1, Math.Max(0, p + lean * p)))));
                 o.Add(Tuple.Create(kv.Key, k, kv.Value.Count));
             }
@@ -391,7 +397,7 @@ namespace DnaAnd.Sim
             int n = 0, bestAt = -1;
             foreach (var kv in TechTree)
             {
-                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2;   // (-0.2 .. +0.2)
+                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2 + FavourLean(s.Root, kv.Key);   // (-0.2 .. +0.2)
                 int k = Math.Max(0, Math.Min(kv.Value.Count, (int)Math.Floor(kv.Value.Count * Math.Min(1, Math.Max(0, p + lean * p)))));
                 n += k; if (k > 0 && k - 1 > bestAt) { bestAt = k - 1; newest = kv.Value[k - 1] + " (" + kv.Key.ToLowerInvariant() + ")"; }
             }
@@ -1611,7 +1617,7 @@ namespace DnaAnd.Sim
                             // big-brained) is tipped over, its head grown and its line counted as speaking from now; one already thinking climbs
                             if (who == "minds" && All[id].Spoke < 0 && g.Stage == StageNames.Length - 2 && helped.Add(id))
                             { var ng = g; ng.Stage = StageNames.Length - 1; ng.Head = Math.Max(ng.Head, 0.8f); All[id].G = ng; All[id].Spoke = Years; continue; }
-                            if (All[id].Spoke >= 0 && helped.Add(id)) All[id].Steps += Math.Max(1, (int)Math.Round(a));
+                            if (All[id].Spoke >= 0 && helped.Add(id)) { All[id].Steps += Math.Max(1, (int)Math.Round(a)); int rt = All[id].Root; if (Favoured.ContainsKey(rt)) { double pp; _favourPush.TryGetValue(rt, out pp); _favourPush[rt] = pp + Math.Max(1, a); } }   // (and toward the family the god chose)
                             continue;
                         }
                         double was = cell[id];

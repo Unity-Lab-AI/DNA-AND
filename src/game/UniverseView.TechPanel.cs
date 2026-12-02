@@ -12,7 +12,7 @@ namespace DnaAnd.Shell
         private void AddTechPanel()
         {
             _techPanel = Ui.Add(new GodPanel { Id = "techtree", Title = "TECH TREE", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 620, Height = 36 + 11 * 26 + 12, Draggable = true, Visible = false });
-            for (int q = 0; q < 11; q++) { int qq = q; _techPanel.Add(new GodLine { Source = () => TechLine(qq), OffsetX = 8, OffsetY = 36 + q * 26, Width = 600, SizePx = 14, Dim = q == 0 }); }
+            for (int q = 0; q < 11; q++) { int qq = q; var ln = _techPanel.Add(new GodLine { Source = () => TechLine(qq), OffsetX = 8, OffsetY = 36 + q * 26, Width = 600, SizePx = 14, Dim = q == 0 }); if (q > 0) ln.Clicked = w => ChooseFamily(qq - 1); }
             var cx = _techPanel.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 620 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _techPanel.Visible = false;
             Ui.Add(new GodTicker { Tick = WatchDiscoveries });
         }
@@ -24,6 +24,14 @@ namespace DnaAnd.Shell
             return top;
         }
 
+        // the god's choice of branches: a click on a family marks it for the greatest people; its helping miracles then lean it that way
+        private void ChooseFamily(int f)
+        {
+            var life = Life != null && _wBody != null ? Life.Get(_wBody.Id) : null; var top = life != null ? TopPeople(life) : null; if (top == null) return;
+            var fam = life.TechByFamily(top); if (f < 0 || f >= fam.Count) return;
+            lock (life.Gate) life.Favoured[top.Root] = fam[f].Item1;
+            LastCast = "Your inspiration will lean kind " + top.Id + " toward " + fam[f].Item1.ToLowerInvariant();
+        }
         private string TechLine(int q)
         {
             var life = Life != null && _wBody != null ? Life.Get(_wBody.Id) : null; var top = life != null ? TopPeople(life) : null;
@@ -33,7 +41,8 @@ namespace DnaAnd.Shell
             if (q - 1 >= fam.Count) return "";
             var f = fam[q - 1]; int n = f.Item3 > 0 ? (int)Math.Round(20.0 * f.Item2 / f.Item3) : 0; List<string> l;
             string newest = f.Item2 > 0 && DnaAnd.Sim.PlanetLife.TechTree.TryGetValue(f.Item1, out l) ? l[f.Item2 - 1] : "-";
-            return f.Item1.PadRight(22) + new string('#', n) + new string('.', 20 - n) + " " + f.Item2 + "/" + f.Item3 + "  " + newest;
+            string fav; bool chosen = life.Favoured.TryGetValue(top.Root, out fav) && fav == f.Item1;
+            return (chosen ? "* " : "  ") + f.Item1.PadRight(22) + new string('#', n) + new string('.', 20 - n) + " " + f.Item2 + "/" + f.Item3 + "  " + newest;
         }
 
         // a discovery as an event: the greatest people learning a branch is said on the god's line (about once a second, read, no clock)
