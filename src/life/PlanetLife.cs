@@ -371,6 +371,19 @@ namespace DnaAnd.Sim
         /// <summary>What a thinking kind knows of the tech tree (TODO "Technology tree", "100 tech branches in 10 families"): in every family
         /// the first so many branches (never one without the one before it), more as it climbs the ages and the travel ladder, its own
         /// leaning putting it ahead in some families and behind in others. Returns how many it knows and its newest branch.</summary>
+        /// <summary>How many of each tech family's branches a people knows, in content order (the tech tree panel): family, known, of.</summary>
+        public List<Tuple<string, int, int>> TechByFamily(Species s)
+        {
+            var o = new List<Tuple<string, int, int>>(); if (s.Spoke < 0 || s.G.Synth == 1) return o;
+            int into = (CivSteps.Length - 1) * StepsPerCivStep; double p = Math.Min(1, (Math.Max(0, s.Steps) + TravelStep(s) * 0.6) / Math.Max(1, into + 40));
+            foreach (var kv in TechTree)
+            {
+                ulong h = (ulong)(s.Root * 2654435761L) ^ (ulong)kv.Key.GetHashCode(); double lean = ((h >> 7) % 5) / 10.0 - 0.2;
+                int k = Math.Max(0, Math.Min(kv.Value.Count, (int)Math.Floor(kv.Value.Count * Math.Min(1, Math.Max(0, p + lean * p)))));
+                o.Add(Tuple.Create(kv.Key, k, kv.Value.Count));
+            }
+            return o;
+        }
         public int TechKnown(Species s, out string newest)
         {
             newest = null; if (s.Spoke < 0 || s.G.Synth == 1) return 0;

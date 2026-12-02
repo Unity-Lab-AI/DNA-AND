@@ -413,6 +413,7 @@ namespace DnaAnd.Shell
             item("bars", () => Open(_bars[0]) + "Toolbars and the hand", () => { _bars[0].Visible = !_bars[0].Visible; _hand.Visible = _bars[0].Visible; RebuildBar(); });
             item("strip", () => Open(_hudPanel) + "The strip", () => { _hudPanel.Visible = !_hudPanel.Visible; });
             item("elements", () => "Element tree: the periodic table", () => { _elements.Visible = !_elements.Visible; });
+            item("techtree", () => "Tech tree: the greatest people's 100 branches", () => { _techPanel.Visible = !_techPanel.Visible; });
             item("genes", () => "Gene map: the last kind scanned", () => { _geneMap.Visible = !_geneMap.Visible; });
             item("tree", () => "Tree of life: this world", () => { _tree.Visible = !_tree.Visible; });
             item("painter", () => "Painter: the brushes", () => { _painter.Visible = !_painter.Visible; });
@@ -473,7 +474,7 @@ namespace DnaAnd.Shell
             { var sub = Ui.Add(new GodPanel { Id = "subtitles", Anchor = B, OffsetY = -16 - Bars * 52 - 80, Width = 620, Height = 40, Visible = false });
               sub.Add(new GodLine { Source = SubtitleText, OffsetX = 10, OffsetY = 8, Width = 600, SizePx = 16, Dim = true });
               Ui.Add(new GodTicker { Tick = () => sub.Visible = DnaAnd.Platform.Settings.Get("subtitles", false) && DnaAnd.Platform.Sound.On && (_landing == null || !_landing.Visible) }); }
-            AddElementTree(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts }); Ui.Add(new GodTicker { Tick = RunHarvests });
+            AddElementTree(); AddTechPanel(); AddPainter(); AddGeneMap(); AddTreeOfLife(); Ui.Add(new GodTicker { Tick = ScanFirsts }); Ui.Add(new GodTicker { Tick = RunHarvests });
 
             // ── settings: each panel's see-through amount, and reset ──
             float sy = 34;

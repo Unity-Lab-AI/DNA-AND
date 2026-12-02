@@ -124,6 +124,8 @@ Shape the world like a painter. Pick a tool, pick a brush, and paint.
 
 From the menu, **Element tree: the periodic table** opens every one of the 118 elements in its place on the table (the two rare-earth rows below it; the ones made only in the lab are faint). Click one to read its card: its name and number, its family, whether it is a solid, liquid or gas at room warmth, where in the universe it was forged, and what it does in the game. Drag the panel anywhere; the close mark puts it away.
 
+From the menu, **Tech tree: the greatest people's 100 branches** shows the thinking people of the world you're at: its ten tech families, each a bar of how many branches it knows and its newest. When it learns a new branch, the god's line says so: *Discovery: kind 12 learned the wheel*.
+
 ### 🧬 The gene map
 
 Cast **Gene scan** on a world's life, then open **Gene map** from the menu: every trait of that kind is a bar (how big, how fast, how much of its food comes from light, how much it hunts, its poison and defence, its legs, wings, eyes and armour...), with the real genes that build each one beside it.
