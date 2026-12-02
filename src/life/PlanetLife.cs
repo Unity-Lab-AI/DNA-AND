@@ -537,6 +537,7 @@ namespace DnaAnd.Sim
         private static double Eaten(Genome g, Web w)
         {
             double guard = (1 - g.Defence * 0.5) * (1 - g.Coat * 0.3) * (1 - g.Armour * 0.4) * (1 - g.Speed * 0.3);
+            string look = LookOf(g); if (look == "warning colours") guard *= 0.7; else if (look == "camouflage") guard *= 0.85; else if (look == "mimicry") guard *= 0.85;   // (TODO "Camouflage, mimicry and warning colours")
             return (w.Grazed * g.Photo + w.Hunted * (1 - g.Photo) * (1 - g.Hunt * 0.5)) * guard;
         }
 
@@ -1021,6 +1022,33 @@ namespace DnaAnd.Sim
             o.Add("a heart and blood"); o.Add(g.Armour > 0.5f && g.Segs >= 4 ? "a shell outside (no bones)" : "a skeleton inside");
             o.Add(g.Head > 0.5f ? "a brain" : "nerves"); o.Add(g.Photo > 0.5f ? "leaves for food" : g.Hunt > 0.6f ? "a hunter's short gut" : "a long gut for plants");
             return string.Join(", ", o.ToArray());
+        }
+        /// <summary>How a kind keeps from being eaten by its looks (TODO "Camouflage, mimicry and warning colours"): poison worn as bright
+        /// warning colours, bright without the poison as mimicry of the poisonous, slow and soft as camouflage; else none.</summary>
+        public static string LookOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 2) return null;
+            float bright = Math.Max(g.R, Math.Max(g.G, g.B)) - Math.Min(g.R, Math.Min(g.G, g.B));
+            if (g.Toxin > 0.6f && bright > 0.4f) return "warning colours";
+            if (g.Toxin < 0.3f && bright > 0.55f && g.Stage >= 3) return "mimicry";
+            if (g.Speed < 0.3f && g.Armour < 0.3f && g.Stage >= 3) return "camouflage";
+            return null;
+        }
+        /// <summary>A kind's ways (TODO "Behaviour", "Learning and memory", "Signals", "Kin and helping"), read from its genes and mind layers.</summary>
+        public static string WaysOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 3) return null;
+            var o = new List<string>();
+            if (g.Hunt > 0.6f && g.Speed > 0.4f && g.Eyes > 0.3f) o.Add("hunts together"); else if (g.Hunt > 0.6f) o.Add("hunts alone, holding a territory");
+            if (g.Speed > 0.6f || g.Wings > 0.6f) o.Add("migrates with the seasons");
+            if (!WarmBlooded(g)) o.Add("sleeps through the cold"); else o.Add("sleeps by night");
+            if (g.Stage >= 3) o.Add(g.Wings > 0.5f ? "courts by display" : g.Head > 0.5f ? "courts by song or gifts" : "courts by scent");
+            if (WarmBlooded(g) || g.Branch > 0.3f) o.Add("builds nests");
+            o.Add(g.Head > 0.7f ? "teaches its young, keeping ways as culture" : g.Head > 0.4f ? "learns and remembers" : "lives by habit");
+            var sig = new List<string>(); if (g.Head > 0.5f) sig.Add("calls and song"); if (g.Eyes > 0.5f) sig.Add("colour"); if (g.Segs >= 5) sig.Add("scents (pheromones)"); if (g.Segs >= 5 && g.Wings > 0.5f) sig.Add("dances"); if (g.Fins > 0.6f && g.Size < 1) sig.Add("light"); if (sig.Count == 0) sig.Add("scents");
+            o.Add("signals by " + string.Join(", ", sig.ToArray()));
+            if (g.Segs >= 5 && g.Legs >= 2.5f) o.Add("lives for its colony, workers that do not breed"); else if (g.Speed > 0.4f && g.Eyes > 0.3f) o.Add("helps its kin");
+            return string.Join("; ", o.ToArray());
         }
         public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
         public static string TaxonOf(Genome g)

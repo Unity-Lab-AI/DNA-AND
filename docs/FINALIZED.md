@@ -1876,3 +1876,13 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Societies held together by language — done (checked 2026-12-01): a kind that speaks (communication, the signs of a mind complete) becomes a people with its society, government, culture and language (PlanetLife.SocietyOf, CultureOf)
 
 - [x] Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them" — done 2026-12-01 (Unity Universe, 7561213, #0494): IconForge traces the HUD's 24 icons as solid 3D shapes from rules (content/icons), on a worker at start-up (259 ms), drawn when the setting icons-3d is on (the line icons the fallback until a run shows them); a probe picture made outside the build (Universe docs/icons-3d-probe.png) looked at by DNA-AND: shaded, lit, every icon readable
+
+- [x] Camouflage, mimicry and warning colours — done 2026-12-01: a poisonous bright kind wears warning colours (30% less eaten), a bright harmless one mimics them, a slow soft one hides by camouflage (each 15% less eaten) (PlanetLife.LookOf, Eaten); on the gene map
+
+- [x] Behaviour: territory, migration, hibernation, sleep, courtship, nest building, hunting together — done 2026-12-01: each kind's ways read from its genes: hunting together or alone holding a territory, migrating with the seasons, sleeping (through the cold or by night), courtship by display, song, gifts or scent, nest building (PlanetLife.WaysOf), with hibernation and group hunting acting in how it fares; on the gene map
+
+- [x] Learning and memory: from simple habits up to teaching the young, then culture — done 2026-12-01: from living by habit, to learning and remembering, to teaching its young and keeping its ways as culture, by its brain (WaysOf), on to the signs of a mind and a people's culture (CultureOf)
+
+- [x] Signals: scents (pheromones), calls, song, colour, light, dances — done 2026-12-01: each kind's signals from its body: scents (pheromones), calls and song, colour, dances, light in the sea (WaysOf); on the gene map
+
+- [x] Kin and helping: helping relatives, colonies with workers that do not breed (ants, bees, termites, naked mole rats) — done 2026-12-01: group-living kinds help their kin, and many-legged segmented hives live for the colony with workers that do not breed (WaysOf, the hive layer)

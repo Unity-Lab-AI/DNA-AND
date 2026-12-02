@@ -52,6 +52,9 @@ namespace DnaAnd.Shell
               string gs = lifeHere != null ? lifeHere.GroupStepName(sp) : null; if (gs != null) sb.Append("On the grouping ladder: ").Append(gs).Append('\n'); }
             sb.Append("Its range: ").Append(DnaAnd.Sim.PlanetLife.RangesOf(sp.G)).Append('\n');
             sb.Append("Breeds by ").Append(DnaAnd.Sim.PlanetLife.BreedingOf(sp.G)).Append('\n');
+            { string lk = DnaAnd.Sim.PlanetLife.LookOf(sp.G), wy = DnaAnd.Sim.PlanetLife.WaysOf(sp.G);
+              if (lk != null) sb.Append("Keeps from being eaten by ").Append(lk).Append('\n');
+              if (wy != null) sb.Append("Its ways: ").Append(wy).Append('\n'); }
             { string bs = DnaAnd.Sim.PlanetLife.BodySystemsOf(sp.G); if (bs != null) sb.Append("Its body: ").Append(bs).Append('\n'); }
             { double ly = DnaAnd.Sim.PlanetLife.LifespanYears(sp.G); if (ly > 0) sb.Append("Lives about ").Append(ly < 1 ? "a few days" : Math.Round(ly) + " years").Append(DnaAnd.Sim.PlanetLife.WarmBlooded(sp.G) ? ", warm-blooded" : sp.G.Stage >= 3 ? ", cold-blooded" : "").Append('\n'); }
             string pp = DnaAnd.Sim.PlanetLife.PhotoPath(sp.G);

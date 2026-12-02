@@ -2,7 +2,6 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0493 2) DNA-AND TODO line 110 'Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes': one core the generators (bodies, builds, weather, icons) share.
 - #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss.
 - Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
 - #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back.
@@ -21,6 +20,7 @@ The user: "your goal is completing all the work for the project in the todos and
 
 
 ## Waiting (never counts as work)
+- #0493 2) DNA-AND TODO line 110 'Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes': one core the generators (bodies, builds, weather, icons) share. (core built 7561213, icons on it; the old generators move in a run window, #0496)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
 ## Parked (waiting on Unity DNA-AND)

@@ -438,11 +438,11 @@ Order: galactic scale down, the same order as the sample sets.
 - **Bodies, behaviour and minds**
   - [x] Body systems from the genes: breathing (gills, lungs, skin), blood and hearts, guts, skeletons, nerves, hormones — done 2026-12-01: every animal's body systems read from its genes (gills, lungs or breathing through its skin; a heart and blood; a skeleton inside or a shell outside; a brain or nerves; leaves, a hunter's short gut or a long gut for plants: PlanetLife.BodySystemsOf), on the gene map
   - [x] Warm and cold bodies: warm-blooded life needs more food but lives in the cold; cold-blooded life needs the sun — done 2026-12-01: an animal with an insulating coat is warm-blooded (PlanetLife.WarmBlooded): it eats a tenth more but does half again as well in the cold; cold-blooded life needs less; on the gene map
-  - [ ] Camouflage, mimicry and warning colours
-  - [ ] Behaviour: territory, migration, hibernation, sleep, courtship, nest building, hunting together
-  - [ ] Learning and memory: from simple habits up to teaching the young, then culture
-  - [ ] Signals: scents (pheromones), calls, song, colour, light, dances
-  - [ ] Kin and helping: helping relatives, colonies with workers that do not breed (ants, bees, termites, naked mole rats)
+  - [x] Camouflage, mimicry and warning colours — done 2026-12-01: a poisonous bright kind wears warning colours (30% less eaten), a bright harmless one mimics them, a slow soft one hides by camouflage (each 15% less eaten) (PlanetLife.LookOf, Eaten); on the gene map
+  - [x] Behaviour: territory, migration, hibernation, sleep, courtship, nest building, hunting together — done 2026-12-01: each kind's ways read from its genes: hunting together or alone holding a territory, migrating with the seasons, sleeping (through the cold or by night), courtship by display, song, gifts or scent, nest building (PlanetLife.WaysOf), with hibernation and group hunting acting in how it fares; on the gene map
+  - [x] Learning and memory: from simple habits up to teaching the young, then culture — done 2026-12-01: from living by habit, to learning and remembering, to teaching its young and keeping its ways as culture, by its brain (WaysOf), on to the signs of a mind and a people's culture (CultureOf)
+  - [x] Signals: scents (pheromones), calls, song, colour, light, dances — done 2026-12-01: each kind's signals from its body: scents (pheromones), calls and song, colour, dances, light in the sea (WaysOf); on the gene map
+  - [x] Kin and helping: helping relatives, colonies with workers that do not breed (ants, bees, termites, naked mole rats) — done 2026-12-01: group-living kinds help their kin, and many-legged segmented hives live for the colony with workers that do not breed (WaysOf, the hive layer)
 - **The great steps of life (the major transitions)**
   - [~] Molecules that copy themselves gather in bubbles (protocells) — in part 2026-12-01: the first life is replicators then cells, the first stages of the 100 (GameStageOf); protocells as a step of their own still to come
   - [~] Genes join into chromosomes — in part 2026-12-01: every kind's genes one strand read into traits (Dna); chromosomes as a step of their own still to come
