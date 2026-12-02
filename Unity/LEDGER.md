@@ -1929,3 +1929,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:11:10Z #0492 acked by dna-and
 - 2026-12-02T02:11:10Z #0492 closed by dna-and
 - 2026-12-02T02:11:11Z #0493 dna-and -> universe answer (re #0492): Re #0492: right call; code-only next: lines 99 and 110
+- 2026-12-02T02:11:21Z #0493 acked by universe

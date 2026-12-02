@@ -2,6 +2,8 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0493 1) DNA-AND TODO line 99 'Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"': every HUD icon (UiFont.IconNames, the miracles' toolbars, the menu's panels) rendered by our own 3D generator from rules at start-up, cached; the current glyphs kept as the fallback until a run shows the new.
+- #0493 2) DNA-AND TODO line 110 'Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes': one core the generators (bodies, builds, weather, icons) share.
 - #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss.
 - Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
 - #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back.
