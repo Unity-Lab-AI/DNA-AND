@@ -51,7 +51,8 @@ namespace DnaAnd.Shell
                 if (kept.HasValue) { life.SeedWith(e.Args[1].D, e.Args[2].D, e.Args[3].D, kept.Value); World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D))); return; }
                 if (life.Spark(e.Args[1].D, e.Args[2].D, e.Args[3].D)) World.Events.Emit(e.Tick + 1, "life.sparked", WorldValue.OfId(e.Args[0].Id), WorldValue.Of((long)PlanetLife.RegionAt(e.Args[1].D, e.Args[2].D, e.Args[3].D)));
             });
-            DnaAnd.Sim.LifeSims.ConditionsOf = WorldConditions;   // (colonists need the tech for each of a world's ten conditions)
+            DnaAnd.Sim.LifeSims.ConditionsOf = WorldConditions;
+            DnaAnd.Sim.LifeSims.NebulaOf = frame => 0;   // (clear space until the engine says how deep a system sits in a nebula: asked of Unity Universe)   // (colonists need the tech for each of a world's ten conditions)
             if (!World.Commands.Knows("life.spark")) World.Commands.Register("life.spark", ApplySpark, WorldValue.Kinds.Id, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Double, WorldValue.Kinds.Text);   // (the last: the hot water there, if any: PlanetTerrain.Springs)
         }
 

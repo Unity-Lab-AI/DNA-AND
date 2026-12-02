@@ -150,6 +150,11 @@ namespace DnaAnd.Sim
         /// worse (from step 11, to 90 at the worst), the harshest deciding. The tenth, local life, counts how much lives there (none is no harm), so it is not one of them yet.</summary>
         public static int TechFor(int[] cond) { int need = 0; for (int i = 0; i < cond.Length && i < 9; i++) if (cond[i] < 7) need = Math.Max(need, Math.Min(90, 11 + (6 - cond[i]) * 10)); return need; }
         private readonly Random _crng = new Random(4242);
+        /// <summary>How thick the nebula a star system sits in is, 0 (clear space) to 1 (deep in a dark cloud), by its frame (TODO
+        /// "nebula-travel"): set by the game from the engine's nebula lookup; null until there is one (then space is clear).</summary>
+        public static Func<ulong, double> NebulaOf;
+        /// <summary>Gas gathered from nebulas by spacefaring peoples (nebula-travel: rich in gas resources), in the world's own measure.</summary>
+        public double GasGathered { get; private set; }
         private void Colonies()
         {
             var all = new List<KeyValuePair<ulong, Lives>>(_lives);
@@ -165,9 +170,14 @@ namespace DnaAnd.Sim
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
                     if (ConditionsOf != null) { var cond = ConditionsOf(to.Key); if (cond != null) need = Math.Max(need, TechFor(cond)); }   // (each of the ten conditions its own tech: the creator's choice)
                     if (ts < need) continue;
+                    // thick nebulas slow travel (TODO "nebula-travel"): a ship out of or into a thick cloud goes slower, so fewer set out; and
+                    // a people in or reaching a nebula gathers its gas (fuel), which spares its home world's minerals
+                    double neb = NebulaOf != null ? Math.Max(NebulaOf(kv.Value.System), NebulaOf(to.Value.System)) : 0;
+                    if (neb > 0 && _crng.NextDouble() < neb * 0.8) continue;
+                    if (neb > 0.2) { GasGathered += neb; _settled.Add(kv.Key + ":" + sp.Root + ">" + to.Key + ":gas"); }
                     // and its resources (TODO "tech-resources"): a colony ship's metal and fuel come from its home world's minerals, each colony
                     // spending a share; a world mined out (minerals all but gone) sends no more until it finds more (a god's minerals miracle)
-                    var home = _worlds.Get(kv.Key); if (home != null && home.Weather != null && home.Weather.Minerals != null)
+                    var home = _worlds.Get(kv.Key); if (neb <= 0.2 && home != null && home.Weather != null && home.Weather.Minerals != null)
                     {
                         double have = 0; foreach (var m in home.Weather.Minerals) have += m; have /= home.Weather.Minerals.Length;
                         if (have < -0.9) continue;
