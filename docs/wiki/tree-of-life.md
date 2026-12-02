@@ -216,6 +216,14 @@ Also filter by alive or extinct, by [stage of life](stages-of-life.md "100 stage
 ---
 
 
+## 🔀 Sorting and ranks
+
+Click the panel's top line to sort the tree by **this world**, **its solar system** or **every open world**.
+
+The panel also counts the animal ranks in that scope, each up to 100. Phyla, classes and orders come from the real tree of animals. Families, genera and species are invented by your world as it goes.
+
+---
+
 ## 🔗 See also
 
 [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Genes & DNA](genes-and-dna.md "How real-style genomes build life") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [🏠 Wiki home](README.md)
