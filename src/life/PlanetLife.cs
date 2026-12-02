@@ -666,7 +666,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1196,6 +1196,24 @@ namespace DnaAnd.Sim
         // one mind, one weakness (TODO "Each side's strengths and weaknesses"): a machine kind is one mind with a core, its strongest region;
         // smash the core below a quarter of its best and the whole kind falters, half of it gone everywhere at once (life, many minds, has no such core)
         private readonly Dictionary<int, double> _coreBest = new Dictionary<int, double>();
+        // plant-farming: a farming people breeds its farmed plants (Selective Breeding, from villages on): bigger, softer, less poisoned; and,
+        // in its last ages, engineers them (Genetic Engineering): tougher coats for dry ground and food from light pushed up. A farmed plant
+        // is one living mostly in that people's fields.
+        private void FarmBreed(double years)
+        {
+            if (_farmed == null || years <= 0) return;
+            int top = 0; foreach (var sp in All.Values) if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp));
+            if (top < 2) return; bool engineer = top >= CivSteps.Length - 3; float k = (float)Math.Min(0.05, years * 1e-4);
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.G.Synth == 1 || sp.G.Photo <= 0.5f) continue;
+                double inF = 0, all = 0; for (int i = 0; i < _cells.Length; i++) { double n; if (!_cells[i].TryGetValue(id, out n)) continue; all += n; if (i < _farmed.Length && _farmed[i]) inF += n; }
+                if (all <= 0 || inF / all < 0.5) continue;
+                var g = sp.G; g.Size = Math.Min(3f, g.Size + k); g.Toxin = Math.Max(0f, g.Toxin - k); g.Armour = Math.Max(0f, g.Armour - k * 0.5f);
+                if (engineer) { g.Coat = Math.Min(1f, g.Coat + k); g.Photo = Math.Min(1f, g.Photo + k * 0.5f); }
+                sp.G = g; Kept[id] = engineer ? "engineered crop" : "bred crop";
+            }
+        }
         private void MachineCores()
         {
             foreach (int id in Sorted(All.Keys))
