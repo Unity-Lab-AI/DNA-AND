@@ -2086,3 +2086,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Leaderboard service as a swappable side car: "lets keep it as a side car so if needed we can pop something else in there." — built 2026-12-02: the board's service is a program of its own, named on the first line of saves/board-sidecar.txt, handed each new best score as one tab-separated line (seed, total, life, harvested, kinds, date); the game never waits on it or fails for it, and any program can be put in its place (UniverseView.SendToSidecar); the local board unchanged
 
 - [x] Unlockable other planet templates and what unlocks them — done 2026-12-02: choosing a template for a new world: the menu's "Worlds you can seed" line, clicked, steps through the open templates, and a new world's first life is shaped for the one chosen (ocean finned, desert tough-coated and heat-loving, ice cold-loving and coated, jungle leaning to light, volcanic heat-loving, tidally locked mild) (PlanetLife.SeedTemplate, ShapeFor)
+
+- [x] Build from `content/solar-systems.dnat`: all 31 entries (Kinds of systems (real), Real examples, Zones a system is built from) and these rules: — in part 2026-12-01: 11 of its 12 rules done; done 2026-12-02: every rule under it done (see each)
+
+- [x] Build from `content/gas-giants.dnat`: all 30 entries (Kinds, Cloud classes (Sudarsky, by temperature), Layers, Features, Solar System examples) and these rules: — in part 2026-12-01: 6 of its 7 rules done; done 2026-12-02: every rule under it done (see each)
