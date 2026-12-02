@@ -495,7 +495,13 @@ namespace DnaAnd.Sim
             // plant defences (TODO "plant-defense": thorns, poisons, bark): grazing animals find less to eat where the plants are armed, and an
             // armed plant grows a little slower for what its arms cost it
             double guard = _plantGuard != null && i < _plantGuard.Length ? _plantGuard[i] : 0, arms = 1;
-            if (g.Photo > 0.5f && g.Synth == 0) arms = 1 - 0.15 * (g.Armour + g.Toxin) / 2;
+            if (g.Photo > 0.5f && g.Synth == 0)
+            {
+                arms = 1 - 0.15 * (g.Armour + g.Toxin) / 2;
+                // its way of making food suits its climate (TODO "plant-climate"): CAM in hot dry places, C4 in hot ones, C3 in mild damp ones
+                string path = PhotoPath(g); bool hot = _warm[i] > 0.7, dry = _wet[i] < 0.3;
+                arms *= path == "CAM" ? (hot && dry ? 1.3 : 0.9) : path == "C4" ? (hot ? 1.15 : 0.95) : (hot && dry ? 0.85 : 1.05);
+            }
             else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
             return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
@@ -822,6 +828,9 @@ namespace DnaAnd.Sim
         /// trilobite-like or mammoth-like life again, in new forms): read from its body plan, or null. A new line, never the old one.</summary>
         /// <summary>Where a kind sits on the real tree of animals (TODO "animal-tree": phylum, then class, then order, from content/life/animals.dnat),
         /// read from its body plan; null for what is not an animal (plants, microbes, machines). A guide to its shape, not its line: its line is its own.</summary>
+        /// <summary>How a plant makes its food (TODO "plant-climate"): CAM (stores the day's carbon by night: a tough coat and warmth),
+        /// C4 (warmth-loving grasses), else C3; null for what makes no food from light.</summary>
+        public static string PhotoPath(Genome g) { if (g.Photo <= 0.5f || g.Synth == 1) return null; return g.Warm > 0.6f && g.Coat > 0.6f ? "CAM" : g.Warm > 0.65f ? "C4" : "C3"; }
         public static string TaxonOf(Genome g)
         {
             if (g.Synth == 1 || g.Stage < 2 || g.Photo > 0.5f) return null;

@@ -2,6 +2,9 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0439 1) Q10, the user: 'Yes, sweep now (Recommended)': the docs sweep, every page of Universe's true against the code ("make sure all docs are not stale, and when i say "all" i mean it all fucking documents, top to bottom look for single words that are wrong too").
+- #0439 2) Q8, the user: 'Research it again' (C1 with fresh research): the conversion equation, findings written to its doc before any code.
+- #0439 3) Q5, the user: 'Dedicated check runs (Recommended)': plan the first check run (~20 rows, the shots and what each shows), send it to DNA-AND.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
