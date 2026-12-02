@@ -194,7 +194,7 @@ namespace DnaAnd.Shell
             float sc = GodLook.S; w = MinW * sc; foreach (var l in lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
             h = (lines.Length * (SizePx + 6) + 10) * sc;
         }
-        public Func<string> Source; public float SizePx = 16; public float MinW = 160;
+        public Func<string> Source; public float SizePx = 16; public float MinW = 160; public float Top = 30;   // (Top: how far down its panel it starts)
         /// <summary>The widest a line may run (at 1080 high) before it is wrapped at a space: no readout runs across the screen.</summary>
         public float MaxW = 640;
         private string[] Wrap(Ui2D ui, string[] lines)
@@ -215,14 +215,34 @@ namespace DnaAnd.Shell
             string s = ""; if (Source != null) { try { s = Source() ?? ""; } catch { s = "?"; } }
             _lines = Wrap(ui, s.Split(new[] { (char)10 }, StringSplitOptions.None));
             float sc = GodLook.S, w = MinW * sc; foreach (var l in _lines) w = Math.Max(w, ui.Measure(l, SizePx * sc) + 20 * sc);
-            OffsetX = 4 * sc; OffsetY = 30 * sc;                                  // (its place in its panel, scaled with the screen)
+            OffsetX = 4 * sc; OffsetY = Top * sc;                                 // (its place in its panel, scaled with the screen)
             Width = w; Height = (_lines.Length * (SizePx + 6) + 10) * sc;
-            var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 24; panel.BaseH = Height / sc + 40; }
+            var panel = Parent as GodPanel; if (panel != null) { panel.Empty = s.Trim().Length == 0; panel.BaseW = Width / sc + 24; panel.BaseH = Height / sc + Top + 10; }
         }
         protected override void Draw(Ui2D ui, float alpha)
         {
             float sc = GodLook.S, y = Y + 4 * sc;
             foreach (var l in _lines) { ui.Text(X + 8 * sc, y, l, SizePx * sc, 0.85f, 0.95f, 1f, alpha); y += (SizePx + 6) * sc; }
+        }
+    }
+
+    /// <summary>A circle drawn live (the tree of life's heredity rings): each node an angle, a distance out from the middle (0..1), its
+    /// parent's angle and distance, a colour and how lit; lines from parent to child, a dot at each.</summary>
+    internal sealed class GodRings : Widget
+    {
+        public Func<List<float[]>> Nodes; public float Size = 300, Top = 30;
+        protected override void Measure(Ui2D ui) { float sc = GodLook.S; OffsetX = 10 * sc; OffsetY = Top * sc; Width = Height = Size * sc; }
+        protected override void Draw(Ui2D ui, float alpha)
+        {
+            List<float[]> nodes = null; try { nodes = Nodes != null ? Nodes() : null; } catch { } if (nodes == null) return;
+            float cx = X + Width * 0.5f, cy = Y + Height * 0.5f, rr = Width * 0.47f, sc = GodLook.S;
+            for (int k = 1; k <= 4; k++) ui.Circle(cx, cy, rr * k / 4f, 1, 1, 1, 0.025f * alpha);
+            foreach (var n in nodes)
+            {
+                float x = cx + (float)Math.Cos(n[0]) * n[1] * rr, y = cy + (float)Math.Sin(n[0]) * n[1] * rr, px = cx + (float)Math.Cos(n[2]) * n[3] * rr, py = cy + (float)Math.Sin(n[2]) * n[3] * rr;
+                ui.Line(px, py, x, y, 1f * sc, n[4], n[5], n[6], n[7] * 0.6f * alpha);
+                ui.Circle(x, y, 2.5f * sc, n[4], n[5], n[6], n[7] * alpha);
+            }
         }
     }
 

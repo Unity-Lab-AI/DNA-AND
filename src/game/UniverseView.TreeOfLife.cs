@@ -10,14 +10,38 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private GodPanel _tree; private int _treeScope;   // 0 this world, 1 its star system, 2 every open world
+        private GodPanel _tree, _rings; private int _treeScope;   // 0 this world, 1 its star system, 2 every open world
 
         private void AddTreeOfLife()
         {
             _tree = Ui.Add(new GodPanel { Id = "treeoflife", Title = "TREE OF LIFE: this world", Anchor = DnaAnd.Platform.Anchor.Left, OffsetX = 340, OffsetY = 60, Width = 520, Height = 120, Draggable = true, Visible = false });
             _tree.Add(new GodLine { Source = () => "Sorted by: " + (_treeScope == 0 ? "this world" : _treeScope == 1 ? "its solar system" : "every open world") + "   (click to change)", OffsetX = 8, OffsetY = 30, Width = 460, SizePx = 14 }).Clicked = w => _treeScope = (_treeScope + 1) % 3;
-            _tree.Add(new GodBlock { Source = TreeText, OffsetX = 4, OffsetY = 56, SizePx = 14, MinW = 420, MaxW = 700 });
+            _tree.Add(new GodLine { Source = () => "The circle of heredity: every kind from its parent   (click to open)", OffsetX = 8, OffsetY = 56, Width = 460, SizePx = 14 }).Clicked = w => _rings.Visible = !_rings.Visible;
+            _tree.Add(new GodBlock { Source = TreeText, Top = 84, SizePx = 14, MinW = 420, MaxW = 700 });
+            // the circular family tree (heredity): the first sparks at the middle, each kind further out the later it was born, at an angle
+            // its line keeps, joined to its parent; alive in its own colours, died-out kinds faint grey (kept forever)
+            _rings = Ui.Add(new GodPanel { Id = "heredity", Title = "THE CIRCLE OF HEREDITY", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 320, Height = 340, Draggable = true, Visible = false });
+            _rings.Add(new GodRings { Nodes = HeredityNodes, Size = 300, Top = 32 });
+            var rx = _rings.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 320 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); rx.Clicked = w => _rings.Visible = false;
             var cx = _tree.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 520 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _tree.Visible = false;
+        }
+
+        private List<float[]> HeredityNodes()
+        {
+            var life = Life != null && _wBody != null ? Life.Get(_wBody.Id) : null; if (life == null || life.Sparks == 0) return null;
+            var all = new Dictionary<int, DnaAnd.Sim.Species>(); var alive = new HashSet<int>();
+            lock (life.Gate) { foreach (var sp in life.Extinct.Values) all[sp.Id] = sp; foreach (var sp in life.All.Values) { all[sp.Id] = sp; alive.Add(sp.Id); } }
+            double span = Math.Max(1, life.Years); var roots = all.Values.Select(sp => sp.Root).Distinct().OrderBy(x => x).ToList();
+            Func<DnaAnd.Sim.Species, float> ang = sp => (float)(2 * Math.PI * (roots.IndexOf(sp.Root) + ((sp.Id * 0.618034) % 1.0) * 0.9) / Math.Max(1, roots.Count));
+            Func<DnaAnd.Sim.Species, float> rad = sp => (float)Math.Min(1, 0.08 + 0.92 * sp.Born / span);
+            var o = new List<float[]>();
+            foreach (var sp in all.Values.OrderByDescending(x => x.Born).Take(400))
+            {
+                if (sp.G.Synth == 1) continue; DnaAnd.Sim.Species par; bool hasP = all.TryGetValue(sp.Parent, out par);
+                bool on = alive.Contains(sp.Id); var g = sp.G;
+                o.Add(new[] { ang(sp), rad(sp), hasP ? ang(par) : ang(sp), hasP ? rad(par) : 0f, on ? g.R : 0.5f, on ? g.G : 0.5f, on ? g.B : 0.5f, on ? 1f : 0.3f });
+            }
+            return o;
         }
 
         private sealed class Line { public int Root, Alive, Gone, Stage; public double Born; }
