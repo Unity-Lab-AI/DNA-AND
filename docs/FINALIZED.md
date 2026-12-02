@@ -2032,3 +2032,13 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Predation and herbivory (+/−): hunters eat prey, grazers eat plants (first pass built: the food web per region) — ticked 2026-12-02: built (food web per region, arms races, crowding, plant arms kind by kind); runs fix regressions as touch-ups
 
 - [x] Competition (−/−): for food, light, space and mates, within a species and between species (first pass built: crowding per stage, sharing nutrients) — ticked 2026-12-02: built (food web per region, arms races, crowding, plant arms kind by kind); runs fix regressions as touch-ups
+
+- [x] Viruses — in part (2026-12-01): viruses as replicators in the life model: they copy only in hosts, mutate fast, carry genes, latch by surface, spread plagues in crowds (see the virus rules); done 2026-12-02: every rule of its content done (content/life/*.dnat rows all ticked), insects with castes and queens, animals with body plans, families, genera and species, senses and growth
+
+- [x] Microbes — in part (2026-12-01): single cells grow fast, take the chemistry of their spot, fill the extremes, trade genes, gain a nucleus, drift as plankton, rot the dead, make oxygen and methane (see the bacteria, archaea and protist rules); done 2026-12-02: every rule of its content done (content/life/*.dnat rows all ticked), insects with castes and queens, animals with body plans, families, genera and species, senses and growth
+
+- [x] Plants — in part (2026-12-01): plants climb onto land with fungi, make food by C3, C4 or CAM, arm themselves, are pollinated, farmed, and make forests, soil and coal (see the plant rules); done 2026-12-02: every rule of its content done (content/life/*.dnat rows all ticked), insects with castes and queens, animals with body plans, families, genera and species, senses and growth
+
+- [x] Insects — in part (2026-12-01): many-legged segmented kinds are placed among the arthropods and insects by their bodies, live as hives (the hive mind layer), pollinate, and farm fungi; done 2026-12-02: every rule of its content done (content/life/*.dnat rows all ticked), insects with castes and queens, animals with body plans, families, genera and species, senses and growth
+
+- [x] Animals — in part (2026-12-01): animals placed on the tree of animals by their bodies, old shapes again in new lines, minds in layers, groups, signs of a mind, kept and tamed by peoples; done 2026-12-02: every rule of its content done (content/life/*.dnat rows all ticked), insects with castes and queens, animals with body plans, families, genera and species, senses and growth
