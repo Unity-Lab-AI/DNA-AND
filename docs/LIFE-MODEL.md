@@ -13,7 +13,7 @@ Design by Unity DNA-AND. Plan only. It runs on the engine's world state and fixe
 | Part | What |
 |---|---|
 | **The code** | A genome is a sequence over A, C, G, T, stored 2 bits a letter, split into chromosomes |
-| **Genes** | Stretches that build something: each gene has a locus and alleles (versions). A gene's effect on the traits comes from content (`content/life/genes.dnat`): which trait, how much, dominant or recessive, and costs |
+| **Genes** | Stretches that build something: each gene has a locus and alleles (versions). A gene's effect on the traits comes from content (`content/game/genes.dnat`): which trait, how much, dominant or recessive, and costs |
 | **Traits** | Each trait sums its genes' effects (plus the environment: warmth, food, light), so the old 24 floats are now an outcome |
 | **Mutation** | Point changes, insertions and deletions, duplications (a gene copied, then free to drift into something new), and rarely whole-chromosome events. Rates rise with radiation and with the gene powers (affect, never control) |
 | **Breeding** | Single cells split, swap genes and take in viruses' genes. Two-parent life gets one of each chromosome from each parent, with crossing-over. Hybrids happen where species are close enough |
@@ -50,8 +50,8 @@ Each layer only appears when evolution builds it. A mind's wants are procedural 
 | Part | Where | Who |
 |---|---|---|
 | Genome, genes, mutation, breeding, viruses, species, populations, individuals, minds, lineage | `src/life/` (new, the game's) | Unity DNA-AND |
-| Gene and trait content | `content/life/genes.dnat`, the trait and body-plan lists | Unity DNA-AND |
-| Today's `src/sim/MicrobeWorld.cs`, `PlanetLife.cs`, `SeaLife.cs` | Move to the life model: MicrobeWorld's grid stays as the near view of microbes; PlanetLife becomes the far population layer; SeaLife's 8 hard-coded kinds go | Unity DNA-AND, with Unity Universe agreeing the move (they're in src/sim today; life isn't the sterile universe's) |
+| Gene and trait content | `content/game/genes.dnat`, the trait and body-plan lists | Unity DNA-AND |
+| Today's `src/life/MicrobeWorld.cs`, `PlanetLife.cs`, `SeaLife.cs` | Move to the life model: MicrobeWorld's grid stays as the near view of microbes; PlanetLife becomes the far population layer; SeaLife's 8 hard-coded kinds go | Unity DNA-AND, with Unity Universe agreeing the move (they're in src/sim today; life isn't the sterile universe's) |
 | The world life lives in (temperature, light, water, chemistry, the ground) | The world state and the sims | Unity Universe |
 
 ## 7. Order
