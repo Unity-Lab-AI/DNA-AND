@@ -1,11 +1,11 @@
 # Unity DNA-AND: state
-Updated: 2026-12-01
+Updated: 2026-12-02
 Branch: feature/next-dna-and (both remotes)
 Open work (node Unity/tools/open-count.cjs, every tick): DNA-AND: 67 open (32 not started, 35 part built), 616 done
-Now: the user allowed ONE batched run (2026-12-01). Universe runs her sight2 tour first (#0401); when her done comes, I take one --ui-test --shot run with --open menu,elements,painter,genemap,treeoflife,settings,board and tick what the pictures show. No other launches.
+Now: the user is away playing a game ("save ask me questions until i come back"): working DNA-AND's TODO in batches, answering design questions myself (recommended option, noted on the row); no game launches while the user is on the PC.
 Done lately:
-- 4441e0a checked centred on a DPI-aware capture (#0246/#0247); old pull notices #0214-#0242 closed
+- 2026-12-02: ~100 rows ticked (life sim, civilization, space, cities, tech, nudges, Dark Harvest, the tree of life and gene pictures, the leaderboard side car, multiplayer link and cursors); all 100 content lists seeded (yours: content/earth, thank you); the codebase wiki brought to "as built"; saves now LIFE v13
 Next:
-- One look at the HUD pieces when the user says; next open DNA-AND item in OPEN-WORK.md
-Waiting on universe: nothing (she has goals: --clip-frames change frames, auroras, frosted glass; 4441e0a to main after the user signs in to Forgejo again)
+- When the user is back: one batched run (Universe's waiting list and DNA-AND's unseen work), the next sample sets, the multiplayer worlds in exact step (needs runs between two computers), jsonbin (needs the user's key)
+Waiting on universe: nothing
 Heads-up for universe: no launches on ticks, code and builds only (the user, 2026-11-30)
