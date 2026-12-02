@@ -32,9 +32,9 @@ How the game gets built, system by system, all from scratch. 🟢 = verified aga
 | | Page | What it covers |
 |---|---|---|
 | 🟠 | [R11 · God mode + Souls](systems/r11-god-mode.md "100 powers paid for in Souls") | Powers and the Souls economy |
-| 🟡 | [R12 · Time](systems/r12-time.md "Pause + 5 speeds, milestone slow-downs") | Clock and pacing |
-| 🟡 | [R13 · Game shell](systems/r13-game-shell.md "Menus, wiki, settings, saves") | Everything around the world |
-| 🟡 | [R14 · Multiplayer](systems/r14-multiplayer.md "Host-based, shared cursors") | Single, co-op, multi |
+| 🟢 | [R12 · Time](systems/r12-time.md "Pause + 5 speeds, milestone slow-downs") | Clock and pacing |
+| 🟢 | [R13 · Game shell](systems/r13-game-shell.md "Menus, wiki, settings, saves") | Everything around the world |
+| 🟠 | [R14 · Multiplayer](systems/r14-multiplayer.md "Host-based, shared cursors") | Single, co-op, multi |
 | 🟢 | [R22 · Synthetic life](systems/r22-synthetic-life.md "Life's machines, and god, life and machines fighting for control") | Plan: machines made by life, assimilation, the machine-loving god, choosing sides |
 | 🟠 | [R15 · Leaderboard + Genebank](systems/r15-leaderboard-genebank.md "jsonbin behind a swappable side car") | Scores and shared genomes |
 | 🟠 | [R16 · Packaging](systems/r16-packaging.md "The Windows exe and installer") | Shipping: built (the installer, the zip, both release pages, the Universe project, the Linux script); native Mac and Linux later |

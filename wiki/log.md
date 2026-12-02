@@ -352,3 +352,6 @@ Added "As built": the strand, genes between kinds, evolution, what is read from 
 
 ## 2026-12-02 · r22, r10, r15 as built
 Synthetic life and space verified; leaderboard and Genebank partial (the online parts still to come). Each page given its "As built" table at 2c5ee60e.
+
+## 2026-12-02 · r12, r13, r14 as built
+Time and the game shell verified; multiplayer partial (single player and per-player sides built, the shared world to come). At 2c5ee60e.

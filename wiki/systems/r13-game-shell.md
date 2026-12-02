@@ -1,8 +1,8 @@
 ---
 title: R13 · Game shell
-status: draft
-sources: [docs/DESIGN.md (rounds 1, 2, 4), docs/ROADMAP.md#R13]
-last-verified: e96a5e2
+status: verified
+sources: [docs/DESIGN.md (rounds 1, 2, 4), docs/ROADMAP.md#R13, src/game/UniverseView.Ui.cs, src/game/UniverseView.Front.cs, src/game/UniverseView.SettingsTabs.cs]
+last-verified: 2c5ee60e
 ---
 
 # 🎮 R13 · Game Shell
@@ -47,3 +47,13 @@ Built in `src/game/UniverseView.Ui.cs` on Unity Universe's 2D layer (src/render/
 - **The god's hand:** a ground click (GroundClicked) casts the picked power there.
 - **Scaled** for a 1080-high screen and up to 4K; **layout** kept in layout.txt; tests run at full size.
 - **The look:** docs/UI-DESIGN.md "The look"; frosted rounded glass, ring meters, eased motion, as her layer lands.
+
+## 🔧 As built (2026-12-02)
+
+| Part | Where it lives in the code |
+|---|---|
+| Front page | Play, the leaderboard, settings, the 18+ line (`UniverseView.Front`) |
+| HUD | one template system: GodPanel, GodLine (icon, tile, mark, tip), GodBlock, GodMeter, GodRings; every panel opened from the menu, dragged, closed by its x, tips under the mouse |
+| Panels | journal, codex, wiki (F1), settings tabs, element tree, painter, gene map and its picture, tree of life and its circle, tech tree, leaderboard, toolbars |
+| Census | the world's page: its peoples, society, wars, colonies, built things, nudges, fossils, zones and conditions |
+
