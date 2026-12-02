@@ -855,7 +855,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); StageSteps100(); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1434,6 +1434,38 @@ namespace DnaAnd.Sim
                 if (_rng.NextDouble() >= p) continue;
                 var low = a.Steps < b.Steps ? a : b; var high = low == a ? b : a; if (high.Steps > low.Steps) low.Steps++; Trades++;
                 LastEnding = "Kind " + low.Id + " traded with kind " + high.Id + " and learned from it";
+            }
+        }
+        // each stage its own real step (TODO "The life sim runs all 100 stages"): as a kind's line passes a stage of the 100 (GameStageOf) its body
+        // takes that stage's change, once: early photosynthesis and chloroplasts its food from light, swallowed partners and the nucleus a bigger
+        // cell, sex a wider defence, colonies and cell jobs segments and branching, left and right speed, nerves a head, the gut its feeding,
+        // eyes, shells and skeletons armour, jointed legs, a backbone size; past those each stage a little more head (brains growing)
+        private readonly Dictionary<int, int> _stagePassed = new Dictionary<int, int>();
+        private void StageSteps100()
+        {
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; if (sp.G.Synth == 1) continue; int now = GameStageOf(sp), was;
+                if (!_stagePassed.TryGetValue(id, out was)) { _stagePassed[id] = now; continue; }   // (a kind's first look: its body already has what came before)
+                if (now <= was) continue; var g = sp.G;
+                for (int st = was + 1; st <= now; st++)
+                    switch (st)
+                    {
+                        case 19: case 26: if (g.Photo > 0.3f) g.Photo = Math.Min(1f, g.Photo + 0.15f); break;
+                        case 23: case 25: g.Size = Math.Min(3f, g.Size * 1.15f); break;
+                        case 27: g.Defence = Math.Min(1f, g.Defence + 0.05f); break;
+                        case 30: g.Segs = Math.Max(g.Segs, 2); break;
+                        case 32: g.Branch = Math.Min(1f, g.Branch + 0.1f); break;
+                        case 37: g.Speed = Math.Min(1f, g.Speed + 0.1f); break;
+                        case 38: g.Head = Math.Min(1f, g.Head + 0.1f); break;
+                        case 39: if (g.Photo <= 0.5f) { if (g.Hunt > g.Graze) g.Hunt = Math.Min(1f, g.Hunt + 0.05f); else g.Graze = Math.Min(1f, g.Graze + 0.05f); } break;
+                        case 40: if (g.Photo <= 0.5f) g.Eyes = Math.Max(g.Eyes, 1); break;
+                        case 42: g.Armour = Math.Min(1f, g.Armour + 0.15f); break;
+                        case 43: if (g.Photo <= 0.5f) g.Legs = Math.Max(g.Legs, 1f); break;
+                        case 46: g.Size = Math.Min(3f, g.Size + 0.2f); break;
+                        default: if (st > 46 && st < 89 && g.Photo <= 0.5f) g.Head = Math.Min(1f, g.Head + 0.005f); break;
+                    }
+                sp.G = g; _stagePassed[id] = now;
             }
         }
         private void ArmsRace(double years)
