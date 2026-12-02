@@ -622,6 +622,7 @@ namespace DnaAnd.Sim
             if (g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f && g.Synth == 0 && _farmed != null && i < _farmed.Length && (_farmed[i] || (_hiveHere != null && _hiveHere[i]))) arms *= 1.25;   // (fungi farmed by thinking peoples and by hive insects: TODO "fungi-farming")
             // warm and cold bodies: a warm-blooded body eats a tenth more but the cold hurts it far less
             if (WarmBlooded(g)) { arms *= 0.9; if (_warm[i] < 0.35) arms *= 1.5; }
+            else if (g.Stage >= 3 && g.Synth == 0 && WarmthAt(i) < 0.3) arms = Math.Max(arms, 0.5);   // (seasons: cold-blooded life sleeps through the cold, hibernating, not dying of it)
             return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
 
@@ -1107,7 +1108,16 @@ namespace DnaAnd.Sim
         {
             foreach (int id in Sorted(All.Keys))
             {
-                var sp = All[id]; string g = GoalOf(sp); if (g != "build") continue;
+                var sp = All[id];
+                // bigger steers smaller, and members can rebel or split off (TODO "Bigger steers smaller"): a subjugated people rises and
+                // frees itself (1% a thousand years), and a great people's far-flung part splits away as a people of its own (half that)
+                if (Kept.ContainsKey(id) && sp.Spoke >= 0 && _rng.NextDouble() < 1 - Math.Exp(-years / 100000.0)) { Kept.Remove(id); LastEnding = "Kind " + id + " rose against its masters and freed itself"; }
+                if (sp.Spoke >= 0 && sp.G.Synth == 0 && CivStep(sp) >= 2 && _rng.NextDouble() < 1 - Math.Exp(-years / 200000.0))
+                {
+                    int bestR = -1; double most = 0; for (int q = 0; q < _cells.Length; q++) { double n; if (_cells[q].TryGetValue(id, out n) && n > most) { most = n; bestR = q; } }
+                    if (bestR >= 0) foreach (int q in Near[bestR]) { double n; if (!_cells[q].TryGetValue(id, out n) || n < 1) continue; int nid = _nextId++; All.Add(nid, new Species { Id = nid, Parent = id, Root = sp.Root, G = sp.G, Born = Years, Steps = sp.Steps, Spoke = Years }); _cells[q].Remove(id); _cells[q][nid] = n; LastEnding = "Part of kind " + id + " split away as a people of its own (kind " + nid + ")"; break; }
+                }
+                string g = GoalOf(sp); if (g != "build") continue;
                 double rate = years / 20000.0 * (Kardashev(sp) >= 3 ? 2 : 1);   // (a builder people's works carry it up its ladder; a galactic mind twice as fast)
                 if (_rng.NextDouble() < 1 - Math.Exp(-rate)) sp.Steps++;
             }

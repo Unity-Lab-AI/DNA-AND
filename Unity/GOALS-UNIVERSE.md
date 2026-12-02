@@ -2,6 +2,8 @@
 Updated: 2026-11-30
 
 ## Active (top first)
+- #0489 1) DNA-AND TODO line 119 'Weather & effect generator': storms, rain, snow, fog, lightning, fire, smoke, ash drawn live from the world's own weather and the miracles' effects (PlanetWeather has the fields; power.applied has the casts), no pre-made art. Code only, no runs while the user plays.
+- #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss.
 - Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
 - #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back.
 - #0464 1) the user: "Wavelet terms": a world's changed ground re-encoded as wavelet terms in the save (the edits may stay as the way they are made; the save holds the terms).

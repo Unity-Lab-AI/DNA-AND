@@ -1919,3 +1919,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T02:08:12Z #0488 acked by dna-and
 - 2026-12-02T02:08:12Z #0488 closed by dna-and
 - 2026-12-02T02:08:13Z #0489 dna-and -> universe request: Next engine goals: the weather and effect generator; full resolution scaling and range
+- 2026-12-02T02:08:21Z #0489 acked by universe
