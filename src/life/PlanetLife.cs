@@ -756,18 +756,28 @@ namespace DnaAnd.Sim
                     bool allies = true; foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke >= 0 && ws.G.Synth == 0 && cell.ContainsKey(wid) && GovKind(ws) <= 0) { allies = false; break; } }   // (free peoples together are allies)
                     if (lines.Count >= 2 && !allies)
                     {
-                        double total = 0; foreach (var v in lines.Values) total += v;
+                        double total = 0; foreach (var v in lines.Values) total += v; string wk = "";
                         // what kind of war it is: by how far its fighters have climbed (raids among tribes ... wars between the stars)
                         if (Wars.Count > 0)
                         {
                             int top = 0, into = (CivSteps.Length - 1) * StepsPerCivStep + 40, first = -1, second = -1; foreach (int wid in keys) { var ws = All[wid]; if (ws.Spoke < 0 || ws.G.Synth == 1 || !cell.ContainsKey(wid)) continue; top = Math.Max(top, Math.Max(0, ws.Steps) + TravelStep(ws) / 2); if (first < 0) first = ws.Root; else if (ws.Root != first && second < 0) second = ws.Root; }
                             int wi = Math.Max(0, Math.Min(Wars.Count - 1, Wars.Count * top / Math.Max(1, into)));
-                            LastWar = "line " + first + " against line " + second + ": " + Wars[wi];
+                            LastWar = "line " + first + " against line " + second + ": " + Wars[wi]; wk = Wars[wi].ToLowerInvariant();
                         }
                         foreach (int wid in keys)
                         {
                             var ws = All[wid]; if (ws.Spoke < 0 || ws.G.Synth == 1 || !cell.ContainsKey(wid)) continue;
                             double enemy = total - lines[ws.Root], loss = Math.Min(0.4, 0.04 * (years / 1000.0) * (enemy / Math.Max(1, total)) * (1 - 0.5 * ws.G.Armour));
+                            // who wins (TODO "War": tech and government in who wins): a people knowing more tech than the best of its foes loses
+                            // less (up to half), a harsh rule throws its people at the war (loses a fifth less)
+                            // and the war's kind acts its own way: a siege is hard on attackers where the defenders hold
+                            // a walled hill; a blockade starves the side with the fewer crowds; a world or star war is fought everywhere at once
+                            { string nw; int mine = TechKnown(ws, out nw), best = 0; foreach (int eid in keys) { var es = All[eid]; if (es.Root == ws.Root || es.Spoke < 0 || es.G.Synth == 1 || !cell.ContainsKey(eid)) continue; string n2; best = Math.Max(best, TechKnown(es, out n2)); }
+                              if (mine > best) loss *= Math.Max(0.5, 1 - 0.02 * (mine - best)); else if (best > mine) loss *= Math.Min(1.5, 1 + 0.02 * (best - mine)); }
+                            if (GovKind(ws) < 0) loss *= 0.8;
+                            if (wk.Contains("siege") && HillAt(i)) loss *= lines[ws.Root] >= total / 2 ? 0.6 : 1.3;
+                            if (wk.Contains("blockade") && lines[ws.Root] < total / 2) loss *= 1.4;
+                            if (wk.Contains("world") || wk.Contains("star") || wk.Contains("total")) loss *= 1.5;
                             double was = cell[wid], take = was * loss; if (take > 0) { cell[wid] = was - take; Died(wid, take); }
                         }
                     }
