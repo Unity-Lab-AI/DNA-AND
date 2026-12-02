@@ -214,6 +214,11 @@ namespace DnaAnd.Sim
         public static readonly List<string> Governments = new List<string>();
         /// <summary>The 100 kinds of conflict (content/game/wars.dnat), raids and feuds first; and the last war fought on this world, told.</summary>
         public static readonly List<string> Wars = new List<string>();
+        /// <summary>The 100 tamed kinds of content/game/domesticated.dnat (dog, sheep, goat...), for naming what a people keeps.</summary>
+        public static readonly List<string> Tamed = new List<string>();
+        /// <summary>Kinds kept by a thinking people (TODO "Mixed-species groups and subjugation": "one species can subjegate another in ever way
+        /// possible"): herds, mounts, workers and slaves, by the kept kind's id; each named after a tamed kind of the list by its body.</summary>
+        public readonly Dictionary<int, string> Kept = new Dictionary<int, string>();
         /// <summary>content/cities.dnat by kind: settlement sizes, layouts, districts, infrastructure and building materials, each in its order.</summary>
         public static readonly Dictionary<string, List<string>> City = new Dictionary<string, List<string>>();
         /// <summary>A thinking people's greatest settlement (TODO "city-grows", "city-age", "city-society"): its size by how far it has climbed
@@ -451,6 +456,12 @@ namespace DnaAnd.Sim
                 double pl = 0, poison = 0; bool hive = false;
                 foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 1) continue; if (g.Stage <= 1 && _wet[i] >= 0.6 && g.Photo > 0.4f) { pl += kv.Value; poison += kv.Value * g.Toxin; } if (g.Segs >= 5 && g.Legs >= 2.5f && g.Stage >= 3) hive = true; }
                 double hosts = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Stage >= 1 && g.Synth == 0) hosts += kv.Value; } _hosts[i] = hosts;
+                // a people of tribes and up keeps the animals that share its regions (herded, ridden, worked, enslaved): the kept multiply under
+                // its care, a fifth better, and serve it; another thinking kind of a weaker people is subjugated as its workers
+                {
+                    int top = 0; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) top = Math.Max(top, CivStep(sp)); }
+                    if (top >= 1) foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 1 || sp.G.Stage < 3 || (sp.Spoke >= 0 && CivStep(sp) >= top)) continue; if (!Kept.ContainsKey(kv.Key)) Kept[kv.Key] = sp.Spoke >= 0 ? "subjugated people" : Tamed.Count > 0 ? Tamed[(int)((uint)(kv.Key * 2654435761L) % (uint)Tamed.Count)] + "-like" : "kept"; }
+                }
                 _plankton[i] = Math.Min(1, pl / 100.0); _bloomPoison[i] = pl > 120 && poison / Math.Max(1, pl) > 0.5; _hiveHere[i] = hive;
             }
             _farmers.Clear();
@@ -625,7 +636,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Synth == 1) { StepMachine(sp, i, cell, years, add); continue; }
                     double f = Fit(sp.G, i, web);
                     // grows where it finds food and fits the conditions, and is eaten by what grazes or hunts it; rates are per thousand years, worked out exactly for any step
-                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = (f * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
+                    double kyr = years / 1000.0, care = sp.G.Stage >= 3 ? Math.Min(1, (sp.G.Size / 3 + sp.G.Head) / 2) : 0, r = (f * (Kept.ContainsKey(id) ? 1.2 : 1) * 0.6 * (1.15 - 0.3 * care) - 0.08 - Eaten(sp.G, web) * (1 - 0.4 * care)) * (sp.G.Stage <= 1 && sp.G.Synth == 0 ? 2 : 1);   // (single cells split fast: booms when there is food, crashes when it runs out, TODO "bacteria-fast")
                     // parental care (TODO "Parental care: from none (millions of eggs) to long care (few young), set by the genes"): big-bodied,
                     // big-headed kinds raise fewer young but lose far fewer of them; small simple ones breed fast and lose most
                     // plagues: viruses spread fastest through crowded kinds; a kind's defences (immunity) slow them ("dense populations let viruses spread fast; immunity, isolation and medicine slow them")
