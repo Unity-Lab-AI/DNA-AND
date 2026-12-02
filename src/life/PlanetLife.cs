@@ -735,6 +735,13 @@ namespace DnaAnd.Sim
         public static readonly string[] ChemNames = { "carbon life in water", "a cold life of ammonia and methane seas", "a life of rock and heat" };
         // the chemistry a spot allows its first cells: water and carbon where it is wet and mild, a cold chemistry where it is frozen,
         // rock and heat where it is dry
+        /// <summary>Where each chemistry of life could live on this world (TODO "Habitable means carbon-based"): habitable is only where carbon
+        /// life has liquid water and mildness; the cold ammonia-and-methane life and the life of rock and heat have zones of their own.</summary>
+        public string Zones()
+        {
+            var n = new int[ChemNames.Length]; for (int i = 0; i < _cells.Length; i++) n[ChemFor(i)]++;
+            return "habitable (carbon life in water) in " + n[0] + " of " + _cells.Length + " regions; " + ChemNames[1] + " in " + n[1] + "; " + ChemNames[2] + " in " + n[2];
+        }
         private int ChemFor(int i) { return _wet[i] < 0.35 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
         // a region's nutrients for a chemistry: carbon life's own (Nutrients), the cold kind's from cold seas, the rock kind's from dry warm ground
         private double ChemNutrients(int i, int chem)
