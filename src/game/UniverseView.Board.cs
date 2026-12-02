@@ -1,6 +1,6 @@
 // DNA-AND · game · the leaderboard on this computer: every universe played here, its best score (life in your galaxies plus life
 // harvested), kept in saves/scores.txt and written whenever the game is saved (by hand or by the autosave). The shared online
-// board (the side car service) and the Genebank's uploads come later; this is the same score, the same columns, ranked here.
+// board (the side car service) gets each new best score and each kept genome; this is the same score, the same columns, ranked here.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -75,7 +75,7 @@ namespace DnaAnd.Shell
                     return (k + 1).ToString().PadLeft(2) + ".  " + Big((long)Num(f[1])).PadRight(14) + Big((long)Num(f[2])).PadRight(11) + Big((long)Num(f[3])).PadRight(13) + f[4].PadRight(8) + name + "   " + f[5];
                 }, OffsetX = 8, OffsetY = 34 + (k + 1) * 28, Width = 624, SizePx = 15 });
             }
-            _board.Add(new GodLine { Source = () => "The world's board and the Genebank open when the game goes online", OffsetX = 8, OffsetY = 34 + (BoardRows + 1) * 28, Width = 624, SizePx = 14, Dim = true });
+            _board.Add(new GodLine { Source = () => File.Exists(SidecarFile) ? "Scores and kept genomes go to the side car named in saves/board-sidecar.txt" : "Name a side car program in saves/board-sidecar.txt to share scores and genomes online", OffsetX = 8, OffsetY = 34 + (BoardRows + 1) * 28, Width = 624, SizePx = 14, Dim = true });
             var cx = _board.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 640 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _board.Visible = false;
         }
     }

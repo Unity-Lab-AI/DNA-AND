@@ -69,6 +69,8 @@ The online board is a separate little program, the **side car**. Name it on the 
 
 The side car sends the score wherever it sends: an online board, a file, anything. The game never waits on it, and you can swap in any other program.
 
+It carries the Genebank too. Each kind you keep is handed to it as one line: `genebank`, the kind's name, its DNA, your universe's seed and its best score, so the service can pick the week's top three. Genomes it brings back go in `saves/genebank-online.txt`, one a line (name, a tab, the DNA), and join the meteorite's list after your own.
+
 ---
 
 ## 🔗 See also
