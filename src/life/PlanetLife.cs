@@ -762,6 +762,24 @@ namespace DnaAnd.Sim
             var n = new int[ChemNames.Length]; for (int i = 0; i < _cells.Length; i++) n[ChemFor(i)]++;
             return "habitable (carbon life in water) in " + n[0] + " of " + _cells.Length + " regions; " + ChemNames[1] + " in " + n[1] + "; " + ChemNames[2] + " in " + n[2];
         }
+        /// <summary>The climate types (content/earth.dnat @climate-type, the Köppen classes), in content order.</summary>
+        public static readonly List<string> ClimateTypes = new List<string>();
+        /// <summary>A region's climate type by its warmth and wetness (LISTS 50): hot and wet rainforest down to the ice cap.</summary>
+        public string ClimateOf(int i)
+        {
+            if (ClimateTypes.Count == 0) return null; double w = _warm[i], d = _wet[i];
+            string key = w > 0.8 ? (d > 0.7 ? "rainforest" : d > 0.5 ? "monsoon" : d > 0.3 ? "savanna" : "hot desert") : w > 0.6 ? (d > 0.6 ? "humid subtropical" : d > 0.4 ? "mediterranean" : d > 0.25 ? "steppe" : "hot desert")
+                : w > 0.4 ? (d > 0.5 ? "oceanic" : d > 0.3 ? "humid continental" : "cold desert") : w > 0.25 ? "subarctic" : w > 0.12 ? "tundra" : "ice cap";
+            foreach (var c in ClimateTypes) if (c.ToLowerInvariant().StartsWith(key)) return c;
+            return null;
+        }
+        /// <summary>The climates a world holds, the commonest first, with how many regions each.</summary>
+        public string Climates()
+        {
+            var n = new Dictionary<string, int>(); for (int i = 0; i < _cells.Length; i++) { var c = ClimateOf(i); if (c == null) continue; int k; n.TryGetValue(c, out k); n[c] = k + 1; }
+            var l = new List<KeyValuePair<string, int>>(n); l.Sort((x, y) => y.Value.CompareTo(x.Value));
+            var o = new List<string>(); foreach (var kv in l) o.Add(kv.Key + " " + kv.Value); return string.Join(", ", o.ToArray());
+        }
         private int ChemFor(int i) { return _wet[i] < 0.35 ? 2 : _warm[i] < 0.25 ? 1 : 0; }
         // a region's nutrients for a chemistry: carbon life's own (Nutrients), the cold kind's from cold seas, the rock kind's from dry warm ground
         private double ChemNutrients(int i, int chem)
