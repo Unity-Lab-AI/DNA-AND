@@ -1,0 +1,402 @@
+# DNA-AND content · the 100-step grouping ladder ("all things flock togther")
+# From the players' wiki, docs/wiki/groups-and-flocking.md (the 100 there), so the game reads the same list the players read.
+
+@group step-1
+name: Lone individual
+number: 1
+
+@group step-2
+name: Mated pair
+number: 2
+
+@group step-3
+name: Parent and young
+number: 3
+
+@group step-4
+name: Family
+number: 4
+
+@group step-5
+name: Extended family
+number: 5
+
+@group step-6
+name: Brood or litter
+number: 6
+
+@group step-7
+name: Small group
+number: 7
+
+@group step-8
+name: Band
+number: 8
+
+@group step-9
+name: Roaming band
+number: 9
+
+@group step-10
+name: Group with a territory
+number: 10
+
+@group step-11
+name: Pack, school or flock
+number: 11
+
+@group step-12
+name: Large pack
+number: 12
+
+@group step-13
+name: Allied packs
+number: 13
+
+@group step-14
+name: Herd or super-flock
+number: 14
+
+@group step-15
+name: Colony
+number: 15
+
+@group step-16
+name: Nesting colony
+number: 16
+
+@group step-17
+name: Migrating mass
+number: 17
+
+@group step-18
+name: Swarm
+number: 18
+
+@group step-19
+name: Horde
+number: 19
+
+@group step-20
+name: Super-horde
+number: 20
+
+@group step-21
+name: Ranked group (pecking order)
+number: 21
+
+@group step-22
+name: Group with roles
+number: 22
+
+@group step-23
+name: Caste group (workers, soldiers)
+number: 23
+
+@group step-24
+name: Group that hunts together
+number: 24
+
+@group step-25
+name: Group that shares food
+number: 25
+
+@group step-26
+name: Group that teaches its young
+number: 26
+
+@group step-27
+name: Group with calls and signals
+number: 27
+
+@group step-28
+name: Group with traditions
+number: 28
+
+@group step-29
+name: Group that shares tools
+number: 29
+
+@group step-30
+name: Group with a home base
+number: 30
+
+@group step-31
+name: Thinking group
+number: 31
+
+@group step-32
+name: Group with words
+number: 32
+
+@group step-33
+name: Group with names
+number: 33
+
+@group step-34
+name: Clan
+number: 34
+
+@group step-35
+name: Kin network
+number: 35
+
+@group step-36
+name: Tribe
+number: 36
+
+@group step-37
+name: Tribe with rituals
+number: 37
+
+@group step-38
+name: Tribe with leaders
+number: 38
+
+@group step-39
+name: Allied tribes
+number: 39
+
+@group step-40
+name: Tribal confederation
+number: 40
+
+@group step-41
+name: Camp
+number: 41
+
+@group step-42
+name: Seasonal camp
+number: 42
+
+@group step-43
+name: Hamlet
+number: 43
+
+@group step-44
+name: Village
+number: 44
+
+@group step-45
+name: Farming village
+number: 45
+
+@group step-46
+name: Large village
+number: 46
+
+@group step-47
+name: Market village
+number: 47
+
+@group step-48
+name: Walled village
+number: 48
+
+@group step-49
+name: Town
+number: 49
+
+@group step-50
+name: Market town
+number: 50
+
+@group step-51
+name: City
+number: 51
+
+@group step-52
+name: Walled city
+number: 52
+
+@group step-53
+name: City-state
+number: 53
+
+@group step-54
+name: League of cities
+number: 54
+
+@group step-55
+name: Kingdom
+number: 55
+
+@group step-56
+name: Large kingdom
+number: 56
+
+@group step-57
+name: Empire
+number: 57
+
+@group step-58
+name: Great empire
+number: 58
+
+@group step-59
+name: Nation
+number: 59
+
+@group step-60
+name: Nation-state
+number: 60
+
+@group step-61
+name: Alliance of nations
+number: 61
+
+@group step-62
+name: Trading bloc
+number: 62
+
+@group step-63
+name: Superpower
+number: 63
+
+@group step-64
+name: Superpower bloc
+number: 64
+
+@group step-65
+name: World council
+number: 65
+
+@group step-66
+name: Planetary union
+number: 66
+
+@group step-67
+name: World government
+number: 67
+
+@group step-68
+name: City-covered world
+number: 68
+
+@group step-69
+name: Orbital settlements
+number: 69
+
+@group step-70
+name: A planet and its moons
+number: 70
+
+@group step-71
+name: First off-world colony
+number: 71
+
+@group step-72
+name: Colonies on many worlds
+number: 72
+
+@group step-73
+name: Asteroid habitats
+number: 73
+
+@group step-74
+name: Network of space stations
+number: 74
+
+@group step-75
+name: Solar system nation
+number: 75
+
+@group step-76
+name: Solar system union
+number: 76
+
+@group step-77
+name: Swarm of habitats
+number: 77
+
+@group step-78
+name: Partial Dyson swarm
+number: 78
+
+@group step-79
+name: Full Dyson sphere civilization
+number: 79
+
+@group step-80
+name: Star-system empire
+number: 80
+
+@group step-81
+name: First star colony
+number: 81
+
+@group step-82
+name: Two-star nation
+number: 82
+
+@group step-83
+name: Star cluster league
+number: 83
+
+@group step-84
+name: Star cluster empire
+number: 84
+
+@group step-85
+name: Interstellar federation
+number: 85
+
+@group step-86
+name: Galactic arm power
+number: 86
+
+@group step-87
+name: Multi-arm empire
+number: 87
+
+@group step-88
+name: Galactic core power
+number: 88
+
+@group step-89
+name: Half-galaxy empire
+number: 89
+
+@group step-90
+name: Galactic civilization
+number: 90
+
+@group step-91
+name: Galactic union
+number: 91
+
+@group step-92
+name: Colony in a satellite galaxy
+number: 92
+
+@group step-93
+name: Two-galaxy power
+number: 93
+
+@group step-94
+name: Local group league
+number: 94
+
+@group step-95
+name: Local group empire
+number: 95
+
+@group step-96
+name: Intergalactic federation
+number: 96
+
+@group step-97
+name: Supercluster power
+number: 97
+
+@group step-98
+name: Supercluster empire
+number: 98
+
+@group step-99
+name: Intergalactic union
+number: 99
+
+@group step-100
+name: Universe-spanning life
+number: 100

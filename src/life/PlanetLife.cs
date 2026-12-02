@@ -216,6 +216,19 @@ namespace DnaAnd.Sim
         public static readonly List<string> Wars = new List<string>();
         /// <summary>The 100 tamed kinds of content/game/domesticated.dnat (dog, sheep, goat...), for naming what a people keeps.</summary>
         public static readonly List<string> Tamed = new List<string>();
+        /// <summary>The 100-step grouping ladder (content/game/groups.dnat, the wiki's groups-and-flocking): lone individual ... universe-spanning life.</summary>
+        public static readonly List<string> GroupSteps = new List<string>();
+        /// <summary>Where a kind stands on the grouping ladder (TODO "All things flock together"): each kind its own path: the lone (1-10) by how far
+        /// it has climbed, the group-living (11-20), the hives (21-30), the thinking through their ages (31-60) and up the travel ladder (61-100).</summary>
+        public int GroupStep(Species s)
+        {
+            var g = s.G; if (g.Synth == 1) return 0;
+            if (s.Spoke >= 0) { int t = TravelStep(s); return t > 0 ? Math.Min(100, 61 + (int)(t * 0.39)) : Math.Min(60, 31 + CivStep(s) * 6); }
+            if (g.Stage >= 3 && g.Segs >= 5 && g.Legs >= 2.5f) return 21 + Math.Min(9, g.Stage + (int)(g.Head * 4));
+            if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f) return 11 + Math.Min(9, g.Stage + (int)(g.Head * 4));
+            return 1 + Math.Min(9, g.Stage * 2);
+        }
+        public string GroupStepName(Species s) { int k = GroupStep(s); return k <= 0 ? null : k <= GroupSteps.Count ? "step " + k + ", " + GroupSteps[k - 1].ToLowerInvariant() : "step " + k; }
         /// <summary>Kinds kept by a thinking people (TODO "Mixed-species groups and subjugation": "one species can subjegate another in ever way
         /// possible"): herds, mounts, workers and slaves, by the kept kind's id; each named after a tamed kind of the list by its body.</summary>
         public readonly Dictionary<int, string> Kept = new Dictionary<int, string>();
