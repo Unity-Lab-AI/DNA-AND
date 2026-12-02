@@ -102,4 +102,4 @@ On the gene map, **Its genes as a picture** opens the kind's own shape. Every tr
 
 ## 🔗 See also
 
-[Tree of Life](tree-of-life.md "Circular family and gene trees of every species") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Elements](elements.md "All 118 elements and what they do") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Tree of Life](tree-of-life.md "Circular family and gene trees of every species") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Elements](elements.md "All 118 elements and what they do") · [Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [🏠 Wiki home](README.md)

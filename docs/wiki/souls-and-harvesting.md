@@ -211,4 +211,4 @@ So a thriving galaxy *and* a ruthless harvest both count.
 
 ## 🔗 See also
 
-[Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Synthetic Life](synthetic-life.md "Life's machines and the fight for control") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
+[Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [Synthetic Life](synthetic-life.md "Life's machines and the fight for control") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)

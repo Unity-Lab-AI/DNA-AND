@@ -197,4 +197,4 @@ The world's **Census** page lists your nudges under way there, each with how man
 
 ## 🔗 See also
 
-[Miracles](god-powers.md "All 100 powers, pluses and minuses") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)
+[Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [Society](society.md "100 kinds of society") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Souls & Harvesting](souls-and-harvesting.md "The currency of a god") · [🏠 Wiki home](README.md)

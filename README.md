@@ -296,7 +296,7 @@ As life advances, it makes **artificial life**. Sometimes it's helpful, sometime
 | 🔓 **100 unlock points** | Each of the 100 stages of life unlocks its own power. Nothing is missing, nothing doubled |
 | 🌋 **Examples** | Fire, flood, drought, volcano, plague, cure, miracle, prophet, stellar flare, supernova, wormhole |
 | 🧬 **Gene powers** | Radiation bursts, viral gene carry, spark of mind. Good outcomes and bad |
-| 🏷️ **100 tiers** | Every power is ranked T1 (weakest) to T100 (strongest). No cooldowns, no timers: the strongest unlock last and cost the most |
+| 🏷️ **100 tiers** | Every miracle is ranked T1 (weakest) to T100 (strongest). No cooldowns, no timers: the strongest unlock last and cost the most |
 
 👉 [100 God Powers](docs/wiki/god-powers.md "Every power, its pluses and minuses")
 
@@ -304,7 +304,7 @@ As life advances, it makes **artificial life**. Sometimes it's helpful, sometime
 
 ## 👻 Souls: the price of being a god
 
-Powers cost **Souls**. Cost = the power's **tier (T1–T100) × area × strength**.
+Miracles cost **Souls**. Cost = the miracle's **tier (T1–T100) × area × strength**.
 
 | | |
 |--|--|
@@ -386,7 +386,7 @@ Powers cost **Souls**. Cost = the power's **tier (T1–T100) × area × strength
 | **10,000** | milestones (100 per stage) | **100** | tech branches |
 | **100** | kinds of society | **100** | ways to nudge |
 | **100** | Dark Harvest methods | **100** | ways to earn souls |
-| **100** | power tiers (T1–T100) | **100** | ways civilizations end |
+| **100** | miracle tiers (T1–T100) | **100** | ways civilizations end |
 | **100** | kinds of synthetic life | **100** | machine goals and wants |
 | **100** | machine god powers | **100** | synthetic tech lines |
 | **1,000+** | researched real-world seeds for the generators | **6 + 1** | kingdoms of life, plus viruses |

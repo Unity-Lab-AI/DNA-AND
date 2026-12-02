@@ -87,4 +87,4 @@ Every player's cursor shows on screen, each in its own color. You see where your
 
 ## 🔗 See also
 
-[Getting Started](getting-started.md "Your first world, your first hour") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [Menus & Settings](menus-and-settings.md "Main menu, saving and settings") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Getting Started](getting-started.md "Your first world, your first hour") · [Time](time.md "Pause, five speeds, milestone slow-downs") · [Menus & Settings](menus-and-settings.md "Main menu, saving and settings") · [Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [🏠 Wiki home](README.md)

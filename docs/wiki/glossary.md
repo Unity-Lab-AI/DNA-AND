@@ -100,7 +100,7 @@ Every highlighted word in the wiki links here. **100 terms**, A to Z.
 | <a id="tech-tree"></a>🔬 **Tech tree** | Everything intelligent life can discover, and what leads to what. See [Tech Tree](tech-tree.md). |
 | <a id="template"></a>🌍 **Template** | A planet type with its own rules. Earth comes first; the others unlock as you play. |
 | <a id="terraforming"></a>🌍 **Terraforming** | Reshaping a whole planet so life can live there. |
-| <a id="tier"></a>🏷️ **Tier** | T1 to T100: every power ranked from weakest to strongest. A higher tier costs more. |
+| <a id="tier"></a>🏷️ **Tier** | T1 to T100: every miracle ranked from weakest to strongest. A higher tier costs more. |
 | <a id="trait"></a>✨ **Trait** | Something a creature has or can do, like eyes, fur or flight. |
 | <a id="tree-of-life"></a>🌳 **Tree of Life** | The circular family tree and gene tree of every species in your game. See [Tree of Life](tree-of-life.md). |
 | <a id="tribe"></a>🏕️ **Tribe** | Kin groups living together with shared customs. Step 36 on the grouping ladder. |

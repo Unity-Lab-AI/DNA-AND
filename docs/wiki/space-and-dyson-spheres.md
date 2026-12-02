@@ -752,4 +752,4 @@ Late in the game you unlock powers that work on stars and planets: [stellar flar
 
 ## 🔗 See also
 
-[Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Planets & Templates](planets-and-templates.md "Earth, and the worlds you unlock") · [Tech Tree](tech-tree.md "How every discovery connects") · [Leaderboard & Genebank](leaderboard-and-genebank.md "Scores and Genome of the Week") · [Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [🏠 Wiki home](README.md)

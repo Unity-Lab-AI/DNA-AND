@@ -188,7 +188,7 @@ Fire, Cold, Water and Lightning. Everything else, adding genes and adding elemen
 Each of the 100 stages of life unlocks one power.
 
 **54. What are tiers?**  
-T1 to T100: every power ranked weakest to strongest. Higher tiers cost more.
+T1 to T100: every miracle ranked weakest to strongest. Higher tiers cost more.
 
 **55. What does a power cost?**  
 Tier × area × strength, paid in souls.
@@ -347,4 +347,4 @@ The Unity AI Lab team. See [Credits](credits.md).
 ---
 ## 🔗 See also
 
-[Getting Started](getting-started.md "Your first world, your first hour") · [Glossary](glossary.md "Every term explained") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Miracles](god-powers.md "All 100 powers, pluses and minuses") · [🏠 Wiki home](README.md)
+[Getting Started](getting-started.md "Your first world, your first hour") · [Glossary](glossary.md "Every term explained") · [Full Playthrough](playthrough.md "One full game, dead rock to intergalactic war") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [Miracles](god-powers.md "All 100 miracles, pluses and minuses") · [🏠 Wiki home](README.md)
