@@ -480,7 +480,7 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
+        private bool[] _fungiNet; private double[] _plantGuard, _forest; private bool[] _pollinated, _fruited, _farmed, _bloomPoison, _hiveHere, _fixers, _cleaners, _quorum; private double[] _plankton, _hosts, _insideParasites;
         /// <summary>Chalk and glass laid on the sea floor by dead drifting protists (TODO "protist-rock"), in the world's own measure; saved.</summary>
         public double Chalk { get; private set; }
         private readonly HashSet<float> _farmers = new HashSet<float>();   // (the farming peoples' genome marks, for their own food)
@@ -499,6 +499,7 @@ namespace DnaAnd.Sim
             if (_plantGuard == null || _plantGuard.Length != _cells.Length) _plantGuard = new double[_cells.Length];
             if (_forest == null || _forest.Length != _cells.Length) _forest = new double[_cells.Length];
             if (_pollinated == null || _pollinated.Length != _cells.Length) _pollinated = new bool[_cells.Length];
+            if (_fruited == null || _fruited.Length != _cells.Length) _fruited = new bool[_cells.Length];
             if (_farmed == null || _farmed.Length != _cells.Length) _farmed = new bool[_cells.Length];
             if (_plankton == null || _plankton.Length != _cells.Length) { _plankton = new double[_cells.Length]; _hosts = new double[_cells.Length]; _insideParasites = new double[_cells.Length]; _fixers = new bool[_cells.Length]; _cleaners = new bool[_cells.Length]; _quorum = new bool[_cells.Length]; _bloomPoison = new bool[_cells.Length]; _hiveHere = new bool[_cells.Length]; }
             for (int i = 0; i < _cells.Length; i++)
@@ -519,6 +520,8 @@ namespace DnaAnd.Sim
             _farmers.Clear();
             for (int i = 0; i < _cells.Length; i++) { bool f = false; foreach (var kv in _cells[i]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && CivStep(sp) >= 2) { f = true; _farmers.Add(sp.G.R + sp.G.G * 7 + sp.G.B * 49 + sp.G.Head); } } _farmed[i] = f; }
             for (int i = 0; i < _cells.Length; i++) { bool p = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && kv.Value > 0.5) { p = true; break; } } _pollinated[i] = p; }
+            // fruit (TODO "plant-partners"): walking grazers of middle size carry seeds in their guts; where they live, fruit pays
+            for (int i = 0; i < _cells.Length; i++) { bool f = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Stage >= 3 && g.Legs >= 0.5f && g.Size >= 0.6f && g.Size <= 2f && g.Graze > 0.5f && kv.Value > 0.5) { f = true; break; } } _fruited[i] = f; }
             for (int i = 0; i < _cells.Length; i++) { double big = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Branch > 0.6f && g.Stage >= 2 && g.Synth == 0) big += kv.Value; } _forest[i] = Math.Min(1, big / 100.0); }
             for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
@@ -596,13 +599,19 @@ namespace DnaAnd.Sim
                 // onto land (TODO "plant-land"): algae (single cells) stay by water; a plant without a seed's tough coat needs the wet
                 if (_wet[i] < 0.6) { if (g.Stage <= 1) arms *= 0.5; if (_wet[i] < 0.3 && g.Coat < 0.4f) arms *= 0.7; }
                 if (_pollinated != null && i < _pollinated.Length && _pollinated[i]) arms *= 1.15;
+                // fruit: a soft, unpoisoned plant's seeds ride in the grazers that eat its fruit, an eighth better where they walk
+                if (_fruited != null && i < _fruited.Length && _fruited[i] && g.Stage >= 2 && g.Toxin < 0.3f) arms *= 1.125;
                 // farmed (TODO "plant-farming"): where a people of villages or more lives, its fields are sown and bred, a quarter better
                 if (_farmed != null && i < _farmed.Length && _farmed[i]) arms *= 1.25;
             }
             else if (g.Synth == 0 && _farmed != null && i < _farmed.Length && _farmed[i] && CivStepOfGenome(g)) arms *= 1.2;   // (a farming people eats from its fields)
             else if (g.Wings > 0.5f && g.Size < 1f && g.Graze > 0.4f && g.Synth == 0 && _forest != null && i < _forest.Length)
                 arms *= 1 + 0.3 * Math.Min(1, _forest[i] + 0.3);   // (and the pollinators are fed by the flowers: the two evolve together)
-            else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
+            else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0)
+            {
+                arms = 1 - 0.5 * guard * (1 - g.Defence);
+                if (g.Legs >= 0.5f && g.Size >= 0.6f && g.Size <= 2f && _fruited != null && i < _fruited.Length && _fruited[i]) arms *= 1.08;   // (and fed by the fruit it spreads)
+            }
             // the micro world's own rules
             // a virus has no cells of its own: it copies only inside hosts, so where there are none it cannot grow (TODO "virus-not-alive")
             if (g.Stage == 0 && g.Synth == 0 && _hosts != null && i < _hosts.Length) arms *= Math.Min(1, _hosts[i] / 20.0);
