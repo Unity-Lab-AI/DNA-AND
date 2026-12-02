@@ -145,7 +145,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 19 | Birds | ✅ `content/life/animals.dnat` |
 | 20 | Animals: mammals | ✅ `content/life/animals.dnat` |
 | 21 | Extinct life (dinosaurs, trilobites and so on) | ✅ `content/life/extinct.dnat` |
-| 22 | Intelligent species body plans | 🟨 partly: `content/life/intelligent.dnat` (+12 body plans, 2026-11-30) |
+| 22 | Intelligent species body plans | ✅ `content/life/intelligent.dnat` (24 body plans: 12 from real thinking animals and machines, 12 more invented for other worlds, marked real: no, 2026-12-02) |
 | 23 | Senses | ✅ `content/life/intelligent.dnat` |
 | 24 | Abilities | ✅ `content/life/intelligent.dnat` |
 | 25 | Body parts and organs | ✅ `content/life/animals.dnat`, `content/life/plants.dnat`, `content/life/ways.dnat` (2026-11-30); +6 real, 2026-12-02 |

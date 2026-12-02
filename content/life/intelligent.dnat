@@ -233,3 +233,63 @@ says: a body that is a crowd of animals, coming apart and back
 name: Machine shell
 real: no
 says: a living mind that has moved into a built body
+
+@body-plan centauroid
+name: Centaur-shaped
+real: no
+says: four legs to walk on and two arms raised in front, like the six-limbed plan stood half up
+
+@body-plan serpentine-handed
+name: Serpent with hands
+real: no
+says: a long limbless body with a pair of small grasping arms near the head
+
+@body-plan crustacean-clawed
+name: Clawed and shelled
+real: no
+says: a crab-like people working with claws and fine mouthparts under a hard shell
+
+@body-plan radial-minded
+name: Starfish-minded
+real: no
+says: five arms round a mouth, a mind spread round a ring of nerves
+
+@body-plan fungal-network
+name: Thinking network
+real: no
+says: a mind in a mycelium spread under a forest, slow, vast and patient
+
+@body-plan gas-floater
+name: Gas floaters
+real: no
+says: bladders of light gas drifting in a thick air, working with hanging feelers
+
+@body-plan burrower-digger
+name: Digging people
+real: no
+says: mole-like diggers living in tunnels, seeing by touch and sound
+
+@body-plan amphibious
+name: Two-world people
+real: no
+says: breathing both water and air, cities half sunk at the shore
+
+@body-plan giant-slow
+name: Slow giants
+real: no
+says: huge long-lived bodies thinking slowly over centuries
+
+@body-plan tiny-many
+name: Small and many
+real: no
+says: insect-sized individuals, each simple, clever only together in their millions
+
+@body-plan symbiont-pair
+name: Paired minds
+real: no
+says: two kinds living as one, one with the hands and one with the senses
+
+@body-plan cephalopod-land
+name: Land octopus
+real: no
+says: a soft many-armed body hauled onto land, changing colour to speak
