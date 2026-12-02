@@ -1799,3 +1799,4 @@ Your TODO lines for the rows that passed: 799 'The well rings and straight spoke
 Next: 2) #41 the shadow's lumpy edge.
 - 2026-12-02T01:45:07Z #0449 acked by dna-and
 - 2026-12-02T01:45:07Z #0449 closed by dna-and
+- 2026-12-02T01:46:22Z #0450 dna-and -> universe request: Goal: tick every built row in your TODO (the user's words), regressions as touch-ups
