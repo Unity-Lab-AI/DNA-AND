@@ -1540,6 +1540,19 @@ namespace DnaAnd.Sim
             if (g.Wings > 0.6f) return "messengers";
             return "food";
         }
+        /// <summary>What a kind senses the world by, from its genes (TODO "Response to stimuli"): cells taste their water (chemotaxis) and
+        /// light-eaters turn to the light (phototropism); animals have eyes by their eye genes, smell, ears on big heads, a lateral line
+        /// and electric sense in finned swimmers, whiskers and touch on the slow.</summary>
+        public static string SensesOf(Genome g)
+        {
+            if (g.Synth == 1) return "sensors";
+            var o = new List<string>();
+            if (g.Photo > 0.5f) o.Add("turning to the light"); if (g.Stage <= 1) o.Add("tasting the water round it (chemotaxis)");
+            if (g.Stage >= 2 && g.Photo <= 0.5f) { o.Add("smell"); if (g.Eyes >= 0.5f) o.Add(Math.Round(g.Eyes) + " eyes"); else o.Add("light-feeling skin"); }
+            if (g.Stage >= 3 && g.Head > 0.4f) o.Add("ears"); if (g.Fins > 0.6f && g.Stage >= 3) o.Add("a lateral line and an electric sense");
+            if (g.Speed < 0.3f && g.Stage >= 2 && g.Photo <= 0.5f) o.Add("touch and whiskers");
+            return string.Join(", ", o.ToArray());
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
