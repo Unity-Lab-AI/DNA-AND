@@ -170,7 +170,7 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 44 | Minerals and ores | ✅ `content/resource-fields.dnat` |
 | 45 | Chemical elements | ✅ `content/elements.dnat` |
 | 46 | Chemicals and compounds life uses | ✅ `content/physics.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
-| 47 | Soil types | ✅ `content/resource-fields.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
+| 47 | Soil types | ✅ `content/resource-fields.dnat`, `content/geology.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: each region's soil named in the Census (PlanetLife.SoilOf) |
 | 48 | Water bodies (rivers, lakes, seas, ice) | ✅ `content/planets.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 49 | Weather types | ✅ `content/physics.dnat`, `content/climate.dnat`, `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd) |
 | 50 | Climate types | ✅ `content/planets.dnat`, `content/climate.dnat` (the Köppen zones), `content/earth.dnat` (Unity Universe, 2026-12-02: afe0c5a, 84937dd); in play: each region's climate named in the Census (PlanetLife.ClimateOf) |

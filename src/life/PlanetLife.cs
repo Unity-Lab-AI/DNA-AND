@@ -773,6 +773,22 @@ namespace DnaAnd.Sim
             foreach (var c in ClimateTypes) if (c.ToLowerInvariant().StartsWith(key)) return c;
             return null;
         }
+        /// <summary>The soil types (content/earth.dnat @soil-type), in content order.</summary>
+        public static readonly List<string> SoilTypes = new List<string>();
+        /// <summary>A region's soil by its warmth, wetness and life (LISTS 47): permafrost in the cold, desert soil where dry, laterite in hot
+        /// wet lands, peat in cold wet ones, black earth under grassland life, loam under forest, the rest sandy, silty or clay by wetness.</summary>
+        public string SoilOf(int i)
+        {
+            if (SoilTypes.Count == 0) return null; double w = _warm[i], d = _wet[i]; double f = _forest != null && i < _forest.Length ? _forest[i] : 0;
+            string key = w < 0.15 ? "permafrost" : d < 0.25 ? "desert" : w > 0.75 && d > 0.6 ? "laterite" : w < 0.4 && d > 0.7 ? "peat" : f > 0.4 ? "loam" : RegionProducers(i) > 5 && d < 0.5 ? "chernozem" : d > 0.65 ? "clay" : d > 0.45 ? "silty" : "sandy";
+            foreach (var c in SoilTypes) if (c.ToLowerInvariant().StartsWith(key)) return c;
+            return null;
+        }
+        public string Soils()
+        {
+            var n = new Dictionary<string, int>(); for (int i = 0; i < _cells.Length; i++) { var c = SoilOf(i); if (c == null) continue; int k; n.TryGetValue(c, out k); n[c] = k + 1; }
+            var l = new List<KeyValuePair<string, int>>(n); l.Sort((x, y) => y.Value.CompareTo(x.Value)); var o = new List<string>(); foreach (var kv in l) o.Add(kv.Key + " " + kv.Value); return string.Join(", ", o.ToArray());
+        }
         /// <summary>The climates a world holds, the commonest first, with how many regions each.</summary>
         public string Climates()
         {
