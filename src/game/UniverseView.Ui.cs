@@ -125,6 +125,8 @@ namespace DnaAnd.Shell
         /// <summary>Goes back home whenever nothing is being dragged (a power or slot let go where nothing takes it).</summary>
         public bool Snaps;
         public static Func<bool> MouseHeld = () => false;
+        /// <summary>A tooltip: shown in a small box under the line while the mouse is over it (TODO "Elements into the in-game wiki": tooltips throughout).</summary>
+        public Func<string> Tip;
         private string _now = ""; private bool _based; private float _bx, _by, _bw, _bs;
         /// <summary>Its place down its panel set anew (at the base scale), e.g. when a tab lays out only its own lines.</summary>
         public void Rebase(float y) { if (!_based) { _based = true; _bx = OffsetX; _bw = Width; _bs = SizePx; } _by = y; }
@@ -166,6 +168,13 @@ namespace DnaAnd.Shell
             float tx = X + 8 * sc; string icon = Icon != null ? Icon() : null;
             if (!string.IsNullOrEmpty(icon)) { float isz = Height - 6 * sc; if (ui.Icon(icon, X + 4 * sc, Y + 3 * sc, isz, Lit ? GodLook.GoldR : GodLook.EdgeR, Lit ? GodLook.GoldG : GodLook.EdgeG, Lit ? GodLook.GoldB : GodLook.EdgeB, alpha * (Dim ? 0.5f : 1f))) tx = X + isz + 10 * sc; }
             ui.Text(tx, Y + 4 * sc, _now, _bs * sc, 0.85f * k, 0.95f * k, 1f * k, alpha, Lit ? UiWeight.Bold : UiWeight.Regular);
+            if (Hovered && Tip != null)
+            {
+                string t = null; try { t = Tip(); } catch { } if (string.IsNullOrEmpty(t)) return;
+                float ts = 13 * sc, tw = ui.Measure(t, ts) + 16 * sc, th = ts + 12 * sc, bx = X, by = Y + Height + 4 * sc;
+                ui.RoundRect(bx, by, tw, th, 6 * sc, 0.03f, 0.05f, 0.09f, 0.92f * alpha); ui.RoundRectLine(bx, by, tw, th, 6 * sc, 1f * sc, GodLook.EdgeR, GodLook.EdgeG, GodLook.EdgeB, 0.6f * alpha);
+                ui.Text(bx + 8 * sc, by + 6 * sc, t, ts, 0.9f, 0.97f, 1f, alpha, UiWeight.Regular);
+            }
         }
         protected override bool HitsSelf { get { return true; } }
     }

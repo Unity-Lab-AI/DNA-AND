@@ -39,6 +39,7 @@ namespace DnaAnd.Shell
                 int col, row; TablePlace(z, out col, out row); int kk = k; string sym = e.Get("symbol", e.Id);
                 var l = _elements.Add(new GodLine { Id = "el." + e.Id, Source = () => sym, OffsetX = left + col * cell, OffsetY = top + row * cell, Width = cell - 2, SizePx = 14, Dim = e.Get("origin", "natural") != "natural" });
                 l.Clicked = w => { _elementPicked = _elementPicked == kk ? -1 : kk; };
+                l.Tip = () => e.Get("name", e.Id) + ", " + e.Get("group", "") + (Locked(e) ? " (locked: " + LockWhy(e) + ")" : "");
                 var lit = l; Ui.Add(new GodTicker { Tick = () => lit.Lit = _elementPicked == kk });
             }
             // the card: three plain lines under the table (a text block would size the whole panel to itself)

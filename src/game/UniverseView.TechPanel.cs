@@ -12,7 +12,7 @@ namespace DnaAnd.Shell
         private void AddTechPanel()
         {
             _techPanel = Ui.Add(new GodPanel { Id = "techtree", Title = "TECH TREE", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 620, Height = 36 + 11 * 26 + 12, Draggable = true, Visible = false });
-            for (int q = 0; q < 11; q++) { int qq = q; var ln = _techPanel.Add(new GodLine { Source = () => TechLine(qq), OffsetX = 8, OffsetY = 36 + q * 26, Width = 600, SizePx = 14, Dim = q == 0 }); if (q > 0) ln.Clicked = w => ChooseFamily(qq - 1); }
+            for (int q = 0; q < 11; q++) { int qq = q; var ln = _techPanel.Add(new GodLine { Source = () => TechLine(qq), OffsetX = 8, OffsetY = 36 + q * 26, Width = 600, SizePx = 14, Dim = q == 0 }); if (q > 0) { ln.Clicked = w => ChooseFamily(qq - 1); ln.Tip = () => "Click to lean your inspiration toward this family"; } }
             var cx = _techPanel.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 620 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _techPanel.Visible = false;
             Ui.Add(new GodTicker { Tick = WatchDiscoveries });
         }
