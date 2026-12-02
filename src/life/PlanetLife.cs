@@ -651,7 +651,7 @@ namespace DnaAnd.Sim
                     }
                     cell[id] = n;
                     // spreading: a share drifts into a neighbouring region, faster in water
-                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + sp.G.Speed) * Recovery))   // (faster into a world emptied by a mass extinction)
+                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery))   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
                     {
                         int j = Neighbour(i);
                         // response to the world round it (TODO "Response to stimuli: moving toward food and light, away from poison and danger"): a

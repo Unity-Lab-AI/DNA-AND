@@ -1210,3 +1210,5 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] fungi-land: root-partner fungi help the first plants move onto land — done 2026-12-01: on land, plants with root-partner fungi do a third better (in water a fifth), so the first land plants spread where fungi went with them (PlanetLife.Fit)
 
 - [x] plant-climate: climate decides the kind: C3 in mild damp places, C4 in hot grasslands, CAM in deserts — done 2026-12-01: every plant makes its food one of the three ways (PlanetLife.PhotoPath, from its genes: CAM with a tough coat and warmth, C4 warmth-loving, else C3), and each does best where it belongs: CAM in hot dry places, C4 in hot ones, C3 in mild damp ones, the others behind there (PlanetLife.Fit); the gene map names it
+
+- [x] fungi-spread: fungi spread by spores on wind and water, and by growing their mycelium through soil and wood — done 2026-12-01: fungus-like kinds (no light, barely moving, grazing what lies about) spread into neighbouring regions as a fast animal does, by spores on wind and water and mycelium through the ground, faster in wet places, though they hardly move (PlanetLife, the spreading step)
