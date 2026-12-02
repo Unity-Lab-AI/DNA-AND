@@ -433,3 +433,113 @@ kingdom: plants
 group: lycophytes
 form: herb
 says: small survivors of the first forests' giant trees
+
+@genus sequoia
+name: Sequoia
+real: yes
+says: coast redwoods, the tallest trees on Earth at over 115 metres
+
+@genus sequoiadendron
+name: Sequoiadendron
+real: yes
+says: giant sequoias, the most massive single trees
+
+@genus pinus
+name: Pinus
+real: yes
+says: pines, including bristlecones nearly 5,000 years old
+
+@genus quercus
+name: Quercus
+real: yes
+says: oaks, feeding hundreds of kinds of insects each
+
+@genus triticum
+name: Triticum
+real: yes
+says: wheat, the grass that fed the first cities
+
+@genus oryza
+name: Oryza
+real: yes
+says: rice, feeding half the people on Earth
+
+@genus zea
+name: Zea
+real: yes
+says: maize, bred from a wild grass in Mexico
+
+@genus rafflesia
+name: Rafflesia
+real: yes
+says: the biggest single flower, smelling of rotting meat to draw flies
+
+@genus welwitschia
+name: Welwitschia
+real: yes
+says: a desert plant with two leaves that grow for a thousand years
+
+@genus dionaea
+name: Dionaea
+real: yes
+says: the Venus flytrap, snapping shut on insects
+
+@genus nepenthes
+name: Nepenthes
+real: yes
+says: pitcher plants that drown insects, even small mammals
+
+@genus victoria
+name: Victoria
+real: yes
+says: giant water lilies whose leaves can bear a child
+
+@genus ginkgo
+name: Ginkgo
+real: yes
+says: the maidenhair tree, unchanged since the dinosaurs
+
+@genus cycas
+name: Cycas
+real: yes
+says: cycads, palm-like seed plants older than the dinosaurs
+
+@genus sphagnum
+name: Sphagnum
+real: yes
+says: peat moss, holding more carbon than all the world's forests
+
+@genus equisetum
+name: Equisetum
+real: yes
+says: horsetails, last of a line that once grew as tall as trees
+
+@genus saguaro
+name: Carnegiea
+real: yes
+says: the saguaro cactus, standing two hundred years in the desert
+
+@genus bambusa
+name: Bambusa
+real: yes
+says: bamboos, grasses growing up to a metre a day
+
+@genus ficus
+name: Ficus
+real: yes
+says: figs, including stranglers that grow down round another tree
+
+@genus mimosa
+name: Mimosa
+real: yes
+says: the sensitive plant, folding its leaves when touched
+
+@genus arabidopsis
+name: Arabidopsis
+real: yes
+says: thale cress, the plant every lab studies
+
+@genus wolffia
+name: Wolffia
+real: yes
+says: the smallest flowering plant, a green speck on ponds
