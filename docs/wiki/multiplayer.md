@@ -43,7 +43,7 @@ You see every player's cursor in real time, each in its own color.
 
 Everyone plays in the same seed universe, set by the host. Life you all grow, and life you all harvest, builds one shared story.
 
-⚖️ **Then the sides.** When life and [synthetic life](synthetic-life.md "Life's machines and the fight for control") reach imbalances, every player decides which side they want to be on. Benevolent AI is good, destructive life is bad, and there's everything in between. Players on opposite sides are **rivals in one galaxy**. Whenever one side is left after both have been in play, each god chooses which side to stick with.
+⚖️ **Then the sides.** When life and [synthetic life](synthetic-life.md "Life's machines and the fight for control") reach imbalances, every player decides which side they want to be on. Benevolent AI is good, destructive life is bad, and there's everything in between. Players on opposite sides are **rivals in one galaxy**. Whenever one side is left after both have been in play, each god chooses which side to stick with. Your choice is yours alone: the other gods hear it, and the top of your screen shows how many gods are here and how many have gone over to the machines.
 
 ---
 

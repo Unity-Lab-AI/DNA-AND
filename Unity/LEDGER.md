@@ -1997,3 +1997,4 @@ Next: #0464 1) planet saves as wavelet terms.
 - 2026-12-02T04:13:37Z #0508 closed by dna-and
 - 2026-12-02T04:13:37Z #0510 closed by dna-and
 - 2026-12-02T04:14:24Z #0511 acked by universe
+- 2026-12-02T11:53:23Z #0512 dna-and -> universe request: Goal: DNA-AND TODO engine rows still open

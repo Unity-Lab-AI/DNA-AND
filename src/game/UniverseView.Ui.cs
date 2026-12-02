@@ -419,7 +419,7 @@ namespace DnaAnd.Shell
             // ── the strip (top middle): only what a god needs at a glance ──
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 116, Draggable = true });
             _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
-            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "[Machines] Power from their stars " + Big(Game.StarPower) : (_sideAsked ? "[Life] " : "") + "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords() + (_net != null && _net.Me > 0 ? "     Gods here " + (_net.Cursors.Count + 1) + " (you are god " + _net.Me + ")" : ""), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
+            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "[Machines] Power from their stars " + Big(Game.StarPower) : (_sideAsked ? "[Life] " : "") + "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords() + (_net != null && _net.Me > 0 ? "     " + GodsHere() : ""), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
             _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
             // time controls (the header bar's "time controls"): slower, pause, faster, and the speed now
@@ -689,9 +689,20 @@ namespace DnaAnd.Shell
             World.Events.Hear("imbalance", e => { double share = e.Args.Length > 1 ? e.Args[1].D : 0; if (share > 0 && share < 1) _bothSeen = true; if (_bothSeen && share >= 0.75 && !_sideAsked && Game.Side == 0) { _sideAsked = true; _askSide = true; } });
             Ui.Add(new GodTicker { Tick = () => { if (_askSide) { _askSide = false; _sideAsk.Visible = true; } } });
         }
+        /// <summary>This computer's god in a shared world (1 when playing alone or hosting).</summary>
+        private int MyGod { get { return _net != null && _net.Me > 0 ? _net.Me : 1; } }
+        /// <summary>Each god's side as they chose it (player number -> 0 life, 1 the machines), heard from the player.side commands.</summary>
+        private readonly Dictionary<int, int> GodSides = new Dictionary<int, int>();
+        /// <summary>The header's line for a shared world: how many gods, which one you are, and how many have sided with the machines.</summary>
+        private string GodsHere()
+        {
+            int n = _net.Cursors.Count + 1, machines = 0; foreach (var kv in GodSides) if (kv.Value == 1) machines++;
+            return "Gods here " + n + " (you are god " + MyGod + ")" + (machines > 0 ? ", " + machines + " with the machines" : "");
+        }
         private void ChooseSide(int side)
         {
-            World.Commands.Add(new DnaAnd.Core.Command { Tick = World.Tick, Player = 1, Seq = ++_seq, Kind = "player.side", Args = new[] { DnaAnd.Core.WorldValue.Of(1L), DnaAnd.Core.WorldValue.Of((long)side) } });
+            var c = new DnaAnd.Core.Command { Tick = World.Tick, Player = MyGod, Seq = ++_seq, Kind = "player.side", Args = new[] { DnaAnd.Core.WorldValue.Of((long)MyGod), DnaAnd.Core.WorldValue.Of((long)side) } };
+            World.Commands.Add(c); if (DnaAnd.Game.GameState.Shared != null) DnaAnd.Game.GameState.Shared(c);   // (each god of a shared world chooses their own side, and the others hear it)
             _sideAsk.Visible = false; LastCast = side == 1 ? "you side with the machines" : "you stay with life";
         }
         /// <summary>The first toolbar's keys, slot by slot: 1 to 0, then - and = (rebindable: the "keys" line of layout.txt, virtual-key codes).</summary>
