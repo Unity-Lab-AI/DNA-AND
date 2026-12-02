@@ -398,7 +398,7 @@ namespace DnaAnd.Shell
             // ── the strip (top middle): only what a god needs at a glance ──
             _hudPanel = Ui.Add(new GodPanel { Id = "hud", Anchor = T, OffsetY = 12, Width = 960, Height = 116, Draggable = true });
             _hudPanel.Add(new GodRing { Share = () => Game.StageReached / 100f, Middle = () => Game.StageReached.ToString(), OffsetX = 8, OffsetY = 6, Width = 80 });
-            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "Power from their stars " + Big(Game.StarPower) : "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords(), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
+            _hudPanel.Add(new GodLine { Id = "hud.main", Icon = () => Game.Side == 1 ? "power" : "reap", Source = () => (Game.Side == 1 ? "[Machines] Power from their stars " + Big(Game.StarPower) : (_sideAsked ? "[Life] " : "") + "Souls " + Big(Game.Souls.Purse)) + "     " + StageName().TrimStart(':', ' ') + "     " + YearsWords(), OffsetX = 96, OffsetY = 8, Width = 852, SizePx = 22 });
             _hudPanel.Add(new GodLine { Id = "hud.where", Source = () => PlaceLine(), OffsetX = 96, OffsetY = 38, Width = 852, SizePx = 16, Dim = true });
             _hudPanel.Add(new GodLine { Id = "hud.life", Source = LifeHere, OffsetX = 96, OffsetY = 62, Width = 852, SizePx = 16, Dim = true });
             // time controls (the header bar's "time controls"): slower, pause, faster, and the speed now
