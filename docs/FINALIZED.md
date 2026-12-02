@@ -1650,3 +1650,13 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Mantle convection that drives everything above it — built 2026-11-30 (Unity Universe, bc49d1e: PlanetCore.Convection by heat and size, its overturn speed and time, volcanism from it, said in the world's inside line); awaits a look — done 2026-12-01: built; per the creator (built work only waiting on a look is complete; "regression touch ups as we go")
 
 - [x] Landslides, floods, sinkholes and coastlines that move — built 2026-11-30 (Unity Universe, 28b9e87: landslides from quakes and volcanoes, floods, sinkholes, coasts moving with the sea; and life on flooded land drowns unless it swims); awaits a look — done 2026-12-01: built; per the creator (built work only waiting on a look is complete; "regression touch ups as we go")
+
+- [x] Build from `content/elements.dnat`: all 118 entries (Main) and these rules: — in part 2026-12-01: 4 of its 5 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/stars.dnat`: all 34 entries (Main-sequence stars (the seven classic types), Giants and supergiants, Young and failed stars, Dead and strange stars, Luminosity classes (how bright for its type), Extra star types) and these rules: — in part 2026-12-01: 4 of its 5 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/resource-fields.dnat`: all 26 entries (Made by magma, Made by hot fluids, Made by water and time, Made by weather, Fields in space) and these rules: — in part 2026-12-01: 5 of its 6 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/life/bacteria.dnat`: all 31 entries (Shapes, Cell parts, How they get energy and food, Main groups (phyla), Group life, Swapping genes) and these rules: — in part 2026-12-01: 4 of its 5 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/life/viruses.dnat`: all 22 entries (Baltimore groups (how a virus's genes get read), Shapes and parts, Who they infect, Life cycles) and these rules: — in part 2026-12-01: 4 of its 6 rules done — done 2026-12-01: every rule under it done
