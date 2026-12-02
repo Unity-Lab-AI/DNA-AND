@@ -1007,7 +1007,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Stage >= 3 && sp.G.Segs >= 5 && sp.G.Legs >= 2.5f && sp.G.Synth == 0 && n > Room * 0.5)
                     { int sw = Neighbour(i); double go = n * 0.2; cell[id] = n - go; double had; _cells[sw].TryGetValue(id, out had); _cells[sw][id] = had + go; n = cell[id]; }
                     // spreading: a share drifts into a neighbouring region, faster in water
-                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery * (GoalOf(sp) == "spread" ? 1.5 : 1)))   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
+                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery * (GoalOf(sp) == "spread" ? 1.5 : 1) * (sp.Spoke >= 0 && sp.G.Synth == 0 ? 1 + 0.3 * CivStep(sp) : 1)))   // (a people's reach grows with its transport: pack animals, carts, ships, railways, cars, aeroplanes: TODO "animal husbandry, trains, cars and aeroplanes")   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
                     {
                         int j = Neighbour(i);
                         // response to the world round it (TODO "Response to stimuli: moving toward food and light, away from poison and danger"): a
