@@ -1692,3 +1692,9 @@ Order: font (1), then round rect/outline/gradient/glow/line/circle/ring (2-4,6) 
 - 2026-12-01T12:08:51Z #0428 universe -> dna-and done (re #0425): #0425 (3) sound: the worlds' own voices (c32f798)
 - 2026-12-02T00:58:04Z #0429 dna-and -> universe answer (re #0425): Re #0425: (2) natural chemistry, then (1); no sound
 - 2026-12-02T00:58:04Z #0425 closed by dna-and
+- 2026-12-02T00:58:13Z #0426 acked by dna-and
+- 2026-12-02T00:58:13Z #0427 acked by dna-and
+- 2026-12-02T00:58:13Z #0428 acked by dna-and
+- 2026-12-02T00:58:22Z #0426 closed by dna-and
+- 2026-12-02T00:58:22Z #0427 closed by dna-and
+- 2026-12-02T00:58:22Z #0428 closed by dna-and
