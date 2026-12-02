@@ -1411,9 +1411,10 @@ namespace DnaAnd.Sim
             if (g.Branch > 0.5f && g.Photo > 0.5f) return 4; if (g.Armour > 0.6f && g.Speed < 0.3f) return 5; if (g.Upright > 0.6f) return 6; return 0;
         }
         public int SettledStep(int region, out int image) { int t; return SettledStep(region, out image, out t); }
-        public int SettledStep(int region, out int image, out int tall)
+        public int SettledStep(int region, out int image, out int tall) { float sz; return SettledStep(region, out image, out tall, out sz); }
+        public int SettledStep(int region, out int image, out int tall, out float size)
         {
-            int top = 0; image = 0; tall = 0; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) { int c = CivStep(sp); if (c >= top) { top = c; image = ImageKind(sp.G); tall = c >= 2 ? TallOf(sp) : 0; } } } }
+            int top = 0; image = 0; tall = 0; size = 1; lock (Gate) { if (region < 0 || region >= _cells.Length) return 0; foreach (var kv in _cells[region]) { var sp = All[kv.Key]; if (sp.G.Synth == 0 && sp.Spoke >= 0) { int c = CivStep(sp); if (c >= top) { top = c; image = ImageKind(sp.G); tall = c >= 2 ? TallOf(sp) : 0; size = sp.G.Size; } } } }
             return top;
         }
         public int SettledStep(int region)
