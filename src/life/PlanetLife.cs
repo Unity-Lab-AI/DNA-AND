@@ -626,7 +626,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); Crowding(years); MeetEndings(years); LayCoal(years);
+            ClimateShock(years); Fossils(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -738,7 +738,7 @@ namespace DnaAnd.Sim
                     if (sp.G.Stage >= 3 && sp.G.Segs >= 5 && sp.G.Legs >= 2.5f && sp.G.Synth == 0 && n > Room * 0.5)
                     { int sw = Neighbour(i); double go = n * 0.2; cell[id] = n - go; double had; _cells[sw].TryGetValue(id, out had); _cells[sw][id] = had + go; n = cell[id]; }
                     // spreading: a share drifts into a neighbouring region, faster in water
-                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery))   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
+                    if (_rng.NextDouble() < 1 - Math.Exp(-kyr * 0.6 * (0.5 + _wet[i] + (sp.G.Photo < 0.3f && sp.G.Speed < 0.15f && sp.G.Graze > 0.5f && sp.G.Synth == 0 ? 0.6 : sp.G.Speed)) * Recovery * (GoalOf(sp) == "spread" ? 1.5 : 1)))   // (fungi spread by spores on wind and water, and their mycelium through the ground: as far as a fast animal, TODO "fungi-spread")   // (faster into a world emptied by a mass extinction)
                     {
                         int j = Neighbour(i);
                         // response to the world round it (TODO "Response to stimuli: moving toward food and light, away from poison and danger"): a
@@ -1030,6 +1030,27 @@ namespace DnaAnd.Sim
                 foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = gone ? 0 : was * 0.2; Died(id, was - n); if (n < 0.01) cell.Remove(id); else cell[id] = n; }
                 sp.Steps = Math.Max(0, sp.Steps - 2 * StepsPerCivStep);
                 LastEnding = "Kind " + id + (gone ? " ended altogether: " : " fell back two ages: ") + how;
+            }
+        }
+
+        /// <summary>What a speaking people goes after as one (TODO "Species AI": the species choosing as one), by its society and government:
+        /// "spread" (trade, merchants, explorers, nomads), "conquer" (empire, conquest, war), else "build"; a galactic mind (Type III) builds
+        /// twice as fast. Kept per kind, chosen once.</summary>
+        public string GoalOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1) return null; string g; if (_goals.TryGetValue(s.Id, out g)) return g;
+            string rule = (string.Join(" ", SocietyOf(s).ToArray()) + " " + (GovernmentOf(s) ?? "")).ToLowerInvariant();
+            g = rule.Contains("trade") || rule.Contains("merchant") || rule.Contains("explor") || rule.Contains("nomad") ? "spread" : rule.Contains("empire") || rule.Contains("conquest") || rule.Contains("war") || rule.Contains("sword") ? "conquer" : "build";
+            _goals[s.Id] = g; return g;
+        }
+        private readonly Dictionary<int, string> _goals = new Dictionary<int, string>();
+        private void PeopleGoals(double years)
+        {
+            foreach (int id in Sorted(All.Keys))
+            {
+                var sp = All[id]; string g = GoalOf(sp); if (g != "build") continue;
+                double rate = years / 20000.0 * (Kardashev(sp) >= 3 ? 2 : 1);   // (a builder people's works carry it up its ladder; a galactic mind twice as fast)
+                if (_rng.NextDouble() < 1 - Math.Exp(-rate)) sp.Steps++;
             }
         }
 
