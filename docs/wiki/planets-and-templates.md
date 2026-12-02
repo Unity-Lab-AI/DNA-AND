@@ -161,6 +161,13 @@ Life can't just float to the next world. **Intelligent life has to get there fir
 
 ---
 
+## 🌱 Seeding as a template
+
+Open the menu and click **Worlds you can seed** to step through the templates you've opened. The first life you spark on a new world is then shaped for it: finned on an ocean world, tough-coated and heat-loving in a desert, cold-loving on ice, leaning to light in a jungle, heat-loving on a volcanic world. After that first spark, life lives as it can.
+
+
+---
+
 ## 🔗 See also
 
 [Elements](elements.md "All 118 elements and what they do") · [Space & Dyson Spheres](space-and-dyson-spheres.md "Leaving home, Dyson spheres, galactic war") · [Stages of Life](stages-of-life.md "100 stages, chemistry to the stars") · [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [🏠 Wiki home](README.md)

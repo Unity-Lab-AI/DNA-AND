@@ -106,6 +106,19 @@ Following the [100 rule](glossary.md "Every list in the game is 100 at the top l
 
 ---
 
+## ⚙️ How machines live and fall
+
+| | |
+|--|--|
+| 🔩 **Made of parts** | A machine kind is built from its modules: a seed machine of one or two, a crawler of a few, a walker and builder of many, a swarm-mind past thirty. The gene map lists its parts |
+| 🛡️ **Hard to touch** | Machines shrug off much of the god's power over life |
+| 🧠 **One mind, one weakness** | A machine kind thinks with one core, its strongest land. Smash the core and the whole kind falters everywhere at once |
+| 🚀 **Spreading** | Machine kinds of four parts and more settle other worlds; six and more raise Dyson builds round their stars |
+| ⚖️ **Choosing a side** | When the machines grow past three quarters of a galaxy's life, you choose life or the machines. On the machines' side you are paid in power from their stars, harvests too |
+
+
+---
+
 ## 🔗 See also
 
 [Souls & Harvesting](souls-and-harvesting.md "Natural death feeds you, murder doesn't") · [The Dark Harvest](dark-harvest.md "The machine-loving god's path") · [Tech Tree](tech-tree.md "How every discovery connects") · [Ages of Civilization](ages-of-civilization.md "Stone tools to intergalactic") · [Space & Dyson Spheres](space-and-dyson-spheres.md "Leaving home, spreading life, conquering galaxies") · [Multiplayer](multiplayer.md "Rivals in one galaxy") · [🏠 Wiki home](README.md)
