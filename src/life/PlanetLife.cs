@@ -1261,6 +1261,8 @@ namespace DnaAnd.Sim
                         var g = All[id].G;
                         bool fits = who == "thinking" ? All[id].Spoke >= 0 : who == "plants" ? g.Photo > 0.5f : who == "grazers" ? g.Graze > 0.5f && g.Photo <= 0.5f : who == "hunters" ? g.Hunt > 0.5f : true;
                         if (!fits) continue;
+                        // advanced machines sense the god's hand and resist it (TODO "Machines starve and resist gods"): the more modules, the likelier
+                        if (g.Synth == 1 && _rng.NextDouble() < Math.Min(0.9, 0.15 * Modules(g, null))) continue;
                         if (effect == "retreat") { if (helped.Add(id) && All[id].Spoke >= 0) All[id].Steps = Math.Max(0, All[id].Steps - Math.Max(1, (int)Math.Round(a))); continue; }   // a dark age: a thinking kind slips back a step
                         if (effect == "lure" || effect == "scare" || effect == "migrate")    // life moved: drawn in from the rings round, driven out to them, or sent off far
                         {

@@ -2,14 +2,7 @@
 Updated: 2026-11-30
 
 ## Active (top first)
-- #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss.
-- Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
-- #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back.
-- #0464 1) the user: "Wavelet terms": a world's changed ground re-encoded as wavelet terms in the save (the edits may stay as the way they are made; the save holds the terms).
-- #0464 2) the user: "not only our viewer shows tehem they need to be equationsal to native play in any player with all the codex needed": each doc picture its equations, opening natively in any viewer (a standard picture in front, our own writer, the .cdf97w equations inside), our viewer reading the equations.
-- #0461/#0478 188 nebula-travel: thick nebulae block sight: A, the dust test in the point shader (stars behind a dark nebula dimmed by its optical depth, front ones untouched).
-- #0478 1) settlements on the ground drawn from rules (no assets: the user: "remmber there are no assets the game loads and builds them as needed"): each thinking people's greatest settlement as lights and shapes by size, age and own image; ruins where PlanetLife's ruins stand.
-- #0478 2) packs, flocks and schools drawn moving as groups (group-living kinds).
+- #0439 Q8 follow-up (approved): the .j2k R1 + R2 proof from docs/CONVERSION-C1.md: our own JPEG 2000 Part 1 writer for one frame's quantised terms (steps on the JPEG 2000 grid; tier 1 and tier 2 ours, from T.800) and our own reader, checked bit for bit against the .cdf97w frame's terms. Code only.
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
@@ -17,9 +10,9 @@ The user: "your goal is completing all the work for the project in the todos and
 - #0251 3) Hold: the web's light to the horizon until a run is allowed (the user now: "you can test, just dont do it every damn minute").
 - then: Universe docs/TODO.md and the work lists, top to bottom (the user's words above). Next 'remains': a galaxy's clusters and nebulae turning with it (each cluster as one body, not smeared: needs each point to know its cluster's middle); gravity off: the air's shell thinning and the seas going, drawn; the web's light out to the horizon
 
-
-
 ## Waiting (never counts as work)
+- Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'. (waits on the batched run)
+- #0489 2) DNA-AND TODO line 96 'Full resolution scaling and range: "its got to have full resolution scaling and range"': every view and panel crisp at any resolution and render scale, the zoom's whole range without loss. (cause and plan in Universe docs/TODO; built in a run window, #0492)
 - #0493 2) DNA-AND TODO line 110 'Shared generator core: data arrays in, shapes, surfaces, motion and sound out, cached and rebuilt when the data changes': one core the generators (bodies, builds, weather, icons) share. (core built 7561213, icons on it; the old generators move in a run window, #0496)
 - User tests: 4K 15+ min (C1 held per #0034); H1/H2 in the next test build.
 
@@ -29,6 +22,12 @@ Held per #0005; she is taking these to the user along with the plan/TODO update.
 - Universe docs/TODO.md: the nine [~] items built and waiting on the user's test (star layers to heavy-metal cores; gravity switch; the rest of relativity; decay before your eyes; every world's own mass; the tour's end figure; clip text scaled to the clip's size; the well as a complete dilation cone; your own clock against far clocks)
 
 ## Done
+- #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back. (built)
+- #0464 1) the user: "Wavelet terms": a world's changed ground re-encoded as wavelet terms in the save (the edits may stay as the way they are made; the save holds the terms). (built)
+- #0464 2) the user: "not only our viewer shows tehem they need to be equationsal to native play in any player with all the codex needed": each doc picture its equations, opening natively in any viewer (a standard picture in front, our own writer, the .cdf97w equations inside), our viewer reading the equations. (built)
+- #0461/#0478 188 nebula-travel: thick nebulae block sight: A, the dust test in the point shader (stars behind a dark nebula dimmed by its optical depth, front ones untouched). (built; settlements and groups withdrawn to DNA-AND, #0483)
+- #0478 1) settlements on the ground drawn from rules (no assets: the user: "remmber there are no assets the game loads and builds them as needed"): each thinking people's greatest settlement as lights and shapes by size, age and own image; ruins where PlanetLife's ruins stand. (built; settlements and groups withdrawn to DNA-AND, #0483)
+- #0478 2) packs, flocks and schools drawn moving as groups (group-living kinds). (built; settlements and groups withdrawn to DNA-AND, #0483)
 - #0493 1) DNA-AND TODO line 99 'Our own 3D image generator for all game icons and art: "we will need to design the #D genrator and botting of them"': every HUD icon (UiFont.IconNames, the miracles' toolbars, the menu's panels) rendered by our own 3D generator from rules at start-up, cached; the current glyphs kept as the fallback until a run shows the new. (built 7561213, #0494)
 - #0489 1) DNA-AND TODO line 119 'Weather & effect generator': storms, rain, snow, fog, lightning, fire, smoke, ash drawn live from the world's own weather and the miracles' effects (PlanetWeather has the fields; power.applied has the casts), no pre-made art. Code only, no runs while the user plays. (built a7c43c4, #0490)
 - [x] #0439 3) Q5, the user: 'Dedicated check runs (Recommended)': plan the first check run (~20 rows, the shots and what each shows), send it to DNA-AND. [DONE: plan sent #0443; the run is the user's]
