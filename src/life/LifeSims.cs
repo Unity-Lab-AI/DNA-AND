@@ -31,6 +31,7 @@ namespace DnaAnd.Sim
             PlanetLife.Society.Clear(); foreach (var e in content.OfKind("society.dnat", "society")) { string g = e.Get("group", ""); List<string> l; if (!PlanetLife.Society.TryGetValue(g, out l)) PlanetLife.Society[g] = l = new List<string>(); l.Add(e.Get("name", e.Id)); }
             PlanetLife.TechTree.Clear(); foreach (var e in content.OfKind("tech.dnat", "tech")) { string g = e.Get("group", ""); List<string> l; if (!PlanetLife.TechTree.TryGetValue(g, out l)) PlanetLife.TechTree[g] = l = new List<string>(); l.Add(e.Get("name", e.Id)); }
             PlanetLife.Customs.Clear(); foreach (var e in content.OfKind("customs.dnat", "custom")) PlanetLife.Customs.Add(e.Get("name", e.Id).ToLowerInvariant());
+            ColonyKinds.Clear(); foreach (var e in content.OfKind("colonies.dnat", "colony")) ColonyKinds.Add(e.Get("name", e.Id));   // (the 100 kinds of colony)
             PlanetLife.SpaceTech.Clear(); foreach (var kind in new[] { "habitat", "ship", "mega" }) foreach (var e in content.OfKind("space-tech.dnat", kind)) PlanetLife.SpaceTech.Add(new[] { kind, e.Get("name", e.Id) });   // (every station, ship and megastructure kind)
             PlanetLife.HarvestSteps.Clear(); PlanetLife.HarvestJumps.Clear(); foreach (var e in content.OfKind("ages.dnat", "age")) { PlanetLife.HarvestSteps.Add(e.Get("harvest", e.Get("name", e.Id))); PlanetLife.HarvestJumps.Add(e.Get("jump", "") == "yes"); }   // (the 100 harvest steps)
             PlanetLife.Writing.Clear(); foreach (var e in content.OfKind("languages.dnat", "writing")) PlanetLife.Writing.Add(e.Get("name", e.Id).ToLowerInvariant());
@@ -135,7 +136,7 @@ namespace DnaAnd.Sim
             for (int q = _pendingColonists.Count - 1; q >= 0; q--)
             {
                 var pc = _pendingColonists[q]; if (pc.Item1 != systemFrame && pc.Item3 < 26) continue;
-                if (life.BestFit(pc.Item2.G) < 0.05) continue; life.Colonise(pc.Item2); _pendingColonists.RemoveAt(q); break;
+                if (life.BestFit(pc.Item2.G) < 0.05) continue; int pid = life.Colonise(pc.Item2); string pk = KindOfColony(pc.Item2, world.Frame, pc.Item3); if (pk != null) life.Colonies[pid] = pk; _pendingColonists.RemoveAt(q); break;
             }
             return life;
         }
@@ -223,6 +224,14 @@ namespace DnaAnd.Sim
         }
         public int RocksLanded { get; private set; }
         // colonists waiting for worlds not yet open: (their system, the kind, its travel step); a few kept, the oldest given up first
+        /// <summary>The 100 kinds of colony (content/game/colonies.dnat), in order: a colony's kind is one of those open to its people by
+        /// its travel step (the first ones from step 11, all by step 100), picked by the people and the world it lands on.</summary>
+        public static readonly List<string> ColonyKinds = new List<string>();
+        private static string KindOfColony(Species sp, ulong world, int ts)
+        {
+            if (ColonyKinds.Count == 0) return null; int open = Math.Max(1, Math.Min(ColonyKinds.Count, ColonyKinds.Count * Math.Max(1, ts) / 100));
+            ulong h = (ulong)(sp.Root * 2654435761L) ^ (world * 0x9E3779B97F4A7C15UL); return ColonyKinds[(int)(h % (ulong)open)];
+        }
         private readonly List<Tuple<ulong, Species, int>> _pendingColonists = new List<Tuple<ulong, Species, int>>();
         private void Colonies()
         {
@@ -260,6 +269,7 @@ namespace DnaAnd.Sim
                       if (foe != null) { string n1, n2; int a = kv.Value.Life.TechKnown(sp, out n1), b = there.TechKnown(foe, out n2); there.Battle(foe.Id, a > b ? 0.3 : 0.1); Battles++;
                           there.LastWar = "a fleet of kind " + sp.Id + " from another world fought kind " + foe.Id + " at its landing" + (a > b ? " and broke it" : ""); if (b > a + 10) continue; } }   // (a far stronger people throws the fleet back)
                     int cid = to.Value.Life.Colonise(sp); _links.Add(new[] { (long)kv.Key, sp.Id, (long)to.Key, cid });
+                    { string ck = KindOfColony(sp, to.Key, ts); if (ck != null) lock (to.Value.Life.Gate) to.Value.Life.Colonies[cid] = ck; }   // (each colony one of the 100 kinds)
                 }
         }
 

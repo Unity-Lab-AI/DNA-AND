@@ -597,6 +597,8 @@ namespace DnaAnd.Sim
             }
         }
         public void Battle(int id, double share) { lock (Gate) foreach (var cell in _cells) { double was; if (!cell.TryGetValue(id, out was)) continue; double n = was * (1 - share); Died(id, was - n); cell[id] = n; } }
+        /// <summary>The colonies on this world by kind id: which of the 100 kinds of colony each is (a mining outpost, a prison colony...).</summary>
+        public readonly SortedDictionary<int, string> Colonies = new SortedDictionary<int, string>();
         public int Colonise(Species from)
         {
             lock (Gate)
