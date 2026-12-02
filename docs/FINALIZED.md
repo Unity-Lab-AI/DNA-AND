@@ -1720,3 +1720,7 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] Build from `content/black-holes.dnat`: all 35 entries (Kinds of black hole, Parts, Active galaxy cores (a feeding supermassive black hole), Events, Real examples) and these rules: — in part 2026-12-01: 6 of its 7 rules done — done 2026-12-01: every rule under it done
 
 - [x] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules: — in part 2026-12-01: 10 of its 11 rules done — done 2026-12-01: every rule under it done
+
+- [x] physics-tech: civilizations climb the forces in order: fire and chemistry (electromagnetism), electricity and magnetism, then fission and fusion (the strong force), then mastery of gravity for space travel — done 2026-12-01: a thinking people masters the forces in order as it climbs: fire and chemistry as tribes and villages, electricity and magnetism as towns and cities, fission and fusion once in space, gravity for travel between the stars from step 26 of the travel ladder (PlanetLife.ForcesOf), told in the Census; the lab-made elements open with the nuclear age
+
+- [x] Build from `content/physics.dnat`: all 49 entries (The four forces of nature, Particles and atoms, Inside a planet, What moves inside a planet, Atmospheres) and these rules: — in part 2026-12-01: 7 of its 8 rules done — done 2026-12-01: every rule under it done

@@ -348,6 +348,18 @@ namespace DnaAnd.Sim
             int into = (CivSteps.Length - 1) * StepsPerCivStep;
             return Transport[Math.Max(0, Math.Min(rocket - 1, (int)((long)Math.Max(0, s.Steps) * rocket / Math.Max(1, into))))];
         }
+        /// <summary>The forces of nature a thinking people has mastered, in the order they are climbed (TODO "physics-tech"): fire and chemistry
+        /// (electromagnetism) as tribes and villages, electricity and magnetism as towns and cities, fission and fusion (the strong force) once in
+        /// space, mastery of gravity for travel between the stars (from step 26 of the travel ladder, the first star reached).</summary>
+        public string ForcesOf(Species s)
+        {
+            if (s.Spoke < 0 || s.G.Synth == 1) return null; int c = CivStep(s), t = TravelStep(s);
+            if (t >= 26) return "gravity mastered for travel between the stars (and fission, fusion, electricity, fire)";
+            if (t > 0) return "fission and fusion, the strong force (and electricity, fire)";
+            if (c >= 3) return "electricity and magnetism (and fire and chemistry)";
+            if (c >= 1) return "fire and chemistry";
+            return null;
+        }
         public double KardashevHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, Kardashev(sp)); return best; }
         public double MiningKmHere() { double best = 0; lock (Gate) foreach (var sp in All.Values) best = Math.Max(best, MiningKm(sp)); return best; }
         /// <summary>The biome at a spot (TODO "Biomes: deserts, grasslands, forests, tundra, reefs, deep sea and the rest, set by heat, water and

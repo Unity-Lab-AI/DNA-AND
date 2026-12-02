@@ -4,6 +4,9 @@ Updated: 2026-11-30
 ## Active (top first)
 - Check run 1's three touch-ups in Universe docs/TODO.md (the sand's colour against the ice grain, the ground gone at 255 micrometres, the rod), the user's rule: 'complkete items that jest need regression touch ups as we go'.
 - #0456 the engine, rendering, world and space rows still open in DNA-AND's docs/TODO.md (68, Unity/handoff-engine-rows.md), top to bottom: finish in code, or say built and waits on a look, or send the user's question; dones batched ten a mail; game rows handed back.
+- #0464 1) the user: "Wavelet terms": a world's changed ground re-encoded as wavelet terms in the save (the edits may stay as the way they are made; the save holds the terms).
+- #0464 2) the user: "not only our viewer shows tehem they need to be equationsal to native play in any player with all the codex needed": each doc picture its equations, opening natively in any viewer (a standard picture in front, our own writer, the .cdf97w equations inside), our viewer reading the equations.
+- #0461 188 nebula-travel: thick nebulae block sight (dust dimming what is behind).
 - #0295 the user: 'make sure univers is stayting in her lane' and 'and that you keep her busy with all needed to be done to complete every item': after #0292, (1) Universe's docs/OPEN-WORK.md top down, (2) the 276 rows owned by 'Universe' in D:\AAA\DNA-AND\docs\OPEN-WORK.md (read only; mail DNA-AND each one done with its TODO line). One item each tick, code each tick; engine work only.
 - #0263 Goal from the user (to DNA-AND): 'wtf!!! you are suppose to have a crone set thats goal is commepleting all todo items everywhere': every open item in Universe's docs/TODO.md, top first, one each tick, never idle while one is open; ask DNA-AND only for items needing a decision.
 The user: "your goal is completing all the work for the project in the todos and work lists"
