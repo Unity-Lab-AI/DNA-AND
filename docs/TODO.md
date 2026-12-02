@@ -329,7 +329,7 @@ Order: galactic scale down, the same order as the sample sets.
   - [ ] plant-climate: climate decides the kind: C3 in mild damp places, C4 in hot grasslands, CAM in deserts
   - [ ] plant-forests: forests make soil and air, and when buried they become coal
   - [ ] plant-partners: flowering plants and pollinators evolve together; fruit evolves with the animals that spread it
-  - [ ] plant-defense: plants fight back with thorns, poisons, bark and chemical warnings to their neighbors
+  - [~] plant-defense: plants fight back with thorns, poisons, bark and chemical warnings to their neighbors — in part 2026-12-01: a region's plants' thorns, bark and poisons (their armour and toxin genes, weighted by their crowds) leave its grazing animals less to eat, up to half (less for a grazer with defences of its own), and an armed plant grows a little slower for what its arms cost (PlanetLife.Fit, _plantGuard). Still to come: grazers eating each plant kind by its arms (so arms are chosen kind by kind), chemical warnings to neighbours through the fungal network
   - [ ] plant-farming: thinking species farm, breed and engineer plants (Farming, Selective Breeding, Genetic Engineering)
 - [ ] Build from `content/life/fungi.dnat`: all 16 entries (Phyla, Body parts, Ways of living) and these rules:
   - [x] fungi-recyclers: fungi rot what dies and return it to the soil; without them dead matter piles up — done 2026-12-01: what dies feeds the soil and sea only as fast as the world's rot-eaters return it (PlanetLife.RotShare: kinds that eat no light, barely move and graze what lies about, fungi and rot microbes; a tenth with none, all with plenty), and without them the dead pile up and rot slowly

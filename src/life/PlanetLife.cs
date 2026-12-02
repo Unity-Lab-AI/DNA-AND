@@ -425,13 +425,15 @@ namespace DnaAnd.Sim
         /// up): rot-eaters are kinds that eat no light, barely move and graze what lies about (fungi, rot microbes); 0.1 with none, up to 1
         /// with plenty. The dead feed the soil at that share, and pile up (rot slower) without them.</summary>
         public double RotShare { get; private set; }
-        private bool[] _fungiNet;   // (regions where root-partner fungi branch through the ground)
+        private bool[] _fungiNet; private double[] _plantGuard;   // (regions where root-partner fungi branch through the ground)
         public int FungalNetRegions { get { int n = 0; if (_fungiNet != null) foreach (bool b in _fungiNet) if (b) n++; return n; } }
         private void CountRotters()
         {
             double rot = 0; foreach (var cell in _cells) foreach (var kv in cell) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Graze > 0.5f) rot += kv.Value; }
             RotShare = Math.Min(1, 0.1 + rot / 200.0);
             if (_fungiNet == null || _fungiNet.Length != _cells.Length) _fungiNet = new bool[_cells.Length];
+            if (_plantGuard == null || _plantGuard.Length != _cells.Length) _plantGuard = new double[_cells.Length];
+            for (int i = 0; i < _cells.Length; i++) { double sum = 0, n = 0; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Photo > 0.5f && g.Synth == 0) { sum += kv.Value * (g.Armour + g.Toxin) / 2; n += kv.Value; } } _plantGuard[i] = n > 0 ? sum / n : 0; }
             for (int i = 0; i < _cells.Length; i++) { bool net = false; foreach (var kv in _cells[i]) { var g = All[kv.Key].G; if (g.Synth == 0 && g.Photo < 0.3f && g.Speed < 0.15f && g.Branch > 0.4f && kv.Value > 0.5) { net = true; break; } } _fungiNet[i] = net; }
         }
         private double GodGround(int i)
@@ -490,7 +492,12 @@ namespace DnaAnd.Sim
             // root-partner fungi (TODO "fungi-networks", "fungi-land"): where they branch through the ground, plants are linked and fed by them,
             // a fifth better (and on land, where the first plants needed them, a third)
             double partners = g.Photo > 0.5f && g.Synth == 0 && _fungiNet != null && i < _fungiNet.Length && _fungiNet[i] ? (_wet[i] < 0.6 ? 1.33 : 1.2) : 1;
-            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners;
+            // plant defences (TODO "plant-defense": thorns, poisons, bark): grazing animals find less to eat where the plants are armed, and an
+            // armed plant grows a little slower for what its arms cost it
+            double guard = _plantGuard != null && i < _plantGuard.Length ? _plantGuard[i] : 0, arms = 1;
+            if (g.Photo > 0.5f && g.Synth == 0) arms = 1 - 0.15 * (g.Armour + g.Toxin) / 2;
+            else if (g.Stage >= 3 && g.Graze > 0.5f && g.Synth == 0) arms = 1 - 0.5 * guard * (1 - g.Defence);
+            return Math.Max(0, heat) * food * water * shield * breath * ice * Math.Max(0, salt) * Math.Max(0, flood) * partners * arms;
         }
 
         /// <summary>One step of the planet's life: growth, competition, spread to neighbours, new species. <paramref name="years"/> long.</summary>
