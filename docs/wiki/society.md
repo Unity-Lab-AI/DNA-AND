@@ -152,6 +152,24 @@ Every thinking species builds a **society**, and it changes as they climb the [1
 
 ---
 
+## ⚡ What a society does
+
+A people's society isn't just a label. It changes how that people lives and dies:
+
+| | |
+|--|--|
+| ⛓️ **Harsh rule** (despots, juntas, empires) | Fights harder, falls sooner, and is overthrown in **revolutions** that bring a new government and a new society |
+| 🕊️ **Free peoples** (democracies, republics, councils) | Meet their end less often, and two free peoples sharing a land are **allies**, not enemies |
+| 🛕 **Faith** | A faithful people holds together a little better; its **temple** rises gold above its cities |
+| 👑 **Kings** | A court of kings falls a little more often; its **palace** rises crimson above its cities |
+| 🏭 **Industry** | Burns coal twice as fast and meets its end more often; its **workshops** rise grey above its cities |
+| 🤝 **Trade** | Peoples that meet and aren't under a harsh rule trade, and the one behind learns from the other |
+| 🎯 **Goals** | Each people goes after spreading, conquest or building, and rethinks it at every new age. Conquerors fight to win |
+
+The world's **Census** names your greatest people's government, its goal, and how many revolutions the world has seen.
+
+---
+
 ## 🔗 See also
 
 [Ages of Civilization](ages-of-civilization.md "100 ages, stone tools to intergalactic") · [Nudges](nudges.md "100 ways to nudge civilization") · [Tech Tree](tech-tree.md "How every discovery connects") · [Groups & Flocking](groups-and-flocking.md "All things flock together: the 100-step grouping ladder") · [🏠 Wiki home](README.md)
