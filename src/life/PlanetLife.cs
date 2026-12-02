@@ -1267,6 +1267,30 @@ namespace DnaAnd.Sim
         /// a region's ruins (0 none to 1 fresh) with the step of the people who left them.</summary>
         /// <summary>Which of OwnImage's shapes a body builds in: 1 sea domes, 2 fliers' towers, 3 hive cells, 4 living groves, 5 burrows,
         /// 6 upright walls, 0 its own sizing (mind-own-image: the settlement drawn from the settler's body).</summary>
+        /// <summary>A people's clothing and tools, made from its own body (mind-own-image, LAW 14): what it wears covers what its body
+        /// lacks and leaves free what it uses, and its tools fit the limbs and senses it has.</summary>
+        public static string MakesOf(Genome g)
+        {
+            if (g.Synth == 1) return null;
+            var wear = new List<string>();
+            if (g.Fins > 0.6f && g.Legs < 0.5f) wear.Add("sleek wraps that leave its fins free in the water");
+            else if (g.Wings > 0.6f) wear.Add("light harness that leaves its wings free");
+            else if (g.Coat > 0.7f) wear.Add("little but straps and ornament over its own fur");
+            else if (g.Armour > 0.6f) wear.Add("paint and carvings on its own shell");
+            else wear.Add(g.Legs >= 1.5f ? "blankets over four-footed backs" : "cloth cut to its upright frame");
+            if (g.Tail > 0.7f) wear.Add("a sleeve for its tail");
+            var tools = new List<string>();
+            int limbs = (int)Math.Round(g.Legs * 2);
+            if (g.Upright > 0.6f) tools.Add("hand tools held in freed fore-limbs");
+            else if (g.Segs >= 5 && g.Legs >= 2.5f) tools.Add("tools worked by many limbs at once");
+            else if (g.Fins > 0.6f) tools.Add("tools held in mouths and worked by fins");
+            else if (g.Neck > 0.7f) tools.Add("tools gripped in the jaw at a long neck's reach");
+            else tools.Add(limbs >= 4 ? "tools strapped to its feet" : "tools worked by mouth");
+            if (g.Eyes >= 2) tools.Add("lenses for each of its " + Math.Round(g.Eyes) + " eyes");
+            else if (g.Eyes < 0.5f) tools.Add("tools read by touch and sound, not sight");
+            if (g.Size >= 2f) tools.Add("all made big"); else if (g.Size < 0.6f) tools.Add("all made small and fine");
+            return "it wears " + string.Join(" and ", wear.ToArray()) + "; it makes " + string.Join(", ", tools.ToArray());
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
