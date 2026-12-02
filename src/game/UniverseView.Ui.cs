@@ -646,9 +646,12 @@ namespace DnaAnd.Shell
                 {
                     _bannerAsk = false; _bannerAt = DateTime.UtcNow; _banner.Visible = _milestoneBanners;
                     if (_milestoneBanners && !ShowGod) { _rateBefore = World.Laws.TimeStep; TimeRate(1); }
+                    // the short cinematic: the HUD steps aside so the world fills the screen under the banner, and comes back after
+                    if (_milestoneBanners) { _cineHidden.Clear(); foreach (var pnl in new GodPanel[] { _hudPanel, _hand, _menu, _journal, _codex, _sysStats }) if (pnl != null && pnl.Visible) { pnl.Visible = false; _cineHidden.Add(pnl); } }
                 }
                 if (_banner.Visible && (DateTime.UtcNow - _bannerAt).TotalSeconds > 8)
                 {
+                    foreach (var pnl in _cineHidden) pnl.Visible = true; _cineHidden.Clear();   // (the HUD back after the cinematic)
                     _banner.Visible = false;                                          // then the speed jumps: one step faster than before ("Automatic speed jumps at headline milestones only")
                     if (_rateBefore >= 0) { TimeRate(Math.Min(World.TimeSpeeds.Length - 1, Math.Max(1, _rateBefore) + 1)); _rateBefore = -1; }
                 }
@@ -657,6 +660,7 @@ namespace DnaAnd.Shell
             AddFront();
         }
 
+        private readonly List<GodPanel> _cineHidden = new List<GodPanel>();
         private GodPanel _menu, _hand, _menuButton, _sysStats, _banner;
         private int _rateBefore = -1;
         private int _pausedFrom;
