@@ -139,6 +139,17 @@ namespace DnaAnd.Sim
         /// <summary>Each step of life's ladder as the stage it is among the game's 100 (content/game/stages.dnat): self-copying molecules,
         /// the first common ancestor, many-celled life, nerves, backbone beginnings (the first brains), big brains, language.</summary>
         public static readonly int[] GameStage = { 9, 11, 31, 38, 46, 85, 89 };
+        private int _topGame;
+        /// <summary>A kind's stage on the game's 100 (docs/wiki/stages-of-life.md): between its code stage's number and the next, by the steps its
+        /// line has taken toward the next climb; a speaking people from 89 by its ages (two a step) and its travel (to 100).</summary>
+        public int GameStageOf(Species s)
+        {
+            int st = Math.Max(0, Math.Min(GameStage.Length - 1, s.G.Stage));
+            if (s.Spoke >= 0) return Math.Min(100, GameStage[GameStage.Length - 1] + CivStep(s) * 2 + TravelStep(s) / 10);
+            int a = GameStage[st], b = st + 1 < GameStage.Length ? GameStage[st + 1] : 100;
+            double frac = StageSteps[st] > 0 ? Math.Min(1, Math.Max(0, s.Steps) / (double)StageSteps[st]) : 0;
+            return Math.Min(b - 1, a + (int)((b - a) * frac));
+        }
         public static readonly string[] StageNames = { "replicators (virus-like)", "single cells", "many-celled life", "nerves", "brains", "big-brained hunters", "communication" };
         /// <summary>The highest stage any living species has reached on the planet.</summary>
         public int TopStage { get; private set; }
@@ -850,7 +861,11 @@ namespace DnaAnd.Sim
             if (Events != null)
             {
                 // a new stage of life on this world (the game's milestones and powers hear it), and the census (the score hears it)
-                for (int st = before + 1; st <= TopStage; st++) Events.Emit(EventTick, "stage.reached", WorldValue.OfId(Frame), WorldValue.Of((long)GameStage[st]));
+                // every one of the 100 stages, not 7 (TODO "The life sim runs all 100 stages, not 7"): each kind's game stage climbs between its
+                // code stage's number and the next as its line takes the steps toward it; speaking peoples climb 89 to 100 by their ages and travel
+                int topGame = 0; foreach (var sp in All.Values) if (sp.G.Synth == 0) topGame = Math.Max(topGame, GameStageOf(sp));
+                for (int gs = _topGame + 1; gs <= topGame; gs++) Events.Emit(EventTick, "stage.reached", WorldValue.OfId(Frame), WorldValue.Of((long)gs));
+                if (topGame > _topGame) _topGame = topGame;
                 Events.Emit(EventTick, "life.census", WorldValue.OfId(Frame), WorldValue.Of(crowds), WorldValue.Of((long)Alive));
                 if (Machines > 0) Events.Emit(EventTick, "synthetic.census", WorldValue.OfId(Frame), WorldValue.Of(Machines), WorldValue.Of(years));
             }
@@ -879,14 +894,15 @@ namespace DnaAnd.Sim
             o.Write(RuinsResettled);
             o.Write(Coal);   // (version 6: the coal laid down)
             o.Write(Chalk);  // (version 7: the chalk)
+            o.Write(_topGame);  // (version 8: the highest of the 100 stages told)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 7, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 8, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 7) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 8) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -912,7 +928,7 @@ namespace DnaAnd.Sim
                 if (r.ReadBoolean()) { _civWas = new int[_cells.Length]; _ruin = new double[_cells.Length]; _ruinStep = new int[_cells.Length]; for (int i = 0; i < _cells.Length; i++) { _civWas[i] = r.ReadInt32(); _ruin[i] = r.ReadDouble(); _ruinStep[i] = r.ReadInt32(); } }
                 RuinsResettled = r.ReadInt32();
             }
-            Coal = c.Version >= 6 ? r.ReadDouble() : 0; Chalk = c.Version >= 7 ? r.ReadDouble() : 0;
+            Coal = c.Version >= 6 ? r.ReadDouble() : 0; Chalk = c.Version >= 7 ? r.ReadDouble() : 0; _topGame = c.Version >= 8 ? r.ReadInt32() : 0;
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
