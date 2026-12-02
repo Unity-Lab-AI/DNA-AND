@@ -129,10 +129,10 @@ Which content file holds each category's real seeds. ✅ means seeded, 🟨 mean
 | 3 | Archaea (ancient single cells) | ✅ `content/life/archaea.dnat` |
 | 4 | Fungi | ✅ `content/life/fungi.dnat` |
 | 5 | Single-celled creatures (amoebas, algae and so on) | ✅ `content/life/protists.dnat` |
-| 6 | Plants: land | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
-| 7 | Plants: water and seaweed | 🟨 partly: `content/life/plants.dnat`, `content/life/protists.dnat` |
-| 8 | Trees | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
-| 9 | Flowers and pollination types | 🟨 partly: `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) |
+| 6 | Plants: land | ✅ `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) and real genera (redwoods, oaks, pines, figs, ginkgo, water lilies, Wolffia, Rafflesia, the flytrap...; kelp and nori in protists), 2026-12-02 |
+| 7 | Plants: water and seaweed | ✅ `content/life/plants.dnat`, `content/life/protists.dnat` and real genera (redwoods, oaks, pines, figs, ginkgo, water lilies, Wolffia, Rafflesia, the flytrap...; kelp and nori in protists), 2026-12-02 |
+| 8 | Trees | ✅ `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) and real genera (redwoods, oaks, pines, figs, ginkgo, water lilies, Wolffia, Rafflesia, the flytrap...; kelp and nori in protists), 2026-12-02 |
+| 9 | Flowers and pollination types | ✅ `content/life/plants.dnat` (+25 families, 2026-11-30; +22 real genera, 2026-12-02) and real genera (redwoods, oaks, pines, figs, ginkgo, water lilies, Wolffia, Rafflesia, the flytrap...; kelp and nori in protists), 2026-12-02 |
 | 10 | Insects | ✅ `content/life/animals.dnat` |
 | 11 | Spiders, scorpions and mites | ✅ `content/life/animals.dnat` (+orders 2026-11-30; real genera 2026-12-02) |
 | 12 | Crustaceans (crabs, shrimp) | ✅ `content/life/animals.dnat` (+orders 2026-11-30; real genera 2026-12-02) |
