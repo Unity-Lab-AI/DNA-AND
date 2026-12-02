@@ -1014,6 +1014,24 @@ namespace DnaAnd.Sim
             return "eggs";
         }
         /// <summary>A kind's body systems from its genes (TODO "Body systems from the genes").</summary>
+        /// <summary>An animal's body plan from its genes (animals.dnat rule animal-body-plan): symmetry, germ layers, body cavity,
+        /// segments, skeleton, limbs, eyes, skin. Null for machines, plants and life below animals.</summary>
+        public static string BodyPlanOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 2 || g.Photo > 0.5f) return null;
+            var o = new List<string>();
+            bool radial = g.Speed < 0.15f && g.Legs < 0.5f && g.Segs <= 1;
+            o.Add(radial ? "round (radial)" : "two-sided");
+            o.Add(radial ? "two layers" : "three layers");
+            o.Add(radial || g.Size < 0.6f ? "no body cavity" : "a body cavity");
+            o.Add(g.Segs >= 2 ? Math.Round(g.Segs) + " segments" : "unsegmented");
+            o.Add(g.Armour > 0.5f && g.Segs >= 4 ? "a skeleton outside" : g.Stage >= 3 && g.Size >= 0.8f ? "bones inside" : g.Armour > 0.4f ? "a shell" : "soft, no skeleton");
+            o.Add(g.Legs >= 0.5f ? Math.Round(g.Legs * 2) + " legs" : g.Fins > 0.5f ? "fins" : "no limbs");
+            if (g.Wings > 0.6f) o.Add("wings");
+            o.Add(g.Eyes >= 0.5f ? Math.Round(g.Eyes) + " eyes" : "no eyes");
+            o.Add(g.Coat > 0.7f ? "fur or feathers" : g.Armour > 0.6f ? "scales or plates" : "bare skin");
+            return string.Join(", ", o.ToArray());
+        }
         public static string BodySystemsOf(Genome g)
         {
             if (g.Synth == 1 || g.Stage < 3) return null;

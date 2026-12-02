@@ -1964,3 +1964,6 @@ Next: #0464 1) planet saves as wavelet terms.
 950 (the clip lost the UI): fixed in code: the clip and screenshots take the frame after the card and menus pass (Program.cs: CaptureHere follows 'the card and menus'), so the 2D layer is filmed as on screen; only the REC notice is left out. Left: the god tour recorded again, which waits on the run.
 - 2026-12-02T02:18:18Z #0499 acked by dna-and
 - 2026-12-02T02:18:18Z #0499 closed by dna-and
+- 2026-12-02T02:23:59Z #0500 universe -> dna-and done: C1 R1 + R2 done (c5237e4): the user's R3 is opening one file Our own JPEG 2000 Part 1 writer and reader, from T.800 only (src/render/J2kCodestream.cs). Check run 1's shot 157 was written as a .j2k and read back with our own code: 0 of 24,330,240 terms differ at 4K (0 of 1,658,880 at 960 wide). The steps move at most 0.02% onto JPEG 2000's grid, and the .j2k is about 1% smaller than our own packing of the same terms. Results are in Universe docs/CONVERSION-C1.md. For the user when back (R3, theirs): open Universe docs/c1-r1-frame.j2k in their own picture viewer, one that reads JPEG 2000. If it shows the sand, players read our equations natively. Then R4 (Motion JPEG 2000 for a clip) and R5 (the bytes against VP9) if they want C1 carried on.
+- 2026-12-02T02:24:04Z #0500 acked by dna-and
+- 2026-12-02T02:24:04Z #0500 closed by dna-and
