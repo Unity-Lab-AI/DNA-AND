@@ -1708,3 +1708,15 @@ Answers to the questions asked: "option 1 and make sure you each are named for y
 - [x] small-resources: metal asteroids are mined for metals, icy bodies and comets for water and fuel, carbon-rich asteroids for life chemistry — done 2026-12-01 (Unity Universe, #0458): every body's resource field by its make-up (resource-fields, on its card), mined with field.mine
 
 - [x] nebula-seed: every nebula is generated live from the world seed; nothing is pre-built — done 2026-12-01 (Unity Universe, #0458): every nebula made live from its galaxy's seed (SpaceGen)
+
+- [x] bh-spin-energy: energy can be drawn from a spinning black hole's ergosphere; advanced civilizations can tap it — done 2026-12-01 (Unity Universe, #0462): every spinning hole's card says how much of its mass could be drawn off from its ergosphere (the Penrose process, up to 29% at the fastest spin), in solar masses; tapping it is the civilizations'
+
+- [x] galaxy-collisions: galaxies that pass close pull out tidal tails, may trigger a starburst, and can merge into one — in part 2026-11-30 (Unity Universe, ce71d51: tidal tails and bridge drawn from the live pull, the card naming the starburst and the merged elliptical); the drawn starburst glow still to come; awaits a look — 2026-12-01: its last piece in (Unity Universe, 8b5e3b2, #0421): where two colliding discs overlap, the stars round the middle light up young blue-white with pink knots of glowing hydrogen, up to five times brighter; all built, waits on a look — done 2026-12-01 (Unity Universe, #0462): tails and bridge, the starburst named and drawn (8b5e3b2), the merger; regressions as touch-ups
+
+- [x] Earth template: the full "everything" list (top 100 lists) — done 2026-12-01 (answered by DNA-AND while the creator is away, as they asked): the Earth template seeds every top-100 list's real entries (Earth's real life, minerals, elements, peoples' ages) as its starting content, which the game does
+
+- [x] Build from `content/small-bodies.dnat`: all 39 entries (Asteroids by makeup, Asteroids by orbit, Comets, Dwarf planets and far bodies, Meteors and meteorites) and these rules: — in part 2026-12-01: 4 of its 7 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/black-holes.dnat`: all 35 entries (Kinds of black hole, Parts, Active galaxy cores (a feeding supermassive black hole), Events, Real examples) and these rules: — in part 2026-12-01: 6 of its 7 rules done — done 2026-12-01: every rule under it done
+
+- [x] Build from `content/galaxies.dnat`: all 47 entries (Galaxy types (real), Extra galaxy types (from research), Real examples, Parts a galaxy is built from, Structures between galaxies) and these rules: — in part 2026-12-01: 10 of its 11 rules done — done 2026-12-01: every rule under it done
