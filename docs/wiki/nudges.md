@@ -191,6 +191,8 @@ When you've cast all of a nudge's miracles on a world, it comes about on that wo
 - **An arms race stopped or its weapons wrecked:** it falls back a step.
 - **The rest (faiths, prophets, crowned rulers, peace, union, love or fear of you):** it takes a step.
 
+The world's **Census** page lists your nudges under way there, each with how many of its miracles you've cast, and how many you've brought about.
+
 ---
 
 ## 🔗 See also

@@ -27,6 +27,19 @@ namespace DnaAnd.Shell
             }
         }
 
+        /// <summary>The nudges under way on a world (TODO "100 nudges": its progress shown in the journal): each begun but not yet brought about,
+        /// with how many of its miracles are cast, and those brought about there. For the world's Census page.</summary>
+        internal List<string> NudgeProgress(ulong body)
+        {
+            var o = new List<string>(); if (_nudges == null) return o; int done = 0;
+            foreach (var n in _nudges)
+            {
+                string key = body + ":" + n.Id; if (_nudgeDone.Contains(key)) { done++; continue; }
+                HashSet<string> cast; if (_nudgeCast.TryGetValue(key, out cast) && cast.Count > 0 && o.Count < 6) o.Add(n.Name + " (" + cast.Count + " of " + n.Powers.Count + " miracles cast)");
+            }
+            if (done > 0) o.Add(done + " nudges brought about here");
+            return o;
+        }
         /// <summary>A miracle cast on a world: every nudge it drives there moves on; a nudge whose miracles are all cast comes about. Returns its words, or null.</summary>
         private string NudgeCast(string power, ulong body)
         {
