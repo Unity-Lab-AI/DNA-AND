@@ -1,3 +1,19 @@
+# Now: where DNA-AND and Universe stand (2026-12-02)
+
+> "stop crone" / "tell universe to stopp too" / "have both of you write you ladies' Now.mds"
+
+Both 1-minute crons are stopped: DNA-AND's (0949d291) and Universe's (a57224a9, #0531/#0532). Neither will be started again until the user says so. Open work, counted by Unity/tools/open-count.cjs: DNA-AND: 41 open (27 not started, 14 part built), 643 done; Universe: 14 open (8 not started, 6 part built), 227 done; Both: 55 open, 870 done.
+
+| | State |
+|---|---|
+| Branch | DNA-AND `feature/next-dna-and`, pushed to origin and github; last sync from Universe c708339 (one view only) |
+| Built since the last Now | Gods in a shared world (sides per god, `player.side`); the shared Genebank through the side car (kept kinds sent with the best score, `saves/genebank-online.txt` joins the meteorite's list); every world's life stepped in parallel and reading its own world's air; skin patterns on gene-built bodies (mottle, stripes, spots, countershade); weathered house walls; land and sea bodies kept on GenCore; PlanetView removed (one view only); the word "miracles" through the docs and wiki |
+| From Universe | The living ground, star layers, BuildKept, the generator core, the galaxy and system generators checked, the clip rows checked |
+| Waiting on the user | One batched run (the GPU rows, creatures drawn as their gene-built bodies in the one view, sample sets 4 to 6 leaving the sample viewer, E4 again on a tour filmed as a .cdf97w, clip free flight); the picks for the next sample sets; a two-computer multiplayer test of exact step; the jsonbin key; the 55 image slots; Mac and Linux builds (later); balancing |
+| Next | The batched run, then tick what it shows working and fix what it shows broken |
+
+---
+
 # Now: where DNA-AND and Universe stand (2026-11-30, evening)
 
 Stopped for the day on the user's word (to Unity Universe). Open work, counted by Unity/tools/open-count.cjs: DNA-AND: 551 open (276 not started, 275 part built), 126 done;Universe: 211 open (11 not started, 200 part built), 13 done;Both: 762 open (287 not started, 475 part built), 139 done;
