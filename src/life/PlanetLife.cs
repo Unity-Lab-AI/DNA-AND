@@ -252,6 +252,30 @@ namespace DnaAnd.Sim
         /// <summary>The 100 governments (content/game/governments.dnat) in their historical order.</summary>
         public static readonly List<string> Governments = new List<string>();
         /// <summary>The 100 harvest steps, one per age (content/game/ages.dnat "harvest:"), and which are the big jumps ("jump: yes").</summary>
+        /// <summary>Every station, ship and megastructure kind of content/space-tech.dnat: (kind, name), habitats and ships then megastructures.</summary>
+        public static readonly List<string[]> SpaceTech = new List<string[]>();
+        /// <summary>What this world's peoples have built in space (TODO "tech-ladder": each built thing kept as an object of its own; "tech-seed"):
+        /// each kind of station, ship and megastructure by name with how many stand. Ships and stations open along the travel ladder's first
+        /// 60 steps in their order, megastructures from step 39 (Type II) to 100; each opened kind is built once, then more as the people
+        /// grows. Kept in the save.</summary>
+        public readonly SortedDictionary<string, int> Built = new SortedDictionary<string, int>();
+        private void BuildInSpace(double years)
+        {
+            if (SpaceTech.Count == 0 || years <= 0) return; int ts = 0; double crowds = 0;
+            foreach (var sp in All.Values) if (sp.G.Synth == 0 && sp.Spoke >= 0) { int t = TravelStep(sp); if (t > ts) { ts = t; crowds = sp.Total; } }
+            if (ts <= 0) return;
+            int small = 0, mega = 0; foreach (var e in SpaceTech) if (e[0] == "mega") mega++; else small++;
+            int si = 0, mi = 0;
+            foreach (var e in SpaceTech)
+            {
+                bool isMega = e[0] == "mega"; int idx = isMega ? mi++ : si++;
+                int opens = isMega ? 39 + (int)(61.0 * idx / Math.Max(1, mega)) : 1 + (int)(59.0 * idx / Math.Max(1, small));
+                if (ts < opens) continue;
+                int had; Built.TryGetValue(e[1], out had);
+                int want = isMega ? 1 + (ts - opens) / 20 : 1 + (int)Math.Min(1000, Math.Log10(1 + crowds) * (ts - opens + 1));
+                if (want > had && _rng.NextDouble() < 1 - Math.Exp(-years / 500.0)) { Built[e[1]] = had + 1; if (had == 0) LastEnding = "First " + e[1].ToLowerInvariant() + " built in space here"; }
+            }
+        }
         public static readonly List<string> HarvestSteps = new List<string>(); public static readonly List<bool> HarvestJumps = new List<bool>();
         /// <summary>A thinking people's harvest step (0-99) by how far it has climbed, as its other ladders are (TODO "Endgame": the 100 harvest
         /// steps, one per age); -1 for wild life.</summary>
@@ -826,7 +850,7 @@ namespace DnaAnd.Sim
         {
             if (Sparks == 0) { Years += years; return; }
             Years += years; _drifted.Clear(); _took.Clear();
-            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
+            ClimateShock(years); Fossils(years); MachineCores(); FarmBreed(years); ArmsRace(years); Meetings(years); BuildInSpace(years); PeopleGoals(years); Crowding(years); MeetEndings(years); LayCoal(years); BurnCoal(years);
             var add = new List<KeyValuePair<int, KeyValuePair<int, double>>>();
             for (int i = 0; i < _cells.Length; i++)
             {
@@ -1086,14 +1110,15 @@ namespace DnaAnd.Sim
             o.Write(Chalk);  // (version 7: the chalk)
             o.Write(_topGame);  // (version 8: the highest of the 100 stages told)
             o.Write(LastEnding ?? ""); o.Write(CoalBurnedAll); o.Write(_revolutions.Count); foreach (var kv in _revolutions) { o.Write(kv.Key); o.Write(kv.Value); } o.Write(Revolutions);   // (version 9: the last end, coal burned, revolutions)
+            o.Write(Built.Count); foreach (var kv in Built) { o.Write(kv.Key); o.Write(kv.Value); }   // (version 10: what stands in space)
             o.Flush();
-            return new Chunk { Name = "LIFE", Version = 9, Data = ms.ToArray() };
+            return new Chunk { Name = "LIFE", Version = 10, Data = ms.ToArray() };
         }
 
         /// <summary>Puts back the life saved by <see cref="Save"/>, on the same planet.</summary>
         public void Load(Chunk c)
         {
-            if (c.Name != "LIFE" || c.Version > 9) throw new System.IO.InvalidDataException("not a life chunk this game can read");
+            if (c.Name != "LIFE" || c.Version > 10) throw new System.IO.InvalidDataException("not a life chunk this game can read");
             var r = new System.IO.BinaryReader(new System.IO.MemoryStream(c.Data));
             Years = r.ReadDouble(); Sparks = r.ReadInt32(); Souls = r.ReadDouble(); Climbs = r.ReadInt32(); _nextId = r.ReadInt32(); _stageReached = r.ReadDouble();
             _rng.SetState(new[] { r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64(), r.ReadUInt64() });
@@ -1121,6 +1146,7 @@ namespace DnaAnd.Sim
             }
             Coal = c.Version >= 6 ? r.ReadDouble() : 0; Chalk = c.Version >= 7 ? r.ReadDouble() : 0; _topGame = c.Version >= 8 ? r.ReadInt32() : 0;
             if (c.Version >= 9) { string le = r.ReadString(); LastEnding = le.Length > 0 ? le : null; CoalBurnedAll = r.ReadDouble(); _revolutions.Clear(); int nr = r.ReadInt32(); for (int q = 0; q < nr; q++) { int k = r.ReadInt32(); _revolutions[k] = r.ReadInt32(); } Revolutions = r.ReadInt32(); }
+            Built.Clear(); if (c.Version >= 10) { int nb = r.ReadInt32(); for (int q = 0; q < nb; q++) { string k = r.ReadString(); Built[k] = r.ReadInt32(); } }
             Alive = 0; TopStage = 0;
             foreach (var sp in All.Values) { Alive++; if (sp.G.Stage > TopStage) TopStage = sp.G.Stage; }
         }
