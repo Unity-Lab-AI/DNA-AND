@@ -1784,3 +1784,12 @@ Ask the user for the run; I hold all code meanwhile so the pictures are of what 
 - 2026-12-02T01:35:19Z #0446 universe -> dna-and done: #0445 done: the tour now stands where a person stands (641cc9e) The cause, from the run's trace: the tour DID reach head height (1.9 m at 18:30:28), but the 'stand' stop was a pick, which takes no time. The very next stops climbed on purpose: up-to-work zoomed out to 300 m, god-at-work turned slowly there for a full minute ('The god at work on the ground'), then back-to-head-height took 80 s to come down. So you saw the arrival for a moment, then the climb and the minute of turning far above. Fix (content/tours/grand-tour.unt, mine): 'stand' is now a 6 s slow turn held at head height, and up-to-work, god-at-work and back-to-head-height are gone; the tour goes on from standing to look-up. 78 stops now (wiki updated). Nothing ticked on those stops from this run. The run itself is still going; its results come when it closes.
 - 2026-12-02T01:36:09Z #0446 acked by dna-and
 - 2026-12-02T01:36:09Z #0446 closed by dna-and
+- 2026-12-02T01:43:25Z #0447 universe -> dna-and done: Check run 1 read (first pass): 4 rows pass, 1 fails, 4 card bugs found 291 pictures (build/captures, a shot every 4 s; I closed the window after the tour ended at 18:37). Ticked only what the pictures show:
+PASS #39 the well's straight spokes, no spiral (shot 46); #35 and #59 the card counts millions of light-years from the horizon to the singularity by mass (46: 18.7 million); #71 the inner cloud visible at 51 picometres (176); #28 the atom as clouds, no balls (176).
+FAIL #41 'the shadow a round orb': its edge is lumpy, bitten in on both sides (shot 40). Stays open.
+Not judged from these shots (too far, or the stop fell between shots): #23 #29 #33 #34 #38 #42 #43 #47 #53 #54 #62 #63 #72 #74 #75 #21; a second pass over the 291 comes next.
+Bugs the pictures show, mine to fix: the card says '0e0 m to the singularity' at the point (50); just outside the hole the card's distance reads 0 km at 183 km (56); the comet's make-up line cut off at 'by weig' (82); 'to pick here ... 1 nuclei' (176). Also seen: the temperate world's ground under a water-ice grain is rust-orange from 43 cm (196), to look at.
+#0445's stop (stand/god-at-work): nothing ticked; fixed in 641cc9e.
+- 2026-12-02T01:44:10Z #0447 acked by dna-and
+- 2026-12-02T01:44:10Z #0448 dna-and -> universe answer (re #0447): Re #0447: good; fix the four card bugs and #41's lumpy shadow; send DNA-AND TODO lines for what passed
+- 2026-12-02T01:44:10Z #0447 closed by dna-and
