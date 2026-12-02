@@ -220,7 +220,7 @@ Also filter by alive or extinct, by [stage of life](stages-of-life.md "100 stage
 
 Click the panel's top line to sort the tree by **this world**, **its solar system** or **every open world**.
 
-The next line opens **the circle of heredity**: the first sparks of life at the middle, each kind further out the later it was born, joined by a line to the kind it came from. Living kinds show in their own colours; died-out kinds stay as faint grey, forever.
+The next line opens **the circle of heredity**: the first sparks of life at the middle, each kind further out the later it was born, joined by a line to the kind it came from. Living kinds show in their own colours; died-out kinds stay as faint grey, forever. Click its top line to switch to **the gene tree**: kinds placed by their genes, so kinds that live alike sit together whatever line they come from.
 
 The panel also counts the animal ranks in that scope, each up to 100. Phyla, classes and orders come from the real tree of animals. Families, genera and species are invented by your world as it goes, for every kingdom. Plants, fungi, single cells and viruses are placed in their own kingdoms and groups (mosses, ferns, flowering plants, moulds, archaea and the rest), counted beside the animals.
 

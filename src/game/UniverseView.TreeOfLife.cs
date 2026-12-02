@@ -10,7 +10,7 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private GodPanel _tree, _rings; private int _treeScope;   // 0 this world, 1 its star system, 2 every open world
+        private GodPanel _tree, _rings; private int _treeScope; private bool _ringsGenes;   // (the circle by heredity, or by genes: the gene tree)   // 0 this world, 1 its star system, 2 every open world
 
         private void AddTreeOfLife()
         {
@@ -20,8 +20,9 @@ namespace DnaAnd.Shell
             _tree.Add(new GodBlock { Source = TreeText, Top = 84, SizePx = 14, MinW = 420, MaxW = 700 });
             // the circular family tree (heredity): the first sparks at the middle, each kind further out the later it was born, at an angle
             // its line keeps, joined to its parent; alive in its own colours, died-out kinds faint grey (kept forever)
-            _rings = Ui.Add(new GodPanel { Id = "heredity", Title = "THE CIRCLE OF HEREDITY", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 320, Height = 340, Draggable = true, Visible = false });
-            _rings.Add(new GodRings { Nodes = HeredityNodes, Size = 300, Top = 32 });
+            _rings = Ui.Add(new GodPanel { Id = "heredity", Title = "THE CIRCLE OF HEREDITY", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 320, Height = 370, Draggable = true, Visible = false });
+            _rings.Add(new GodRings { Nodes = HeredityNodes, Size = 300, Top = 62 });
+            _rings.Add(new GodLine { Source = () => (_ringsGenes ? "By genes: the gene tree" : "By heredity: the family tree") + "   (click to switch)", OffsetX = 8, OffsetY = 32, Width = 300, SizePx = 14 }).Clicked = w => _ringsGenes = !_ringsGenes;
             var rx = _rings.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 320 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); rx.Clicked = w => _rings.Visible = false;
             var cx = _tree.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 520 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _tree.Visible = false;
         }
@@ -34,6 +35,13 @@ namespace DnaAnd.Shell
             double span = Math.Max(1, life.Years); var roots = all.Values.Select(sp => sp.Root).Distinct().OrderBy(x => x).ToList();
             Func<DnaAnd.Sim.Species, float> ang = sp => (float)(2 * Math.PI * (roots.IndexOf(sp.Root) + ((sp.Id * 0.618034) % 1.0) * 0.9) / Math.Max(1, roots.Count));
             Func<DnaAnd.Sim.Species, float> rad = sp => (float)Math.Min(1, 0.08 + 0.92 * sp.Born / span);
+            if (_ringsGenes)
+            {
+                // the gene tree: a kind's angle from its way of living (light-eater, grazer, hunter) and body (slow or fast), its distance out
+                // from how far its body has climbed (cells at the middle, big-brained at the rim): like kinds sit together, whatever their line
+                ang = sp => (float)Math.Atan2(sp.G.Hunt - sp.G.Photo * 0.8 + (sp.G.Speed - 0.5) * 0.3, sp.G.Graze - 0.5 + (sp.G.Size - 1) * 0.2);
+                rad = sp => (float)Math.Min(1, 0.08 + 0.92 * (sp.G.Stage + Math.Min(1, sp.G.Head)) / 7.0);
+            }
             var o = new List<float[]>();
             foreach (var sp in all.Values.OrderByDescending(x => x.Born).Take(400))
             {

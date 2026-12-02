@@ -9,7 +9,7 @@ namespace DnaAnd.Shell
 {
     internal sealed partial class UniverseView
     {
-        private GodPanel _geneMap;
+        private GodPanel _geneMap, _genePic;
         private DnaAnd.Sim.Species _geneKind;
         private Dictionary<string, List<string>> _genesFor; private string _geneNote = "";
 
@@ -27,6 +27,26 @@ namespace DnaAnd.Shell
             _geneMap.Add(new GodBlock { Source = () => "\n" + GeneMapText(), OffsetX = 4, OffsetY = 30, SizePx = 14, MinW = 420, MaxW = 760 });
             _geneNote = ""; _geneMap.Add(new GodLine { Source = () => "Keep this kind in your Genebank   (" + GenebankCount() + " kept)" + (_geneNote.Length > 0 ? ": " + _geneNote : ""), Icon = () => "journal", OffsetX = 8, OffsetY = 30, Width = 440, SizePx = 14 }).Clicked = w => _geneNote = KeepInGenebank();
             var cx = _geneMap.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 560 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); cx.Clicked = w => _geneMap.Visible = false;
+            _geneMap.Add(new GodLine { Source = () => "Its genes as a picture", Icon = () => "codex", OffsetX = 300, OffsetY = 6, Width = 200, SizePx = 14 }).Clicked = w => _genePic.Visible = !_genePic.Visible;
+            // the gene map drawn as a picture (TODO "Visual gene map"): every trait one spoke round the circle, out as far as its value runs in
+            // its range, the spokes' ends joined into the kind's own shape, in the kind's own colour
+            _genePic = Ui.Add(new GodPanel { Id = "genepic", Title = "GENES AS A PICTURE", Anchor = DnaAnd.Platform.Anchor.Centre, Width = 320, Height = 340, Draggable = true, Visible = false });
+            _genePic.Add(new GodRings { Nodes = GeneShape, Size = 300, Top = 32 });
+            var px = _genePic.Add(new GodLine { Tag = "close", Icon = () => "close", Source = () => "", OffsetX = 320 - 40, OffsetY = 6, Width = 34, SizePx = 20 }); px.Clicked = w => _genePic.Visible = false;
+        }
+
+        private List<float[]> GeneShape()
+        {
+            var sp = _geneKind; if (sp == null) return null; object g = sp.G; var vals = new List<float>();
+            foreach (var f in typeof(DnaAnd.Sim.Genome).GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (NotTraits.Contains(f.Name) || (f.FieldType != typeof(float) && f.FieldType != typeof(int))) continue;
+                double v = Convert.ToDouble(f.GetValue(g)); float[] rg; if (!TraitRange.TryGetValue(f.Name, out rg)) rg = new[] { 0f, 1f };
+                vals.Add((float)Math.Max(0.05, Math.Min(1, (v - rg[0]) / Math.Max(1e-6, rg[1] - rg[0]))));
+            }
+            var o = new List<float[]>(); int n = vals.Count; if (n == 0) return o;
+            for (int i = 0; i < n; i++) { float a = (float)(2 * Math.PI * i / n), pa = (float)(2 * Math.PI * ((i + n - 1) % n) / n); o.Add(new[] { a, vals[i], pa, vals[(i + n - 1) % n], sp.G.R, sp.G.G, sp.G.B, 1f }); o.Add(new[] { a, vals[i], a, 0f, 0.5f, 0.6f, 0.7f, 0.25f }); }
+            return o;
         }
 
         private string GeneMapText()
