@@ -221,7 +221,7 @@ Eras: I Stone (ages 1–12) · II First Farmers (13–20) · III Metal (21–32)
 - **Wars** (sieges, massacres, games): the peoples. A doomsday weapon takes a little of all life as well.
 - **Laws** (purges, trials, slavery): hardest on the kept and the subjugated.
 
-Every death pays as deaths do.
+Every death pays as deaths do. If you play the machines' side, a harvest's dead pay you power from their stars instead.
 
 ---
 

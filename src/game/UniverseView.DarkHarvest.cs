@@ -55,7 +55,8 @@ namespace DnaAnd.Shell
             foreach (var kv in _harvesting)
             {
                 if (kv.Value.Count == 0) continue; var life = Life.Get(kv.Key); if (life == null) continue;
-                foreach (string method in kv.Value) life.HarvestBy(method, 0.002);   // (each method killing its own way)
+                double dead = 0; foreach (string method in kv.Value) dead += life.HarvestBy(method, 0.002);   // (each method killing its own way)
+                Game.PayStarPower((long)Math.Round(dead * 1));   // (the machine god's path: a harvest pays power from their stars, a unit a crowd)
             }
         }
         internal List<string> HarvestsOn(ulong body) { List<string> on; return _harvesting.TryGetValue(body, out on) ? on : null; }

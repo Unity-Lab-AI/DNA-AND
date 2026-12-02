@@ -31,6 +31,8 @@ namespace DnaAnd.Game
         public const long StarPowerPerCrowdKyr = 1;
         public void SetSide(int side) { Side = side == 1 ? 1 : 0; }
         /// <summary>Spends power from their stars (millionths). False: not enough, and nothing is taken.</summary>
+        /// <summary>Power from their stars paid to a machine god for a Dark Harvest's dead (the machine god's path: the machines take what the dead leave).</summary>
+        public void PayStarPower(long n) { if (Side == 1 && n > 0) StarPower += n; }
         public bool SpendStarPower(long cost) { if (cost < 0 || StarPower < cost) return false; StarPower -= cost; return true; }
 
         /// <summary>The game for one world: hears its events from the start.</summary>

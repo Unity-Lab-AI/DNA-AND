@@ -502,12 +502,12 @@ namespace DnaAnd.Sim
         /// peoples among them; plagues, blights and foul water kill hardest where crowds are thickest; wars, sieges, massacres and games
         /// kill the peoples, a doomsday weapon all life a little too; laws, purges and slavery fall hardest on the kept and subjugated;
         /// the rest on the peoples evenly. Every death pays as deaths do.</summary>
-        public void HarvestBy(string method, double share)
+        public double HarvestBy(string method, double share)
         {
             string m = method.ToLowerInvariant(); Func<string[], bool> any = ws => { foreach (var w in ws) if (m.Contains(w)) return true; return false; };
             bool beasts = any(new[] { "animal", "stampede", "man-eater", "beast", "hunting", "cull", "waterhole", "habitat", "blood sport" });
             bool plague = any(new[] { "plague", "disease", "blight", "dirty water", "medicine", "mind-rot", "spread" });
-            bool doom = any(new[] { "doomsday" }); bool laws = any(new[] { "law", "purge", "trial", "slavery", "persecution" });
+            double killed = 0; bool doom = any(new[] { "doomsday" }); bool laws = any(new[] { "law", "purge", "trial", "slavery", "persecution" });
             lock (Gate)
             {
                 double most = 1; if (plague) { most = 0; foreach (var cell in _cells) { double t = 0; foreach (var v in cell.Values) t += v; most = Math.Max(most, t); } }
@@ -523,10 +523,11 @@ namespace DnaAnd.Sim
                         else if (plague) k = share * 2 * (most > 0 ? crowd / most : 1);
                         else if (laws) k = Kept.ContainsKey(id) ? share * 3 : share * 0.5;
                         else k = share;
-                        if (k <= 0) continue; double was = cell[id], n = was * (1 - Math.Min(0.5, k)); Died(id, was - n); cell[id] = n;
+                        if (k <= 0) continue; double was = cell[id], n = was * (1 - Math.Min(0.5, k)); Died(id, was - n); cell[id] = n; killed += was - n;
                     }
                 }
             }
+            return killed;
         }
         public void SeedWith(double x, double y, double z, Genome g)
         {
