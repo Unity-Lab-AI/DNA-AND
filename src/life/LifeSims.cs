@@ -130,6 +130,13 @@ namespace DnaAnd.Sim
             life.HearStar(w.Events);
             world.Life = life;
             _lives[world.Frame] = l;
+            // colonies in worlds not open (TODO "Spreading life and colonies"): colonists who set out for worlds beyond the open ones land when
+            // a world opens: those of its own system first, then those that cross between the stars (step 26 and on), if they can live there
+            for (int q = _pendingColonists.Count - 1; q >= 0; q--)
+            {
+                var pc = _pendingColonists[q]; if (pc.Item1 != systemFrame && pc.Item3 < 26) continue;
+                if (life.BestFit(pc.Item2.G) < 0.05) continue; life.Colonise(pc.Item2); _pendingColonists.RemoveAt(q); break;
+            }
             return life;
         }
 
@@ -215,6 +222,8 @@ namespace DnaAnd.Sim
             to.Value.Life.Colonise(hardy); RocksLanded++; to.Value.Life.LastEnding = "A rock from world " + from.Key + " brought its microbes here (kind " + hardy.Id + ")";
         }
         public int RocksLanded { get; private set; }
+        // colonists waiting for worlds not yet open: (their system, the kind, its travel step); a few kept, the oldest given up first
+        private readonly List<Tuple<ulong, Species, int>> _pendingColonists = new List<Tuple<ulong, Species, int>>();
         private void Colonies()
         {
             var all = new List<KeyValuePair<ulong, Lives>>(_lives);
@@ -224,7 +233,8 @@ namespace DnaAnd.Sim
                     int ts = sp.G.Synth == 1 ? (PlanetLife.Modules(sp.G, null) >= 4 ? 30 : 0) : kv.Value.Life.TravelStep(sp);   // (machine kinds of four modules and more spread between worlds and stars like a people: TODO "Spreading like intelligent life")
                     if (ts < 11 || _crng.NextDouble() > 0.02) continue;
                     var targets = all.FindAll(o => o.Key != kv.Key && (ts >= 26 || o.Value.System == kv.Value.System));
-                    if (targets.Count == 0) continue; var to = targets[_crng.Next(targets.Count)];
+                    if (targets.Count == 0 || _crng.NextDouble() < 0.3)   // (some set out for worlds not yet open, landing when one opens)
+                    { if (!_pendingColonists.Exists(pc => pc.Item2.Root == sp.Root)) { _pendingColonists.Add(Tuple.Create(kv.Value.System, sp, ts)); if (_pendingColonists.Count > 16) _pendingColonists.RemoveAt(0); } if (targets.Count == 0) continue; } var to = targets[_crng.Next(targets.Count)];
                     // the tech for the new world's conditions (TODO "tech-conditions"): a world it fits settles from step 11; a hard one (half
                     // fit) needs step 40, domes and suits; a hostile one (barely fit) step 60, sealed cities; none it can't live on at all before step 80
                     double fit = to.Value.Life.BestFit(sp.G); int need = fit >= 0.3 ? 11 : fit >= 0.15 ? 40 : fit >= 0.05 ? 60 : 80;
