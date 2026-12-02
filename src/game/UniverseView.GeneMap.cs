@@ -45,7 +45,8 @@ namespace DnaAnd.Shell
                     }
             }
             object g = sp.G; var sb = new StringBuilder();
-            string like = DnaAnd.Sim.PlanetLife.LookAlike(sp.G);
+            string like = DnaAnd.Sim.PlanetLife.LookAlike(sp.G), taxon = DnaAnd.Sim.PlanetLife.TaxonOf(sp.G);
+            if (taxon != null) sb.Append("On the tree of animals: ").Append(taxon).Append('\n');
             sb.Append("Kind ").Append(sp.Id).Append(": ").Append(DnaAnd.Sim.PlanetLife.StageOf(sp)).Append(like != null ? ", " + like + " (a new line in an old shape)" : "").Append('\n');
             foreach (var f in typeof(DnaAnd.Sim.Genome).GetFields(BindingFlags.Public | BindingFlags.Instance))
             {

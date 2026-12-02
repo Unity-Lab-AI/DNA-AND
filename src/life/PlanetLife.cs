@@ -797,6 +797,29 @@ namespace DnaAnd.Sim
         public static readonly List<string> SignNames = new List<string>();
         /// <summary>What died-out real life a kind has come to look like again (TODO "extinct-seeds": evolution can make dinosaur-like,
         /// trilobite-like or mammoth-like life again, in new forms): read from its body plan, or null. A new line, never the old one.</summary>
+        /// <summary>Where a kind sits on the real tree of animals (TODO "animal-tree": phylum, then class, then order, from content/life/animals.dnat),
+        /// read from its body plan; null for what is not an animal (plants, microbes, machines). A guide to its shape, not its line: its line is its own.</summary>
+        public static string TaxonOf(Genome g)
+        {
+            if (g.Synth == 1 || g.Stage < 2 || g.Photo > 0.5f) return null;
+            if (g.Stage == 2) return g.Speed < 0.1f ? "sponges" : "cnidarians";
+            bool fins = g.Fins > 0.6f && g.Legs < 0.5f, wings = g.Wings > 0.6f, warm = g.Warm > 0.55f;
+            if (g.Segs >= 4 && g.Legs >= 1 && g.Armour > 0.3f)
+            {
+                if (wings) return "arthropods > insects > " + (g.Armour > 0.6f ? "beetles" : g.Wings > 0.85f ? "dragonflies" : g.Hunt > 0.6f ? "mantises" : "butterflies and moths");
+                if (g.Fins > 0.4f) return "arthropods > crustaceans > " + (g.Size > 1.5f ? "lobsters and crayfish" : g.Speed < 0.2f ? "barnacles" : "crabs");
+                if (g.Segs >= 6) return "arthropods > myriapods";
+                return "arthropods > arachnids > " + (g.Tail > 0.5f ? "scorpions" : g.Hunt > 0.5f ? "spiders" : "mites and ticks");
+            }
+            if (g.Shape == 2 || (g.Armour > 0.5f && g.Legs < 0.5f && g.Speed < 0.3f)) return "mollusks > " + (g.Hunt > 0.6f && g.Speed > 0.5f ? (g.Shape == 2 ? "nautiluses" : "octopuses") : g.Fins > 0.4f ? "clams and mussels" : "snails and slugs");
+            if (g.Legs < 0.5f && !fins && !wings) return g.Segs >= 4 ? "segmented worms > " + (g.Hunt > 0.5f ? "bristle worms" : "earthworms") : g.Segs >= 2 ? "roundworms" : "flatworms";
+            // the backboned
+            if (fins) return "chordates > " + (g.Armour > 0.5f ? "cartilaginous fish" : g.Neck > 0.5f || g.Legs > 0.2f ? "lobe-finned fish" : "ray-finned fish");
+            if (wings) return "chordates > birds > " + (g.Hunt > 0.6f ? "birds of prey" : g.Size < 0.6f ? "hummingbirds and swifts" : g.Fins > 0.3f ? "waterfowl" : "perching birds");
+            if (g.Fins > 0.3f && g.Legs >= 1) return "chordates > amphibians";
+            if (!warm) return "chordates > reptiles";
+            return "chordates > mammals > " + (g.Wings > 0.3f ? "bats" : g.Fins > 0.4f ? "whales and hoofed kin" : g.Upright > 0.5f && g.Head > 0.5f ? "primates" : g.Size > 2.5f ? "elephants" : g.Hunt > 0.6f ? "carnivores" : g.Size < 0.5f ? "rodents" : "hoofed and grazing kin");
+        }
         public static string LookAlike(Genome g)
         {
             if (g.Synth == 1 || g.Stage < 3) return null;
