@@ -134,7 +134,7 @@ namespace DnaAnd.Shell
                         double t = flock ? time * (0.15 + g.Speed * 0.3) + sp.Id * 0.37 : time * (0.3 + g.Speed) + j * 1.7;
                         if (flock) wobble *= 6;   // (the whole group's round, wider than one creature's fidget)
                         double wx = x + Math.Sin(t) * wobble, wy = y + Math.Cos(t * 1.3) * wobble, wz = z + Math.Sin(t * 0.7) * wobble;
-                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3) * (animal && k % 4 == 3 ? 0.5 : 1),   /* (one in four young, half grown: TODO "Growth and development") */ Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
+                        double h = km + up; dots.Add(wx * h, wy * h, wz * h, 0.0006 * (0.5 + g.Size) * (1 + g.Stage * 0.3) * (animal && k % 4 == 3 ? 0.5 : 1) * (0.85 + 0.3 * ((j * 2654435761u >> 16) % 100) / 100.0),   /* (each one its own: a little bigger or smaller than its kind) */   /* (one in four young, half grown: TODO "Growth and development") */ Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 0) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 1) * 0.8f, Cb(Cb(g.R, g.G, g.B, 0), Cb(g.R, g.G, g.B, 1), Cb(g.R, g.G, g.B, 2), 2) * 0.8f, animal ? 0.8f : 0.55f);   // (metres across, a body's size, not a glowing ball)
                     }
                 }
             }

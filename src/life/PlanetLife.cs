@@ -1579,6 +1579,19 @@ namespace DnaAnd.Sim
             if (g.Speed < 0.3f && g.Stage >= 2 && g.Photo <= 0.5f) o.Add("touch and whiskers");
             return string.Join(", ", o.ToArray());
         }
+        /// <summary>What one of a kind wants in its life (TODO "Individual AI": the selfish gene, more food, more done, breeding before death):
+        /// its food, its safety, a mate in time, its place in its group; and that death comes, at its lifespan.</summary>
+        public static string WantsOf(Genome g)
+        {
+            if (g.Synth == 1) return "more energy and more of itself";
+            if (g.Stage <= 1) return "food from the water round it, and to split before it is eaten";
+            var o = new List<string>();
+            o.Add(g.Photo > 0.5f ? "light and room to grow" : g.Hunt > 0.6f ? "prey to catch" : "food to graze");
+            if (g.Stage >= 3 && g.Hunt < 0.6f) o.Add("to keep clear of hunters");
+            double ly = LifespanYears(g); o.Add("a mate before it dies" + (ly > 0 ? (ly < 1 ? " (within days)" : " (within about " + Math.Round(ly) + " years)") : ""));
+            if (g.Stage >= 3 && g.Speed > 0.4f && g.Eyes > 0.3f) o.Add("its place in its group");
+            return string.Join(", ", o.ToArray()) + "; death always comes";
+        }
         public static int ImageKind(Genome g)
         {
             if (g.Fins > 0.6f && g.Legs < 0.5f) return 1; if (g.Wings > 0.6f) return 2; if (g.Segs >= 5 && g.Legs >= 2.5f) return 3;
