@@ -60,6 +60,7 @@ namespace DnaAnd.Shell
             if (sp.Spoke >= 0) { string mk = DnaAnd.Sim.PlanetLife.MakesOf(sp.G); if (mk != null) sb.Append("Its make: ").Append(mk).Append('\n'); }
             { var cs = DnaAnd.Sim.PlanetLife.CastesOf(sp.G); if (cs != null) sb.Append("Its colony: ").Append(string.Join(", ", cs.ToArray())).Append('\n'); }
             { string gr = DnaAnd.Sim.PlanetLife.GrowthOf(sp.G); if (gr != null) sb.Append("It grows: ").Append(gr).Append('\n'); }
+            { string mo = DnaAnd.Sim.PlanetLife.MachineOf(sp.G); if (mo != null) sb.Append("Its make: ").Append(mo).Append('\n'); }
             sb.Append("Each one wants: ").Append(DnaAnd.Sim.PlanetLife.WantsOf(sp.G)).Append('\n');
             { string se = DnaAnd.Sim.PlanetLife.SensesOf(sp.G); if (se.Length > 0) sb.Append("Its senses: ").Append(se).Append('\n'); }
             { string bp = DnaAnd.Sim.PlanetLife.BodyPlanOf(sp.G); if (bp != null) sb.Append("Body plan: ").Append(bp).Append('\n'); }

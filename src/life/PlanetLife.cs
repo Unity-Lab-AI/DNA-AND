@@ -1835,6 +1835,17 @@ namespace DnaAnd.Sim
         }
         private static bool Has(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: return (g.ModsA & b) != 0; case 1: return (g.ModsB & b) != 0; case 2: return (g.ModsC & b) != 0; default: return (g.ModsD & b) != 0; } }
         private static Genome Give(Genome g, int k) { int b = 1 << (k & 31); switch (k >> 5) { case 0: g.ModsA |= b; break; case 1: g.ModsB |= b; break; case 2: g.ModsC |= b; break; default: g.ModsD |= b; break; } return g; }
+        /// <summary>A machine kind made from its modules (TODO "Tech & machine generator"): each group of its parts with how many and the first
+        /// few by name, its body following what it holds (a crawler of a few parts, a walker and builder of many, a swarm-mind past thirty).</summary>
+        public static string MachineOf(Genome g)
+        {
+            if (g.Synth != 1) return null; var groups = new SortedDictionary<string, List<string>>();
+            for (int k = 0; k < Tech.Length; k++) if (Has(g, k)) { List<string> l; if (!groups.TryGetValue(TechGroup[k], out l)) groups[TechGroup[k]] = l = new List<string>(); l.Add(Tech[k].Replace('-', ' ')); }
+            int n = Modules(g, null); var o = new List<string>();
+            foreach (var kv in groups) o.Add(kv.Key.ToLowerInvariant() + ": " + string.Join(", ", kv.Value.GetRange(0, Math.Min(3, kv.Value.Count)).ToArray()) + (kv.Value.Count > 3 ? " +" + (kv.Value.Count - 3) : ""));
+            string body = n >= 30 ? "a swarm-mind of countless parts" : n >= 12 ? "a walker and builder of many parts" : n >= 4 ? "a crawler of a few parts" : "a seed machine of one or two parts";
+            return body + " (" + n + " modules)" + (o.Count > 0 ? "; " + string.Join("; ", o.ToArray()) : "");
+        }
         internal static int Modules(Genome g, string group) { int n = 0; for (int k = 0; k < Tech.Length; k++) if (Has(g, k) && (group == null || TechGroup[k] == group)) n++; return n; }
 
         // a machine kind upgrades by its own growth: one module each time its numbers double past ten crowds (advancement, not a clock),
